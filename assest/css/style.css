@@ -577,6 +577,7 @@ h3 .text-accent {
 }
 
 .header-flex {
+  position: relative;
   display: flex;
   align-items: center;
   justify-content: space-between;
@@ -658,29 +659,36 @@ h3 .text-accent {
   transition: transform 0.35s cubic-bezier(0.16, 1, 0.3, 1), color 0.25s ease;
 }
 
+.nav-item.has-dropdown {
+  position: static;
+}
+
 .nav-item.has-dropdown:hover .nav-arrow {
   transform: rotate(180deg) translateY(-2px);
   color: var(--color-accent) !important;
 }
 
-/* 8 Core Capabilities Mega Dropdown */
+/* 8 Core Capabilities Mega Dropdown (Centered Perfectly Below Header) */
 .tm-dropdown-panel {
   position: absolute;
   top: 100%; /* Flush right at the exact bottom border of navbar */
-  left: -120px;
-  width: 920px;
+  left: 50%;
+  transform: translateX(-50%) translateY(6px);
+  width: min(920px, calc(100% - 40px));
+  max-width: 920px;
   background: linear-gradient(165deg, #ffffff 0%, #fbfcfd 50%, #f3f6fa 100%);
   border: 1px solid rgba(0, 0, 0, 0.08); /* No different border at all */
-  border-radius: 0 0 12px 12px;
-  box-shadow: 0 20px 48px rgba(12, 14, 18, 0.10), 0 4px 12px rgba(0, 0, 0, 0.04);
+  border-radius: 0 0 14px 14px;
+  box-shadow: 0 20px 48px rgba(12, 14, 18, 0.12), 0 4px 12px rgba(0, 0, 0, 0.04);
   padding: 18px 20px;
   display: grid;
   grid-template-columns: repeat(3, 1fr);
   gap: 10px 14px;
   opacity: 0;
   visibility: hidden;
-  transform: translateY(6px);
-  transition: all 0.28s cubic-bezier(0.16, 1, 0.3, 1);
+  transition: opacity 0.28s cubic-bezier(0.16, 1, 0.3, 1),
+              visibility 0.28s cubic-bezier(0.16, 1, 0.3, 1),
+              transform 0.28s cubic-bezier(0.16, 1, 0.3, 1);
   z-index: 1000;
   pointer-events: none;
 }
@@ -688,17 +696,17 @@ h3 .text-accent {
 .tm-dropdown-panel::before {
   content: '';
   position: absolute;
-  top: -12px;
+  top: -14px;
   left: 0;
   width: 100%;
-  height: 12px;
+  height: 14px;
 }
 
 .nav-item.has-dropdown:hover .tm-dropdown-panel,
 .nav-item.has-dropdown:focus-within .tm-dropdown-panel {
   opacity: 1;
   visibility: visible;
-  transform: translateY(0);
+  transform: translateX(-50%) translateY(0);
   pointer-events: auto;
 }
 
@@ -708,13 +716,14 @@ h3 .text-accent {
   gap: 14px;
   padding: 10px 12px;
   border-radius: 8px;
-  background: transparent;
-  transition: transform 0.25s cubic-bezier(0.16, 1, 0.3, 1), background 0.25s ease;
+  background: transparent !important;
+  transition: none;
 }
 
 .dropdown-item:hover {
-  background: rgba(238, 33, 48, 0.04) !important;
-  transform: translateX(4px);
+  background: transparent !important;
+  transform: none !important;
+  box-shadow: none !important;
 }
 
 /* Default State Icon Box: Attractive Visible Red-Pearlescent Gradient */
@@ -731,10 +740,10 @@ h3 .text-accent {
   font-size: 17px;
   flex-shrink: 0;
   box-shadow: 0 3px 8px rgba(238, 33, 48, 0.08), inset 0 1px 1px #ffffff;
-  transition: all 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+  transition: transform 0.22s ease, border-color 0.22s ease;
 }
 
-/* On hover: NO icon box color changes, only text color changes */
+/* On hover: NO box highlight or changes, only clean text color change */
 .dropdown-item:hover i {
   background: linear-gradient(135deg, #ffffff 0%, #fff0f1 40%, #fed7d9 100%) !important;
   color: var(--color-accent) !important;
@@ -748,24 +757,22 @@ h3 .text-accent {
   font-size: 13.5px;
   font-weight: 700;
   color: #111317 !important;
-  transition: color 0.25s cubic-bezier(0.16, 1, 0.3, 1), transform 0.22s ease;
+  transition: color 0.2s ease;
 }
 
 .dropdown-item:hover .dropdown-title {
   color: var(--color-accent) !important;
-  transform: translateX(3px);
 }
 
 .dropdown-sub {
   font-size: 11.5px;
   color: #64748b;
   margin-top: 2px;
-  transition: color 0.22s ease, transform 0.22s ease;
+  transition: color 0.2s ease;
 }
 
 .dropdown-item:hover .dropdown-sub {
-  color: #334155;
-  transform: translateX(2px);
+  color: #1e293b;
 }
 
 .header-actions {
