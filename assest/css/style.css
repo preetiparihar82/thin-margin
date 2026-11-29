@@ -2173,7 +2173,7 @@ h3 .text-accent {
    ========================================================================== */
 .tm-testimonials-ref-section {
   position: relative;
-  padding: 45px 0 110px;
+  padding: 75px 0 110px;
   background: linear-gradient(180deg, #ffffff 0%, #fcfbfb 30%, #fff7f7 70%, #ffffff 100%);
   overflow: hidden;
   border-top: 1px solid rgba(226, 232, 240, 0.7);
@@ -3665,7 +3665,7 @@ h3 .text-accent {
    ========================================================================== */
 .tm-contact-section {
   position: relative;
-  padding: 60px 0 35px;
+  padding: 70px 0 65px;
   background: #f8fafc;
   color: #111317;
   overflow: hidden;
