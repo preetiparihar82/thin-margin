@@ -19,7 +19,7 @@
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" crossorigin="anonymous" referrerpolicy="no-referrer" />
 
   <!-- Main Stylesheet -->
-  <link rel="stylesheet" href="assest/css/style.css?v=112.0">
+  <link rel="stylesheet" href="assest/css/style.css?v=113.0">
 </head>
 <body class="tm-body">
 
@@ -857,56 +857,32 @@
 
           <form class="talk-main-form" id="contactSectionForm">
             
-            <div class="talk-form-row">
-              <div class="talk-form-field">
-                <label for="cName">Your Name *</label>
-                <div class="input-with-icon">
-                  <i class="fa-regular fa-user field-icon"></i>
-                  <input type="text" id="cName" name="name" required placeholder="e.g. Rajesh Sharma">
-                </div>
-              </div>
-
-              <div class="talk-form-field">
-                <label for="cEmail">Corporate Email *</label>
-                <div class="input-with-icon">
-                  <i class="fa-regular fa-envelope field-icon"></i>
-                  <input type="email" id="cEmail" name="email" required placeholder="name@company.com">
-                </div>
-              </div>
-            </div>
-
-            <div class="talk-form-row">
-              <div class="talk-form-field">
-                <label for="cPhone">Contact Number *</label>
-                <div class="input-with-icon">
-                  <i class="fa-solid fa-phone field-icon"></i>
-                  <input type="tel" id="cPhone" name="phone" required placeholder="+91 98765 43210">
-                </div>
-              </div>
-
-              <div class="talk-form-field">
-                <label for="cEnquiry">Enquiry on *</label>
-                <div class="input-with-icon">
-                  <i class="fa-solid fa-layer-group field-icon"></i>
-                  <select id="cEnquiry" name="enquiry" class="standard-select" required>
-                    <option value="" disabled selected>&mdash; Please choose an option &mdash;</option>
-                    <option value="Warehouse & Stores Management">Warehouse &amp; Stores Management</option>
-                    <option value="Seaport Container Decantation (Zero Demurrage)">Seaport Container Decantation (Zero Demurrage)</option>
-                    <option value="Material & Inventory Management">Material &amp; Inventory Management</option>
-                    <option value="SAP S/4HANA Reconciliation & MIGO Sync">SAP S/4HANA Reconciliation &amp; MIGO Sync</option>
-                    <option value="Laydown Yard Stewardship & Rigging">Laydown Yard Stewardship &amp; Rigging</option>
-                    <option value="EXIM & Port Clearance Desk">EXIM &amp; Port Clearance Desk</option>
-                  </select>
-                </div>
-              </div>
+            <div class="talk-form-field">
+              <input type="text" id="cName" name="name" required placeholder="Your Name">
             </div>
 
             <div class="talk-form-field">
-              <label for="cMessage">Project Scope &amp; Message *</label>
-              <div class="input-with-icon textarea-icon-wrap">
-                <i class="fa-regular fa-comment-dots field-icon"></i>
-                <textarea id="cMessage" name="message" rows="3" required placeholder="Describe container volume, laydown yard acreage, or corridor requirements..."></textarea>
-              </div>
+              <input type="email" id="cEmail" name="email" required placeholder="Your email">
+            </div>
+
+            <div class="talk-form-field">
+              <input type="tel" id="cPhone" name="phone" required placeholder="Phone Number">
+            </div>
+
+            <div class="talk-form-field">
+              <select id="cEnquiry" name="enquiry" class="standard-select" required>
+                <option value="" disabled selected>&mdash; Select Enquiry Topic &mdash;</option>
+                <option value="Warehouse & Stores Management">Warehouse &amp; Stores Management</option>
+                <option value="Seaport Container Decantation (Zero Demurrage)">Seaport Container Decantation (Zero Demurrage)</option>
+                <option value="Material & Inventory Management">Material &amp; Inventory Management</option>
+                <option value="SAP S/4HANA Reconciliation & MIGO Sync">SAP S/4HANA Reconciliation &amp; MIGO Sync</option>
+                <option value="Laydown Yard Stewardship & Rigging">Laydown Yard Stewardship &amp; Rigging</option>
+                <option value="EXIM & Port Clearance Desk">EXIM &amp; Port Clearance Desk</option>
+              </select>
+            </div>
+
+            <div class="talk-form-field">
+              <textarea id="cMessage" name="message" rows="3" required placeholder="Message"></textarea>
             </div>
 
             <!-- Consent Checkbox -->
@@ -922,7 +898,7 @@
               <div class="talk-form-status" id="contactSectionStatus" aria-live="polite"></div>
               
               <button type="submit" class="airplane-submit-btn" id="airplaneSubmitBtn" aria-label="Submit inquiry">
-                <span class="btn-text">Submit Inquiry</span>
+                <span class="btn-text">Submit</span>
                 <span class="airplane-flight-track" aria-hidden="true">
                   <i class="fa-solid fa-paper-plane airplane-icon"></i>
                   <span class="airplane-contrail"></span>
@@ -1858,6 +1834,6 @@
   </div>
 
   <!-- Main JavaScript File -->
-  <script src="assest/js/main.js?v=86.0"></script>
+  <script src="assest/js/main.js?v=87.0"></script>
 </body>
 </html>
