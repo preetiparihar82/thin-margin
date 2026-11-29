@@ -3057,355 +3057,241 @@ h3 .text-accent {
 }
 
 /* ==========================================================================
-   15. PROVEN ACHIEVEMENTS & OPERATIONAL MILESTONES (STICKY BG & SCROLLING FRONTEND)
+   15. PROVEN ACHIEVEMENTS & OPERATIONAL RECOGNITION (LIGHT SHADE WITH AWARDS)
    ========================================================================== */
 .tm-achievements-section {
   position: relative;
-  background-color: #060c16;
-  padding: 110px 0 130px;
-  overflow: visible; /* Allows sticky positioning to pin during scrolling */
+  background: linear-gradient(180deg, #f8fafc 0%, #ffffff 50%, #f1f5f9 100%);
+  padding: 95px 0 105px;
+  overflow: hidden; /* Strictly contained - NO bleed into adjacent sections */
+  border-top: 1px solid rgba(226, 232, 240, 0.9);
+  border-bottom: 1px solid rgba(226, 232, 240, 0.9);
 }
 
-/* Sticky Background Backdrop */
-.achievements-sticky-backdrop {
-  position: sticky;
-  top: 0;
-  height: 100vh;
-  margin-top: -110px;
-  margin-bottom: -100vh;
-  width: 100%;
-  pointer-events: none;
-  z-index: 1;
-  overflow: hidden;
-}
-
-.achieve-bg-img {
-  position: absolute;
-  inset: 0;
-  background-image: url('../images/slider-truck-clean.jpg');
-  background-size: cover;
-  background-position: center 35%;
-  opacity: 0.16;
-  filter: grayscale(40%) contrast(115%);
-  transform: scale(1.04);
-}
-
-.achieve-bg-gradient {
-  position: absolute;
-  inset: 0;
-  background: radial-gradient(circle at 18% 45%, rgba(238, 33, 48, 0.14) 0%, transparent 55%),
-              linear-gradient(180deg, #060c16 0%, rgba(6, 12, 22, 0.82) 40%, rgba(6, 12, 22, 0.88) 75%, #060c16 100%);
-}
-
-.achieve-bg-ambient-glow {
-  position: absolute;
-  top: 25%;
-  right: -10%;
-  width: 600px;
-  height: 600px;
-  background: radial-gradient(circle, rgba(238, 33, 48, 0.12) 0%, rgba(255, 82, 99, 0.04) 45%, transparent 70%);
-  filter: blur(80px);
-  pointer-events: none;
-}
-
+/* Watermark Background Typography - Light Subtle Theme */
 .achieve-watermark-text {
   position: absolute;
-  bottom: 8%;
+  top: 50%;
   left: 50%;
-  transform: translateX(-50%);
+  transform: translate(-50%, -50%);
   font-family: var(--font-heading);
-  font-size: clamp(5rem, 13vw, 15rem);
+  font-size: clamp(5rem, 13vw, 14rem);
   font-weight: 900;
   letter-spacing: 0.12em;
-  color: rgba(255, 255, 255, 0.02);
+  color: rgba(15, 23, 42, 0.032);
   white-space: nowrap;
   user-select: none;
   pointer-events: none;
   line-height: 1;
+  z-index: 0;
 }
 
-/* Foreground Scrolling Layer */
-.achievements-foreground-wrap {
+.achieve-bg-ambient-light {
+  position: absolute;
+  top: 15%;
+  left: 10%;
+  width: 550px;
+  height: 550px;
+  background: radial-gradient(circle, rgba(238, 33, 48, 0.05) 0%, rgba(238, 33, 48, 0.01) 50%, transparent 70%);
+  filter: blur(80px);
+  pointer-events: none;
+  z-index: 0;
+}
+
+.achievements-content-grid {
   position: relative;
-  z-index: 2;
-}
-
-.achievements-sticky-layout {
+  z-index: 1;
   display: grid;
-  grid-template-columns: 1fr 1.25fr;
-  gap: 70px;
-  align-items: start;
+  grid-template-columns: 1fr 1.15fr;
+  gap: 65px;
+  align-items: center;
 }
 
-/* Left Column: Pinned Sticky Information Header */
-.achieve-left-sticky {
-  position: sticky;
-  top: 130px;
-  padding-right: 15px;
-}
-
-.achieve-sticky-inner {
+/* Left Side: Content & Features */
+.achieve-left-content {
   display: flex;
   flex-direction: column;
 }
 
-.achieve-kicker {
-  display: inline-flex;
-  align-items: center;
-  gap: 8px;
-  font-family: var(--font-heading);
-  font-size: 12px;
-  font-weight: 700;
-  letter-spacing: 0.18em;
-  text-transform: uppercase;
-  color: #ff5263;
-  margin-bottom: 18px;
-  padding: 6px 14px;
-  background: rgba(238, 33, 48, 0.1);
-  border: 1px solid rgba(238, 33, 48, 0.22);
-  border-radius: 999px;
+.achieve-left-content .section-kicker-pill {
+  margin-bottom: 16px;
   width: fit-content;
 }
 
-.achieve-kicker i {
-  color: #ee2130;
-  font-size: 13px;
-}
-
-.achieve-section-title {
-  font-family: var(--font-heading);
+.achieve-left-content .section-heading-large {
+  margin: 0 0 18px;
   font-size: clamp(2.2rem, 3.2vw, 3rem);
-  font-weight: 800;
   line-height: 1.18;
-  color: #ffffff;
-  letter-spacing: -0.025em;
-  margin: 0 0 20px;
 }
 
-.achieve-title-accent {
-  background: linear-gradient(135deg, #ee2130 0%, #ff5263 50%, #ffffff 80%, #ee2130 100%);
-  background-size: 240% auto;
-  -webkit-background-clip: text;
-  -webkit-text-fill-color: transparent;
-  display: inline;
-  animation: careerAccentShine 3.5s ease-in-out infinite;
-}
-
-.achieve-section-desc {
-  font-family: var(--font-body);
+.achieve-left-content .section-lead-text {
   font-size: 15.5px;
-  line-height: 1.7;
-  color: #94a3b8;
-  margin: 0 0 32px;
-  max-width: 480px;
+  line-height: 1.72;
+  color: #475569;
+  margin-bottom: 28px;
+  max-width: 520px;
 }
 
-/* Credibility Matrix Indicator Pills */
-.achieve-matrix-pills {
+/* Feature Checklist */
+.achieve-feature-checklist {
   display: flex;
   flex-direction: column;
-  gap: 12px;
-  margin-bottom: 38px;
+  gap: 16px;
+  margin-bottom: 34px;
 }
 
-.achieve-matrix-pill {
-  display: inline-flex;
-  align-items: center;
-  gap: 12px;
-  padding: 10px 18px;
-  border-radius: 12px;
-  background: rgba(255, 255, 255, 0.04);
-  border: 1px solid rgba(255, 255, 255, 0.08);
-  font-size: 13.5px;
-  font-weight: 600;
-  color: #e2e8f0;
-  transition: all 0.3s ease;
-  width: fit-content;
+.achieve-check-item {
+  display: flex;
+  align-items: flex-start;
+  gap: 14px;
+  padding: 12px 18px;
+  background: #ffffff;
+  border: 1.5px solid rgba(226, 232, 240, 0.95);
+  border-radius: 14px;
+  box-shadow: 0 4px 14px rgba(15, 23, 42, 0.03);
+  transition: transform 0.3s ease, border-color 0.3s ease, box-shadow 0.3s ease;
 }
 
-.achieve-matrix-pill:hover {
-  background: rgba(238, 33, 48, 0.08);
-  border-color: rgba(238, 33, 48, 0.3);
+.achieve-check-item:hover {
   transform: translateX(4px);
+  border-color: rgba(238, 33, 48, 0.35);
+  box-shadow: 0 8px 22px rgba(238, 33, 48, 0.08);
 }
 
-.achieve-matrix-pill .pill-dot {
-  width: 7px;
-  height: 7px;
-  border-radius: 50%;
-  background-color: #ee2130;
-  box-shadow: 0 0 10px #ee2130;
+.achieve-check-item .check-icon {
+  color: #ee2130;
+  font-size: 18px;
+  margin-top: 2px;
   flex-shrink: 0;
 }
 
-.achieve-cta-btn {
-  box-shadow: 0 8px 24px rgba(238, 33, 48, 0.35);
-}
-
-/* Right Scrolling Stack: Achievement Milestone Cards */
-.achieve-right-scroll {
+.achieve-check-item .check-text {
   display: flex;
   flex-direction: column;
-  gap: 30px;
 }
 
-.achieve-card {
-  position: relative;
-  background: rgba(13, 23, 38, 0.78);
-  backdrop-filter: blur(20px);
-  -webkit-backdrop-filter: blur(20px);
-  border: 1.5px solid rgba(255, 255, 255, 0.1);
-  border-radius: 22px;
-  padding: 38px 40px;
-  box-shadow: 0 20px 50px rgba(0, 0, 0, 0.32), 0 2px 8px rgba(0, 0, 0, 0.2);
-  transition: transform 0.4s cubic-bezier(0.16, 1, 0.3, 1),
-              border-color 0.35s ease,
-              box-shadow 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+.achieve-check-item .check-text strong {
+  font-family: var(--font-heading);
+  font-size: 14.5px;
+  font-weight: 700;
+  color: #0f172a;
+  line-height: 1.3;
+  margin-bottom: 2px;
+}
+
+.achieve-check-item .check-text span {
+  font-size: 13px;
+  color: #64748b;
+  line-height: 1.45;
+}
+
+.achieve-btn-wrap {
+  margin-top: 4px;
+}
+
+/* Right Side: Awards Images Showcase (Images, NOT text boxes) */
+.achieve-right-showcase {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.award-showcase-card {
+  background: #ffffff;
+  border: 1.5px solid rgba(226, 232, 240, 0.95);
+  border-radius: 18px;
+  padding: 16px 20px 18px;
+  box-shadow: 0 8px 26px rgba(15, 23, 42, 0.05), 0 2px 6px rgba(15, 23, 42, 0.03);
+  transition: transform 0.35s cubic-bezier(0.16, 1, 0.3, 1),
+              border-color 0.3s ease,
+              box-shadow 0.35s ease;
   overflow: hidden;
 }
 
-.achieve-card::before {
-  content: attr(data-step);
-  position: absolute;
-  top: 24px;
-  right: 28px;
-  font-family: var(--font-heading);
-  font-size: 18px;
-  font-weight: 800;
-  color: rgba(255, 255, 255, 0.12);
-  letter-spacing: 0.05em;
-  transition: color 0.3s ease;
+.award-showcase-card:hover {
+  transform: translateY(-5px);
+  border-color: rgba(238, 33, 48, 0.35);
+  box-shadow: 0 18px 40px rgba(238, 33, 48, 0.1), 0 4px 12px rgba(15, 23, 42, 0.05);
 }
 
-.achieve-card:hover {
-  transform: translateY(-6px) scale(1.015);
-  border-color: rgba(238, 33, 48, 0.42);
-  box-shadow: 0 26px 60px rgba(0, 0, 0, 0.45), 0 0 35px rgba(238, 33, 48, 0.15);
-}
-
-.achieve-card:hover::before {
-  color: #ee2130;
-}
-
-.achieve-card-header {
+.award-img-wrap {
+  width: 100%;
+  border-radius: 12px;
+  overflow: hidden;
+  background: #f8fafc;
   display: flex;
   align-items: center;
-  justify-content: space-between;
-  gap: 16px;
-  margin-bottom: 16px;
+  justify-content: center;
+  border: 1px solid rgba(226, 232, 240, 0.7);
+}
+
+.award-showcase-img {
+  width: 100%;
+  height: auto;
+  max-height: 180px;
+  object-fit: contain;
+  display: block;
+  transition: transform 0.45s ease;
+}
+
+.award-showcase-card:hover .award-showcase-img {
+  transform: scale(1.02);
+}
+
+.award-showcase-footer {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  margin-top: 14px;
   flex-wrap: wrap;
 }
 
-.achieve-metric-val {
-  font-family: var(--font-heading);
-  font-size: clamp(2.4rem, 3.4vw, 3.1rem);
-  font-weight: 900;
-  line-height: 1;
-  color: #ffffff;
-  letter-spacing: -0.03em;
-}
-
-.achieve-metric-val .metric-unit {
-  font-size: 0.6em;
-  font-weight: 800;
-  background: linear-gradient(135deg, #ee2130 0%, #ff5263 100%);
-  -webkit-background-clip: text;
-  -webkit-text-fill-color: transparent;
-  margin-left: 2px;
-}
-
-.achieve-badge {
-  display: inline-flex;
-  align-items: center;
-  gap: 7px;
-  font-size: 12px;
-  font-weight: 700;
-  text-transform: uppercase;
-  letter-spacing: 0.08em;
-  color: #cbd5e1;
-  background: rgba(255, 255, 255, 0.06);
-  border: 1px solid rgba(255, 255, 255, 0.1);
-  padding: 5px 12px;
-  border-radius: 8px;
-}
-
-.achieve-badge i {
-  color: #ee2130;
-}
-
-.achieve-card-title {
-  font-family: var(--font-heading);
-  font-size: 21px;
-  font-weight: 700;
-  color: #ffffff;
-  line-height: 1.35;
-  margin: 0 0 12px;
-}
-
-.achieve-card-text {
-  font-family: var(--font-body);
-  font-size: 14.5px;
-  line-height: 1.68;
-  color: #94a3b8;
-  margin: 0 0 22px;
-}
-
-.achieve-card-tags {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 8px;
-}
-
-.achieve-tag {
+.award-badge-pill {
   display: inline-flex;
   align-items: center;
   gap: 6px;
-  padding: 5px 12px;
-  border-radius: 8px;
+  font-family: var(--font-heading);
+  font-size: 11.5px;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  color: #ee2130;
   background: rgba(238, 33, 48, 0.08);
-  border: 1px solid rgba(238, 33, 48, 0.2);
-  font-size: 12px;
-  font-weight: 600;
-  color: #f1f5f9;
-  transition: border-color 0.25s ease;
+  border: 1px solid rgba(238, 33, 48, 0.22);
+  padding: 4px 11px;
+  border-radius: 999px;
+  flex-shrink: 0;
 }
 
-.achieve-tag i {
-  color: #ee2130;
+.award-badge-pill i {
   font-size: 11px;
 }
 
-.achieve-card:hover .achieve-tag {
-  border-color: rgba(238, 33, 48, 0.38);
+.award-caption-title {
+  font-family: var(--font-heading);
+  font-size: 13.5px;
+  font-weight: 700;
+  color: #1e293b;
+  margin: 0;
+  line-height: 1.3;
 }
 
-/* Responsive Media Queries for Achievements */
+/* Responsive Media Queries */
 @media (max-width: 992px) {
   .tm-achievements-section {
-    padding: 70px 0 90px;
+    padding: 70px 0 80px;
   }
 
-  .achievements-sticky-backdrop {
-    display: none; /* Clean mobile stacking */
-  }
-
-  .achievements-sticky-layout {
+  .achievements-content-grid {
     grid-template-columns: 1fr;
     gap: 45px;
   }
 
-  .achieve-left-sticky {
-    position: relative;
-    top: 0;
-    padding-right: 0;
+  .achieve-left-content .section-lead-text {
+    max-width: 100%;
   }
 
-  .achieve-card {
-    padding: 30px 24px;
-  }
-
-  .achieve-metric-val {
-    font-size: 2.3rem;
+  .award-showcase-img {
+    max-height: 200px;
   }
 }
 
