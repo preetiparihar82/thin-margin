@@ -3604,7 +3604,10 @@ h3 .text-accent {
 
 .contact-section-header {
   text-align: center;
-  margin-bottom: 44px;
+  margin-bottom: 46px;
+  max-width: 680px;
+  margin-left: auto;
+  margin-right: auto;
 }
 
 .contact-pill-bar {
@@ -3612,16 +3615,16 @@ h3 .text-accent {
   height: 4px;
   background: var(--color-accent);
   border-radius: 4px;
-  margin: 0 auto 10px;
+  margin: 0 auto 12px;
 }
 
 .contact-sub-kicker {
-  display: block;
+  display: inline-block;
   font-family: var(--font-heading);
-  font-size: 14px;
-  font-weight: 700;
+  font-size: 13px;
+  font-weight: 800;
   color: #64748b;
-  letter-spacing: 0.5px;
+  letter-spacing: 1.2px;
   margin-bottom: 6px;
 }
 
@@ -3630,8 +3633,15 @@ h3 .text-accent {
   font-size: clamp(2rem, 3.2vw, 2.75rem);
   font-weight: 800;
   color: #111317;
-  margin: 0;
+  margin: 0 0 10px;
   letter-spacing: -0.5px;
+}
+
+.contact-header-lead {
+  font-size: 14.5px;
+  color: #64748b;
+  line-height: 1.6;
+  margin: 0;
 }
 
 /* Outer Master Frame with Protruding Right-Side Brand Red Accent Tab */
@@ -3643,9 +3653,9 @@ h3 .text-accent {
 
 .contact-accent-underlay {
   position: absolute;
-  top: 36px;
+  top: 32px;
   right: -10px;
-  bottom: 36px;
+  bottom: 32px;
   width: 160px;
   background: var(--color-accent);
   border-radius: 0 28px 28px 0;
@@ -3660,11 +3670,11 @@ h3 .text-accent {
   background: #ffffff;
   border: 1.5px solid #e2e8f0;
   border-radius: 24px;
-  box-shadow: 0 18px 45px rgba(15, 23, 42, 0.07);
+  box-shadow: 0 20px 50px rgba(15, 23, 42, 0.08);
   padding: 42px 46px;
   display: grid;
-  grid-template-columns: 1.28fr 1fr;
-  gap: 42px;
+  grid-template-columns: 1.3fr 1fr;
+  gap: 40px;
   align-items: stretch;
 }
 
@@ -3674,13 +3684,45 @@ h3 .text-accent {
   flex-direction: column;
 }
 
+.form-title-wrap {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-bottom: 22px;
+  padding-bottom: 14px;
+  border-bottom: 1px solid #f1f5f9;
+}
+
 .form-header-title {
   font-family: var(--font-heading);
-  font-size: 24px;
+  font-size: 22px;
   font-weight: 800;
   color: #111317;
-  margin-bottom: 24px;
   letter-spacing: -0.3px;
+  margin: 0;
+}
+
+.form-response-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 4px 12px;
+  border-radius: 20px;
+  background: rgba(34, 197, 94, 0.1);
+  color: #16a34a;
+  font-size: 11.5px;
+  font-weight: 700;
+}
+
+.badge-pulse {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: #22c55e;
+  box-shadow: 0 0 0 2px rgba(34, 197, 94, 0.3);
+  animation: pulseDot 2s infinite;
 }
 
 .ref-styled-form {
@@ -3702,33 +3744,48 @@ h3 .text-accent {
 
 .ref-form-group label {
   font-family: var(--font-heading);
-  font-size: 13px;
+  font-size: 12.5px;
   font-weight: 700;
   color: #334155;
   margin-bottom: 6px;
 }
 
-.ref-form-group input,
-.ref-form-group select,
-.ref-form-group textarea {
-  width: 100%;
-  padding: 12px 16px;
-  font-size: 13.5px;
-  color: #1e293b;
-  background: #eceff3;
-  border: 1.5px solid transparent;
-  border-radius: 9px;
-  outline: none;
-  font-family: inherit;
-  transition: all 0.25s ease;
+.input-wrap {
+  position: relative;
+  display: flex;
+  align-items: center;
 }
 
-.ref-form-group input::placeholder,
-.ref-form-group textarea::placeholder {
+.input-wrap .field-icon {
+  position: absolute;
+  left: 14px;
+  color: #94a3b8;
+  font-size: 13.5px;
+  pointer-events: none;
+  transition: color 0.25s ease;
+}
+
+.input-wrap input,
+.input-wrap select,
+.input-wrap textarea {
+  width: 100%;
+  padding: 12px 14px 12px 38px;
+  font-size: 13.5px;
+  color: #0f172a;
+  background: #f8fafc;
+  border: 1.5px solid #e2e8f0;
+  border-radius: 10px;
+  outline: none;
+  font-family: inherit;
+  transition: border-color 0.25s ease, box-shadow 0.25s ease, background 0.25s ease;
+}
+
+.input-wrap input::placeholder,
+.input-wrap textarea::placeholder {
   color: #94a3b8;
 }
 
-.ref-form-group select {
+.input-wrap select {
   cursor: pointer;
   appearance: none;
   -webkit-appearance: none;
@@ -3738,17 +3795,42 @@ h3 .text-accent {
   background-size: 11px;
 }
 
-.ref-form-group textarea {
-  resize: vertical;
-  min-height: 85px;
+.input-wrap select option {
+  background: #ffffff;
+  color: #0f172a;
+  padding: 6px;
 }
 
-.ref-form-group input:focus,
-.ref-form-group select:focus,
-.ref-form-group textarea:focus {
+.textarea-wrap {
+  align-items: flex-start;
+}
+
+.textarea-wrap .field-icon {
+  top: 14px;
+}
+
+.textarea-wrap textarea {
+  resize: vertical;
+  min-height: 80px;
+}
+
+.input-wrap input:hover,
+.input-wrap select:hover,
+.input-wrap textarea:hover {
+  border-color: #cbd5e1;
+  background: #ffffff;
+}
+
+.input-wrap input:focus,
+.input-wrap select:focus,
+.input-wrap textarea:focus {
   background: #ffffff;
   border-color: var(--color-accent);
   box-shadow: 0 0 0 3px rgba(238, 33, 48, 0.12);
+}
+
+.input-wrap:focus-within .field-icon {
+  color: var(--color-accent);
 }
 
 /* Consent Checkbox */
@@ -3756,7 +3838,7 @@ h3 .text-accent {
   display: flex;
   align-items: flex-start;
   gap: 10px;
-  margin-top: 4px;
+  margin-top: 2px;
 }
 
 .ref-consent-group input[type="checkbox"] {
@@ -3781,17 +3863,25 @@ h3 .text-accent {
   text-decoration: underline;
 }
 
-/* reCAPTCHA badge mockup */
+/* Action Footer (Captcha + Submit) */
+.ref-action-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 16px;
+  margin-top: 6px;
+}
+
 .ref-recaptcha-box {
   display: inline-flex;
   align-items: center;
   justify-content: space-between;
-  width: 200px;
-  background: #f9fafb;
+  width: 195px;
+  background: #f8fafc;
   border: 1px solid #d1d5db;
   border-radius: 6px;
   padding: 8px 12px;
-  margin-top: 2px;
 }
 
 .recaptcha-left {
@@ -3821,24 +3911,25 @@ h3 .text-accent {
 
 .recaptcha-badge-icon i {
   font-size: 18px;
-  color: #1a73e8;
+  color: #2563eb;
 }
 
-/* Form Action Button */
+/* Form Submit Button */
 .ref-submit-btn {
-  align-self: flex-start;
-  background: #23272f;
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  background: #111317;
   color: #ffffff;
-  padding: 12px 38px;
+  padding: 12px 32px;
   border-radius: 8px;
   font-family: var(--font-heading);
-  font-size: 14px;
-  font-weight: 700;
-  letter-spacing: 0.5px;
+  font-size: 13.5px;
+  font-weight: 800;
+  letter-spacing: 0.6px;
   border: none;
   cursor: pointer;
-  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
-  margin-top: 4px;
+  box-shadow: 0 4px 14px rgba(17, 19, 23, 0.2);
   transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
 }
 
@@ -3848,22 +3939,66 @@ h3 .text-accent {
   box-shadow: 0 8px 24px rgba(238, 33, 48, 0.38);
 }
 
+.ref-submit-btn i {
+  font-size: 11px;
+  transition: transform 0.25s ease;
+}
+
+.ref-submit-btn:hover i {
+  transform: translateX(3px);
+}
+
 .ref-form-status {
   font-size: 13px;
   font-weight: 600;
   color: #16a34a;
-  margin-top: 4px;
+  margin-top: 2px;
 }
 
 /* Right Column: Dark Info Card + Map */
 .contact-info-col {
   display: flex;
   flex-direction: column;
-  background: #14171f;
+  background: linear-gradient(160deg, #131722 0%, #0d1017 100%);
+  border: 1px solid rgba(255, 255, 255, 0.08);
   border-radius: 18px;
   padding: 30px 26px;
   color: #ffffff;
-  box-shadow: 0 16px 36px rgba(0, 0, 0, 0.22);
+  box-shadow: 0 16px 36px rgba(0, 0, 0, 0.25);
+}
+
+.info-card-header {
+  margin-bottom: 18px;
+  padding-bottom: 14px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.ops-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  font-family: var(--font-heading);
+  font-size: 10.5px;
+  font-weight: 800;
+  letter-spacing: 1px;
+  color: #ff5263;
+  margin-bottom: 4px;
+}
+
+.ops-live-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: #ff5263;
+  box-shadow: 0 0 6px #ff5263;
+}
+
+.ops-title {
+  font-family: var(--font-heading);
+  font-size: 17px;
+  font-weight: 800;
+  color: #ffffff;
+  margin: 0;
 }
 
 .ref-info-item {
@@ -3872,43 +4007,71 @@ h3 .text-accent {
   gap: 14px;
 }
 
-.ref-info-item i {
-  color: var(--color-accent);
-  font-size: 17px;
-  margin-top: 3px;
+.info-icon-badge {
+  width: 36px;
+  height: 36px;
+  border-radius: 10px;
+  background: rgba(238, 33, 48, 0.12);
+  border: 1px solid rgba(238, 33, 48, 0.25);
+  color: #ff5263;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 14px;
   flex-shrink: 0;
+  margin-top: 2px;
 }
 
 .ref-info-text {
-  font-size: 13.5px;
-  line-height: 1.6;
-  color: #e2e8f0;
+  display: flex;
+  flex-direction: column;
+  font-size: 13px;
+  line-height: 1.55;
+  color: #cbd5e1;
+}
+
+.ref-info-text strong {
+  font-family: var(--font-heading);
+  font-size: 12px;
+  font-weight: 700;
+  color: #94a3b8;
+  letter-spacing: 0.5px;
+  text-transform: uppercase;
+  margin-bottom: 2px;
 }
 
 .ref-info-text a {
   color: #ffffff;
   text-decoration: none;
-  font-weight: 600;
+  font-weight: 700;
+  font-size: 14px;
   transition: color 0.2s ease;
 }
 
 .ref-info-text a:hover {
-  color: var(--color-accent);
+  color: #ff5263;
+}
+
+.ops-corridor-tag {
+  display: block;
+  font-size: 11px;
+  color: #94a3b8;
+  margin-top: 3px;
 }
 
 .ref-dotted-separator {
-  border-bottom: 1px dotted rgba(255, 255, 255, 0.22);
-  margin: 16px 0;
+  border-bottom: 1px dotted rgba(255, 255, 255, 0.15);
+  margin: 14px 0;
 }
 
 /* Embedded Map Container */
 .ref-map-box {
   position: relative;
   width: 100%;
-  height: 195px;
+  height: 190px;
   border-radius: 12px;
   overflow: hidden;
-  margin-top: 18px;
+  margin-top: 16px;
   border: 1px solid rgba(255, 255, 255, 0.1);
 }
 
@@ -3923,14 +4086,15 @@ h3 .text-accent {
   position: absolute;
   top: 10px;
   left: 10px;
-  background: rgba(255, 255, 255, 0.95);
-  color: #0f172a;
+  background: rgba(17, 19, 23, 0.9);
+  color: #ffffff;
+  border: 1px solid rgba(255, 255, 255, 0.15);
   font-size: 11px;
   font-weight: 700;
-  padding: 4px 10px;
+  padding: 5px 11px;
   border-radius: 6px;
   text-decoration: none;
-  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.2);
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.3);
   display: inline-flex;
   align-items: center;
   gap: 5px;
@@ -3940,6 +4104,7 @@ h3 .text-accent {
 
 .map-open-link:hover {
   background: var(--color-accent);
+  border-color: var(--color-accent);
   color: #ffffff;
 }
 
@@ -3966,12 +4131,21 @@ h3 .text-accent {
   }
   
   .contact-info-col {
-    padding: 24px 18px;
+    padding: 22px 16px;
+  }
+  
+  .ref-action-footer {
+    flex-direction: column;
+    align-items: stretch;
+  }
+  
+  .ref-recaptcha-box {
+    width: 100%;
   }
   
   .ref-submit-btn {
     width: 100%;
-    text-align: center;
+    justify-content: center;
   }
 }
 

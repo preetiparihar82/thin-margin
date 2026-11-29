@@ -19,7 +19,7 @@
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" crossorigin="anonymous" referrerpolicy="no-referrer" />
 
   <!-- Main Stylesheet -->
-  <link rel="stylesheet" href="assest/css/style.css?v=104.0">
+  <link rel="stylesheet" href="assest/css/style.css?v=105.0">
 </head>
 <body class="tm-body">
 
@@ -769,8 +769,9 @@
       <!-- Section Header -->
       <div class="contact-section-header reveal-fade-up">
         <div class="contact-pill-bar" aria-hidden="true"></div>
-        <span class="contact-sub-kicker">Contact Us</span>
+        <span class="contact-sub-kicker">CONTACT &amp; DISPATCH DESK</span>
         <h2 class="contact-main-heading">We Love To Hear From You</h2>
+        <p class="contact-header-lead">Connect directly with our techno-commercial logistics team for port decantation SLAs, laydown yard audits, and SAP integration.</p>
       </div>
 
       <!-- Master Card Frame with Protruding Right-Side Brand Red Accent Tab -->
@@ -781,45 +782,63 @@
           
           <!-- Left Column: Form -->
           <div class="contact-form-col">
-            <h3 class="form-header-title">Get In Touch With Thin Margin</h3>
+            <div class="form-title-wrap">
+              <h3 class="form-header-title">Get In Touch With Thin Margin</h3>
+              <span class="form-response-badge"><span class="badge-pulse"></span> 24-Hr SLA Dispatch</span>
+            </div>
 
             <form class="ref-styled-form" id="contactSectionForm">
               
               <div class="ref-form-row">
                 <div class="ref-form-group">
-                  <label for="refName">Your Name:</label>
-                  <input type="text" id="refName" name="name" required placeholder="Your name">
+                  <label for="refName">Your Name *</label>
+                  <div class="input-wrap">
+                    <i class="fa-solid fa-user field-icon"></i>
+                    <input type="text" id="refName" name="name" required placeholder="e.g. Rajesh Sharma">
+                  </div>
                 </div>
 
                 <div class="ref-form-group">
-                  <label for="refEmail">Your Email:</label>
-                  <input type="email" id="refEmail" name="email" required placeholder="Your email">
+                  <label for="refEmail">Corporate Email *</label>
+                  <div class="input-wrap">
+                    <i class="fa-solid fa-envelope field-icon"></i>
+                    <input type="email" id="refEmail" name="email" required placeholder="name@company.com">
+                  </div>
                 </div>
               </div>
 
               <div class="ref-form-row">
                 <div class="ref-form-group">
-                  <label for="refPhone">Contact Number:</label>
-                  <input type="tel" id="refPhone" name="phone" required placeholder="Phone No">
+                  <label for="refPhone">Contact Number *</label>
+                  <div class="input-wrap">
+                    <i class="fa-solid fa-phone field-icon"></i>
+                    <input type="tel" id="refPhone" name="phone" required placeholder="+91 98765 43210">
+                  </div>
                 </div>
 
                 <div class="ref-form-group">
-                  <label for="refEnquiry">Enquiry on:</label>
-                  <select id="refEnquiry" name="enquiry" required>
-                    <option value="" disabled selected>&mdash; Please choose an option &mdash;</option>
-                    <option value="Warehouse & Stores Management">Warehouse &amp; Stores Management</option>
-                    <option value="Seaport Container Decantation (Zero Demurrage)">Seaport Container Decantation (Zero Demurrage)</option>
-                    <option value="Material & Inventory Management">Material &amp; Inventory Management</option>
-                    <option value="SAP S/4HANA Reconciliation & MIGO Sync">SAP S/4HANA Reconciliation &amp; MIGO Sync</option>
-                    <option value="Laydown Yard Stewardship & Rigging">Laydown Yard Stewardship &amp; Rigging</option>
-                    <option value="EXIM & Port Clearance Desk">EXIM &amp; Port Clearance Desk</option>
-                  </select>
+                  <label for="refEnquiry">Enquiry on *</label>
+                  <div class="input-wrap select-wrap">
+                    <i class="fa-solid fa-layer-group field-icon"></i>
+                    <select id="refEnquiry" name="enquiry" required>
+                      <option value="" disabled selected>&mdash; Please choose an option &mdash;</option>
+                      <option value="Warehouse & Stores Management">Warehouse &amp; Stores Management</option>
+                      <option value="Seaport Container Decantation (Zero Demurrage)">Seaport Container Decantation (Zero Demurrage)</option>
+                      <option value="Material & Inventory Management">Material &amp; Inventory Management</option>
+                      <option value="SAP S/4HANA Reconciliation & MIGO Sync">SAP S/4HANA Reconciliation &amp; MIGO Sync</option>
+                      <option value="Laydown Yard Stewardship & Rigging">Laydown Yard Stewardship &amp; Rigging</option>
+                      <option value="EXIM & Port Clearance Desk">EXIM &amp; Port Clearance Desk</option>
+                    </select>
+                  </div>
                 </div>
               </div>
 
               <div class="ref-form-group">
-                <label for="refMessage">Message:</label>
-                <textarea id="refMessage" name="message" rows="4" required placeholder="Your message"></textarea>
+                <label for="refMessage">Project Scope &amp; Message *</label>
+                <div class="input-wrap textarea-wrap">
+                  <i class="fa-solid fa-clipboard-list field-icon"></i>
+                  <textarea id="refMessage" name="message" rows="3" required placeholder="Describe container volume, laydown yard acreage, timeline, or corridor requirements..."></textarea>
+                </div>
               </div>
 
               <!-- Consent Checkbox -->
@@ -830,43 +849,53 @@
                 </label>
               </div>
 
-              <!-- Verification Security Badge -->
-              <div class="ref-recaptcha-box">
-                <div class="recaptcha-left">
-                  <input type="checkbox" id="recaptchaCheck" required checked>
-                  <label for="recaptchaCheck" style="margin: 0; cursor: pointer;">I'm not a robot</label>
+              <!-- Verification Security Badge & Submit Action -->
+              <div class="ref-action-footer">
+                <div class="ref-recaptcha-box">
+                  <div class="recaptcha-left">
+                    <input type="checkbox" id="recaptchaCheck" required checked>
+                    <label for="recaptchaCheck" style="margin: 0; cursor: pointer;">I'm not a robot</label>
+                  </div>
+                  <div class="recaptcha-badge-icon">
+                    <i class="fa-solid fa-shield-halved"></i>
+                    <span>Verified</span>
+                  </div>
                 </div>
-                <div class="recaptcha-badge-icon">
-                  <i class="fa-solid fa-shield-halved" style="color: #2563eb;"></i>
-                  <span>Verified</span>
-                </div>
+
+                <button type="submit" class="ref-submit-btn">
+                  <span>Submit Inquiry</span>
+                  <i class="fa-solid fa-arrow-right"></i>
+                </button>
               </div>
 
-              <!-- Submit Button -->
-              <div>
-                <button type="submit" class="ref-submit-btn">Submit</button>
-                <div class="ref-form-status" id="contactSectionStatus" aria-live="polite"></div>
-              </div>
+              <div class="ref-form-status" id="contactSectionStatus" aria-live="polite"></div>
 
             </form>
           </div>
 
-          <!-- Right Column: Dark Info Card + Map -->
+          <!-- Right Column: Thin Margin Headquarters & Operations Command -->
           <div class="contact-info-col">
             
+            <div class="info-card-header">
+              <span class="ops-badge"><span class="ops-live-dot"></span> THIN MARGIN OPERATIONS COMMAND</span>
+              <h4 class="ops-title">Maritime Corridors &amp; Hubs</h4>
+            </div>
+
             <div class="ref-info-item">
-              <i class="fa-solid fa-location-dot"></i>
+              <div class="info-icon-badge"><i class="fa-solid fa-location-dot"></i></div>
               <div class="ref-info-text">
-                B-304, Ganesh Glory 11, Jagatpur Road, Near BSNL Office, Gota, Ahmedabad, Gujarat 382470<br>
-                <small style="color: #94a3b8; font-size: 11.5px;">Operating Corridors: Mundra Port &bull; Kandla &bull; Nhava Sheva (JNPT)</small>
+                <strong>Flagship Port Command &amp; CFS Desk:</strong>
+                <span>Port Terminal Road, Near Adani CFS Zone, Mundra Port, Kutch, Gujarat 370421</span>
+                <small class="ops-corridor-tag">Pan-India Corridors: Kandla &bull; Ahmedabad &bull; Nhava Sheva (JNPT)</small>
               </div>
             </div>
 
             <div class="ref-dotted-separator"></div>
 
             <div class="ref-info-item">
-              <i class="fa-solid fa-envelope"></i>
+              <div class="info-icon-badge"><i class="fa-solid fa-envelope"></i></div>
               <div class="ref-info-text">
+                <strong>Official Inquiry &amp; Tender Desk:</strong>
                 <a href="mailto:info@thinmargin.in">info@thinmargin.in</a>
               </div>
             </div>
@@ -874,20 +903,21 @@
             <div class="ref-dotted-separator"></div>
 
             <div class="ref-info-item">
-              <i class="fa-solid fa-phone"></i>
+              <div class="info-icon-badge"><i class="fa-solid fa-phone"></i></div>
               <div class="ref-info-text">
+                <strong>24/7 Operations Escalation:</strong>
                 <a href="tel:+919558035477">+91 95580 35477</a> / <a href="tel:+912261234567">+91 22 6123 4567</a>
               </div>
             </div>
 
-            <!-- Embedded Interactive Map -->
+            <!-- Embedded Interactive Map: Real Mundra Port Terminal -->
             <div class="ref-map-box">
-              <a href="https://maps.google.com/?q=Ganesh+Glory+11+Gota+Ahmedabad" target="_blank" rel="noopener noreferrer" class="map-open-link">
+              <a href="https://maps.google.com/?q=Mundra+Port+Gujarat" target="_blank" rel="noopener noreferrer" class="map-open-link">
                 Open in Maps <i class="fa-solid fa-arrow-up-right-from-square"></i>
               </a>
               <iframe 
-                src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3669.753874301594!2d72.53723327602334!3d23.097097779123864!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x395e832626e382d5%3A0x67db238a2e7c2a72!2sGanesh%20Glory%2011!5e0!3m2!1sen!2sin!4v1700000000000!5m2!1sen!2sin" 
-                title="Thin Margin Headquarters & Operations Location"
+                src="https://maps.google.com/maps?q=Mundra+Port+Gujarat&t=&z=12&ie=UTF8&iwloc=&output=embed" 
+                title="Thin Margin Mundra Port Logistics Gateway"
                 loading="lazy" 
                 referrerpolicy="no-referrer-when-downgrade">
               </iframe>
@@ -1819,6 +1849,6 @@
   </div>
 
   <!-- Main JavaScript File -->
-  <script src="assest/js/main.js?v=78.0"></script>
+  <script src="assest/js/main.js?v=79.0"></script>
 </body>
 </html>
