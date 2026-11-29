@@ -2174,25 +2174,29 @@ h3 .text-accent {
   filter: blur(60px);
 }
 
-/* --- Section Header (Magic UI Animated Shiny Text & Border Beam Pill) --- */
+/* --- Section Header (Tag Upward, Dot Removed, Heading Centered Below) --- */
 .ref-testi-header {
   text-align: center;
   margin-bottom: 56px;
   position: relative;
   z-index: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
 }
 
-/* Pill Badge with Pulsing Status Indicator */
+/* Tag Upward (No Dot, Centered Above Heading) */
 .ref-header-badge {
   display: inline-flex;
   align-items: center;
-  gap: 8px;
-  padding: 6px 18px;
+  justify-content: center;
+  padding: 6px 20px;
   border-radius: 999px;
   background: rgba(238, 33, 48, 0.04);
   border: 1px solid rgba(238, 33, 48, 0.16);
   box-shadow: 0 2px 12px rgba(238, 33, 48, 0.06);
-  margin-bottom: 14px;
+  margin: 0 auto 16px;
   transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
 }
 
@@ -2202,39 +2206,6 @@ h3 .text-accent {
   transform: translateY(-1px);
 }
 
-.ref-header-badge-dot {
-  position: relative;
-  width: 7px;
-  height: 7px;
-  border-radius: 50%;
-  background: #ee2130;
-  box-shadow: 0 0 8px rgba(238, 33, 48, 0.6);
-}
-
-.ref-header-badge-dot::after {
-  content: '';
-  position: absolute;
-  inset: -4px;
-  border-radius: 50%;
-  border: 1.5px solid rgba(238, 33, 48, 0.5);
-  animation: badgeDotPulse 2.4s cubic-bezier(0.16, 1, 0.3, 1) infinite;
-}
-
-@keyframes badgeDotPulse {
-  0% {
-    transform: scale(0.8);
-    opacity: 1;
-  }
-  70% {
-    transform: scale(2.2);
-    opacity: 0;
-  }
-  100% {
-    transform: scale(2.2);
-    opacity: 0;
-  }
-}
-
 .ref-header-kicker {
   font-family: var(--font-heading);
   font-size: 13px;
@@ -2242,9 +2213,11 @@ h3 .text-accent {
   text-transform: uppercase;
   color: #ee2130;
   letter-spacing: 0.1em;
+  margin: 0;
+  line-height: 1.2;
 }
 
-/* Magic UI Animated Shimmer Heading */
+/* Magic UI Animated Shimmer Heading (Strictly Below Tag) */
 @keyframes magicShimmer {
   0%, 100% {
     background-position: 0% 50%;
@@ -2259,7 +2232,7 @@ h3 .text-accent {
   font-size: 42px;
   font-weight: 800;
   line-height: 1.2;
-  margin: 0 auto 12px;
+  margin: 0 auto 14px;
   letter-spacing: -0.025em;
   background: linear-gradient(
     115deg,
@@ -2274,8 +2247,10 @@ h3 .text-accent {
   -webkit-background-clip: text;
   -webkit-text-fill-color: transparent;
   animation: magicShimmer 6.5s cubic-bezier(0.4, 0, 0.2, 1) infinite;
-  display: inline-block;
+  display: block;
+  width: 100%;
   max-width: 800px;
+  text-align: center;
 }
 
 /* Dynamic Accent Underline Bar */
