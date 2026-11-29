@@ -767,28 +767,54 @@ function initThinMargin() {
   });
 
   // ==========================================================================
-  // 13. REFERENCE CONTACT FORM SUBMISSION HANDLER
+  // 13. REFERENCE CONTACT FORM SUBMISSION HANDLER (AIRPLANE TAKE-IN & TAKEOFF)
   // ==========================================================================
   const contactSectionForm = document.getElementById('contactSectionForm');
   const contactStatus = document.getElementById('contactSectionStatus');
+  const airplaneSubmitBtn = document.getElementById('airplaneSubmitBtn');
 
   if (contactSectionForm) {
     contactSectionForm.addEventListener('submit', (e) => {
       e.preventDefault();
-      const submitBtn = contactSectionForm.querySelector('button[type="submit"]');
-      const originalText = submitBtn.innerHTML;
+      const submitBtn = airplaneSubmitBtn || contactSectionForm.querySelector('button[type="submit"]');
+      if (!submitBtn) return;
+
+      const btnText = submitBtn.querySelector('.btn-text');
+      const originalLabel = btnText ? btnText.innerText : 'Submit';
+
+      // 1. Stage Takeoff Sequence (Airplane accelerates into supersonic climb)
       submitBtn.disabled = true;
-      submitBtn.innerHTML = '<span>Submitting...</span> <i class="fa-solid fa-spinner fa-spin"></i>';
-      
+      submitBtn.classList.remove('takeoff-success');
+      submitBtn.classList.add('is-taking-off');
+      if (btnText) btnText.innerText = 'Taking off...';
+
+      if (contactStatus) {
+        contactStatus.innerHTML = '<span style="color: #ee2130; display: inline-flex; align-items: center; gap: 6px; font-weight: 600;"><i class="fa-solid fa-plane-departure fa-beat"></i> Launching inquiry dispatch...</span>';
+      }
+
+      // 2. Flight Duration & Mission Landed Success State
       setTimeout(() => {
-        submitBtn.disabled = false;
-        submitBtn.innerHTML = originalText;
-        contactSectionForm.reset();
+        submitBtn.classList.remove('is-taking-off');
+        submitBtn.classList.add('takeoff-success');
+        if (btnText) btnText.innerHTML = '<i class="fa-solid fa-circle-check"></i> Dispatched!';
+
         if (contactStatus) {
-          contactStatus.innerHTML = '<span style="color: #16a34a; display: inline-flex; align-items: center; gap: 6px; font-weight: 600;"><i class="fa-solid fa-circle-check"></i> Thank you! Your operational inquiry has been dispatched. Our corridor director will contact you within 24 hours.</span>';
-          setTimeout(() => { contactStatus.innerHTML = ''; }, 8000);
+          contactStatus.innerHTML = '<span style="color: #16a34a; display: inline-flex; align-items: center; gap: 6px; font-weight: 600;"><i class="fa-solid fa-plane-circle-check"></i> Dispatched Successfully! Our corridor director will reach out within 24 hours.</span>';
         }
-      }, 750);
+
+        contactSectionForm.reset();
+
+        // 3. Graceful Return: Airplane glides back in ("Take-in") ready for next action
+        setTimeout(() => {
+          submitBtn.classList.remove('takeoff-success');
+          submitBtn.disabled = false;
+          if (btnText) btnText.innerText = originalLabel;
+          setTimeout(() => {
+            if (contactStatus) contactStatus.innerHTML = '';
+          }, 4000);
+        }, 3200);
+
+      }, 1250);
     });
   }
 }

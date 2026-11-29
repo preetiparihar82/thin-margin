@@ -19,7 +19,7 @@
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" crossorigin="anonymous" referrerpolicy="no-referrer" />
 
   <!-- Main Stylesheet -->
-  <link rel="stylesheet" href="assest/css/style.css?v=108.0">
+  <link rel="stylesheet" href="assest/css/style.css?v=109.0">
 </head>
 <body class="tm-body">
 
@@ -789,147 +789,126 @@
       </div>
 
       <!-- Executive Split Card: NO RED LINE, Seamless Rounded Master Panel -->
-      <div class="contact-split-card reveal-fade-up">
+      <div class="talk-contact-card reveal-fade-up">
         
-        <!-- Left: Form Column -->
-        <div class="contact-form-pane">
-          <div class="form-pane-header">
-            <h3 class="form-pane-title">Get In Touch With Thin Margin</h3>
-            <p class="form-pane-sub">Submit your project parameters. A corridor director will respond within 24 business hours.</p>
+        <!-- LEFT: Vibrant Brand Contact Information Pane (Matching Reference Layout) -->
+        <div class="talk-info-pane">
+          <div class="talk-info-header">
+            <h3 class="talk-info-title">Contact us</h3>
+            <p class="talk-info-sub">We're here to help you.</p>
           </div>
 
-          <form class="clean-contact-form" id="contactSectionForm">
+          <div class="talk-info-list">
+            <!-- 1. PHONE -->
+            <a href="tel:+919558035477" class="talk-info-item">
+              <div class="talk-icon-box">
+                <i class="fa-solid fa-phone-volume"></i>
+              </div>
+              <div class="talk-item-content">
+                <span class="talk-item-label">PHONE</span>
+                <span class="talk-item-value">+91 95580 35477</span>
+                <span class="talk-item-sub">+91 22 6123 4567</span>
+              </div>
+            </a>
+
+            <!-- 2. EMAIL -->
+            <a href="mailto:info@thinmargin.in" class="talk-info-item">
+              <div class="talk-icon-box">
+                <i class="fa-solid fa-envelope-open-text"></i>
+              </div>
+              <div class="talk-item-content">
+                <span class="talk-item-label">EMAIL</span>
+                <span class="talk-item-value">info@thinmargin.in</span>
+                <span class="talk-item-sub">Official Tenders &amp; Audit Desk</span>
+              </div>
+            </a>
+
+            <!-- 3. LOCATION -->
+            <div class="talk-info-item">
+              <div class="talk-icon-box">
+                <i class="fa-solid fa-map-location-dot"></i>
+              </div>
+              <div class="talk-item-content">
+                <span class="talk-item-label">LOCATION</span>
+                <span class="talk-item-value">Mundra Port Logistics Gateway &amp; CFS Zone</span>
+                <span class="talk-item-sub">Kutch, Gujarat 370421 &bull; Pan-India Corridors</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Bottom Port & Direct Chat Actions -->
+          <div class="talk-info-bottom">
+            <a href="https://wa.me/919558035477?text=Hello%20Thin%20Margin%20Team,%20I%20would%20like%20to%20inquire%20about%20your%20services." target="_blank" rel="noopener noreferrer" class="talk-wa-pill">
+              <i class="fa-brands fa-whatsapp"></i>
+              <span>WhatsApp Live Dispatch</span>
+            </a>
+            <a href="https://maps.google.com/?q=Mundra+Port+Gujarat" target="_blank" rel="noopener noreferrer" class="talk-map-pill">
+              <i class="fa-solid fa-arrow-up-right-from-square"></i>
+              <span>Open Port Map</span>
+            </a>
+          </div>
+        </div>
+
+        <!-- RIGHT: "Let's talk" Form Pane (Matching Reference Layout) -->
+        <div class="talk-form-pane">
+          <div class="talk-form-header">
+            <h3 class="talk-form-title">Let’s talk</h3>
+            <p class="talk-form-sub">Feel free to drop us a line below</p>
+          </div>
+
+          <form class="talk-main-form" id="contactSectionForm">
             
-            <div class="form-grid-2">
-              <div class="clean-form-field">
-                <label for="cName">Your Name *</label>
-                <input type="text" id="cName" name="name" required placeholder="e.g. Rajesh Sharma">
-              </div>
-
-              <div class="clean-form-field">
-                <label for="cEmail">Corporate Email *</label>
-                <input type="email" id="cEmail" name="email" required placeholder="name@company.com">
-              </div>
+            <div class="talk-form-field">
+              <input type="text" id="cName" name="name" required placeholder="Your Name">
             </div>
 
-            <div class="form-grid-2">
-              <div class="clean-form-field">
-                <label for="cPhone">Contact Number *</label>
-                <input type="tel" id="cPhone" name="phone" required placeholder="+91 98765 43210">
-              </div>
-
-              <div class="clean-form-field">
-                <label for="cEnquiry">Enquiry on *</label>
-                <select id="cEnquiry" name="enquiry" class="standard-select" required>
-                  <option value="" disabled selected>&mdash; Please choose an option &mdash;</option>
-                  <option value="Warehouse & Stores Management">Warehouse &amp; Stores Management</option>
-                  <option value="Seaport Container Decantation (Zero Demurrage)">Seaport Container Decantation (Zero Demurrage)</option>
-                  <option value="Material & Inventory Management">Material &amp; Inventory Management</option>
-                  <option value="SAP S/4HANA Reconciliation & MIGO Sync">SAP S/4HANA Reconciliation &amp; MIGO Sync</option>
-                  <option value="Laydown Yard Stewardship & Rigging">Laydown Yard Stewardship &amp; Rigging</option>
-                  <option value="EXIM & Port Clearance Desk">EXIM &amp; Port Clearance Desk</option>
-                </select>
-              </div>
+            <div class="talk-form-field">
+              <input type="email" id="cEmail" name="email" required placeholder="Your email">
             </div>
 
-            <div class="clean-form-field">
-              <label for="cMessage">Project Scope &amp; Message *</label>
-              <textarea id="cMessage" name="message" rows="3" required placeholder="Describe container volume, laydown yard acreage, timeline, or corridor requirements..."></textarea>
+            <div class="talk-form-field">
+              <input type="tel" id="cPhone" name="phone" required placeholder="Phone Number">
+            </div>
+
+            <div class="talk-form-field">
+              <select id="cEnquiry" name="enquiry" class="standard-select" required>
+                <option value="" disabled selected>&mdash; Select Enquiry Topic &mdash;</option>
+                <option value="Warehouse & Stores Management">Warehouse &amp; Stores Management</option>
+                <option value="Seaport Container Decantation (Zero Demurrage)">Seaport Container Decantation (Zero Demurrage)</option>
+                <option value="Material & Inventory Management">Material &amp; Inventory Management</option>
+                <option value="SAP S/4HANA Reconciliation & MIGO Sync">SAP S/4HANA Reconciliation &amp; MIGO Sync</option>
+                <option value="Laydown Yard Stewardship & Rigging">Laydown Yard Stewardship &amp; Rigging</option>
+                <option value="EXIM & Port Clearance Desk">EXIM &amp; Port Clearance Desk</option>
+              </select>
+            </div>
+
+            <div class="talk-form-field">
+              <textarea id="cMessage" name="message" rows="4" required placeholder="Message"></textarea>
             </div>
 
             <!-- Consent Checkbox -->
-            <div class="clean-consent-row">
+            <div class="talk-consent-row">
               <input type="checkbox" id="cConsent" name="consent" required checked>
-              <label for="cConsent" class="clean-consent-text">
-                I hereby consent to receive operational updates and communications through Email, SMS, WhatsApp, RCS and other communication channels, subject to the <a href="#">Terms and Conditions</a> and <a href="#">Privacy Policy</a>.
+              <label for="cConsent" class="talk-consent-text">
+                I agree to receive operational updates &amp; accept the <a href="#">Terms &amp; Privacy Policy</a>.
               </label>
             </div>
 
-            <!-- Action Row -->
-            <div class="clean-action-row">
-              <button type="submit" class="clean-submit-btn">
-                <span>Submit Inquiry</span>
-                <i class="fa-solid fa-arrow-right"></i>
+            <!-- Submit Action Row with Airplane Take-In & Take-Off Animation -->
+            <div class="talk-action-row">
+              <div class="talk-form-status" id="contactSectionStatus" aria-live="polite"></div>
+              
+              <button type="submit" class="airplane-submit-btn" id="airplaneSubmitBtn" aria-label="Submit inquiry">
+                <span class="btn-text">Submit</span>
+                <span class="airplane-flight-track" aria-hidden="true">
+                  <i class="fa-solid fa-paper-plane airplane-icon"></i>
+                  <span class="airplane-contrail"></span>
+                  <span class="airplane-smoke"></span>
+                </span>
               </button>
-              <div class="clean-form-status" id="contactSectionStatus" aria-live="polite"></div>
             </div>
 
           </form>
-        </div>
-
-        <!-- Right: Deep Black Space with DYNAMIC ZOOM IN AND OUT FLATICONS -->
-        <div class="contact-dark-pane">
-          
-          <div class="dark-pane-header">
-            <span class="dark-pane-badge"><span class="dark-live-dot"></span> THIN MARGIN OPERATIONS COMMAND</span>
-            <h4 class="dark-pane-title">Maritime Corridors &amp; Hubs</h4>
-          </div>
-
-          <div class="flaticon-channels-stack">
-            
-            <!-- Channel 1: Mundra Port Terminal (Dynamic Zoom Icon) -->
-            <div class="flaticon-item">
-              <div class="flaticon-zoom-badge">
-                <i class="fa-solid fa-anchor"></i>
-              </div>
-              <div class="flaticon-details">
-                <span class="flaticon-label">FLAGSHIP PORT COMMAND &amp; CFS:</span>
-                <span class="flaticon-val">Port Terminal Road, Near Adani CFS Zone, Mundra Port, Kutch, Gujarat 370421</span>
-                <small class="flaticon-sub">Corridors: Kandla &bull; Ahmedabad &bull; Nhava Sheva (JNPT)</small>
-              </div>
-            </div>
-
-            <!-- Channel 2: Official Inquiry (Dynamic Zoom Icon) -->
-            <a href="mailto:info@thinmargin.in" class="flaticon-item">
-              <div class="flaticon-zoom-badge">
-                <i class="fa-solid fa-envelope-open-text"></i>
-              </div>
-              <div class="flaticon-details">
-                <span class="flaticon-label">OFFICIAL INQUIRY &amp; TENDERS:</span>
-                <span class="flaticon-val">info@thinmargin.in</span>
-                <small class="flaticon-sub">Techno-commercial audits &amp; formal tenders desk</small>
-              </div>
-            </a>
-
-            <!-- Channel 3: 24/7 Operations Escalation (Dynamic Zoom Icon) -->
-            <a href="tel:+919558035477" class="flaticon-item">
-              <div class="flaticon-zoom-badge">
-                <i class="fa-solid fa-phone-volume"></i>
-              </div>
-              <div class="flaticon-details">
-                <span class="flaticon-label">24/7 OPERATIONS HOTLINE:</span>
-                <span class="flaticon-val">+91 95580 35477 / +91 22 6123 4567</span>
-                <small class="flaticon-sub">Instant escalation for port container decantation</small>
-              </div>
-            </a>
-
-            <!-- Channel 4: WhatsApp Rapid Dispatch (Dynamic Zoom Icon) -->
-            <a href="https://wa.me/919558035477?text=Hello%20Thin%20Margin%20Team,%20I%20would%20like%20to%20inquire%20about%20your%20services." target="_blank" rel="noopener noreferrer" class="flaticon-item">
-              <div class="flaticon-zoom-badge">
-                <i class="fa-brands fa-whatsapp"></i>
-              </div>
-              <div class="flaticon-details">
-                <span class="flaticon-label">WHATSAPP LIVE DISPATCH:</span>
-                <span class="flaticon-val">+91 95580 35477 (Instant Chat)</span>
-                <small class="flaticon-sub">Live coordination with on-ground yard managers</small>
-              </div>
-            </a>
-
-          </div>
-
-          <!-- Embedded Real Mundra Port Terminal Google Map -->
-          <div class="dark-map-frame">
-            <a href="https://maps.google.com/?q=Mundra+Port+Gujarat" target="_blank" rel="noopener noreferrer" class="dark-map-link">
-              Open in Maps <i class="fa-solid fa-arrow-up-right-from-square"></i>
-            </a>
-            <iframe 
-              src="https://maps.google.com/maps?q=Mundra+Port+Gujarat&t=&z=12&ie=UTF8&iwloc=&output=embed" 
-              title="Thin Margin Mundra Port Logistics Gateway"
-              loading="lazy" 
-              referrerpolicy="no-referrer-when-downgrade">
-            </iframe>
-          </div>
-
         </div>
 
       </div>
@@ -939,8 +918,7 @@
 
   
 
-
-    <!-- ==========================================================================
+<!-- ==========================================================================
        9. CLIENT TESTIMONIALS (EXACT REFERENCE DESIGN WITH WEBSITE BRAND GRADIENT)
        ========================================================================== -->
   <section class="tm-testimonials-ref-section" id="testimonials">
@@ -1857,6 +1835,6 @@
   </div>
 
   <!-- Main JavaScript File -->
-  <script src="assest/js/main.js?v=82.0"></script>
+  <script src="assest/js/main.js?v=83.0"></script>
 </body>
 </html>
