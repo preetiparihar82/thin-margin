@@ -778,17 +778,19 @@ document.addEventListener('DOMContentLoaded', () => {
       const submitBtn = contactSectionForm.querySelector('button[type="submit"]');
       const originalText = submitBtn.innerHTML;
       submitBtn.disabled = true;
-      submitBtn.innerHTML = 'Submitting...';
+      submitBtn.innerHTML = '<span>Submitting...</span> <i class="fa-solid fa-spinner fa-spin"></i>';
       
       setTimeout(() => {
         submitBtn.disabled = false;
         submitBtn.innerHTML = originalText;
         contactSectionForm.reset();
         if (contactStatus) {
-          contactStatus.innerHTML = '<span style="color: #16a34a; display: inline-flex; align-items: center; gap: 6px; font-weight: 600;"><i class="fa-solid fa-circle-check"></i> Thank you! We have received your message and will get back to you shortly.</span>';
+          contactStatus.innerHTML = '<span style="color: #16a34a; display: inline-flex; align-items: center; gap: 6px; font-weight: 600;"><i class="fa-solid fa-circle-check"></i> Thank you! Your operational inquiry has been dispatched. Our corridor director will contact you within 24 hours.</span>';
           setTimeout(() => { contactStatus.innerHTML = ''; }, 8000);
         }
       }, 750);
     });
+  }
+  
   }
 });
