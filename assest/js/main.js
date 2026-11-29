@@ -767,22 +767,10 @@ document.addEventListener('DOMContentLoaded', () => {
   });
 
   // ==========================================================================
-  // 13. ON-PAGE CONTACT & PROPOSAL REQUEST FORM (BEFORE TESTIMONIALS)
+  // 13. REFERENCE CONTACT FORM SUBMISSION HANDLER
   // ==========================================================================
   const contactSectionForm = document.getElementById('contactSectionForm');
   const contactStatus = document.getElementById('contactSectionStatus');
-  const capabilityPills = document.querySelectorAll('#formCapabilityPills .cap-pill');
-  const selectedCapInput = document.getElementById('selectedCapabilityInput');
-
-  if (capabilityPills.length > 0 && selectedCapInput) {
-    capabilityPills.forEach((pill) => {
-      pill.addEventListener('click', () => {
-        capabilityPills.forEach((p) => p.classList.remove('active'));
-        pill.classList.add('active');
-        selectedCapInput.value = pill.getAttribute('data-cap') || '';
-      });
-    });
-  }
 
   if (contactSectionForm) {
     contactSectionForm.addEventListener('submit', (e) => {
@@ -790,17 +778,17 @@ document.addEventListener('DOMContentLoaded', () => {
       const submitBtn = contactSectionForm.querySelector('button[type="submit"]');
       const originalText = submitBtn.innerHTML;
       submitBtn.disabled = true;
-      submitBtn.innerHTML = '<span class="btn-text">DISPATCHING INQUIRY...</span> <span class="btn-circle-badge"><i class="fa-solid fa-spinner fa-spin"></i></span>';
+      submitBtn.innerHTML = 'Submitting...';
       
       setTimeout(() => {
         submitBtn.disabled = false;
         submitBtn.innerHTML = originalText;
         contactSectionForm.reset();
         if (contactStatus) {
-          contactStatus.innerHTML = '<span class="contact-success-msg"><i class="fa-solid fa-circle-check"></i> Thank you! Your operational inquiry has been dispatched. Our corridor director will contact you within 24 hours.</span>';
+          contactStatus.innerHTML = '<span style="color: #16a34a; display: inline-flex; align-items: center; gap: 6px; font-weight: 600;"><i class="fa-solid fa-circle-check"></i> Thank you! We have received your message and will get back to you shortly.</span>';
           setTimeout(() => { contactStatus.innerHTML = ''; }, 8000);
         }
-      }, 950);
+      }, 750);
     });
   }
 });
