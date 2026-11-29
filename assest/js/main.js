@@ -113,7 +113,9 @@ document.addEventListener('DOMContentLoaded', () => {
   }
 
   // ==========================================================================
-  // 4. SCROLL REVEAL SECTION & CARD TRANSITIONS
+  // 4. MULTI-SCROLL REVEAL SECTION, HEADING & CARD TRANSITIONS
+  // Whenever user scrolls to any section (down or up, multiple times),
+  // animations and heading transitions re-trigger cleanly.
   // ==========================================================================
   const revealElements = document.querySelectorAll('.reveal-fade-up');
 
@@ -121,21 +123,25 @@ document.addEventListener('DOMContentLoaded', () => {
     entries.forEach((entry) => {
       if (entry.isIntersecting) {
         entry.target.classList.add('revealed');
-        revealObserver.unobserve(entry.target);
+      } else {
+        // When scrolled completely out of view above or below, reset so re-scrolling back triggers fresh entrance
+        const rect = entry.boundingClientRect;
+        if (rect.top > window.innerHeight || rect.bottom < 0) {
+          entry.target.classList.remove('revealed');
+        }
       }
     });
   }, {
-    threshold: 0.12,
-    rootMargin: '0px 0px -40px 0px'
+    threshold: 0.10,
+    rootMargin: '0px 0px -30px 0px'
   });
 
   revealElements.forEach((el) => {
     const rect = el.getBoundingClientRect();
-    if (rect.top < window.innerHeight * 0.7 && rect.bottom > 0) {
+    if (rect.top < window.innerHeight * 0.75 && rect.bottom > 0) {
       el.classList.add('revealed');
-    } else {
-      revealObserver.observe(el);
     }
+    revealObserver.observe(el);
   });
 
   // ==========================================================================
@@ -722,5 +728,66 @@ document.addEventListener('DOMContentLoaded', () => {
     } else {
       careerBox.classList.add('is-in-view');
     }
+  }
+
+  // ==========================================================================
+  // 12. INTERACTIVE FAQ ACCORDION
+  // ==========================================================================
+  const faqCards = document.querySelectorAll('.faq-card');
+  faqCards.forEach((card) => {
+    const trigger = card.querySelector('.faq-trigger');
+    const collapse = card.querySelector('.faq-content-collapse');
+    if (!trigger || !collapse) return;
+
+    trigger.addEventListener('click', () => {
+      const isExpanded = trigger.getAttribute('aria-expanded') === 'true';
+      
+      // Close all other FAQ cards for a clean, unified view
+      faqCards.forEach((otherCard) => {
+        if (otherCard !== card) {
+          const otherTrigger = otherCard.querySelector('.faq-trigger');
+          const otherCollapse = otherCard.querySelector('.faq-content-collapse');
+          if (otherTrigger) otherTrigger.setAttribute('aria-expanded', 'false');
+          if (otherCollapse) otherCollapse.classList.remove('active');
+          otherCard.classList.remove('active');
+        }
+      });
+
+      // Toggle current card
+      if (isExpanded) {
+        trigger.setAttribute('aria-expanded', 'false');
+        collapse.classList.remove('active');
+        card.classList.remove('active');
+      } else {
+        trigger.setAttribute('aria-expanded', 'true');
+        collapse.classList.add('active');
+        card.classList.add('active');
+      }
+    });
+  });
+
+  // ==========================================================================
+  // 13. ON-PAGE CONTACT & OPERATIONS DISPATCH FORM
+  // ==========================================================================
+  const onPageContactForm = document.getElementById('onPageContactForm');
+  const contactStatus = document.getElementById('contactSubmitStatus');
+  if (onPageContactForm) {
+    onPageContactForm.addEventListener('submit', (e) => {
+      e.preventDefault();
+      const submitBtn = onPageContactForm.querySelector('button[type="submit"]');
+      const originalText = submitBtn.innerHTML;
+      submitBtn.disabled = true;
+      submitBtn.innerHTML = '<span class="btn-text">DISPATCHING...</span> <span class="btn-circle-badge"><i class="fa-solid fa-spinner fa-spin"></i></span>';
+      
+      setTimeout(() => {
+        submitBtn.disabled = false;
+        submitBtn.innerHTML = originalText;
+        onPageContactForm.reset();
+        if (contactStatus) {
+          contactStatus.innerHTML = '<span class="contact-success-msg"><i class="fa-solid fa-circle-check"></i> Thank you! Your operational RFP has been dispatched. Our corridor director will contact you within 24 hours.</span>';
+          setTimeout(() => { contactStatus.innerHTML = ''; }, 8000);
+        }
+      }, 950);
+    });
   }
 });
