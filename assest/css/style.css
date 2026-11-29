@@ -3665,7 +3665,7 @@ h3 .text-accent {
    ========================================================================== */
 .tm-contact-section {
   position: relative;
-  padding: 85px 0 100px;
+  padding: 65px 0 80px;
   background: #f8fafc;
   color: #111317;
   overflow: hidden;
@@ -3673,63 +3673,64 @@ h3 .text-accent {
 
 .contact-section-header {
   text-align: center;
-  margin-bottom: 44px;
+  margin-bottom: 30px;
 }
 
 .contact-sub-kicker {
   display: inline-flex;
   align-items: center;
   font-family: var(--font-heading);
-  font-size: 13px;
+  font-size: 12px;
   font-weight: 800;
   color: #64748b;
   letter-spacing: 1.2px;
   text-transform: uppercase;
-  margin-bottom: 8px;
+  margin-bottom: 6px;
 }
 
 .contact-main-heading {
   font-family: var(--font-heading);
-  font-size: clamp(2rem, 3.2vw, 2.75rem);
+  font-size: clamp(1.85rem, 2.8vw, 2.4rem);
   font-weight: 800;
   color: #111317;
-  margin: 0 0 10px;
+  margin: 0 0 8px;
   letter-spacing: -0.5px;
 }
 
 .contact-header-lead {
-  font-size: 14.5px;
+  font-size: 13.5px;
   color: #64748b;
-  line-height: 1.6;
-  max-width: 600px;
+  line-height: 1.5;
+  max-width: 580px;
   margin: 0 auto;
 }
 
-/* Reference Card Master Container */
+/* Compact Reference Card Master Container */
 .talk-contact-card {
   display: grid;
   grid-template-columns: 0.88fr 1.12fr;
   background: #ffffff;
-  border-radius: 20px;
+  border-radius: 16px;
   border: 1px solid #e2e8f0;
-  box-shadow: 0 24px 55px rgba(15, 23, 42, 0.08);
+  box-shadow: 0 16px 40px rgba(15, 23, 42, 0.07);
   overflow: hidden;
-  max-width: 1120px;
+  max-width: 1040px;
   margin: 0 auto;
 }
 
 /* ==========================================================================
-   LEFT PANE: Solid Brand Red Pane (Matching Reference Layout)
+   LEFT PANE: Executive Deep Obsidian Command Pane (Refined, Not Overly Red)
    ========================================================================== */
 .talk-info-pane {
-  background: linear-gradient(150deg, #ee2130 0%, #c41221 65%, #9b0b18 100%);
+  background: linear-gradient(165deg, #101522 0%, #090c12 100%);
   color: #ffffff;
-  padding: 50px 42px;
+  padding: 28px 28px;
   display: flex;
   flex-direction: column;
   justify-content: space-between;
-  gap: 36px;
+  gap: 16px;
   position: relative;
+  border-right: 1px solid rgba(255, 255, 255, 0.08);
 }
 
 .talk-info-header {
@@ -3737,18 +3738,39 @@ h3 .text-accent {
   z-index: 2;
 }
 
+.talk-info-kicker {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-family: var(--font-heading);
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 1px;
+  color: #ff5263;
+  text-transform: uppercase;
+  margin-bottom: 4px;
+}
+
+.kicker-live-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: #ff5263;
+  box-shadow: 0 0 6px #ff5263;
+}
+
 .talk-info-title {
   font-family: var(--font-heading);
-  font-size: 34px;
+  font-size: 26px;
   font-weight: 800;
   color: #ffffff;
-  margin: 0 0 6px;
-  letter-spacing: -0.4px;
+  margin: 0 0 3px;
+  letter-spacing: -0.3px;
 }
 
 .talk-info-sub {
-  font-size: 15px;
-  color: rgba(255, 255, 255, 0.92);
+  font-size: 13px;
+  color: #94a3b8;
   margin: 0;
   font-weight: 500;
 }
@@ -3757,7 +3779,7 @@ h3 .text-accent {
 .talk-info-list {
   display: flex;
   flex-direction: column;
-  gap: 26px;
+  gap: 12px;
   position: relative;
   z-index: 2;
 }
@@ -3765,31 +3787,31 @@ h3 .text-accent {
 .talk-info-item {
   display: flex;
   align-items: flex-start;
-  gap: 18px;
+  gap: 12px;
   text-decoration: none;
   color: inherit;
   transition: transform 0.25s ease;
 }
 
 .talk-info-item:hover {
-  transform: translateX(5px);
+  transform: translateX(4px);
 }
 
 /* Flaticon Dynamic Zoom In/Out Icon Box */
 .talk-icon-box {
-  width: 52px;
-  height: 52px;
-  border-radius: 14px;
-  background: rgba(255, 255, 255, 0.16);
-  border: 1.5px solid rgba(255, 255, 255, 0.35);
-  color: #ffffff;
+  width: 38px;
+  height: 38px;
+  border-radius: 10px;
+  background: rgba(238, 33, 48, 0.12);
+  border: 1.5px solid rgba(238, 33, 48, 0.32);
+  color: #ff5263;
   display: flex;
   align-items: center;
   justify-content: center;
-  font-size: 20px;
+  font-size: 15px;
   flex-shrink: 0;
   animation: flaticonZoomInOut 3.2s ease-in-out infinite;
-  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.12);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
   will-change: transform;
 }
 
@@ -3804,104 +3826,71 @@ h3 .text-accent {
 
 .talk-item-label {
   font-family: var(--font-heading);
-  font-size: 12px;
+  font-size: 10.5px;
   font-weight: 800;
-  letter-spacing: 1.5px;
+  letter-spacing: 1px;
   text-transform: uppercase;
-  color: rgba(255, 255, 255, 0.82);
-  margin-bottom: 3px;
+  color: #94a3b8;
+  margin-bottom: 2px;
 }
 
 .talk-item-value {
-  font-size: 15.5px;
+  font-size: 13px;
   font-weight: 700;
   color: #ffffff;
-  line-height: 1.4;
+  line-height: 1.35;
 }
 
 .talk-item-sub {
-  font-size: 12.5px;
-  color: rgba(255, 255, 255, 0.75);
-  margin-top: 2px;
-  line-height: 1.4;
+  font-size: 11px;
+  color: #64748b;
+  margin-top: 1px;
+  line-height: 1.35;
 }
 
-/* Bottom Fast Links */
-.talk-info-bottom {
-  display: flex;
-  gap: 12px;
-  flex-wrap: wrap;
-  position: relative;
-  z-index: 2;
+/* Compact Integrated Map Frame */
+.talk-compact-map {
+  width: 100%;
+  height: 90px;
+  border-radius: 8px;
+  overflow: hidden;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
+  margin-top: 4px;
 }
 
-.talk-wa-pill {
-  display: inline-flex;
-  align-items: center;
-  gap: 8px;
-  background: rgba(37, 211, 102, 0.22);
-  border: 1.5px solid #25d366;
-  color: #ffffff;
-  padding: 8px 16px;
-  border-radius: 30px;
-  font-size: 12.5px;
-  font-weight: 700;
-  text-decoration: none;
-  transition: all 0.25s ease;
-}
-
-.talk-wa-pill:hover {
-  background: #25d366;
-  color: #0b0f17;
-  transform: translateY(-2px);
-}
-
-.talk-map-pill {
-  display: inline-flex;
-  align-items: center;
-  gap: 8px;
-  background: rgba(255, 255, 255, 0.15);
-  border: 1.5px solid rgba(255, 255, 255, 0.35);
-  color: #ffffff;
-  padding: 8px 16px;
-  border-radius: 30px;
-  font-size: 12.5px;
-  font-weight: 700;
-  text-decoration: none;
-  transition: all 0.25s ease;
-}
-
-.talk-map-pill:hover {
-  background: #ffffff;
-  color: #ee2130;
-  transform: translateY(-2px);
+.talk-compact-map iframe {
+  width: 100%;
+  height: 100%;
+  border: 0;
+  display: block;
 }
 
 /* ==========================================================================
-   RIGHT PANE: "Let's talk" Form Pane (Matching Reference Layout)
+   RIGHT PANE: "Let's talk" Form Pane (Matching Reference Layout, Compact Height)
    ========================================================================== */
 .talk-form-pane {
-  padding: 50px 48px;
+  padding: 28px 32px;
   display: flex;
   flex-direction: column;
   background: #ffffff;
 }
 
 .talk-form-header {
-  margin-bottom: 22px;
+  margin-bottom: 14px;
 }
 
 .talk-form-title {
   font-family: var(--font-heading);
-  font-size: 34px;
+  font-size: 26px;
   font-weight: 800;
   color: #0f172a;
-  margin: 0 0 6px;
-  letter-spacing: -0.4px;
+  margin: 0 0 3px;
+  letter-spacing: -0.3px;
 }
 
 .talk-form-sub {
-  font-size: 14.5px;
+  font-size: 13px;
   color: #ee2130;
   font-weight: 600;
   margin: 0;
@@ -3910,7 +3899,7 @@ h3 .text-accent {
 .talk-main-form {
   display: flex;
   flex-direction: column;
-  gap: 15px;
+  gap: 10px;
 }
 
 .talk-form-field {
@@ -3921,12 +3910,12 @@ h3 .text-accent {
 .talk-form-field input,
 .talk-form-field textarea {
   width: 100%;
-  padding: 13px 16px;
-  font-size: 14px;
+  padding: 9.5px 13px;
+  font-size: 13.5px;
   color: #0f172a;
   background: #ffffff;
   border: 1.5px solid #e2e8f0;
-  border-radius: 8px;
+  border-radius: 6px;
   outline: none;
   font-family: inherit;
   transition: border-color 0.2s ease, box-shadow 0.2s ease;
@@ -3946,12 +3935,12 @@ h3 .text-accent {
 /* Standard Dropdown Select */
 .talk-form-field .standard-select {
   width: 100%;
-  padding: 13px 16px;
-  font-size: 14px;
+  padding: 9.5px 13px;
+  font-size: 13.5px;
   color: #0f172a;
   background: #ffffff;
   border: 1.5px solid #e2e8f0;
-  border-radius: 8px;
+  border-radius: 6px;
   outline: none;
   font-family: inherit;
   cursor: pointer;
@@ -3967,29 +3956,30 @@ h3 .text-accent {
 
 .talk-form-field textarea {
   resize: vertical;
-  min-height: 105px;
+  min-height: 65px;
+  height: 65px;
 }
 
 /* Consent Row */
 .talk-consent-row {
   display: flex;
   align-items: flex-start;
-  gap: 10px;
+  gap: 8px;
   margin-top: 2px;
 }
 
 .talk-consent-row input[type="checkbox"] {
   accent-color: #ee2130;
-  width: 17px;
-  height: 17px;
+  width: 16px;
+  height: 16px;
   margin-top: 2px;
   cursor: pointer;
 }
 
 .talk-consent-text {
-  font-size: 12.5px;
+  font-size: 12px;
   color: #64748b;
-  line-height: 1.45;
+  line-height: 1.4;
 }
 
 .talk-consent-text a {
@@ -4003,14 +3993,14 @@ h3 .text-accent {
   display: flex;
   align-items: center;
   justify-content: flex-end;
-  gap: 16px;
-  margin-top: 8px;
+  gap: 14px;
+  margin-top: 4px;
   position: relative;
 }
 
 .talk-form-status {
   margin-right: auto;
-  font-size: 13px;
+  font-size: 12.5px;
   font-weight: 600;
 }
 
@@ -4022,25 +4012,25 @@ h3 .text-accent {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  gap: 12px;
+  gap: 10px;
   background: linear-gradient(135deg, #ee2130 0%, #c41221 100%);
   color: #ffffff;
   border: none;
-  border-radius: 8px;
-  padding: 13px 34px;
+  border-radius: 7px;
+  padding: 10px 28px;
   font-family: var(--font-heading);
-  font-size: 15px;
+  font-size: 14px;
   font-weight: 700;
   cursor: pointer;
   overflow: hidden;
-  box-shadow: 0 8px 24px rgba(238, 33, 48, 0.3);
+  box-shadow: 0 6px 20px rgba(238, 33, 48, 0.28);
   transition: background 0.3s ease, transform 0.2s ease, box-shadow 0.3s ease;
 }
 
 .airplane-submit-btn:hover {
   background: linear-gradient(135deg, #f02837 0%, #d11525 100%);
   transform: translateY(-2px);
-  box-shadow: 0 12px 28px rgba(238, 33, 48, 0.4);
+  box-shadow: 0 10px 24px rgba(238, 33, 48, 0.38);
 }
 
 .airplane-flight-track {
@@ -4048,12 +4038,12 @@ h3 .text-accent {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  width: 22px;
-  height: 22px;
+  width: 20px;
+  height: 20px;
 }
 
 .airplane-icon {
-  font-size: 16px;
+  font-size: 15px;
   color: #ffffff;
   display: inline-block;
   transform: rotate(-15deg);
@@ -4111,7 +4101,7 @@ h3 .text-accent {
 .airplane-contrail {
   position: absolute;
   left: -6px;
-  top: 13px;
+  top: 11px;
   height: 3px;
   width: 0;
   background: linear-gradient(90deg, rgba(255, 255, 255, 0.95), rgba(255, 255, 255, 0));
@@ -4156,11 +4146,13 @@ h3 .text-accent {
   }
   
   .talk-info-pane {
-    padding: 38px 28px;
+    padding: 24px 20px;
+    border-right: none;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.08);
   }
 
   .talk-form-pane {
-    padding: 38px 28px;
+    padding: 24px 20px;
   }
 }
 
