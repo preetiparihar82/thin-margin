@@ -3,7 +3,7 @@
  * Interactions, Hero Slide Dissolves, Typewriter Typing Animation & Counters
  */
 
-document.addEventListener('DOMContentLoaded', () => {
+function initThinMargin() {
   // 1. Header Sticky on Scroll
   const siteHeader = document.getElementById('siteHeader');
   window.addEventListener('scroll', () => {
@@ -138,7 +138,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
   revealElements.forEach((el) => {
     const rect = el.getBoundingClientRect();
-    if (rect.top < window.innerHeight * 0.75 && rect.bottom > 0) {
+    if (rect.top < window.innerHeight) {
       el.classList.add('revealed');
     }
     revealObserver.observe(el);
@@ -791,6 +791,10 @@ document.addEventListener('DOMContentLoaded', () => {
       }, 750);
     });
   }
-  
-  }
-});
+}
+
+if (document.readyState === 'loading') {
+  document.addEventListener('DOMContentLoaded', initThinMargin);
+} else {
+  initThinMargin();
+}
