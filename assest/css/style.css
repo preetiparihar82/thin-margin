@@ -3340,25 +3340,8 @@ h3 .text-accent {
 
 /* Blogs Section */
 .tm-blogs-section {
-  position: relative;
-  padding: 95px 0 105px;
-  background: linear-gradient(rgba(10, 15, 26, 0.88), rgba(10, 15, 26, 0.92)), url('../images/heavy_transport_logistics.jpg') center/cover no-repeat;
-  color: #ffffff;
-  overflow: hidden;
-}
-
-.tm-blogs-section .section-heading-large {
-  color: #ffffff;
-}
-
-.tm-blogs-section .section-lead-text {
-  color: #cbd5e1;
-}
-
-.tm-blogs-section .section-kicker-pill {
-  background: rgba(238, 33, 48, 0.16);
-  border-color: rgba(238, 33, 48, 0.45);
-  color: #ff5c6c;
+  padding: 85px 0 100px;
+  background-color: var(--color-light-bg);
 }
 
 .blogs-grid-3 {
@@ -3447,13 +3430,16 @@ h3 .text-accent {
 }
 
 /* ==========================================================================
-   14. MODERN DARK FOOTER (#0c0e12)
+   14. MODERN DARK FOOTER (Dedicated Maritime Logistics Backdrop)
    ========================================================================== */
 .tm-footer {
-  background-color: var(--color-dark);
+  position: relative;
+  background: linear-gradient(rgba(10, 14, 22, 0.91), rgba(7, 10, 16, 0.95)),
+              url('../images/footer_maritime_logistics_bg.jpg') center bottom / cover no-repeat;
   color: #c4cdd8;
   padding: 85px 0 0;
-  border-top: 1px solid rgba(255, 255, 255, 0.08);
+  border-top: 1px solid rgba(255, 255, 255, 0.1);
+  overflow: hidden;
 }
 
 .footer-grid-4 {
