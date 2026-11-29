@@ -2890,6 +2890,16 @@ h3 .text-accent {
   color: #c4cdd8;
 }
 
+.footer-contact-item a {
+  color: #c4cdd8;
+  text-decoration: none;
+  transition: color 0.2s ease;
+}
+
+.footer-contact-item a:hover {
+  color: var(--color-accent);
+}
+
 .footer-contact-item i {
   color: var(--color-accent);
   margin-top: 4px;
