@@ -1225,9 +1225,9 @@ h3 .text-accent {
 
 .about-title-heading {
   font-family: var(--font-heading);
-  font-size: clamp(2.1rem, 3.2vw, 2.85rem);
+  font-size: clamp(1.85rem, 2.7vw, 2.45rem);
   font-weight: 800;
-  line-height: 1.2;
+  line-height: 1.22;
   color: var(--color-dark);
   letter-spacing: -0.02em;
   margin-bottom: 20px;
@@ -1871,10 +1871,11 @@ h3 .text-accent {
 
 .methodology-main-heading {
   font-family: var(--font-heading);
-  font-size: 38px;
+  font-size: clamp(1.85rem, 2.7vw, 2.45rem);
   font-weight: 800;
   color: #111317;
-  line-height: 1.25;
+  line-height: 1.22;
+  letter-spacing: -0.02em;
   margin: 0 0 14px;
 }
 
@@ -2226,11 +2227,11 @@ h3 .text-accent {
 
 .ref-header-title {
   font-family: var(--font-heading);
-  font-size: 42px;
+  font-size: clamp(1.85rem, 2.7vw, 2.45rem);
   font-weight: 800;
-  line-height: 1.2;
+  line-height: 1.22;
   margin: 0 auto 14px;
-  letter-spacing: -0.025em;
+  letter-spacing: -0.02em;
   background: linear-gradient(
     115deg,
     #0b192c 0%,
@@ -2795,7 +2796,7 @@ h3 .text-accent {
 /* Animated Career Heading with Word-by-Word Kinetic Slide & Accent Shimmer */
 .career-box-title {
   font-family: var(--font-heading);
-  font-size: clamp(2rem, 3vw, 2.75rem);
+  font-size: clamp(1.85rem, 2.7vw, 2.45rem);
   font-weight: 800;
   line-height: 1.22;
   color: #ffffff;
@@ -3145,9 +3146,9 @@ h3 .text-accent {
 }
 
 .achieve-left-content .section-heading-large {
-  margin: 0 0 18px;
-  font-size: clamp(2.2rem, 3.2vw, 3rem);
-  line-height: 1.18;
+  margin: 0 0 16px;
+  font-size: clamp(1.85rem, 2.7vw, 2.45rem);
+  line-height: 1.22;
 }
 
 .achieve-left-content .section-lead-text {
@@ -3440,21 +3441,32 @@ h3 .text-accent {
 
 .footer-grid-4 {
   display: grid;
-  grid-template-columns: 1.4fr 1fr 1fr 1.3fr;
-  gap: 45px;
+  grid-template-columns: 1.35fr 1fr;
+  gap: 70px;
   padding-bottom: 60px;
+  align-items: start;
+}
+
+.footer-brand-logo {
+  display: inline-block;
+  margin-bottom: 22px;
 }
 
 .footer-brand-logo img {
-  height: 44px;
-  margin-bottom: 18px;
+  height: 68px;
+  width: auto;
+  max-width: 270px;
+  object-fit: contain;
+  display: block;
+  filter: drop-shadow(0 2px 8px rgba(0, 0, 0, 0.25));
 }
 
 .footer-desc-text {
-  font-size: 14px;
-  line-height: 1.7;
+  font-size: 15px;
+  line-height: 1.75;
   color: #9ba6b5;
-  margin-bottom: 22px;
+  margin-bottom: 24px;
+  max-width: 580px;
 }
 
 .footer-social-row {
