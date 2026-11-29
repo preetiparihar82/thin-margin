@@ -3225,7 +3225,7 @@ h3 .text-accent {
   margin-top: 4px;
 }
 
-/* Right Side: Vertical Moving Awards Container (Compact & Balanced) */
+/* Right Side: Vertical Moving Awards Container (Expanded Image Visibility) */
 .achieve-right-showcase {
   position: relative;
   display: flex;
@@ -3237,12 +3237,12 @@ h3 .text-accent {
 .achieve-vertical-viewport {
   position: relative;
   width: 100%;
-  max-width: 440px;
-  height: 500px;
+  max-width: 520px;
+  height: 510px;
   overflow: hidden;
   border-radius: 20px;
-  mask-image: linear-gradient(to bottom, transparent 0%, black 6%, black 94%, transparent 100%);
-  -webkit-mask-image: linear-gradient(to bottom, transparent 0%, black 6%, black 94%, transparent 100%);
+  mask-image: linear-gradient(to bottom, transparent 0%, black 4%, black 96%, transparent 100%);
+  -webkit-mask-image: linear-gradient(to bottom, transparent 0%, black 4%, black 96%, transparent 100%);
 }
 
 .achieve-vertical-track {
@@ -3272,6 +3272,7 @@ h3 .text-accent {
   align-items: center;
   justify-content: center;
   padding: 0;
+  width: 100%;
   background: transparent;
   border: none;
   border-radius: 14px;
@@ -3285,9 +3286,9 @@ h3 .text-accent {
 
 .award-pure-img {
   width: 100%;
-  max-width: 390px;
+  max-width: 490px;
   height: auto;
-  max-height: 235px;
+  max-height: 255px;
   object-fit: contain;
   display: block;
   border-radius: 14px;
