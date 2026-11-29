@@ -2134,14 +2134,477 @@ h3 .text-accent {
    12. CLIENT TESTIMONIALS (EXACT REFERENCE DESIGN WITH WEBSITE BRAND GRADIENT)
    ========================================================================== */
 /* ==========================================================================
-   13. PARTNERS MARQUEE & CAREER BOX (MODERN REDESIGN)
+   12. CLIENT TESTIMONIALS (ANIMATED HIGH-END UI REDESIGN - MAGIC UI & ACETERNETY STANDARDS)
    ========================================================================== */
-.tm-partners-section {
-  padding: 55px 0 65px;
-  background-color: #ffffff;
-  border-top: 1px solid rgba(226, 232, 240, 0.85);
-  border-bottom: 1px solid rgba(226, 232, 240, 0.85);
+.tm-testimonials-ref-section {
+  position: relative;
+  padding: 105px 0 115px;
+  background: linear-gradient(180deg, #ffffff 0%, #fcfbfb 30%, #fff7f7 70%, #ffffff 100%);
   overflow: hidden;
+  border-top: 1px solid rgba(226, 232, 240, 0.7);
+  border-bottom: 1px solid rgba(226, 232, 240, 0.7);
+}
+
+/* Aceternity UI Dynamic Cursor Spotlight */
+.ref-interactive-spotlight {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: radial-gradient(
+    650px circle at var(--spotlight-x, 50%) var(--spotlight-y, 35%),
+    rgba(238, 33, 48, 0.05) 0%,
+    rgba(255, 77, 90, 0.015) 40%,
+    transparent 75%
+  );
+  transition: opacity 0.4s ease;
+  z-index: 0;
+}
+
+/* Ambient Subtle Depth Glow */
+.ref-ambient-glow {
+  position: absolute;
+  top: 45%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: 820px;
+  height: 520px;
+  background: radial-gradient(circle, rgba(238, 33, 48, 0.035) 0%, rgba(255, 77, 90, 0.01) 45%, transparent 75%);
+  pointer-events: none;
+  z-index: 0;
+  filter: blur(60px);
+}
+
+/* --- Section Header (Tag Upward, Dot Removed, Heading Centered Below) --- */
+.ref-testi-header {
+  text-align: center;
+  margin-bottom: 56px;
+  position: relative;
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+}
+
+/* Tag Upward (No Dot, Centered Above Heading) */
+.ref-header-badge {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 6px 20px;
+  border-radius: 999px;
+  background: rgba(238, 33, 48, 0.04);
+  border: 1px solid rgba(238, 33, 48, 0.16);
+  box-shadow: 0 2px 12px rgba(238, 33, 48, 0.06);
+  margin: 0 auto 16px;
+  transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.ref-header-badge:hover {
+  background: rgba(238, 33, 48, 0.08);
+  border-color: rgba(238, 33, 48, 0.28);
+  transform: translateY(-1px);
+}
+
+.ref-header-kicker {
+  font-family: var(--font-heading);
+  font-size: 13px;
+  font-weight: 700;
+  text-transform: uppercase;
+  color: #ee2130;
+  letter-spacing: 0.1em;
+  margin: 0;
+  line-height: 1.2;
+}
+
+/* Magic UI Animated Shimmer Heading (Strictly Below Tag) */
+@keyframes magicShimmer {
+  0%, 100% {
+    background-position: 0% 50%;
+  }
+  50% {
+    background-position: 100% 50%;
+  }
+}
+
+.ref-header-title {
+  font-family: var(--font-heading);
+  font-size: 42px;
+  font-weight: 800;
+  line-height: 1.2;
+  margin: 0 auto 14px;
+  letter-spacing: -0.025em;
+  background: linear-gradient(
+    115deg,
+    #0b192c 0%,
+    #0b192c 30%,
+    #ee2130 50%,
+    #ff4d5a 65%,
+    #0b192c 80%,
+    #0b192c 100%
+  );
+  background-size: 240% 100%;
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  animation: magicShimmer 6.5s cubic-bezier(0.4, 0, 0.2, 1) infinite;
+  display: block;
+  width: 100%;
+  max-width: 800px;
+  text-align: center;
+}
+
+/* Dynamic Accent Underline Bar */
+.ref-header-accent-bar {
+  width: 44px;
+  height: 4px;
+  background: linear-gradient(90deg, #ee2130 0%, #ff4d5a 100%);
+  border-radius: 4px;
+  margin: 0 auto;
+  box-shadow: 0 2px 8px rgba(238, 33, 48, 0.35);
+  transition: width 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.ref-testi-header:hover .ref-header-accent-bar {
+  width: 72px;
+}
+
+/* --- Carousel Stage --- */
+.ref-carousel-wrapper {
+  position: relative;
+  z-index: 1;
+  max-width: 1160px;
+  margin: 0 auto;
+  overflow: hidden;
+  padding: 30px 12px 42px;
+  perspective: 1200px;
+}
+
+.ref-carousel-track {
+  display: flex;
+  gap: 36px;
+  transition: transform 0.6s cubic-bezier(0.16, 1, 0.3, 1);
+  will-change: transform;
+}
+
+/* --- Testimonial Card with 3D Arc Motion & Follow-Through --- */
+.ref-testi-card {
+  flex: 0 0 calc(50% - 18px);
+  position: relative;
+  background: rgba(255, 255, 255, 0.96);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border: 1.5px solid rgba(226, 232, 240, 0.85);
+  border-radius: 22px;
+  padding: 42px 34px 38px 34px;
+  box-shadow: 0 10px 30px rgba(15, 23, 42, 0.03), 0 2px 6px rgba(15, 23, 42, 0.02);
+  transition: transform 0.4s cubic-bezier(0.34, 1.4, 0.64, 1),
+              box-shadow 0.4s cubic-bezier(0.16, 1, 0.3, 1),
+              border-color 0.35s ease;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  transform-style: preserve-3d;
+  will-change: transform, box-shadow;
+}
+
+.ref-testi-card:hover {
+  transform: translateY(-8px) scale(1.01);
+  border-color: rgba(238, 33, 48, 0.28);
+  box-shadow: 0 24px 50px rgba(238, 33, 48, 0.08), 0 8px 18px rgba(15, 23, 42, 0.04);
+}
+
+/* Moving In Arcs: Continuous Gentle Floating Arc for Quotation Marks */
+@keyframes quoteFloatArcTop {
+  0%, 100% {
+    transform: rotate(180deg) translate(0, 0);
+  }
+  50% {
+    transform: rotate(181.5deg) translate(-2px, -3.5px);
+  }
+}
+
+@keyframes quoteFloatArcBottom {
+  0%, 100% {
+    transform: rotate(0deg) translate(0, 0);
+  }
+  50% {
+    transform: rotate(-1.5deg) translate(2px, 3.5px);
+  }
+}
+
+.ref-quote-glyph-top {
+  position: absolute;
+  top: -16px;
+  left: 24px;
+  pointer-events: none;
+  z-index: 2;
+  line-height: 1;
+  display: inline-flex;
+  transition: transform 0.45s cubic-bezier(0.34, 1.56, 0.64, 1);
+  animation: quoteFloatArcTop 5s ease-in-out infinite;
+}
+
+.ref-quote-glyph-bottom {
+  position: absolute;
+  bottom: -16px;
+  right: 28px;
+  pointer-events: none;
+  z-index: 2;
+  line-height: 1;
+  display: inline-flex;
+  transition: transform 0.45s cubic-bezier(0.34, 1.56, 0.64, 1);
+  animation: quoteFloatArcBottom 5s ease-in-out infinite 0.75s;
+}
+
+.ref-quote-glyph-top svg {
+  display: block;
+  transform: rotate(180deg); /* Opening "66" orientation matching user reference */
+  filter: drop-shadow(0 2px 8px rgba(238, 33, 48, 0.2));
+}
+
+.ref-quote-glyph-bottom svg {
+  display: block; /* Closing "99" orientation matching user reference */
+  filter: drop-shadow(0 2px 8px rgba(238, 33, 48, 0.2));
+}
+
+/* Snappy Anticipation & Follow-Through on Hover for Quotation Marks */
+.ref-testi-card:hover .ref-quote-glyph-top {
+  transform: scale(1.15) translate(-4px, -6px) rotate(176deg);
+  animation-play-state: paused;
+}
+
+.ref-testi-card:hover .ref-quote-glyph-bottom {
+  transform: scale(1.15) translate(4px, 6px) rotate(4deg);
+  animation-play-state: paused;
+}
+
+/* Inner Layout: Avatar on left, Details on right */
+.ref-card-content {
+  display: flex;
+  align-items: flex-start;
+  gap: 24px;
+  position: relative;
+  z-index: 1;
+}
+
+/* Avatar Wrapper with Follow-Through Spring Frame */
+.ref-avatar-wrapper {
+  position: relative;
+  width: 86px;
+  height: 86px;
+  flex-shrink: 0;
+  margin-top: 4px;
+}
+
+.ref-avatar-frame {
+  position: absolute;
+  top: -8px;
+  left: -8px;
+  width: 100%;
+  height: 100%;
+  border: 2px solid transparent;
+  background: linear-gradient(#ffffff, #ffffff) padding-box, linear-gradient(135deg, #ee2130 0%, #ff5263 100%) border-box;
+  border-radius: 18px;
+  pointer-events: none;
+  z-index: 0;
+  transition: transform 0.45s cubic-bezier(0.34, 1.5, 0.64, 1), box-shadow 0.4s ease;
+  box-shadow: 0 4px 14px rgba(238, 33, 48, 0.15);
+}
+
+/* Spring Follow-Through on Hover */
+.ref-testi-card:hover .ref-avatar-frame {
+  transform: translate(-5px, -5px) rotate(-1.5deg);
+  box-shadow: 0 8px 24px rgba(238, 33, 48, 0.26);
+}
+
+.ref-avatar-box {
+  position: relative;
+  z-index: 1;
+  width: 100%;
+  height: 100%;
+  border-radius: 16px;
+  overflow: hidden;
+  background: #edf2f7;
+  box-shadow: 0 3px 10px rgba(15, 23, 42, 0.05);
+}
+
+.ref-avatar-svg {
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
+/* Card Details Column: Typography & Content */
+.ref-card-details {
+  flex: 1;
+  min-width: 0;
+}
+
+.ref-person-name {
+  font-family: var(--font-heading);
+  font-size: 17.5px;
+  font-weight: 800;
+  color: #0b192c;
+  margin: 0 0 3px;
+  line-height: 1.3;
+  letter-spacing: -0.015em;
+  transition: color 0.3s ease;
+}
+
+.ref-testi-card:hover .ref-person-name {
+  color: #0b192c;
+}
+
+.ref-person-role {
+  font-family: var(--font-body);
+  font-size: 13.5px;
+  font-weight: 600;
+  color: #ee2130; /* Distinct brand accent color for designation */
+  line-height: 1.4;
+  margin: 0 0 12px;
+}
+
+.ref-quote-text {
+  font-family: var(--font-body);
+  font-size: 14.5px;
+  line-height: 1.68;
+  color: #334155;
+  margin: 0 0 14px;
+  font-weight: 450;
+}
+
+/* Left-Aligned Star Rating with Sequential Stagger Sparkle Follow-Through */
+.ref-stars-rating {
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+  gap: 5px;
+  color: #f59e0b;
+  font-size: 14.5px;
+  margin-top: 8px;
+}
+
+.ref-stars-rating i {
+  display: inline-block;
+  transition: transform 0.35s cubic-bezier(0.34, 1.6, 0.64, 1),
+              color 0.25s ease,
+              text-shadow 0.35s ease;
+  transition-delay: calc(var(--star-idx, 0) * 45ms);
+}
+
+.ref-testi-card:hover .ref-stars-rating i {
+  transform: scale(1.22) translateY(-2px);
+  color: #f59e0b;
+  text-shadow: 0 0 10px rgba(245, 158, 11, 0.55);
+}
+
+/* --- Magic UI Elastic Morphing Dots Navigation (Strictly No Side Arrows) --- */
+.ref-carousel-nav-row {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  margin-top: 38px;
+  position: relative;
+  z-index: 2;
+}
+
+.ref-carousel-dots {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  background: rgba(255, 255, 255, 0.85);
+  backdrop-filter: blur(8px);
+  padding: 6px 14px;
+  border-radius: 999px;
+  border: 1px solid rgba(226, 232, 240, 0.8);
+  box-shadow: 0 2px 10px rgba(15, 23, 42, 0.04);
+}
+
+.ref-dot {
+  width: 9px;
+  height: 9px;
+  border-radius: 999px;
+  background: #cbd5e1;
+  border: none;
+  cursor: pointer;
+  padding: 0;
+  transition: width 0.4s cubic-bezier(0.34, 1.4, 0.64, 1),
+              background 0.3s ease,
+              transform 0.3s cubic-bezier(0.16, 1, 0.3, 1),
+              box-shadow 0.3s ease;
+}
+
+.ref-dot:hover {
+  transform: scale(1.25);
+  background: #94a3b8;
+}
+
+/* Active Morphing Elastic Pill */
+.ref-dot.active {
+  width: 32px;
+  background: linear-gradient(135deg, #ee2130 0%, #ff4d5a 100%);
+  box-shadow: 0 2px 12px rgba(238, 33, 48, 0.45);
+  transform: none;
+}
+
+/* --- Responsive Media Queries --- */
+@media (max-width: 992px) {
+  .ref-testi-card {
+    flex: 0 0 100%;
+  }
+
+  .ref-header-title {
+    font-size: 34px;
+  }
+}
+
+@media (max-width: 640px) {
+  .tm-testimonials-ref-section {
+    padding: 75px 0 85px;
+  }
+
+  .ref-testi-card {
+    padding: 36px 20px 28px;
+  }
+
+  .ref-card-content {
+    gap: 16px;
+  }
+
+  .ref-avatar-wrapper {
+    width: 68px;
+    height: 68px;
+  }
+
+  .ref-person-name {
+    font-size: 16px;
+  }
+
+  .ref-quote-text {
+    font-size: 13.5px;
+    line-height: 1.6;
+  }
+
+  .ref-quote-glyph-top {
+    left: 14px;
+    top: -14px;
+  }
+
+  .ref-quote-glyph-bottom {
+    right: 16px;
+    bottom: -14px;
+  }
+
+  .ref-header-title {
+    font-size: 28px;
+  }
+}
+\n.tm-partners-section {
+  padding: 55px 0;
+  background-color: #ffffff;
+  border-top: 1px solid var(--color-border);
+  border-bottom: 1px solid var(--color-border);
 }
 
 .partners-kicker-label {
@@ -2149,368 +2612,66 @@ h3 .text-accent {
   font-size: 12px;
   font-weight: 700;
   text-transform: uppercase;
-  letter-spacing: 2.2px;
-  color: #64748b;
+  letter-spacing: 2px;
+  color: var(--color-text-muted);
   text-align: center;
-  margin-bottom: 30px;
+  margin-bottom: 28px;
 }
 
-/* Magic UI Continuous Infinite Logo Marquee */
-.partners-marquee-container {
-  width: 100%;
-  overflow: hidden;
-  position: relative;
-  display: flex;
-  mask-image: linear-gradient(to right, transparent 0%, black 12%, black 88%, transparent 100%);
-  -webkit-mask-image: linear-gradient(to right, transparent 0%, black 12%, black 88%, transparent 100%);
-  padding: 10px 0;
-}
-
-.partners-marquee-track {
-  display: flex;
-  align-items: center;
-  gap: 65px;
-  width: max-content;
-  animation: partnersMarqueeScroll 34s linear infinite;
-  will-change: transform;
-}
-
-.partners-marquee-container:hover .partners-marquee-track {
-  animation-play-state: paused;
-}
-
-@keyframes partnersMarqueeScroll {
-  0% {
-    transform: translateX(0);
-  }
-  100% {
-    transform: translateX(-50%);
-  }
-}
-
-.partner-marquee-item {
-  flex: 0 0 auto;
+.partners-logo-grid {
   display: flex;
   align-items: center;
   justify-content: center;
-  height: 52px;
-  padding: 0 10px;
-  transition: transform 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+  gap: 55px;
+  flex-wrap: wrap;
 }
 
-.partner-marquee-item img {
-  height: 38px;
+.partner-item img {
+  height: 42px;
   width: auto;
-  max-width: 160px;
   object-fit: contain;
   filter: grayscale(100%);
-  opacity: 0.65;
-  transition: all 0.35s cubic-bezier(0.16, 1, 0.3, 1);
+  opacity: 0.7;
+  transition: var(--transition-fast);
 }
 
-.partner-marquee-item:hover img {
+.partner-item img:hover {
   filter: grayscale(0%);
   opacity: 1;
-  transform: scale(1.12);
+  transform: scale(1.05);
 }
 
-/* Corporate Wordmark Logos */
-.partner-text-logo {
-  display: flex;
-  flex-direction: column;
-  align-items: flex-start;
-  justify-content: center;
-  filter: grayscale(100%);
-  opacity: 0.65;
-  transition: all 0.35s cubic-bezier(0.16, 1, 0.3, 1);
-  user-select: none;
-}
-
-.partner-text-logo:hover {
-  filter: grayscale(0%);
-  opacity: 1;
-  transform: scale(1.1);
-}
-
-.logo-text-corp {
-  font-family: var(--font-heading);
-  font-size: 15px;
-  font-weight: 800;
-  letter-spacing: 0.05em;
-  color: #0b192c;
-  line-height: 1.1;
-}
-
-.logo-sub-corp {
-  font-family: var(--font-body);
-  font-size: 10px;
-  font-weight: 700;
-  letter-spacing: 0.18em;
-  color: #ee2130;
-  line-height: 1;
-}
-
-/* --- Career Banner Box Redesign (2-Column Professional Architecture) --- */
+/* Career Banner */
 .tm-career-section {
-  padding: 85px 0 60px;
+  padding: 85px 0 45px;
   background-color: var(--color-light-bg);
 }
 
-.career-banner-box {
-  background: linear-gradient(135deg, #0d1726 0%, #080f1a 100%);
-  border-radius: 24px;
-  padding: 55px 60px;
+.career-banner-card {
+  background: var(--color-dark-surface);
+  border-radius: 14px;
+  padding: 55px;
   color: #ffffff;
-  box-shadow: 0 25px 65px rgba(11, 25, 44, 0.22), 0 4px 16px rgba(0, 0, 0, 0.1);
+  box-shadow: var(--shadow-lg);
   position: relative;
   overflow: hidden;
-  border: 1.5px solid rgba(238, 33, 48, 0.22);
-  display: grid;
-  grid-template-columns: 1.15fr 0.85fr;
-  align-items: center;
-  gap: 50px;
-  transition: border-color 0.35s ease, box-shadow 0.35s ease;
+  border-left: 5px solid var(--color-accent);
 }
 
-.career-banner-box:hover {
-  border-color: rgba(238, 33, 48, 0.45);
-  box-shadow: 0 30px 75px rgba(238, 33, 48, 0.15), 0 8px 25px rgba(0, 0, 0, 0.2);
-}
-
-/* Ambient Radial Glow */
-.career-box-ambient-glow {
-  position: absolute;
-  top: -60px;
-  left: -60px;
-  width: 450px;
-  height: 450px;
-  background: radial-gradient(circle, rgba(238, 33, 48, 0.16) 0%, transparent 65%);
-  pointer-events: none;
-  z-index: 0;
-  filter: blur(40px);
-}
-
-/* Left Content */
-.career-box-content {
-  position: relative;
-  z-index: 1;
-}
-
-.career-badge {
-  display: inline-flex;
-  align-items: center;
-  gap: 8px;
-  padding: 6px 16px;
-  border-radius: 999px;
-  background: rgba(238, 33, 48, 0.12);
-  border: 1px solid rgba(238, 33, 48, 0.35);
-  margin-bottom: 20px;
-}
-
-.career-badge-pulse {
-  width: 7px;
-  height: 7px;
-  border-radius: 50%;
-  background: #ee2130;
-  box-shadow: 0 0 10px #ee2130;
-}
-
-.career-badge-text {
+.career-title {
   font-family: var(--font-heading);
-  font-size: 11.5px;
-  font-weight: 700;
-  letter-spacing: 0.12em;
-  color: #ff5263;
-  text-transform: uppercase;
-}
-
-.career-box-title {
-  font-family: var(--font-heading);
-  font-size: clamp(2rem, 3vw, 2.75rem);
+  font-size: clamp(2rem, 3.2vw, 2.6rem);
   font-weight: 800;
-  line-height: 1.22;
-  color: #ffffff;
-  margin: 0 0 18px;
-  letter-spacing: -0.02em;
+  margin-bottom: 16px;
+  line-height: 1.25;
 }
 
-.career-title-accent {
-  background: linear-gradient(135deg, #ee2130 0%, #ff5263 100%);
-  -webkit-background-clip: text;
-  -webkit-text-fill-color: transparent;
-}
-
-.career-box-desc {
-  font-family: var(--font-body);
-  font-size: 15.5px;
-  line-height: 1.68;
-  color: #94a3b8;
-  margin: 0 0 24px;
-  max-width: 580px;
-}
-
-/* Perks List */
-.career-perks-row {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 12px;
-  margin-bottom: 32px;
-}
-
-.career-perk-item {
-  display: inline-flex;
-  align-items: center;
-  gap: 8px;
-  padding: 6px 14px;
-  border-radius: 8px;
-  background: rgba(255, 255, 255, 0.05);
-  border: 1px solid rgba(255, 255, 255, 0.08);
-  font-size: 13px;
-  color: #e2e8f0;
-  font-weight: 500;
-}
-
-.career-perk-item i {
-  color: #ee2130;
-  font-size: 13px;
-}
-
-.career-cta-button {
-  box-shadow: 0 6px 20px rgba(238, 33, 48, 0.35);
-}
-
-/* Right Visual Showcase */
-.career-box-visual {
-  position: relative;
-  z-index: 1;
-  display: flex;
-  justify-content: center;
-  align-items: center;
-}
-
-.career-visual-frame {
-  position: relative;
-  width: 100%;
-  max-width: 440px;
-  border-radius: 20px;
-  overflow: hidden;
-  box-shadow: 0 20px 45px rgba(0, 0, 0, 0.45);
-  border: 2px solid rgba(255, 255, 255, 0.12);
-  transition: transform 0.4s cubic-bezier(0.16, 1, 0.3, 1), border-color 0.3s ease;
-}
-
-.career-banner-box:hover .career-visual-frame {
-  transform: translateY(-4px) scale(1.02);
-  border-color: rgba(238, 33, 48, 0.4);
-}
-
-.career-visual-img {
-  width: 100%;
-  height: 320px;
-  object-fit: cover;
-  display: block;
-  transition: transform 0.5s ease;
-}
-
-.career-banner-box:hover .career-visual-img {
-  transform: scale(1.04);
-}
-
-.career-visual-overlay {
-  position: absolute;
-  inset: 0;
-  background: linear-gradient(180deg, rgba(8, 15, 26, 0.1) 0%, rgba(8, 15, 26, 0.5) 100%);
-  pointer-events: none;
-}
-
-/* Floating Glass Badges on Image */
-.career-glass-pill {
-  position: absolute;
-  display: flex;
-  align-items: center;
-  gap: 10px;
-  padding: 8px 14px;
-  border-radius: 12px;
-  background: rgba(13, 23, 38, 0.85);
-  backdrop-filter: blur(12px);
-  -webkit-backdrop-filter: blur(12px);
-  border: 1px solid rgba(255, 255, 255, 0.14);
-  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.35);
-  z-index: 2;
-  transition: transform 0.3s ease;
-}
-
-.career-glass-pill i {
-  color: #ee2130;
+.career-desc {
   font-size: 16px;
-}
-
-.career-glass-pill .pill-info {
-  display: flex;
-  flex-direction: column;
-}
-
-.career-glass-pill .pill-info strong {
-  font-size: 12.5px;
-  color: #ffffff;
-  font-weight: 700;
-  line-height: 1.2;
-}
-
-.career-glass-pill .pill-info span {
-  font-size: 10.5px;
-  color: #94a3b8;
-  line-height: 1.1;
-}
-
-.career-glass-pill.pill-top {
-  top: 16px;
-  left: 16px;
-}
-
-.career-glass-pill.pill-bottom {
-  bottom: 16px;
-  right: 16px;
-}
-
-/* Responsive Media Queries */
-@media (max-width: 992px) {
-  .career-banner-box {
-    grid-template-columns: 1fr;
-    padding: 45px 32px;
-    gap: 36px;
-  }
-
-  .career-visual-frame {
-    max-width: 100%;
-  }
-
-  .career-visual-img {
-    height: 280px;
-  }
-}
-
-@media (max-width: 640px) {
-  .career-banner-box {
-    padding: 36px 22px;
-  }
-
-  .career-box-title {
-    font-size: 24px;
-  }
-
-  .career-box-desc {
-    font-size: 14px;
-  }
-
-  .career-perks-row {
-    flex-direction: column;
-    gap: 8px;
-  }
-
-  .career-visual-img {
-    height: 220px;
-  }
+  line-height: 1.7;
+  color: #cbd5e1;
+  max-width: 780px;
+  margin-bottom: 28px;
 }
 
 /* Blogs Section */
