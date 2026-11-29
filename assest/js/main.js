@@ -767,24 +767,37 @@ document.addEventListener('DOMContentLoaded', () => {
   });
 
   // ==========================================================================
-  // 13. ON-PAGE CONTACT & OPERATIONS DISPATCH FORM
+  // 13. ON-PAGE CONTACT & PROPOSAL REQUEST FORM (BEFORE TESTIMONIALS)
   // ==========================================================================
-  const onPageContactForm = document.getElementById('onPageContactForm');
-  const contactStatus = document.getElementById('contactSubmitStatus');
-  if (onPageContactForm) {
-    onPageContactForm.addEventListener('submit', (e) => {
+  const contactSectionForm = document.getElementById('contactSectionForm');
+  const contactStatus = document.getElementById('contactSectionStatus');
+  const capabilityPills = document.querySelectorAll('#formCapabilityPills .cap-pill');
+  const selectedCapInput = document.getElementById('selectedCapabilityInput');
+
+  if (capabilityPills.length > 0 && selectedCapInput) {
+    capabilityPills.forEach((pill) => {
+      pill.addEventListener('click', () => {
+        capabilityPills.forEach((p) => p.classList.remove('active'));
+        pill.classList.add('active');
+        selectedCapInput.value = pill.getAttribute('data-cap') || '';
+      });
+    });
+  }
+
+  if (contactSectionForm) {
+    contactSectionForm.addEventListener('submit', (e) => {
       e.preventDefault();
-      const submitBtn = onPageContactForm.querySelector('button[type="submit"]');
+      const submitBtn = contactSectionForm.querySelector('button[type="submit"]');
       const originalText = submitBtn.innerHTML;
       submitBtn.disabled = true;
-      submitBtn.innerHTML = '<span class="btn-text">DISPATCHING...</span> <span class="btn-circle-badge"><i class="fa-solid fa-spinner fa-spin"></i></span>';
+      submitBtn.innerHTML = '<span class="btn-text">DISPATCHING INQUIRY...</span> <span class="btn-circle-badge"><i class="fa-solid fa-spinner fa-spin"></i></span>';
       
       setTimeout(() => {
         submitBtn.disabled = false;
         submitBtn.innerHTML = originalText;
-        onPageContactForm.reset();
+        contactSectionForm.reset();
         if (contactStatus) {
-          contactStatus.innerHTML = '<span class="contact-success-msg"><i class="fa-solid fa-circle-check"></i> Thank you! Your operational RFP has been dispatched. Our corridor director will contact you within 24 hours.</span>';
+          contactStatus.innerHTML = '<span class="contact-success-msg"><i class="fa-solid fa-circle-check"></i> Thank you! Your operational inquiry has been dispatched. Our corridor director will contact you within 24 hours.</span>';
           setTimeout(() => { contactStatus.innerHTML = ''; }, 8000);
         }
       }, 950);
