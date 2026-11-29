@@ -19,7 +19,7 @@
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" crossorigin="anonymous" referrerpolicy="no-referrer" />
 
   <!-- Main Stylesheet -->
-  <link rel="stylesheet" href="assest/css/style.css?v=110.0">
+  <link rel="stylesheet" href="assest/css/style.css?v=111.0">
 </head>
 <body class="tm-body">
 
@@ -857,32 +857,36 @@
 
           <form class="talk-main-form" id="contactSectionForm">
             
-            <div class="talk-form-field">
-              <input type="text" id="cName" name="name" required placeholder="Your Name">
+            <div class="talk-form-row">
+              <div class="talk-form-field">
+                <input type="text" id="cName" name="name" required placeholder="Your Name">
+              </div>
+
+              <div class="talk-form-field">
+                <input type="email" id="cEmail" name="email" required placeholder="Your email">
+              </div>
+            </div>
+
+            <div class="talk-form-row">
+              <div class="talk-form-field">
+                <input type="tel" id="cPhone" name="phone" required placeholder="Phone Number">
+              </div>
+
+              <div class="talk-form-field">
+                <select id="cEnquiry" name="enquiry" class="standard-select" required>
+                  <option value="" disabled selected>&mdash; Select Enquiry Topic &mdash;</option>
+                  <option value="Warehouse & Stores Management">Warehouse &amp; Stores Management</option>
+                  <option value="Seaport Container Decantation (Zero Demurrage)">Seaport Container Decantation (Zero Demurrage)</option>
+                  <option value="Material & Inventory Management">Material &amp; Inventory Management</option>
+                  <option value="SAP S/4HANA Reconciliation & MIGO Sync">SAP S/4HANA Reconciliation &amp; MIGO Sync</option>
+                  <option value="Laydown Yard Stewardship & Rigging">Laydown Yard Stewardship &amp; Rigging</option>
+                  <option value="EXIM & Port Clearance Desk">EXIM &amp; Port Clearance Desk</option>
+                </select>
+              </div>
             </div>
 
             <div class="talk-form-field">
-              <input type="email" id="cEmail" name="email" required placeholder="Your email">
-            </div>
-
-            <div class="talk-form-field">
-              <input type="tel" id="cPhone" name="phone" required placeholder="Phone Number">
-            </div>
-
-            <div class="talk-form-field">
-              <select id="cEnquiry" name="enquiry" class="standard-select" required>
-                <option value="" disabled selected>&mdash; Select Enquiry Topic &mdash;</option>
-                <option value="Warehouse & Stores Management">Warehouse &amp; Stores Management</option>
-                <option value="Seaport Container Decantation (Zero Demurrage)">Seaport Container Decantation (Zero Demurrage)</option>
-                <option value="Material & Inventory Management">Material &amp; Inventory Management</option>
-                <option value="SAP S/4HANA Reconciliation & MIGO Sync">SAP S/4HANA Reconciliation &amp; MIGO Sync</option>
-                <option value="Laydown Yard Stewardship & Rigging">Laydown Yard Stewardship &amp; Rigging</option>
-                <option value="EXIM & Port Clearance Desk">EXIM &amp; Port Clearance Desk</option>
-              </select>
-            </div>
-
-            <div class="talk-form-field">
-              <textarea id="cMessage" name="message" rows="3" required placeholder="Message"></textarea>
+              <textarea id="cMessage" name="message" rows="3" required placeholder="Message (e.g. Container volume, laydown yard acreage, corridor requirements...)"></textarea>
             </div>
 
             <!-- Consent Checkbox -->
@@ -1834,6 +1838,6 @@
   </div>
 
   <!-- Main JavaScript File -->
-  <script src="assest/js/main.js?v=84.0"></script>
+  <script src="assest/js/main.js?v=85.0"></script>
 </body>
 </html>
