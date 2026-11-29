@@ -3441,32 +3441,32 @@ h3 .text-accent {
 
 .footer-grid-4 {
   display: grid;
-  grid-template-columns: 1.35fr 1fr;
-  gap: 70px;
+  grid-template-columns: 1.35fr 1fr 0.9fr 1.25fr;
+  gap: 36px;
   padding-bottom: 60px;
   align-items: start;
 }
 
 .footer-brand-logo {
   display: inline-block;
-  margin-bottom: 22px;
+  margin-bottom: 20px;
 }
 
 .footer-brand-logo img {
-  height: 68px;
+  height: 60px;
   width: auto;
-  max-width: 270px;
+  max-width: 250px;
   object-fit: contain;
   display: block;
   filter: drop-shadow(0 2px 8px rgba(0, 0, 0, 0.25));
 }
 
 .footer-desc-text {
-  font-size: 15px;
-  line-height: 1.75;
+  font-size: 14.5px;
+  line-height: 1.7;
   color: #9ba6b5;
-  margin-bottom: 24px;
-  max-width: 580px;
+  margin-bottom: 22px;
+  max-width: 480px;
 }
 
 .footer-social-row {
