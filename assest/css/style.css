@@ -2781,6 +2781,7 @@ h3 .text-accent {
   text-transform: uppercase;
 }
 
+/* Animated Career Heading with Word-by-Word Kinetic Slide & Accent Shimmer */
 .career-box-title {
   font-family: var(--font-heading);
   font-size: clamp(2rem, 3vw, 2.75rem);
@@ -2791,10 +2792,51 @@ h3 .text-accent {
   letter-spacing: -0.02em;
 }
 
+.career-title-word {
+  display: inline-block;
+  opacity: 0;
+  transform: translateY(22px) rotate(2deg);
+  filter: blur(3px);
+  transition: transform 0.65s cubic-bezier(0.16, 1, 0.3, 1),
+              opacity 0.55s cubic-bezier(0.16, 1, 0.3, 1),
+              filter 0.55s ease;
+  will-change: transform, opacity, filter;
+  margin-right: 0.28em;
+}
+
+.career-title-word:last-child {
+  margin-right: 0;
+}
+
+/* Multi-trigger re-animation whenever entering this section */
+.career-banner-box.is-in-view .career-title-word {
+  opacity: 1;
+  transform: translateY(0) rotate(0deg);
+  filter: blur(0);
+}
+
+.career-banner-box.is-in-view .career-title-word:nth-child(1) { transition-delay: 0.05s; }
+.career-banner-box.is-in-view .career-title-word:nth-child(2) { transition-delay: 0.11s; }
+.career-banner-box.is-in-view .career-title-word:nth-child(3) { transition-delay: 0.17s; }
+.career-banner-box.is-in-view .career-title-word:nth-child(4) { transition-delay: 0.23s; }
+.career-banner-box.is-in-view .career-title-word:nth-child(5) { transition-delay: 0.31s; }
+
 .career-title-accent {
-  background: linear-gradient(135deg, #ee2130 0%, #ff5263 100%);
+  background: linear-gradient(135deg, #ee2130 0%, #ff5263 45%, #ffffff 70%, #ee2130 100%);
+  background-size: 260% auto;
   -webkit-background-clip: text;
   -webkit-text-fill-color: transparent;
+  display: inline;
+}
+
+.career-banner-box.is-in-view .career-title-accent {
+  animation: careerAccentShine 3.2s ease-in-out infinite 0.6s;
+}
+
+@keyframes careerAccentShine {
+  0% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+  100% { background-position: 0% 50%; }
 }
 
 .career-box-desc {
@@ -2873,68 +2915,94 @@ h3 .text-accent {
   height: 330px;
   object-fit: cover;
   display: block;
-  transition: transform 0.5s ease;
+  transform: scale(1.08);
+  filter: blur(4px);
+  transition: transform 0.9s cubic-bezier(0.16, 1, 0.3, 1) 0.35s,
+              filter 0.8s ease 0.35s;
+}
+
+.career-banner-box.is-in-view .career-visual-img {
+  transform: scale(1);
+  filter: blur(0);
 }
 
 .career-banner-box:hover .career-visual-img {
-  transform: scale(1.04);
+  transform: scale(1.03);
 }
 
 .career-visual-overlay {
   position: absolute;
   inset: 0;
-  background: linear-gradient(180deg, rgba(11, 21, 35, 0.08) 0%, rgba(11, 21, 35, 0.45) 100%);
+  background: linear-gradient(180deg, rgba(11, 21, 35, 0.05) 0%, rgba(11, 21, 35, 0.42) 100%);
   pointer-events: none;
+  z-index: 1;
 }
 
-/* Floating Glass Status Badges on Image */
-.career-glass-pill {
+/* Vertical Bars Loading & Shutter Reveal Effect */
+.career-bars-loader {
   position: absolute;
+  inset: 0;
   display: flex;
-  align-items: center;
-  gap: 10px;
-  padding: 8px 14px;
-  border-radius: 12px;
-  background: rgba(11, 21, 35, 0.88);
-  backdrop-filter: blur(14px);
-  -webkit-backdrop-filter: blur(14px);
-  border: 1px solid rgba(255, 255, 255, 0.16);
-  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.35);
-  z-index: 2;
-  transition: transform 0.3s ease;
+  z-index: 3;
+  pointer-events: none;
+  overflow: hidden;
+  border-radius: 18px;
 }
 
-.career-glass-pill i {
-  color: #ee2130;
-  font-size: 16px;
+.career-vbar {
+  flex: 1;
+  height: 100%;
+  position: relative;
+  background: #0b1523;
+  border-right: 1px solid rgba(255, 255, 255, 0.06);
+  transform: scaleY(1);
+  transform-origin: top;
+  transition: transform 0.75s cubic-bezier(0.77, 0, 0.175, 1);
+  transition-delay: calc(0.35s + var(--bar-idx) * 0.08s);
+  overflow: hidden;
+  will-change: transform;
 }
 
-.career-glass-pill .pill-info {
-  display: flex;
-  flex-direction: column;
+.career-vbar:last-child {
+  border-right: none;
 }
 
-.career-glass-pill .pill-info strong {
-  font-size: 12.5px;
-  color: #ffffff;
-  font-weight: 700;
-  line-height: 1.2;
+/* Alternating vertical shutter reveal directions */
+.career-vbar:nth-child(even) {
+  transform-origin: bottom;
 }
 
-.career-glass-pill .pill-info span {
-  font-size: 10.5px;
-  color: #94a3b8;
-  line-height: 1.1;
+/* High-Tech Equalizer / Laser Pulse Scan across vertical bars before opening */
+.career-vbar::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 42%;
+  background: linear-gradient(180deg, transparent 0%, rgba(238, 33, 48, 0.45) 50%, rgba(255, 82, 99, 0.7) 80%, transparent 100%);
+  transform: translateY(-100%);
+  animation: barScannerLoad 1.1s cubic-bezier(0.4, 0, 0.2, 1) infinite;
+  animation-delay: calc(var(--bar-idx) * 0.12s);
 }
 
-.career-glass-pill.pill-top {
-  top: 16px;
-  left: 16px;
+@keyframes barScannerLoad {
+  0% {
+    transform: translateY(-100%);
+    opacity: 0;
+  }
+  30% {
+    opacity: 1;
+  }
+  100% {
+    transform: translateY(300%);
+    opacity: 0;
+  }
 }
 
-.career-glass-pill.pill-bottom {
-  bottom: 16px;
-  right: 16px;
+/* When entering view: bars retract smoothly, revealing the image */
+.career-banner-box.is-in-view .career-vbar {
+  transform: scaleY(0);
 }
 
 /* Responsive Media Queries */

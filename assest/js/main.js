@@ -691,4 +691,32 @@ document.addEventListener('DOMContentLoaded', () => {
       startAutoCycle();
     }, 400);
   }
+
+  // ==========================================================================
+  // 11. CAREER SECTION MULTI-TRIGGER OBSERVER (HEADINGS & VERTICAL BAR SHUTTER)
+  // ==========================================================================
+  const careerSection = document.getElementById('career');
+  const careerBox = document.querySelector('.career-banner-box');
+
+  if (careerSection && careerBox) {
+    if ('IntersectionObserver' in window) {
+      const careerObserver = new IntersectionObserver((entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            // Re-trigger animation cleanly when entering section
+            careerBox.classList.add('is-in-view');
+          } else {
+            // Reset when leaving so it animates multiple times upon re-entering
+            careerBox.classList.remove('is-in-view');
+          }
+        });
+      }, {
+        threshold: 0.18,
+        rootMargin: '0px 0px -40px 0px'
+      });
+      careerObserver.observe(careerSection);
+    } else {
+      careerBox.classList.add('is-in-view');
+    }
+  }
 });
