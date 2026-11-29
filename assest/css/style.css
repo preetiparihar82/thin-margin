@@ -2635,9 +2635,9 @@ h3 .text-accent {
 .partners-marquee-track {
   display: flex;
   align-items: center;
-  gap: 65px;
+  gap: 70px;
   width: max-content;
-  animation: partnersMarqueeScroll 32s linear infinite;
+  animation: partnersMarqueeScroll 38s linear infinite;
   will-change: transform;
 }
 
@@ -2659,16 +2659,16 @@ h3 .text-accent {
   display: flex;
   align-items: center;
   justify-content: center;
-  height: 54px;
-  padding: 0 12px;
+  height: 62px;
+  padding: 0 16px;
   transition: transform 0.3s cubic-bezier(0.16, 1, 0.3, 1);
 }
 
 /* Original Brand Colors - Strictly NOT Grayscale */
 .partner-marquee-item img {
-  height: 40px;
+  height: 48px;
   width: auto;
-  max-width: 165px;
+  max-width: 190px;
   object-fit: contain;
   filter: none !important;
   opacity: 1 !important;
@@ -2676,37 +2676,7 @@ h3 .text-accent {
 }
 
 .partner-marquee-item:hover img {
-  transform: scale(1.12);
-}
-
-/* Corporate Wordmark Partners */
-.partner-text-logo {
-  display: flex;
-  flex-direction: column;
-  align-items: flex-start;
-  justify-content: center;
-  transition: transform 0.3s cubic-bezier(0.16, 1, 0.3, 1);
-  user-select: none;
-}
-
-.partner-text-logo:hover {
-  transform: scale(1.08);
-}
-
-.logo-text-corp {
-  font-family: var(--font-heading);
-  font-size: 15px;
-  font-weight: 800;
-  letter-spacing: 0.05em;
-  line-height: 1.1;
-}
-
-.logo-sub-corp {
-  font-family: var(--font-body);
-  font-size: 10px;
-  font-weight: 700;
-  letter-spacing: 0.18em;
-  line-height: 1;
+  transform: scale(1.10);
 }
 
 /* ==========================================================================
