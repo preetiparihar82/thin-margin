@@ -647,7 +647,7 @@ function initThinMargin() {
       link.addEventListener('click', (e) => {
         // If it is the Services dropdown trigger on mobile, toggle dropdown accordion instead of closing
         const parentDropdown = link.closest('.has-dropdown');
-        if (parentDropdown && link.classList.contains('nav-link') && window.innerWidth <= 992) {
+        if (parentDropdown && link.classList.contains('nav-link') && window.innerWidth <= 1050) {
           e.preventDefault();
           parentDropdown.classList.toggle('dropdown-open');
           return;
@@ -673,7 +673,7 @@ function initThinMargin() {
 
     // Auto cleanup on resize to desktop / laptop / macbook
     window.addEventListener('resize', () => {
-      if (window.innerWidth > 992) {
+      if (window.innerWidth > 1050) {
         tmNav.classList.remove('is-open');
         mobileToggle.classList.remove('is-active');
         document.body.classList.remove('mobile-nav-lock');
