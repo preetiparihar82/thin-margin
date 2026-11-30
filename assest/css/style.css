@@ -2253,6 +2253,7 @@ div[id] {
 .methodology-step-item.reveal-fade-up {
   opacity: 0;
   transform: translateY(28px);
+  will-change: auto;
   transition: opacity 0.65s cubic-bezier(0.16, 1, 0.3, 1),
               transform 0.65s cubic-bezier(0.16, 1, 0.3, 1);
 }
@@ -2260,6 +2261,7 @@ div[id] {
 .methodology-step-item.reveal-fade-up.revealed {
   opacity: 1 !important;
   transform: none !important;
+  will-change: auto !important;
 }
 
 .methodology-steps-container .methodology-step-item:nth-child(1) { transition-delay: 0.1s; }
