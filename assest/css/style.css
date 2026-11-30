@@ -1332,7 +1332,7 @@ div[id] {
    8. ABOUT COMPANY SECTION (UPFRONTS 3-COLUMN ARCHITECTURE)
    ========================================================================== */
 .tm-about-section {
-  padding: 95px 0;
+  padding: 85px 0 45px;
   background-color: var(--color-light-bg);
 }
 
@@ -1530,7 +1530,7 @@ div[id] {
    9. 8 CORE SERVICES SUITE (FULL-HEIGHT CARDS WITH DIAGONAL FLASH HOVER)
    ========================================================================== */
 .tm-services-section {
-  padding: 95px 0 100px;
+  padding: 45px 0 90px;
   background-color: #ffffff;
 }
 
@@ -1587,20 +1587,6 @@ div[id] {
 .service-card:hover .card-bg-img,
 .service-card.is-active .card-bg-img {
   transform: scale(1.08);
-}
-
-@media screen and (max-width: 992px), (hover: none) {
-  .service-card,
-  .service-card:hover,
-  .service-card.is-active {
-    transform: none !important;
-  }
-  .service-card .card-bg-img,
-  .service-card:hover .card-bg-img,
-  .service-card.is-active .card-bg-img {
-    transform: none !important;
-    transition: none !important;
-  }
 }
 
 .service-card .card-gradient-overlay {
@@ -2289,7 +2275,7 @@ div[id] {
    ========================================================================== */
 .tm-testimonials-ref-section {
   position: relative;
-  padding: 75px 0 110px;
+  padding: 60px 0 95px;
   background: linear-gradient(180deg, #ffffff 0%, #fcfbfb 30%, #fff7f7 70%, #ffffff 100%);
   overflow: hidden;
   border-top: 1px solid rgba(226, 232, 240, 0.7);
@@ -3781,7 +3767,7 @@ div[id] {
    ========================================================================== */
 .tm-contact-section {
   position: relative;
-  padding: 75px 0 125px;
+  padding: 75px 0 65px;
   background: #f8fafc;
   color: #111317;
   overflow: hidden;
@@ -3831,7 +3817,7 @@ div[id] {
   box-shadow: 0 16px 42px rgba(15, 23, 42, 0.08);
   overflow: hidden;
   max-width: 1040px;
-  margin: 0 auto 30px;
+  margin: 0 auto;
 }
 
 /* ==========================================================================
@@ -5291,6 +5277,18 @@ div[id] {
     padding: 0 16px !important;
     width: 100% !important;
     max-width: 100% !important;
+  }
+  .tm-about-section {
+    padding: 50px 0 25px !important;
+  }
+  .tm-services-section {
+    padding: 25px 0 60px !important;
+  }
+  .tm-contact-section {
+    padding: 45px 0 35px !important;
+  }
+  .tm-testimonials-ref-section {
+    padding: 40px 0 70px !important;
   }
   .tm-topbar {
     display: none !important; /* Hide topbar on mobile to maximize viewport area */
