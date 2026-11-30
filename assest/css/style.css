@@ -1355,7 +1355,7 @@ div[id] {
    8. ABOUT COMPANY SECTION (UPFRONTS 3-COLUMN ARCHITECTURE - ONE-VIEW COMPACT)
    ========================================================================== */
 .tm-about-section {
-  padding: 48px 0;
+  padding: 56px 0;
   background-color: var(--color-light-bg);
   overflow: hidden;
 }
@@ -1470,7 +1470,7 @@ div[id] {
 .about-hero-img {
   width: 100%;
   height: 100%;
-  min-height: 420px;
+  min-height: 435px;
   object-fit: cover;
   border-radius: 12px;
   box-shadow: var(--shadow-md);
@@ -1488,15 +1488,16 @@ div[id] {
   background: linear-gradient(145deg, #ee2130 0%, #d81423 100%);
   color: #ffffff;
   border-radius: 12px;
-  padding: 24px 22px;
+  padding: 28px 24px;
   box-shadow: 0 15px 40px rgba(238, 33, 48, 0.35);
   display: flex;
   flex-direction: column;
+  justify-content: space-between;
   align-items: flex-start;
   position: relative;
   overflow: hidden;
   height: auto;
-  max-height: 380px;
+  min-height: 405px;
   width: 100%;
   transition: transform 0.35s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.35s ease;
 }
@@ -1524,12 +1525,12 @@ div[id] {
 }
 
 .leader-avatar-wrap {
-  width: 62px;
-  height: 62px;
+  width: 66px;
+  height: 66px;
   border-radius: 50%;
   border: 3px solid #ffffff;
   overflow: hidden;
-  margin-bottom: 10px;
+  margin-bottom: 12px;
   background-color: #ffffff;
   box-shadow: 0 8px 22px rgba(0, 0, 0, 0.28);
   transition: transform 0.3s ease;
@@ -1548,7 +1549,7 @@ div[id] {
 
 .leader-name {
   font-family: var(--font-heading);
-  font-size: 19.5px;
+  font-size: 20px;
   font-weight: 800;
   margin-bottom: 3px;
 }
@@ -1559,13 +1560,13 @@ div[id] {
   text-transform: uppercase;
   letter-spacing: 0.6px;
   opacity: 0.92;
-  margin-bottom: 12px;
+  margin-bottom: 14px;
 }
 
 .leader-quote {
-  font-size: 13.5px;
-  line-height: 1.52;
-  margin-bottom: 14px;
+  font-size: 13.8px;
+  line-height: 1.55;
+  margin-bottom: 16px;
   opacity: 0.96;
 }
 
@@ -5326,11 +5327,11 @@ div[id] {
     max-width: 100% !important;
   }
   .tm-about-section {
-    padding: 35px 0 !important;
+    padding: 40px 0 !important;
   }
   .about-hero-img {
-    height: 300px !important;
-    min-height: 260px !important;
+    height: 320px !important;
+    min-height: 280px !important;
   }
   .leadership-card-red {
     min-height: auto !important;
