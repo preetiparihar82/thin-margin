@@ -66,15 +66,27 @@ html {
   width: 100%;
   max-width: 100%;
   overflow-x: hidden !important;
-  scrollbar-width: none !important; /* Firefox: remove vertical scrollbar line */
-  -ms-overflow-style: none !important; /* IE / Edge */
+  scrollbar-width: none !important;
+  -ms-overflow-style: none !important;
 }
 
+/* Universal complete removal of vertical and horizontal scrollbars */
+*,
+*::before,
+*::after {
+  scrollbar-width: none !important;
+  -ms-overflow-style: none !important;
+}
+
+::-webkit-scrollbar,
+*::-webkit-scrollbar,
 html::-webkit-scrollbar,
 body::-webkit-scrollbar {
-  display: none !important; /* Chrome, Safari, Edge: remove vertical scrollbar line */
-  width: 0 !important;
-  height: 0 !important;
+  display: none !important;
+  width: 0px !important;
+  height: 0px !important;
+  background: transparent !important;
+  -webkit-appearance: none !important;
 }
 
 body.tm-body {
@@ -531,7 +543,7 @@ section,
 .section-title-wrap.center-align {
   text-align: center;
   max-width: 760px;
-  margin: 0 auto 55px;
+  margin: 0 auto 36px;
 }
 
 .section-kicker-pill {
@@ -698,12 +710,12 @@ h3 .text-accent {
 
 section[id],
 div[id] {
-  scroll-margin-top: 78px;
+  scroll-margin-top: 70px;
 }
 @media (max-width: 768px) {
   section[id],
   div[id] {
-    scroll-margin-top: 70px;
+    scroll-margin-top: 64px;
   }
 }
 
@@ -1343,57 +1355,63 @@ div[id] {
    8. ABOUT COMPANY SECTION (UPFRONTS 3-COLUMN ARCHITECTURE - ONE-VIEW COMPACT)
    ========================================================================== */
 .tm-about-section {
-  padding: 42px 0 35px;
+  padding: 36px 0 20px;
   background-color: var(--color-light-bg);
 }
 
 .about-style01-grid {
   display: grid;
-  grid-template-columns: 1.15fr 0.95fr 0.75fr;
-  gap: 32px;
-  align-items: center;
+  grid-template-columns: 1.15fr 0.95fr 0.8fr;
+  gap: 28px;
+  align-items: stretch;
+}
+
+.about-col-left {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
 }
 
 .about-title-heading {
   font-family: var(--font-heading);
-  font-size: clamp(1.6rem, 2.1vw, 2.05rem);
+  font-size: clamp(1.45rem, 1.9vw, 1.95rem);
   font-weight: 800;
   line-height: 1.22;
   color: var(--color-dark);
   letter-spacing: -0.02em;
-  margin-bottom: 12px;
+  margin-bottom: 10px;
 }
 
 .about-lead-paragraph {
-  font-size: 13.5px;
-  line-height: 1.55;
+  font-size: 13px;
+  line-height: 1.52;
   color: var(--color-text-muted);
-  margin-bottom: 18px;
+  margin-bottom: 14px;
 }
 
 .about-features-list {
   display: flex;
   flex-direction: column;
-  gap: 14px;
-  margin-bottom: 22px;
+  gap: 12px;
+  margin-bottom: 18px;
 }
 
 .about-feature-item {
   display: flex;
-  gap: 14px;
+  gap: 12px;
   align-items: flex-start;
 }
 
 .feature-icon-circle {
-  width: 40px;
-  height: 40px;
+  width: 38px;
+  height: 38px;
   border-radius: 50%;
   border: 1.5px solid var(--color-accent);
   color: var(--color-accent);
   display: flex;
   align-items: center;
   justify-content: center;
-  font-size: 16px;
+  font-size: 15px;
   flex-shrink: 0;
   background-color: #ffffff;
   transition: var(--transition-fast);
@@ -1407,7 +1425,7 @@ div[id] {
 
 .feature-heading {
   font-family: var(--font-heading);
-  font-size: 14.5px;
+  font-size: 14px;
   font-weight: 700;
   color: var(--color-dark);
   margin-bottom: 2px;
@@ -1415,24 +1433,28 @@ div[id] {
 
 .feature-desc {
   font-size: 12px;
-  line-height: 1.45;
+  line-height: 1.42;
   color: var(--color-text-muted);
 }
 
 .about-col-center {
   position: relative;
-  padding: 6px;
+  padding: 0;
+  display: flex;
 }
 
 .about-img-wrapper {
   position: relative;
   border-radius: 12px;
   overflow: visible;
+  width: 100%;
+  height: 100%;
 }
 
 .about-hero-img {
   width: 100%;
-  height: 390px;
+  height: 100%;
+  min-height: 380px;
   object-fit: cover;
   border-radius: 12px;
   box-shadow: var(--shadow-md);
@@ -1443,13 +1465,15 @@ div[id] {
   background: linear-gradient(145deg, #ee2130 0%, #d81423 100%);
   color: #ffffff;
   border-radius: 12px;
-  padding: 26px 22px;
+  padding: 24px 22px;
   box-shadow: 0 15px 40px rgba(238, 33, 48, 0.35);
   display: flex;
   flex-direction: column;
+  justify-content: space-between;
   align-items: flex-start;
   position: relative;
   overflow: hidden;
+  height: 100%;
   transition: transform 0.35s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.35s ease;
 }
 
@@ -1541,7 +1565,7 @@ div[id] {
    9. 8 CORE SERVICES SUITE (FULL-HEIGHT CARDS WITH DIAGONAL FLASH HOVER)
    ========================================================================== */
 .tm-services-section {
-  padding: 45px 0 90px;
+  padding: 24px 0 75px;
   background-color: #ffffff;
 }
 
@@ -5278,10 +5302,14 @@ div[id] {
     max-width: 100% !important;
   }
   .tm-about-section {
-    padding: 50px 0 25px !important;
+    padding: 38px 0 20px !important;
+  }
+  .about-hero-img {
+    height: 270px !important;
+    min-height: 240px !important;
   }
   .tm-services-section {
-    padding: 25px 0 60px !important;
+    padding: 24px 0 55px !important;
   }
   .tm-contact-section {
     padding: 45px 0 35px !important;
