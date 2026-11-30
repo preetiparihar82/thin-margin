@@ -1355,14 +1355,14 @@ div[id] {
    8. ABOUT COMPANY SECTION (UPFRONTS 3-COLUMN ARCHITECTURE - ONE-VIEW COMPACT)
    ========================================================================== */
 .tm-about-section {
-  padding: 36px 0 20px;
+  padding: 38px 0;
   background-color: var(--color-light-bg);
 }
 
 .about-style01-grid {
   display: grid;
   grid-template-columns: 1.15fr 0.95fr 0.8fr;
-  gap: 28px;
+  gap: 30px;
   align-items: stretch;
 }
 
@@ -1370,6 +1370,14 @@ div[id] {
   display: flex;
   flex-direction: column;
   justify-content: space-between;
+  align-items: flex-start;
+}
+
+.about-col-left .btn-custom {
+  align-self: flex-start;
+  width: auto;
+  max-width: max-content;
+  margin-top: 6px;
 }
 
 .about-title-heading {
@@ -1379,21 +1387,24 @@ div[id] {
   line-height: 1.22;
   color: var(--color-dark);
   letter-spacing: -0.02em;
-  margin-bottom: 10px;
+  margin-bottom: 12px;
+  width: 100%;
 }
 
 .about-lead-paragraph {
   font-size: 13px;
   line-height: 1.52;
   color: var(--color-text-muted);
-  margin-bottom: 14px;
+  margin-bottom: 16px;
+  width: 100%;
 }
 
 .about-features-list {
   display: flex;
   flex-direction: column;
-  gap: 12px;
+  gap: 14px;
   margin-bottom: 18px;
+  width: 100%;
 }
 
 .about-feature-item {
@@ -1465,7 +1476,7 @@ div[id] {
   background: linear-gradient(145deg, #ee2130 0%, #d81423 100%);
   color: #ffffff;
   border-radius: 12px;
-  padding: 24px 22px;
+  padding: 26px 24px;
   box-shadow: 0 15px 40px rgba(238, 33, 48, 0.35);
   display: flex;
   flex-direction: column;
@@ -5302,7 +5313,7 @@ div[id] {
     max-width: 100% !important;
   }
   .tm-about-section {
-    padding: 38px 0 20px !important;
+    padding: 34px 0 !important;
   }
   .about-hero-img {
     height: 270px !important;
