@@ -2106,7 +2106,7 @@ div[id] {
   box-shadow: 0 0 8px rgba(245, 158, 11, 0.75), 0 0 14px rgba(238, 33, 48, 0.55);
   z-index: 2;
   pointer-events: none;
-  animation: timelineSignal 3.2s cubic-bezier(0.4, 0, 0.2, 1) infinite;
+  animation: timelineSignal 5.5s ease-in-out infinite;
 }
 
 @keyframes timelineSignal {
@@ -2259,7 +2259,7 @@ div[id] {
 
 .methodology-step-item.reveal-fade-up.revealed {
   opacity: 1 !important;
-  transform: translateY(0) !important;
+  transform: none !important;
 }
 
 .methodology-steps-container .methodology-step-item:nth-child(1) { transition-delay: 0.1s; }
