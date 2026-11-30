@@ -2094,7 +2094,18 @@ div[id] {
 
 /* Dynamic Live Custody Flow Signal (Moving Down Timeline Rail, Behind Badges) */
 .methodology-steps-container::after {
-  display: none !important;
+  content: '';
+  position: absolute;
+  left: 27px;
+  top: 49px;
+  width: 3px;
+  height: 32px;
+  transform: translateX(-50%);
+  border-radius: 3px;
+  background: linear-gradient(180deg, #ee2130 0%, #d4a017 50%, #ee2130 100%);
+  box-shadow: 0 0 10px rgba(238, 33, 48, 0.5), 0 0 6px rgba(212, 160, 23, 0.4);
+  z-index: 2;
+  animation: timelineSignal 3.5s ease-in-out infinite;
 }
 
 @keyframes timelineSignal {
@@ -5608,6 +5619,12 @@ div[id] {
     gap: 12px !important;
     padding: 16px 0 !important;
     align-items: start !important;
+  }
+  .methodology-steps-container::before {
+    left: 22px !important;
+  }
+  .methodology-steps-container::after {
+    left: 22px !important;
   }
   .step-badge-circle {
     width: 44px !important;
