@@ -61,6 +61,8 @@ html {
   scroll-behavior: smooth;
   font-size: 16px;
   -webkit-font-smoothing: antialiased;
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
 }
 
 body.tm-body {
@@ -1541,6 +1543,20 @@ div[id] {
 .service-card:hover .card-bg-img,
 .service-card.is-active .card-bg-img {
   transform: scale(1.08);
+}
+
+@media screen and (max-width: 992px), (hover: none) {
+  .service-card,
+  .service-card:hover,
+  .service-card.is-active {
+    transform: none !important;
+  }
+  .service-card .card-bg-img,
+  .service-card:hover .card-bg-img,
+  .service-card.is-active .card-bg-img {
+    transform: none !important;
+    transition: none !important;
+  }
 }
 
 .service-card .card-gradient-overlay {
@@ -3719,7 +3735,7 @@ div[id] {
    ========================================================================== */
 .tm-contact-section {
   position: relative;
-  padding: 75px 0 105px;
+  padding: 75px 0 125px;
   background: #f8fafc;
   color: #111317;
   overflow: hidden;
@@ -3769,7 +3785,7 @@ div[id] {
   box-shadow: 0 16px 42px rgba(15, 23, 42, 0.08);
   overflow: hidden;
   max-width: 1040px;
-  margin: 0 auto;
+  margin: 0 auto 30px;
 }
 
 /* ==========================================================================
@@ -5238,11 +5254,69 @@ div[id] {
   }
   .services-cards-grid {
     grid-template-columns: 1fr;
-    gap: 20px;
+    gap: 16px;
   }
   .service-card {
-    height: auto;
-    min-height: 380px;
+    height: 250px !important;
+    min-height: 250px !important;
+    border-radius: 8px !important;
+  }
+  .service-card .card-bg-img,
+  .service-card:hover .card-bg-img,
+  .service-card.is-active .card-bg-img {
+    transform: none !important; /* STRICTLY NO ZOOM IN */
+    transition: none !important;
+  }
+  .service-card:hover,
+  .service-card.is-active {
+    transform: none !important;
+  }
+  .card-bottom-content {
+    padding: 16px 18px 14px !important;
+  }
+  .card-title {
+    font-size: 16.5px !important;
+    margin-bottom: 4px !important;
+  }
+  .card-divider-line {
+    margin-bottom: 8px !important;
+  }
+  .card-desc {
+    font-size: 12px !important;
+    line-height: 1.45 !important;
+  }
+  .card-spec-tags {
+    margin: 6px 0 !important;
+  }
+  .card-spec-tags span {
+    font-size: 10.5px !important;
+    padding: 2px 7px !important;
+  }
+  .card-action-link {
+    padding: 6px 12px !important;
+    font-size: 11px !important;
+    margin-top: 6px !important;
+  }
+
+  /* Prevent Mobile Viewport Auto-Zoom on Input / Field Focus across all browsers */
+  input[type="text"],
+  input[type="email"],
+  input[type="tel"],
+  input[type="date"],
+  input[type="time"],
+  input[type="number"],
+  select,
+  textarea,
+  .talk-form-field input,
+  .talk-form-field textarea,
+  .talk-form-field .standard-select,
+  .side-drawer-form input,
+  .side-drawer-form textarea,
+  .side-drawer-form select,
+  .consult-modal-form input,
+  .consult-modal-form textarea,
+  .consult-modal-form select {
+    font-size: 16px !important;
   }
   .workflow-steps-grid {
     grid-template-columns: 1fr;
@@ -5456,6 +5530,10 @@ div[id] {
   }
   .talk-compact-map {
     height: 135px;
+  }
+  .service-card {
+    height: 235px !important;
+    min-height: 235px !important;
   }
   .talk-action-row {
     flex-direction: column;

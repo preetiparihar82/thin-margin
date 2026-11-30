@@ -735,6 +735,8 @@ function initThinMargin() {
       });
     };
 
+    const isMobileOrTablet = () => window.innerWidth <= 1024;
+
     const clearActiveCards = () => {
       serviceCards.forEach((card) => {
         card.classList.remove('is-active');
@@ -742,10 +744,16 @@ function initThinMargin() {
     };
 
     const startAutoCycle = () => {
+      if (isMobileOrTablet()) return; // Strictly NO auto-cycle on mobile / tablets
       if (autoCycleTimer || isUserHoveringGrid || !isGridVisible) return;
       setCardActive(currentActiveIdx);
 
       autoCycleTimer = setInterval(() => {
+        if (isMobileOrTablet()) {
+          stopAutoCycle();
+          clearActiveCards();
+          return;
+        }
         if (isUserHoveringGrid || !isGridVisible) return;
         currentActiveIdx = (currentActiveIdx + 1) % serviceCards.length;
         setCardActive(currentActiveIdx);
@@ -759,13 +767,20 @@ function initThinMargin() {
       }
     };
 
+    window.addEventListener('resize', () => {
+      if (isMobileOrTablet()) {
+        stopAutoCycle();
+        clearActiveCards();
+      }
+    });
+
     // Viewport Intersection Observer so auto-cycle runs whenever services section is in view
     if ('IntersectionObserver' in window) {
       const cardsObserver = new IntersectionObserver((entries) => {
         entries.forEach((entry) => {
           if (entry.isIntersecting) {
             isGridVisible = true;
-            startAutoCycle();
+            if (!isMobileOrTablet()) startAutoCycle();
           } else {
             isGridVisible = false;
             stopAutoCycle();
@@ -778,7 +793,7 @@ function initThinMargin() {
       cardsObserver.observe(servicesGrid);
     } else {
       isGridVisible = true;
-      startAutoCycle();
+      if (!isMobileOrTablet()) startAutoCycle();
     }
 
     // Individual card hover: immediately activate hovered card & pause auto-cycle
@@ -797,7 +812,7 @@ function initThinMargin() {
       isUserHoveringGrid = false;
       clearTimeout(resumeTimeout);
       resumeTimeout = setTimeout(() => {
-        if (!isUserHoveringGrid && isGridVisible) {
+        if (!isUserHoveringGrid && isGridVisible && !isMobileOrTablet()) {
           currentActiveIdx = (currentActiveIdx + 1) % serviceCards.length;
           startAutoCycle();
         }
@@ -817,10 +832,10 @@ function initThinMargin() {
       });
     });
 
-    // Start initial spotlight cycle immediately
+    // Start initial spotlight cycle immediately (desktop only)
     setTimeout(() => {
       isGridVisible = true;
-      startAutoCycle();
+      if (!isMobileOrTablet()) startAutoCycle();
     }, 400);
   }
 
