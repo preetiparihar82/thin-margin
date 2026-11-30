@@ -17,25 +17,83 @@ function initThinMargin() {
   handleScrollHeader();
 
   // ==========================================================================
-  // 2. HERO AUTOMATIC DISSOLVING BACKGROUND SLIDES & DOCK PAGINATION
+  // 2. HERO DISSOLVING BACKGROUND SLIDES & DYNAMIC INTERACTIVE TEXT ENGINE
   // ==========================================================================
   const heroSlides = document.querySelectorAll('.hero-bg-slide');
   const dockDots = document.querySelectorAll('.dock-dot');
+  const kickerEl = document.querySelector('.hero-cursive-kicker');
+  const subtextEl = document.querySelector('.hero-subtext');
+  const typingElement = document.getElementById('heroTypingText');
+
+  const heroSlideData = [
+    {
+      kicker: "Warehouse Management • Supply Chain Stewardship",
+      phrase: "Supply Chain Success",
+      subtext: "Institutional-grade material custody, 24-hour seaport container decantation at Mundra & Kandla, and SAP S/4HANA integrated laydown yard management for mega infrastructure projects."
+    },
+    {
+      kicker: "Enterprise ERP Sync • Real-Time Inventory Control",
+      phrase: "Warehouse Excellence",
+      subtext: "Direct physical-to-digital inventory reconciliations with live SAP S/4HANA integration, eliminating phantom shortages and transit demurrage."
+    },
+    {
+      kicker: "Seaport Container Decantation & Port Logistics Gateway",
+      phrase: "Zero Demurrage",
+      subtext: "Rapid 24-hour container decantation at Mundra, Kandla, and Nhava Sheva guaranteeing zero demurrage and fast-track clearance for high-value cargo."
+    },
+    {
+      kicker: "SAP S/4HANA Integration • Live MIGO Reconciliation",
+      phrase: "SAP S/4HANA Integration",
+      subtext: "Seamless ERP integration connecting seaport dispatch gates, laydown yards, and physical store management directly to SAP S/4HANA with zero telemetry lag."
+    },
+    {
+      kicker: "Laydown Yard Stewardship & Critical Asset Custody",
+      phrase: "Material Stewardship",
+      subtext: "Field-tested logistics engineering and dedicated on-ground stewardship across 100+ acre yards for utility-scale solar, wind, and infrastructure assets."
+    }
+  ];
+
   let currentSlideIndex = 0;
   let heroTimer = null;
+  let typingTimeout = null;
 
   function switchHeroSlide(targetIndex) {
     if (!heroSlides.length) return;
     if (targetIndex >= heroSlides.length) targetIndex = 0;
     if (targetIndex < 0) targetIndex = heroSlides.length - 1;
 
+    // 1. Toggle background slides with Ken Burns zoom & dissolve
     heroSlides.forEach((slide, idx) => {
       slide.classList.toggle('active', idx === targetIndex);
     });
 
+    // 2. Toggle dock dots
     dockDots.forEach((dot, idx) => {
       dot.classList.toggle('active', idx === targetIndex);
     });
+
+    // 3. Smoothly update kicker & subtext with quick opacity fade
+    const data = heroSlideData[targetIndex];
+    if (data && kickerEl && subtextEl) {
+      kickerEl.style.opacity = '0';
+      kickerEl.style.transform = 'translateY(-4px)';
+      subtextEl.style.opacity = '0';
+      subtextEl.style.transform = 'translateY(4px)';
+
+      setTimeout(() => {
+        kickerEl.textContent = data.kicker;
+        subtextEl.textContent = data.subtext;
+        kickerEl.style.opacity = '1';
+        kickerEl.style.transform = 'translateY(0)';
+        subtextEl.style.opacity = '1';
+        subtextEl.style.transform = 'translateY(0)';
+      }, 220);
+    }
+
+    // 4. Trigger typing of the slide's specific phrase
+    if (data && typingElement) {
+      typeSpecificPhrase(data.phrase);
+    }
 
     currentSlideIndex = targetIndex;
   }
@@ -44,7 +102,7 @@ function initThinMargin() {
     stopHeroTimer();
     heroTimer = setInterval(() => {
       switchHeroSlide(currentSlideIndex + 1);
-    }, 5500);
+    }, 6000);
   }
 
   function stopHeroTimer() {
@@ -62,56 +120,81 @@ function initThinMargin() {
     });
   });
 
+  // Touch Swipe Gesture for Hero Section on Mobile / Tablets
+  const heroSec = document.getElementById('home');
+  if (heroSec) {
+    let heroTouchStartX = 0;
+    let heroTouchStartY = 0;
+    heroSec.addEventListener('touchstart', (e) => {
+      if (!e.changedTouches || !e.changedTouches[0]) return;
+      heroTouchStartX = e.changedTouches[0].screenX;
+      heroTouchStartY = e.changedTouches[0].screenY;
+    }, { passive: true });
+
+    heroSec.addEventListener('touchend', (e) => {
+      if (!e.changedTouches || !e.changedTouches[0]) return;
+      const heroTouchEndX = e.changedTouches[0].screenX;
+      const heroTouchEndY = e.changedTouches[0].screenY;
+      const diffX = heroTouchStartX - heroTouchEndX;
+      const diffY = heroTouchStartY - heroTouchEndY;
+
+      // Handle horizontal swipe if magnitude > 40px and dominant
+      if (Math.abs(diffX) > 40 && Math.abs(diffX) > Math.abs(diffY)) {
+        if (diffX > 0) {
+          switchHeroSlide(currentSlideIndex + 1);
+        } else {
+          switchHeroSlide(currentSlideIndex - 1);
+        }
+        startHeroTimer();
+      }
+    }, { passive: true });
+  }
+
   if (heroSlides.length > 1) {
     startHeroTimer();
   }
 
   // ==========================================================================
-  // 3. TYPESCRIPT / TYPEWRITER ANIMATION ON HERO HEADLINE
+  // 3. TYPESCRIPT / TYPEWRITER ANIMATION (SYNCHRONIZED WITH SLIDER)
   // ==========================================================================
-  const typingElement = document.getElementById('heroTypingText');
-  const phrases = [
-    'Zero Demurrage',
-    'Warehouse Excellence',
-    'Supply Chain Success',
-    'Material Stewardship'
-  ];
-
-  let phraseIndex = 0;
-  let charIndex = 0;
-  let isDeleting = false;
-  let typeSpeed = 90;
-
-  function typeEffect() {
+  function typeSpecificPhrase(targetPhrase) {
     if (!typingElement) return;
+    if (typingTimeout) clearTimeout(typingTimeout);
 
-    const currentPhrase = phrases[phraseIndex];
+    const currentText = typingElement.textContent || '';
 
-    if (isDeleting) {
-      typingElement.textContent = currentPhrase.substring(0, charIndex - 1);
-      charIndex--;
-      typeSpeed = 45;
-    } else {
-      typingElement.textContent = currentPhrase.substring(0, charIndex + 1);
-      charIndex++;
-      typeSpeed = 90;
+    // Quick backspace if text already exists
+    function eraseText(callback) {
+      if (typingElement.textContent.length > 0) {
+        typingElement.textContent = typingElement.textContent.slice(0, -1);
+        typingTimeout = setTimeout(() => eraseText(callback), 25);
+      } else {
+        callback();
+      }
     }
 
-    if (!isDeleting && charIndex === currentPhrase.length) {
-      // Pause at full word
-      isDeleting = true;
-      typeSpeed = 2200;
-    } else if (isDeleting && charIndex === 0) {
-      isDeleting = false;
-      phraseIndex = (phraseIndex + 1) % phrases.length;
-      typeSpeed = 500;
+    // Type in new phrase
+    function writeText(charIdx) {
+      if (charIdx <= targetPhrase.length) {
+        typingElement.textContent = targetPhrase.substring(0, charIdx);
+        typingTimeout = setTimeout(() => writeText(charIdx + 1), 55);
+      }
     }
 
-    setTimeout(typeEffect, typeSpeed);
+    if (currentText === targetPhrase) {
+      return; // Already showing target phrase
+    }
+
+    eraseText(() => {
+      setTimeout(() => writeText(1), 80);
+    });
   }
 
-  if (typingElement) {
-    setTimeout(typeEffect, 1000);
+  // Initial typing trigger for slide 0
+  if (typingElement && heroSlideData[0]) {
+    setTimeout(() => {
+      typeSpecificPhrase(heroSlideData[0].phrase);
+    }, 600);
   }
 
   // ==========================================================================
