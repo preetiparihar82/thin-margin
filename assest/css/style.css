@@ -3425,8 +3425,8 @@ div[id] {
 .achieve-vertical-viewport {
   position: relative;
   width: 100%;
-  max-width: 620px;
-  height: 650px;
+  max-width: 540px;
+  height: 580px;
   overflow: hidden;
   border-radius: 20px;
   mask-image: linear-gradient(to bottom, transparent 0%, black 2%, black 98%, transparent 100%);
@@ -3474,9 +3474,9 @@ div[id] {
 
 .award-pure-img {
   width: 100%;
-  max-width: 580px;
+  max-width: 520px;
   height: auto;
-  max-height: 380px;
+  max-height: 280px;
   object-fit: contain;
   display: block;
   border-radius: 14px;
