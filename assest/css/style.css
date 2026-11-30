@@ -63,6 +63,9 @@ html {
   -webkit-font-smoothing: antialiased;
   -webkit-text-size-adjust: 100%;
   text-size-adjust: 100%;
+  width: 100%;
+  max-width: 100%;
+  overflow-x: hidden !important;
 }
 
 body.tm-body {
@@ -72,8 +75,9 @@ body.tm-body {
   color: var(--color-text);
   background-color: #ffffff;
   width: 100%;
+  max-width: 100%;
   position: relative;
-  overflow-x: clip;
+  overflow-x: hidden !important;
 }
 
 body.mobile-nav-lock {
@@ -122,6 +126,28 @@ button {
   max-width: 1320px;
   margin: 0 auto;
   padding: 0 26px;
+  box-sizing: border-box;
+}
+
+/* Strictly enforce no horizontal spill across all sections */
+section,
+.tm-hero,
+.tm-genesis-section,
+.tm-about-section,
+.tm-services-section,
+.tm-methodology-section,
+.tm-contact-section,
+.tm-testimonials-ref-section,
+.tm-partners-section,
+.tm-career-section,
+.tm-achievements-section,
+.tm-blogs-section,
+.tm-faq-section,
+.tm-footer {
+  width: 100%;
+  max-width: 100%;
+  overflow-x: hidden;
+  box-sizing: border-box;
 }
 
 .text-accent {
@@ -342,6 +368,24 @@ button {
   bottom: -35px;
   right: -35px;
   z-index: 10;
+}
+
+@media screen and (max-width: 1050px) {
+  .rotating-badge-container {
+    right: 12px !important;
+    bottom: -18px !important;
+    transform: scale(0.85);
+    transform-origin: bottom right;
+  }
+}
+
+@media screen and (max-width: 576px) {
+  .rotating-badge-container {
+    right: 8px !important;
+    bottom: -12px !important;
+    transform: scale(0.72);
+    transform-origin: bottom right;
+  }
 }
 
 .rotating-badge-circle {
@@ -1746,8 +1790,10 @@ div[id] {
   position: fixed;
   top: 0;
   left: 0;
-  width: 100vw;
-  height: 100vh;
+  right: 0;
+  bottom: 0;
+  width: 100%;
+  height: 100%;
   pointer-events: none;
   z-index: 1;
   background-color: #f8fafc;
@@ -5241,6 +5287,11 @@ div[id] {
 
 /* --- 4. SMALL TABLETS & PHABLETS (<= 768px) --- */
 @media screen and (max-width: 768px) {
+  .tm-container {
+    padding: 0 16px !important;
+    width: 100% !important;
+    max-width: 100% !important;
+  }
   .tm-topbar {
     display: none !important; /* Hide topbar on mobile to maximize viewport area */
   }
@@ -5543,12 +5594,14 @@ div[id] {
     width: 100%;
     justify-content: center;
   }
+  .floating-whatsapp-wrap {
+    bottom: 18px !important;
+    right: 18px !important;
+  }
   .floating-whatsapp-btn {
     width: 48px;
     height: 48px;
     font-size: 24px;
-    bottom: 18px;
-    right: 18px;
   }
 }
 
