@@ -537,6 +537,14 @@ function initThinMargin() {
 
   const openDrawer = (tabName) => {
     if (!consultModal) return;
+    // Close mobile navigation drawer if open so modal appears cleanly
+    const tmNavEl = document.querySelector('.tm-nav');
+    const mobileToggleEl = document.getElementById('mobileNavToggle');
+    if (tmNavEl?.classList.contains('is-open')) {
+      tmNavEl.classList.remove('is-open');
+      mobileToggleEl?.classList.remove('is-active');
+      document.body.classList.remove('mobile-nav-lock');
+    }
     switchDrawerTab(tabName || 'enquiry');
     consultModal.classList.add('open');
     document.body.style.overflow = 'hidden';
