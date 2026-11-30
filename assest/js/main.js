@@ -532,29 +532,70 @@ function initThinMargin() {
   }
 
   // ==========================================================================
-  // 8. MOBILE NAVIGATION TOGGLE
+  // 8. DYNAMIC RESPONSIVE MOBILE NAVIGATION TOGGLE
+  // Handles iPhone, iPad, Android & Tablet Touch Gestures with Accordion Dropdowns
   // ==========================================================================
   const mobileToggle = document.getElementById('mobileToggle');
   const tmNav = document.querySelector('.tm-nav');
+  
   if (mobileToggle && tmNav) {
-    mobileToggle.addEventListener('click', () => {
-      const isVisible = tmNav.style.display === 'flex';
-      tmNav.style.display = isVisible ? 'none' : 'flex';
-      if (!isVisible) {
-        tmNav.style.position = 'absolute';
-        tmNav.style.top = '100%';
-        tmNav.style.left = '0';
-        tmNav.style.width = '100%';
-        tmNav.style.background = '#111317';
-        tmNav.style.padding = '20px';
-        tmNav.style.flexDirection = 'column';
-        const list = tmNav.querySelector('.tm-nav-list');
-        if (list) {
-          list.style.flexDirection = 'column';
-          list.style.gap = '15px';
+    // Clean inline styles if previously set
+    tmNav.style.display = '';
+    tmNav.style.position = '';
+    tmNav.style.top = '';
+    tmNav.style.left = '';
+    tmNav.style.width = '';
+    tmNav.style.background = '';
+    tmNav.style.padding = '';
+    tmNav.style.flexDirection = '';
+
+    mobileToggle.addEventListener('click', (e) => {
+      e.stopPropagation();
+      const isOpen = tmNav.classList.toggle('is-open');
+      mobileToggle.classList.toggle('is-active', isOpen);
+      document.body.classList.toggle('mobile-nav-lock', isOpen);
+    });
+
+    // Close on mobile link click
+    const navLinks = tmNav.querySelectorAll('.nav-link, .dropdown-item');
+    navLinks.forEach((link) => {
+      link.addEventListener('click', (e) => {
+        // If it is the Services dropdown trigger on mobile, toggle dropdown accordion instead of closing
+        const parentDropdown = link.closest('.has-dropdown');
+        if (parentDropdown && link.classList.contains('nav-link') && window.innerWidth <= 992) {
+          e.preventDefault();
+          parentDropdown.classList.toggle('dropdown-open');
+          return;
+        }
+
+        // Otherwise close menu
+        tmNav.classList.remove('is-open');
+        mobileToggle.classList.remove('is-active');
+        document.body.classList.remove('mobile-nav-lock');
+      });
+    });
+
+    // Close when tapping outside
+    document.addEventListener('click', (e) => {
+      if (tmNav.classList.contains('is-open')) {
+        if (!tmNav.contains(e.target) && !mobileToggle.contains(e.target)) {
+          tmNav.classList.remove('is-open');
+          mobileToggle.classList.remove('is-active');
+          document.body.classList.remove('mobile-nav-lock');
         }
       }
     });
+
+    // Auto cleanup on resize to desktop / laptop / macbook
+    window.addEventListener('resize', () => {
+      if (window.innerWidth > 992) {
+        tmNav.classList.remove('is-open');
+        mobileToggle.classList.remove('is-active');
+        document.body.classList.remove('mobile-nav-lock');
+        const openDropdowns = tmNav.querySelectorAll('.dropdown-open');
+        openDropdowns.forEach(d => d.classList.remove('dropdown-open'));
+      }
+    }, { passive: true });
   }
 
   // ==========================================================================
