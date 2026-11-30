@@ -1355,7 +1355,7 @@ div[id] {
    8. ABOUT COMPANY SECTION (UPFRONTS 3-COLUMN ARCHITECTURE - ONE-VIEW COMPACT)
    ========================================================================== */
 .tm-about-section {
-  padding: 56px 0;
+  padding: 70px 0;
   background-color: var(--color-light-bg);
   overflow: hidden;
 }
@@ -1363,7 +1363,7 @@ div[id] {
 .about-style01-grid {
   display: grid;
   grid-template-columns: 1.15fr 0.95fr 0.8fr;
-  gap: 30px;
+  gap: 32px;
   align-items: stretch;
 }
 
@@ -1379,35 +1379,35 @@ div[id] {
   align-self: flex-start;
   width: auto;
   max-width: max-content;
-  padding: 10px 18px 10px 22px;
-  font-size: 13px;
-  margin-top: 8px;
+  padding: 11px 20px 11px 24px;
+  font-size: 13.5px;
+  margin-top: 10px;
 }
 
 .about-title-heading {
   font-family: var(--font-heading);
-  font-size: clamp(1.55rem, 2.1vw, 2.05rem);
+  font-size: clamp(1.6rem, 2.2vw, 2.15rem);
   font-weight: 800;
-  line-height: 1.22;
+  line-height: 1.24;
   color: var(--color-dark);
   letter-spacing: -0.02em;
-  margin-bottom: 12px;
+  margin-bottom: 14px;
   width: 100%;
 }
 
 .about-lead-paragraph {
-  font-size: 13.5px;
-  line-height: 1.55;
+  font-size: 14px;
+  line-height: 1.58;
   color: var(--color-text-muted);
-  margin-bottom: 16px;
+  margin-bottom: 20px;
   width: 100%;
 }
 
 .about-features-list {
   display: flex;
   flex-direction: column;
-  gap: 14px;
-  margin-bottom: 20px;
+  gap: 16px;
+  margin-bottom: 24px;
   width: 100%;
 }
 
@@ -1418,15 +1418,15 @@ div[id] {
 }
 
 .feature-icon-circle {
-  width: 40px;
-  height: 40px;
+  width: 42px;
+  height: 42px;
   border-radius: 50%;
   border: 1.5px solid var(--color-accent);
   color: var(--color-accent);
   display: flex;
   align-items: center;
   justify-content: center;
-  font-size: 16px;
+  font-size: 17px;
   flex-shrink: 0;
   background-color: #ffffff;
   transition: var(--transition-fast);
@@ -1440,15 +1440,15 @@ div[id] {
 
 .feature-heading {
   font-family: var(--font-heading);
-  font-size: 14.5px;
+  font-size: 15px;
   font-weight: 700;
   color: var(--color-dark);
-  margin-bottom: 2px;
+  margin-bottom: 3px;
 }
 
 .feature-desc {
-  font-size: 12px;
-  line-height: 1.45;
+  font-size: 12.5px;
+  line-height: 1.48;
   color: var(--color-text-muted);
 }
 
@@ -1470,7 +1470,7 @@ div[id] {
 .about-hero-img {
   width: 100%;
   height: 100%;
-  min-height: 435px;
+  min-height: 465px;
   object-fit: cover;
   border-radius: 12px;
   box-shadow: var(--shadow-md);
@@ -1488,7 +1488,7 @@ div[id] {
   background: linear-gradient(145deg, #ee2130 0%, #d81423 100%);
   color: #ffffff;
   border-radius: 12px;
-  padding: 28px 24px;
+  padding: 32px 26px;
   box-shadow: 0 15px 40px rgba(238, 33, 48, 0.35);
   display: flex;
   flex-direction: column;
@@ -1497,7 +1497,7 @@ div[id] {
   position: relative;
   overflow: hidden;
   height: auto;
-  min-height: 405px;
+  min-height: 435px;
   width: 100%;
   transition: transform 0.35s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.35s ease;
 }
@@ -5327,11 +5327,11 @@ div[id] {
     max-width: 100% !important;
   }
   .tm-about-section {
-    padding: 40px 0 !important;
+    padding: 48px 0 !important;
   }
   .about-hero-img {
-    height: 320px !important;
-    min-height: 280px !important;
+    height: 340px !important;
+    min-height: 300px !important;
   }
   .leadership-card-red {
     min-height: auto !important;
