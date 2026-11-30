@@ -6,13 +6,15 @@
 function initThinMargin() {
   // 1. Header Sticky on Scroll
   const siteHeader = document.getElementById('siteHeader');
-  window.addEventListener('scroll', () => {
-    if (window.scrollY > 60) {
-      siteHeader?.classList.add('scrolled');
+  const handleScrollHeader = () => {
+    if (window.scrollY > 30) {
+      siteHeader?.classList.add('scrolled', 'is-sticky');
     } else {
-      siteHeader?.classList.remove('scrolled');
+      siteHeader?.classList.remove('scrolled', 'is-sticky');
     }
-  }, { passive: true });
+  };
+  window.addEventListener('scroll', handleScrollHeader, { passive: true });
+  handleScrollHeader();
 
   // ==========================================================================
   // 2. HERO AUTOMATIC DISSOLVING BACKGROUND SLIDES & DOCK PAGINATION

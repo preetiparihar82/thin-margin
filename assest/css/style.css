@@ -61,8 +61,6 @@ html {
   scroll-behavior: smooth;
   font-size: 16px;
   -webkit-font-smoothing: antialiased;
-  overflow-x: hidden;
-  width: 100%;
 }
 
 body.tm-body {
@@ -71,14 +69,22 @@ body.tm-body {
   line-height: 1.7;
   color: var(--color-text);
   background-color: #ffffff;
-  overflow-x: hidden;
   width: 100%;
   position: relative;
+  overflow-x: clip;
 }
 
 body.mobile-nav-lock {
   overflow: hidden !important;
   touch-action: none;
+}
+
+body.mobile-nav-lock .floating-whatsapp-wrap {
+  opacity: 0 !important;
+  pointer-events: none !important;
+  visibility: hidden !important;
+  transform: scale(0.8);
+  transition: opacity 0.2s ease, visibility 0.2s ease, transform 0.2s ease;
 }
 
 .mobile-only-nav-item {
@@ -602,6 +608,7 @@ h3 .text-accent {
    5. HEADER & NAVIGATION (STICKY BLACK & RED ARCHITECTURE)
    ========================================================================== */
 .tm-header {
+  position: -webkit-sticky;
   position: sticky;
   top: 0;
   left: 0;
@@ -610,13 +617,14 @@ h3 .text-accent {
   border-bottom: 1px solid rgba(0, 0, 0, 0.08);
   box-shadow: 0 4px 20px rgba(0, 0, 0, 0.06);
   z-index: 1000;
-  transition: var(--transition);
+  transition: background-color 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease;
 }
 
-.tm-header.scrolled {
-  background-color: #ffffff;
-  box-shadow: 0 8px 30px rgba(0, 0, 0, 0.1);
-  border-bottom-color: rgba(0, 0, 0, 0.12);
+.tm-header.scrolled,
+.tm-header.is-sticky {
+  background-color: #ffffff !important;
+  box-shadow: 0 8px 30px rgba(0, 0, 0, 0.12) !important;
+  border-bottom-color: rgba(0, 0, 0, 0.12) !important;
 }
 
 .header-flex {
@@ -5147,6 +5155,23 @@ h3 .text-accent {
   .talk-form-pane {
     padding: 26px 22px;
   }
+
+  /* Typescript / Typewriter Headline: STRICTLY on 3rd line on smaller devices */
+  .hero-headline-line2 {
+    display: block !important;
+    white-space: normal !important;
+  }
+  .typing-text-wrap {
+    display: block !important;
+    width: 100% !important;
+    margin-top: 4px !important;
+    color: #ffffff !important;
+  }
+  .typing-text {
+    display: inline-block !important;
+    color: #ffffff !important;
+    font-weight: 800 !important;
+  }
 }
 
 /* --- 4. SMALL TABLETS & PHABLETS (<= 768px) --- */
@@ -5385,6 +5410,10 @@ h3 .text-accent {
 @media screen and (min-width: 993px) {
   .hero-headline-line2 {
     white-space: nowrap;
+    display: inline-block;
+  }
+  .typing-text-wrap {
+    display: inline-block;
   }
 }
 
