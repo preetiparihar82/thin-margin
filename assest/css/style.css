@@ -5422,8 +5422,8 @@ div[id] {
     gap: 20px;
   }
   .service-card {
-    height: 250px !important;
-    min-height: 250px !important;
+    height: 285px !important;
+    min-height: 285px !important;
     border-radius: 8px !important;
   }
   .service-card .card-bg-img,
@@ -5715,8 +5715,8 @@ div[id] {
     height: 135px;
   }
   .service-card {
-    height: 235px !important;
-    min-height: 235px !important;
+    height: 275px !important;
+    min-height: 275px !important;
   }
   .talk-action-row {
     flex-direction: column;
