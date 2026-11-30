@@ -65,7 +65,7 @@ html {
   text-size-adjust: 100%;
   width: 100%;
   max-width: 100%;
-  overflow-x: hidden !important;
+  overflow-x: clip !important;
   scrollbar-width: none !important;
   -ms-overflow-style: none !important;
 }
@@ -98,7 +98,7 @@ body.tm-body {
   width: 100%;
   max-width: 100%;
   position: relative;
-  overflow-x: hidden !important;
+  overflow-x: clip !important;
   scrollbar-width: none !important;
   -ms-overflow-style: none !important;
 }
@@ -2098,14 +2098,15 @@ div[id] {
   position: absolute;
   left: 27px;
   top: 49px;
-  width: 3px;
-  height: 32px;
+  width: 2.5px;
+  height: 46px;
   transform: translateX(-50%);
-  border-radius: 3px;
-  background: linear-gradient(180deg, #ee2130 0%, #d4a017 50%, #ee2130 100%);
-  box-shadow: 0 0 10px rgba(238, 33, 48, 0.5), 0 0 6px rgba(212, 160, 23, 0.4);
+  border-radius: 999px;
+  background: linear-gradient(180deg, transparent 0%, #ee2130 22%, #f59e0b 52%, #fde047 68%, #ee2130 88%, transparent 100%);
+  box-shadow: 0 0 8px rgba(245, 158, 11, 0.75), 0 0 14px rgba(238, 33, 48, 0.55);
   z-index: 2;
-  animation: timelineSignal 3.5s ease-in-out infinite;
+  pointer-events: none;
+  animation: timelineSignal 3.2s cubic-bezier(0.4, 0, 0.2, 1) infinite;
 }
 
 @keyframes timelineSignal {
@@ -2127,7 +2128,7 @@ div[id] {
 
 .methodology-step-item {
   position: relative;
-  z-index: 10;
+  z-index: auto;
   display: grid;
   grid-template-columns: 54px 200px 1fr;
   align-items: center;
