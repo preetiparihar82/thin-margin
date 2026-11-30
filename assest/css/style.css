@@ -1135,7 +1135,7 @@ div[id] {
    7. CORPORATE GENESIS & PERFORMANCE COUNTERS SECTION
    ========================================================================== */
 .tm-genesis-section {
-  padding: 48px 0 45px;
+  padding: 60px 0 58px;
   background-color: #ffffff;
 }
 
@@ -3476,7 +3476,7 @@ div[id] {
   width: 100%;
   max-width: 580px;
   height: auto;
-  max-height: 320px;
+  max-height: 380px;
   object-fit: contain;
   display: block;
   border-radius: 14px;
@@ -5350,6 +5350,10 @@ div[id] {
     display: none !important; /* Hide topbar on mobile to maximize viewport area */
   }
   .tm-header {
+    position: -webkit-sticky !important;
+    position: sticky !important;
+    top: 0 !important;
+    z-index: 1000 !important;
     height: 66px;
   }
   .tm-nav {
