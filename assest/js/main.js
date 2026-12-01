@@ -20,6 +20,7 @@ function initThinMargin() {
   // 2. HERO DISSOLVING BACKGROUND SLIDES & DYNAMIC INTERACTIVE TEXT ENGINE
   // ==========================================================================
   const heroSlides = document.querySelectorAll('.hero-bg-slide');
+  const heroBarsReveal = document.getElementById('heroBarsReveal');
   const dockDots = document.querySelectorAll('.dock-dot');
   const kickerEl = document.querySelector('.hero-cursive-kicker');
   const subtextEl = document.querySelector('.hero-subtext');
@@ -56,16 +57,40 @@ function initThinMargin() {
   let currentSlideIndex = 0;
   let heroTimer = null;
   let typingTimeout = null;
+  let heroBarsTimeout = null;
+
+  // Initial minimal vertical-bars reveal on first background image
+  if (heroBarsReveal) {
+    requestAnimationFrame(() => {
+      requestAnimationFrame(() => {
+        heroBarsReveal.classList.remove('is-covered');
+      });
+    });
+  }
 
   function switchHeroSlide(targetIndex) {
     if (!heroSlides.length) return;
     if (targetIndex >= heroSlides.length) targetIndex = 0;
     if (targetIndex < 0) targetIndex = heroSlides.length - 1;
 
-    // 1. Toggle background slides with Ken Burns zoom & dissolve
-    heroSlides.forEach((slide, idx) => {
-      slide.classList.toggle('active', idx === targetIndex);
-    });
+    // 1. Toggle background slides with minimal vertical bars reveal
+    if (heroBarsReveal && targetIndex !== currentSlideIndex) {
+      clearTimeout(heroBarsTimeout);
+      heroBarsReveal.classList.add('is-closing', 'is-covered');
+      heroBarsTimeout = setTimeout(() => {
+        heroSlides.forEach((slide, idx) => {
+          slide.classList.toggle('active', idx === targetIndex);
+        });
+        heroBarsReveal.classList.remove('is-closing');
+        requestAnimationFrame(() => {
+          heroBarsReveal.classList.remove('is-covered');
+        });
+      }, 480);
+    } else {
+      heroSlides.forEach((slide, idx) => {
+        slide.classList.toggle('active', idx === targetIndex);
+      });
+    }
 
     // 2. Toggle dock dots
     dockDots.forEach((dot, idx) => {

@@ -991,6 +991,62 @@ div[id] {
   pointer-events: auto;
 }
 
+/* Minimal Vertical Bars Reveal Curtain for Hero Background */
+.hero-bars-reveal {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  grid-template-columns: repeat(6, 1fr);
+  z-index: 2;
+  pointer-events: none;
+  overflow: hidden;
+}
+
+.hero-bars-reveal span {
+  display: block;
+  width: 100%;
+  height: 100%;
+  background: var(--color-dark);
+  border-right: 1px solid rgba(255, 255, 255, 0.04);
+  transform-origin: top center;
+  transform: scaleY(0);
+  transition: transform 0.68s cubic-bezier(0.77, 0, 0.175, 1);
+  will-change: transform;
+}
+
+.hero-bars-reveal span:last-child {
+  border-right: none;
+}
+
+.hero-bars-reveal span:nth-child(1) { transition-delay: 0.00s; }
+.hero-bars-reveal span:nth-child(2) { transition-delay: 0.06s; }
+.hero-bars-reveal span:nth-child(3) { transition-delay: 0.12s; }
+.hero-bars-reveal span:nth-child(4) { transition-delay: 0.18s; }
+.hero-bars-reveal span:nth-child(5) { transition-delay: 0.24s; }
+.hero-bars-reveal span:nth-child(6) { transition-delay: 0.30s; }
+
+.hero-bars-reveal.is-closing span {
+  transition-duration: 0.34s;
+}
+
+.hero-bars-reveal.is-closing span:nth-child(1) { transition-delay: 0.00s; }
+.hero-bars-reveal.is-closing span:nth-child(2) { transition-delay: 0.035s; }
+.hero-bars-reveal.is-closing span:nth-child(3) { transition-delay: 0.07s; }
+.hero-bars-reveal.is-closing span:nth-child(4) { transition-delay: 0.105s; }
+.hero-bars-reveal.is-closing span:nth-child(5) { transition-delay: 0.14s; }
+.hero-bars-reveal.is-closing span:nth-child(6) { transition-delay: 0.175s; }
+
+.hero-bars-reveal.is-covered span {
+  transform-origin: bottom center;
+  transform: scaleY(1);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hero-bars-reveal {
+    display: none !important;
+  }
+}
+
 .hero-overlay-dark {
   position: absolute;
   inset: 0;
@@ -998,12 +1054,12 @@ div[id] {
     rgba(10, 12, 16, 0.78) 0%,
     rgba(14, 18, 24, 0.65) 50%,
     rgba(10, 12, 16, 0.82) 100%);
-  z-index: 2;
+  z-index: 3;
 }
 
 .hero-container {
   position: relative;
-  z-index: 3;
+  z-index: 4;
 }
 
 .hero-center-content {
@@ -5618,6 +5674,12 @@ div[id] {
   .tm-hero {
     min-height: calc(100svh - 66px);
     padding: 60px 0 54px;
+  }
+  .hero-bars-reveal {
+    grid-template-columns: repeat(4, 1fr);
+  }
+  .hero-bars-reveal span:nth-child(n+5) {
+    display: none;
   }
   .hero-cursive-kicker {
     font-size: 18px !important;
