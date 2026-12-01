@@ -952,11 +952,108 @@ function initThinMargin() {
   });
 
   // ==========================================================================
-  // 13. REFERENCE CONTACT FORM SUBMISSION HANDLER (AIRPLANE TAKE-IN & TAKEOFF)
+  // 13. REFERENCE CONTACT FORM SUBMISSION HANDLER & SCROLL-FLIGHT PLANE
   // ==========================================================================
   const contactSectionForm = document.getElementById('contactSectionForm');
   const contactStatus = document.getElementById('contactSectionStatus');
   const airplaneSubmitBtn = document.getElementById('airplaneSubmitBtn');
+  const flyingPlaneAnchor = document.getElementById('flyingPlaneAnchor');
+  const flyingSubmitPlane = document.getElementById('flyingSubmitPlane');
+
+  // Scroll-driven GSAP flight: icon starts near "Let's talk" heading & flies smoothly to Submit button
+  if (
+    typeof gsap !== 'undefined' &&
+    typeof ScrollTrigger !== 'undefined' &&
+    typeof MotionPathPlugin !== 'undefined' &&
+    flyingPlaneAnchor &&
+    flyingSubmitPlane &&
+    airplaneSubmitBtn &&
+    !window.matchMedia('(prefers-reduced-motion: reduce)').matches
+  ) {
+    gsap.registerPlugin(ScrollTrigger, MotionPathPlugin);
+
+    const flightTrack = airplaneSubmitBtn.querySelector('.airplane-flight-track');
+    let planeFlightCtx = null;
+
+    const initContactPlaneFlight = () => {
+      if (planeFlightCtx) {
+        planeFlightCtx.revert();
+      }
+      if (!flightTrack) return;
+
+      planeFlightCtx = gsap.context(() => {
+        gsap.set(flyingSubmitPlane, {
+          x: 0,
+          y: 0,
+          scale: 1.75,
+          rotation: -12,
+          color: '#b82232',
+          opacity: 1
+        });
+        airplaneSubmitBtn.classList.add('is-awaiting-plane');
+
+        const computeDelta = () => {
+          const anchorRect = flyingPlaneAnchor.getBoundingClientRect();
+          const trackRect = flightTrack.getBoundingClientRect();
+          const dx = (trackRect.left + trackRect.width / 2) - (anchorRect.left + anchorRect.width / 2);
+          const dy = (trackRect.top + trackRect.height / 2) - (anchorRect.top + anchorRect.height / 2);
+          return { dx, dy };
+        };
+
+        const { dx, dy } = computeDelta();
+        const swoopX = dx * 0.55 + Math.min(72, Math.max(36, Math.abs(dx) * 0.22));
+        const swoopY = dy * 0.42;
+
+        const flightTl = gsap.timeline({
+          scrollTrigger: {
+            trigger: '.talk-contact-card',
+            start: 'top 66%',
+            end: 'bottom 88%',
+            scrub: 1.05,
+            invalidateOnRefresh: true,
+            onUpdate: (self) => {
+              if (self.progress >= 0.96) {
+                airplaneSubmitBtn.classList.remove('is-awaiting-plane');
+                gsap.set(flyingSubmitPlane, { opacity: 0 });
+              } else {
+                airplaneSubmitBtn.classList.add('is-awaiting-plane');
+                gsap.set(flyingSubmitPlane, { opacity: 1 });
+              }
+            }
+          }
+        });
+
+        flightTl.to(flyingSubmitPlane, {
+          motionPath: {
+            path: [
+              { x: swoopX, y: swoopY },
+              { x: dx, y: dy }
+            ],
+            curviness: 1.35
+          },
+          scale: 1,
+          keyframes: [
+            { rotation: 18, duration: 0.45 },
+            { rotation: -15, duration: 0.55 }
+          ],
+          color: '#ffffff',
+          ease: 'power1.inOut',
+          duration: 1
+        }, 0);
+      });
+    };
+
+    initContactPlaneFlight();
+
+    let planeResizeTimer = null;
+    window.addEventListener('resize', () => {
+      clearTimeout(planeResizeTimer);
+      planeResizeTimer = setTimeout(() => {
+        initContactPlaneFlight();
+        ScrollTrigger.refresh();
+      }, 200);
+    }, { passive: true });
+  }
 
   if (contactSectionForm) {
     contactSectionForm.addEventListener('submit', (e) => {

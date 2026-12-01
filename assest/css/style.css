@@ -4148,6 +4148,7 @@ div[id] {
    RIGHT PANE: "Let's talk" Clean Stacked Form (Matching Reference Image)
    ========================================================================== */
 .talk-form-pane {
+  position: relative;
   padding: 30px 34px;
   display: flex;
   flex-direction: column;
@@ -4156,6 +4157,36 @@ div[id] {
 
 .talk-form-header {
   margin-bottom: 16px;
+}
+
+.talk-form-title-row {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.flying-plane-anchor {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 28px;
+  height: 28px;
+  z-index: 30;
+  pointer-events: none;
+}
+
+.flying-submit-plane {
+  display: inline-block;
+  font-size: 15px;
+  color: #b82232;
+  transform: scale(1.75) rotate(-12deg);
+  filter: drop-shadow(0 4px 10px rgba(184, 34, 50, 0.25));
+  will-change: transform, color, opacity;
+}
+
+.airplane-submit-btn.is-awaiting-plane .airplane-icon {
+  opacity: 0;
 }
 
 .talk-form-title {

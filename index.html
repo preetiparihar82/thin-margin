@@ -19,7 +19,7 @@
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" crossorigin="anonymous" referrerpolicy="no-referrer" />
 
   <!-- Main Stylesheet -->
-  <link rel="stylesheet" href="assest/css/style.css?v=146.0">
+  <link rel="stylesheet" href="assest/css/style.css?v=147.0">
 </head>
 <body class="tm-body">
 
@@ -869,7 +869,12 @@
         <!-- RIGHT: "Let's talk" Form Pane (Matching Reference Layout) -->
         <div class="talk-form-pane">
           <div class="talk-form-header">
-            <h3 class="talk-form-title">Let’s talk</h3>
+            <div class="talk-form-title-row">
+              <h3 class="talk-form-title">Let’s talk</h3>
+              <span class="flying-plane-anchor" id="flyingPlaneAnchor" aria-hidden="true">
+                <i class="fa-solid fa-paper-plane flying-submit-plane" id="flyingSubmitPlane"></i>
+              </span>
+            </div>
             <p class="talk-form-sub">Feel free to drop us a line below</p>
           </div>
 
@@ -1851,8 +1856,13 @@
     </a>
   </div>
 
+  <!-- GSAP Animation & ScrollTrigger + MotionPath Libraries -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/MotionPathPlugin.min.js" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
+
   <!-- Main JavaScript File -->
-  <script src="assest/js/main.js?v=110.0"></script>
+  <script src="assest/js/main.js?v=111.0"></script>
 
 </body>
 </html>
