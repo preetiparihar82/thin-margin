@@ -238,6 +238,43 @@ function initThinMargin() {
   // Whenever user scrolls to any section (down or up, multiple times),
   // animations and heading transitions re-trigger cleanly.
   // ==========================================================================
+  // Ensure every section heading (h2) has word-wave spans and scroll-reveal hook
+  document.querySelectorAll('section h2').forEach((heading) => {
+    const revealParent = heading.closest('.reveal-fade-up');
+    if (!revealParent) {
+      heading.classList.add('reveal-fade-up');
+    }
+
+    if (!heading.querySelector('.word-anim') && !heading.querySelector('.career-title-word')) {
+      const wrapWords = (node) => {
+        if (node.nodeType === Node.TEXT_NODE) {
+          const text = node.textContent;
+          if (!text.trim()) return;
+          const frag = document.createDocumentFragment();
+          const tokens = text.split(/(\s+)/);
+          tokens.forEach((tok) => {
+            if (/^\s+$/.test(tok)) {
+              frag.appendChild(document.createTextNode(tok));
+            } else if (tok.length > 0) {
+              const span = document.createElement('span');
+              span.className = 'word-anim';
+              span.textContent = tok;
+              frag.appendChild(span);
+            }
+          });
+          node.parentNode.replaceChild(frag, node);
+        } else if (node.nodeType === Node.ELEMENT_NODE && node.tagName !== 'BR') {
+          Array.from(node.childNodes).forEach(wrapWords);
+        }
+      };
+      Array.from(heading.childNodes).forEach(wrapWords);
+    }
+
+    heading.querySelectorAll('.word-anim').forEach((wordEl, idx) => {
+      wordEl.style.setProperty('--word-i', idx);
+    });
+  });
+
   const revealElements = document.querySelectorAll('.reveal-fade-up');
 
   const revealObserver = new IntersectionObserver((entries) => {
