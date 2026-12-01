@@ -6399,3 +6399,178 @@ div[id] {
   font-weight: 800 !important;
   letter-spacing: 1px !important;
 }
+
+
+/* ==========================================================================
+   STAGGERED SECTION CONTENT ENTRANCE ANIMATIONS (ACROSS ALL SECTIONS)
+   ========================================================================== */
+
+/* 1. About Section (#about) Content Cascade */
+.about-col-left .about-lead-paragraph,
+.about-col-left .about-feature-item,
+.about-col-left .btn-custom {
+  opacity: 0;
+  transform: translateY(18px);
+  transition: opacity 0.62s cubic-bezier(0.16, 1, 0.3, 1), transform 0.62s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.about-col-left .about-feature-item {
+  transform: translateX(-18px);
+}
+
+.about-col-left .feature-icon-circle {
+  transform: scale(0.7);
+  transition: transform 0.55s cubic-bezier(0.34, 1.56, 0.64, 1), background-color 0.3s ease, color 0.3s ease;
+}
+
+.about-col-left.revealed .about-lead-paragraph {
+  opacity: 1;
+  transform: translateY(0);
+  transition-delay: 0.14s;
+}
+
+.about-col-left.revealed .about-feature-item {
+  opacity: 1;
+  transform: translateX(0);
+}
+
+.about-col-left.revealed .about-feature-item:nth-child(1) { transition-delay: 0.24s; }
+.about-col-left.revealed .about-feature-item:nth-child(2) { transition-delay: 0.36s; }
+
+.about-col-left.revealed .about-feature-item:nth-child(1) .feature-icon-circle {
+  transform: scale(1);
+  transition-delay: 0.28s;
+}
+
+.about-col-left.revealed .about-feature-item:nth-child(2) .feature-icon-circle {
+  transform: scale(1);
+  transition-delay: 0.40s;
+}
+
+.about-col-left.revealed .btn-custom {
+  opacity: 1;
+  transform: translateY(0);
+  transition-delay: 0.46s;
+}
+
+/* 2. Corporate Genesis (#executive-intro) Narrative & Counters Cascade */
+.genesis-narrative-card .genesis-para {
+  opacity: 0;
+  transform: translateY(14px);
+  transition: opacity 0.6s cubic-bezier(0.16, 1, 0.3, 1), transform 0.6s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.genesis-narrative-card.revealed .genesis-para:nth-child(1) {
+  opacity: 1;
+  transform: translateY(0);
+  transition-delay: 0.10s;
+}
+
+.genesis-narrative-card.revealed .genesis-para:nth-child(2) {
+  opacity: 1;
+  transform: translateY(0);
+  transition-delay: 0.22s;
+}
+
+.upfronts-counters-row .counter-box {
+  opacity: 0;
+  transform: translateY(20px);
+  transition: opacity 0.55s cubic-bezier(0.16, 1, 0.3, 1), transform 0.55s cubic-bezier(0.16, 1, 0.3, 1), background-color 0.25s ease;
+}
+
+.upfronts-counters-row.revealed .counter-box {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.upfronts-counters-row.revealed .counter-box:nth-child(1) { transition-delay: 0.05s; }
+.upfronts-counters-row.revealed .counter-box:nth-child(2) { transition-delay: 0.13s; }
+.upfronts-counters-row.revealed .counter-box:nth-child(3) { transition-delay: 0.21s; }
+.upfronts-counters-row.revealed .counter-box:nth-child(4) { transition-delay: 0.29s; }
+
+/* 3. Testimonials Header Accent Bar & Achievements Checklist Cascade */
+.ref-section-header .ref-header-accent-bar {
+  transform: scaleX(0);
+  transform-origin: center;
+  transition: transform 0.65s cubic-bezier(0.16, 1, 0.3, 1) 0.24s;
+}
+
+.ref-section-header.revealed .ref-header-accent-bar {
+  transform: scaleX(1);
+}
+
+.achieve-left-content .achieve-check-item,
+.achieve-left-content .achieve-btn-wrap {
+  opacity: 0;
+  transform: translateX(-18px);
+  transition: opacity 0.58s cubic-bezier(0.16, 1, 0.3, 1), transform 0.58s cubic-bezier(0.16, 1, 0.3, 1), background-color 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease;
+}
+
+.achieve-left-content .achieve-btn-wrap {
+  transform: translateY(16px);
+}
+
+.achieve-left-content.revealed .achieve-check-item,
+.achieve-left-content.revealed .achieve-btn-wrap {
+  opacity: 1;
+  transform: translate(0, 0);
+}
+
+.achieve-left-content.revealed .achieve-check-item:nth-child(1) { transition-delay: 0.14s; }
+.achieve-left-content.revealed .achieve-check-item:nth-child(2) { transition-delay: 0.24s; }
+.achieve-left-content.revealed .achieve-check-item:nth-child(3) { transition-delay: 0.34s; }
+.achieve-left-content.revealed .achieve-btn-wrap { transition-delay: 0.44s; }
+
+/* 4. Contact Card (#contact) Info Items & Form Fields Cascade */
+.talk-contact-card .talk-info-item,
+.talk-contact-card .talk-form-field {
+  opacity: 0;
+  transform: translateY(14px);
+  transition: opacity 0.52s cubic-bezier(0.16, 1, 0.3, 1), transform 0.52s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.talk-contact-card.revealed .talk-info-item,
+.talk-contact-card.revealed .talk-form-field {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.talk-contact-card.revealed .talk-info-item:nth-child(1) { transition-delay: 0.10s; }
+.talk-contact-card.revealed .talk-info-item:nth-child(2) { transition-delay: 0.18s; }
+.talk-contact-card.revealed .talk-info-item:nth-child(3) { transition-delay: 0.26s; }
+
+.talk-contact-card.revealed .talk-form-field:nth-child(1) { transition-delay: 0.08s; }
+.talk-contact-card.revealed .talk-form-field:nth-child(2) { transition-delay: 0.14s; }
+.talk-contact-card.revealed .talk-form-field:nth-child(3) { transition-delay: 0.20s; }
+.talk-contact-card.revealed .talk-form-field:nth-child(4) { transition-delay: 0.26s; }
+.talk-contact-card.revealed .talk-form-field:nth-child(5) { transition-delay: 0.32s; }
+
+/* 5. Blogs & FAQ Stagger Delays */
+.blogs-grid-3 .blog-card:nth-child(1) { transition-delay: 0.06s; }
+.blogs-grid-3 .blog-card:nth-child(2) { transition-delay: 0.16s; }
+.blogs-grid-3 .blog-card:nth-child(3) { transition-delay: 0.26s; }
+
+.faq-accordion-list .faq-card:nth-child(1) { transition-delay: 0.04s; }
+.faq-accordion-list .faq-card:nth-child(2) { transition-delay: 0.10s; }
+.faq-accordion-list .faq-card:nth-child(3) { transition-delay: 0.16s; }
+.faq-accordion-list .faq-card:nth-child(4) { transition-delay: 0.22s; }
+.faq-accordion-list .faq-card:nth-child(5) { transition-delay: 0.28s; }
+.faq-accordion-list .faq-card:nth-child(6) { transition-delay: 0.34s; }
+
+@media (prefers-reduced-motion: reduce) {
+  .about-col-left .about-lead-paragraph,
+  .about-col-left .about-feature-item,
+  .about-col-left .btn-custom,
+  .about-col-left .feature-icon-circle,
+  .genesis-narrative-card .genesis-para,
+  .upfronts-counters-row .counter-box,
+  .ref-section-header .ref-header-accent-bar,
+  .achieve-left-content .achieve-check-item,
+  .achieve-left-content .achieve-btn-wrap,
+  .talk-contact-card .talk-info-item,
+  .talk-contact-card .talk-form-field {
+    opacity: 1 !important;
+    transform: none !important;
+    transition: none !important;
+  }
+}

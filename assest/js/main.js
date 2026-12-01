@@ -275,6 +275,11 @@ function initThinMargin() {
     });
   });
 
+  // Ensure key section content containers also trigger scroll-reveal cleanly
+  document.querySelectorAll('.ref-section-header, .upfronts-counters-row, .achieve-left-content').forEach((el) => {
+    el.classList.add('reveal-fade-up');
+  });
+
   const revealElements = document.querySelectorAll('.reveal-fade-up');
 
   const revealObserver = new IntersectionObserver((entries) => {
