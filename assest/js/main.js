@@ -960,99 +960,97 @@ function initThinMargin() {
   const flyingPlaneAnchor = document.getElementById('flyingPlaneAnchor');
   const flyingSubmitPlane = document.getElementById('flyingSubmitPlane');
 
-  // Scroll-driven GSAP flight: icon starts near "Let's talk" heading & flies smoothly to Submit button
-  if (
-    typeof gsap !== 'undefined' &&
-    typeof ScrollTrigger !== 'undefined' &&
-    typeof MotionPathPlugin !== 'undefined' &&
-    flyingPlaneAnchor &&
-    flyingSubmitPlane &&
-    airplaneSubmitBtn &&
-    !window.matchMedia('(prefers-reduced-motion: reduce)').matches
-  ) {
-    gsap.registerPlugin(ScrollTrigger, MotionPathPlugin);
-
+  // Scroll-driven smooth Bezier flight: icon starts near "Let's talk" heading,
+  // flies smoothly on scroll, and lands in Submit button regaining its original size.
+  if (flyingPlaneAnchor && flyingSubmitPlane && airplaneSubmitBtn) {
     const flightTrack = airplaneSubmitBtn.querySelector('.airplane-flight-track');
-    let planeFlightCtx = null;
+    const contactCard = document.querySelector('.talk-contact-card');
 
-    const initContactPlaneFlight = () => {
-      if (planeFlightCtx) {
-        planeFlightCtx.revert();
-      }
-      if (!flightTrack) return;
+    if (flightTrack && contactCard) {
+      let currentProgress = 0;
+      let targetProgress = 0;
+      let rafId = null;
 
-      planeFlightCtx = gsap.context(() => {
-        gsap.set(flyingSubmitPlane, {
-          x: 0,
-          y: 0,
-          scale: 1.75,
-          rotation: -12,
-          color: '#b82232',
-          opacity: 1
-        });
-        airplaneSubmitBtn.classList.add('is-awaiting-plane');
+      const clamp01 = (v) => Math.max(0, Math.min(1, v));
 
-        const computeDelta = () => {
-          const anchorRect = flyingPlaneAnchor.getBoundingClientRect();
-          const trackRect = flightTrack.getBoundingClientRect();
-          const dx = (trackRect.left + trackRect.width / 2) - (anchorRect.left + anchorRect.width / 2);
-          const dy = (trackRect.top + trackRect.height / 2) - (anchorRect.top + anchorRect.height / 2);
-          return { dx, dy };
-        };
+      const getTargetScrollProgress = () => {
+        const rect = contactCard.getBoundingClientRect();
+        const vh = window.innerHeight || document.documentElement.clientHeight;
+        // Start flying as card enters lower 82% of viewport; land cleanly when card top reaches 18% of viewport
+        const startTop = vh * 0.82;
+        const endTop = vh * 0.18;
+        const span = Math.max(180, startTop - endTop);
+        return clamp01((startTop - rect.top) / span);
+      };
 
-        const { dx, dy } = computeDelta();
-        const swoopX = dx * 0.55 + Math.min(72, Math.max(36, Math.abs(dx) * 0.22));
-        const swoopY = dy * 0.42;
+      const renderPlane = (t) => {
+        const anchorRect = flyingPlaneAnchor.getBoundingClientRect();
+        const trackRect = flightTrack.getBoundingClientRect();
 
-        const flightTl = gsap.timeline({
-          scrollTrigger: {
-            trigger: '.talk-contact-card',
-            start: 'top 66%',
-            end: 'bottom 88%',
-            scrub: 1.05,
-            invalidateOnRefresh: true,
-            onUpdate: (self) => {
-              if (self.progress >= 0.96) {
-                airplaneSubmitBtn.classList.remove('is-awaiting-plane');
-                gsap.set(flyingSubmitPlane, { opacity: 0 });
-              } else {
-                airplaneSubmitBtn.classList.add('is-awaiting-plane');
-                gsap.set(flyingSubmitPlane, { opacity: 1 });
-              }
-            }
-          }
-        });
+        const dx = (trackRect.left + trackRect.width / 2) - (anchorRect.left + anchorRect.width / 2);
+        const dy = (trackRect.top + trackRect.height / 2) - (anchorRect.top + anchorRect.height / 2);
 
-        flightTl.to(flyingSubmitPlane, {
-          motionPath: {
-            path: [
-              { x: swoopX, y: swoopY },
-              { x: dx, y: dy }
-            ],
-            curviness: 1.35
-          },
-          scale: 1,
-          keyframes: [
-            { rotation: 18, duration: 0.45 },
-            { rotation: -15, duration: 0.55 }
-          ],
-          color: '#ffffff',
-          ease: 'power1.inOut',
-          duration: 1
-        }, 0);
-      });
-    };
+        // Quadratic Bezier control point inside the form pane so it never clips
+        const cx = dx * 0.92;
+        const cy = dy * 0.25;
 
-    initContactPlaneFlight();
+        const inv = 1 - t;
+        const x = 2 * inv * t * cx + t * t * dx;
+        const y = 2 * inv * t * cy + t * t * dy;
 
-    let planeResizeTimer = null;
-    window.addEventListener('resize', () => {
-      clearTimeout(planeResizeTimer);
-      planeResizeTimer = setTimeout(() => {
-        initContactPlaneFlight();
-        ScrollTrigger.refresh();
-      }, 200);
-    }, { passive: true });
+        // Scale from 1.85x near heading down to 1.0x original size at Submit
+        const scale = 1.85 - 0.85 * t;
+        // Bank gracefully mid-flight, settle at -15deg matching .airplane-icon
+        const rot = -12 + Math.sin(t * Math.PI) * 34 - 3 * t;
+
+        // Smooth color blend from brand red (#b82232) to white (#ffffff) as it enters button
+        const colorMix = clamp01((t - 0.68) / 0.32);
+        const r = Math.round(184 + (255 - 184) * colorMix);
+        const g = Math.round(34 + (255 - 34) * colorMix);
+        const b = Math.round(50 + (255 - 50) * colorMix);
+
+        flyingSubmitPlane.style.transform = `translate3d(${x.toFixed(2)}px, ${y.toFixed(2)}px, 0) scale(${scale.toFixed(3)}) rotate(${rot.toFixed(2)}deg)`;
+        flyingSubmitPlane.style.color = `rgb(${r}, ${g}, ${b})`;
+
+        if (t >= 0.97) {
+          airplaneSubmitBtn.classList.remove('is-awaiting-plane');
+          flyingSubmitPlane.style.opacity = '0';
+        } else {
+          airplaneSubmitBtn.classList.add('is-awaiting-plane');
+          flyingSubmitPlane.style.opacity = '1';
+        }
+      };
+
+      const tick = () => {
+        targetProgress = getTargetScrollProgress();
+        const diff = targetProgress - currentProgress;
+        if (Math.abs(diff) < 0.001) {
+          currentProgress = targetProgress;
+          renderPlane(currentProgress);
+          rafId = null;
+          return;
+        }
+        currentProgress += diff * 0.14;
+        renderPlane(currentProgress);
+        rafId = requestAnimationFrame(tick);
+      };
+
+      const scheduleTick = () => {
+        if (!rafId) {
+          rafId = requestAnimationFrame(tick);
+        }
+      };
+
+      // Initial render (handles both top-of-page and already-scrolled loads)
+      currentProgress = getTargetScrollProgress();
+      renderPlane(currentProgress);
+
+      window.addEventListener('scroll', scheduleTick, { passive: true });
+      window.addEventListener('resize', () => {
+        renderPlane(currentProgress);
+        scheduleTick();
+      }, { passive: true });
+    }
   }
 
   if (contactSectionForm) {
