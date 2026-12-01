@@ -771,6 +771,20 @@ function initThinMargin() {
     let isUserHoveringGrid = false;
     let isGridVisible = false;
     let resumeTimeout = null;
+    let lastHoverActivatedIdx = -1;
+    let lastHoverActivatedAt = 0;
+
+    const getVisibleCardIndices = () => {
+      const vh = window.innerHeight || document.documentElement.clientHeight;
+      const visible = [];
+      serviceCards.forEach((card, idx) => {
+        const rect = card.getBoundingClientRect();
+        if (rect.bottom > 80 && rect.top < vh - 40) {
+          visible.push(idx);
+        }
+      });
+      return visible;
+    };
 
     const setCardActive = (index) => {
       serviceCards.forEach((card, idx) => {
@@ -788,15 +802,30 @@ function initThinMargin() {
       });
     };
 
+    const activateNextVisibleCard = () => {
+      const visible = getVisibleCardIndices();
+      if (visible.length === 0) return;
+      const posInVisible = visible.indexOf(currentActiveIdx);
+      if (posInVisible === -1) {
+        currentActiveIdx = visible[0];
+      } else {
+        currentActiveIdx = visible[(posInVisible + 1) % visible.length];
+      }
+      setCardActive(currentActiveIdx);
+    };
+
     const startAutoCycle = () => {
       if (autoCycleTimer || isUserHoveringGrid || !isGridVisible) return;
+      const visible = getVisibleCardIndices();
+      if (visible.length > 0 && !visible.includes(currentActiveIdx)) {
+        currentActiveIdx = visible[0];
+      }
       setCardActive(currentActiveIdx);
 
       autoCycleTimer = setInterval(() => {
         if (isUserHoveringGrid || !isGridVisible) return;
-        currentActiveIdx = (currentActiveIdx + 1) % serviceCards.length;
-        setCardActive(currentActiveIdx);
-      }, 2800);
+        activateNextVisibleCard();
+      }, 2600);
     };
 
     const stopAutoCycle = () => {
@@ -828,9 +857,23 @@ function initThinMargin() {
       startAutoCycle();
     }
 
+    // When scrolling on mobile/tablet through tall stacked cards, immediately highlight the card entering view
+    let scrollSyncTimer = null;
+    window.addEventListener('scroll', () => {
+      if (!isGridVisible || isUserHoveringGrid || !autoCycleTimer) return;
+      clearTimeout(scrollSyncTimer);
+      scrollSyncTimer = setTimeout(() => {
+        const visible = getVisibleCardIndices();
+        if (visible.length > 0 && !visible.includes(currentActiveIdx)) {
+          currentActiveIdx = visible[0];
+          setCardActive(currentActiveIdx);
+        }
+      }, 140);
+    }, { passive: true });
+
     const canHover = window.matchMedia('(hover: hover)').matches;
 
-    // Individual card hover (desktop/pointer devices): activate hovered card & pause auto-cycle
+    // Individual card hover (pointer devices): activate hovered card & pause auto-cycle
     if (canHover) {
       serviceCards.forEach((card, idx) => {
         card.addEventListener('mouseenter', () => {
@@ -838,6 +881,8 @@ function initThinMargin() {
           clearTimeout(resumeTimeout);
           stopAutoCycle();
           currentActiveIdx = idx;
+          lastHoverActivatedIdx = idx;
+          lastHoverActivatedAt = Date.now();
           setCardActive(idx);
         });
       });
@@ -848,28 +893,34 @@ function initThinMargin() {
         clearTimeout(resumeTimeout);
         resumeTimeout = setTimeout(() => {
           if (!isUserHoveringGrid && isGridVisible) {
-            currentActiveIdx = (currentActiveIdx + 1) % serviceCards.length;
+            activateNextVisibleCard();
             startAutoCycle();
           }
         }, 1000);
       });
     }
 
-    // Manual click / tap support across all devices (toggles description & pauses auto-cycle temporarily)
+    // Manual click / tap support across all devices (race-free with mouseenter)
     serviceCards.forEach((card, idx) => {
       card.addEventListener('click', (e) => {
         if (e.target.closest('.card-action-link')) return;
         clearTimeout(resumeTimeout);
         stopAutoCycle();
-        currentActiveIdx = idx;
+
+        const justHoverActivated =
+          idx === lastHoverActivatedIdx && (Date.now() - lastHoverActivatedAt) < 400;
         const wasActive = card.classList.contains('is-active');
+
+        currentActiveIdx = idx;
         clearActiveCards();
-        if (!wasActive) {
+
+        if (justHoverActivated || !wasActive) {
           card.classList.add('is-active');
         }
+
         resumeTimeout = setTimeout(() => {
           if (!isUserHoveringGrid && isGridVisible) {
-            currentActiveIdx = (currentActiveIdx + 1) % serviceCards.length;
+            activateNextVisibleCard();
             startAutoCycle();
           }
         }, 4500);
