@@ -782,8 +782,6 @@ function initThinMargin() {
       });
     };
 
-    const isMobileOrTablet = () => window.innerWidth <= 1024;
-
     const clearActiveCards = () => {
       serviceCards.forEach((card) => {
         card.classList.remove('is-active');
@@ -791,16 +789,10 @@ function initThinMargin() {
     };
 
     const startAutoCycle = () => {
-      if (isMobileOrTablet()) return; // Strictly NO auto-cycle on mobile / tablets
       if (autoCycleTimer || isUserHoveringGrid || !isGridVisible) return;
       setCardActive(currentActiveIdx);
 
       autoCycleTimer = setInterval(() => {
-        if (isMobileOrTablet()) {
-          stopAutoCycle();
-          clearActiveCards();
-          return;
-        }
         if (isUserHoveringGrid || !isGridVisible) return;
         currentActiveIdx = (currentActiveIdx + 1) % serviceCards.length;
         setCardActive(currentActiveIdx);
@@ -814,20 +806,13 @@ function initThinMargin() {
       }
     };
 
-    window.addEventListener('resize', () => {
-      if (isMobileOrTablet()) {
-        stopAutoCycle();
-        clearActiveCards();
-      }
-    });
-
     // Viewport Intersection Observer so auto-cycle runs whenever services section is in view
     if ('IntersectionObserver' in window) {
       const cardsObserver = new IntersectionObserver((entries) => {
         entries.forEach((entry) => {
           if (entry.isIntersecting) {
             isGridVisible = true;
-            if (!isMobileOrTablet()) startAutoCycle();
+            startAutoCycle();
           } else {
             isGridVisible = false;
             stopAutoCycle();
@@ -840,49 +825,61 @@ function initThinMargin() {
       cardsObserver.observe(servicesGrid);
     } else {
       isGridVisible = true;
-      if (!isMobileOrTablet()) startAutoCycle();
+      startAutoCycle();
     }
 
-    // Individual card hover: immediately activate hovered card & pause auto-cycle
-    serviceCards.forEach((card, idx) => {
-      card.addEventListener('mouseenter', () => {
-        isUserHoveringGrid = true;
-        clearTimeout(resumeTimeout);
-        stopAutoCycle();
-        currentActiveIdx = idx;
-        setCardActive(idx);
+    const canHover = window.matchMedia('(hover: hover)').matches;
+
+    // Individual card hover (desktop/pointer devices): activate hovered card & pause auto-cycle
+    if (canHover) {
+      serviceCards.forEach((card, idx) => {
+        card.addEventListener('mouseenter', () => {
+          isUserHoveringGrid = true;
+          clearTimeout(resumeTimeout);
+          stopAutoCycle();
+          currentActiveIdx = idx;
+          setCardActive(idx);
+        });
       });
-    });
 
-    // When mouse leaves the entire services grid, resume auto-cycle after a graceful pause
-    servicesGrid.addEventListener('mouseleave', () => {
-      isUserHoveringGrid = false;
-      clearTimeout(resumeTimeout);
-      resumeTimeout = setTimeout(() => {
-        if (!isUserHoveringGrid && isGridVisible && !isMobileOrTablet()) {
-          currentActiveIdx = (currentActiveIdx + 1) % serviceCards.length;
-          startAutoCycle();
-        }
-      }, 1000);
-    });
+      // When mouse leaves the entire services grid, resume auto-cycle after a graceful pause
+      servicesGrid.addEventListener('mouseleave', () => {
+        isUserHoveringGrid = false;
+        clearTimeout(resumeTimeout);
+        resumeTimeout = setTimeout(() => {
+          if (!isUserHoveringGrid && isGridVisible) {
+            currentActiveIdx = (currentActiveIdx + 1) % serviceCards.length;
+            startAutoCycle();
+          }
+        }, 1000);
+      });
+    }
 
-    // Touch support for mobile devices
+    // Manual click / tap support across all devices (toggles description & pauses auto-cycle temporarily)
     serviceCards.forEach((card, idx) => {
       card.addEventListener('click', (e) => {
         if (e.target.closest('.card-action-link')) return;
+        clearTimeout(resumeTimeout);
+        stopAutoCycle();
         currentActiveIdx = idx;
         const wasActive = card.classList.contains('is-active');
         clearActiveCards();
         if (!wasActive) {
           card.classList.add('is-active');
         }
+        resumeTimeout = setTimeout(() => {
+          if (!isUserHoveringGrid && isGridVisible) {
+            currentActiveIdx = (currentActiveIdx + 1) % serviceCards.length;
+            startAutoCycle();
+          }
+        }, 4500);
       });
     });
 
-    // Start initial spotlight cycle immediately (desktop only)
+    // Start initial spotlight cycle immediately across all screen sizes
     setTimeout(() => {
       isGridVisible = true;
-      if (!isMobileOrTablet()) startAutoCycle();
+      startAutoCycle();
     }, 400);
   }
 
