@@ -967,9 +967,9 @@ function initThinMargin() {
   // flies smoothly on scroll, and lands in Submit button regaining its original size.
   if (flyingPlaneAnchor && flyingSubmitPlane && airplaneSubmitBtn) {
     const flightTrack = airplaneSubmitBtn.querySelector('.airplane-flight-track');
-    const contactCard = document.querySelector('.talk-contact-card');
+    const formPane = document.querySelector('.talk-form-pane');
 
-    if (flightTrack && contactCard) {
+    if (flightTrack && formPane) {
       let currentProgress = 0;
       let targetProgress = 0;
       let rafId = null;
@@ -977,12 +977,13 @@ function initThinMargin() {
       const clamp01 = (v) => Math.max(0, Math.min(1, v));
 
       const getTargetScrollProgress = () => {
-        const rect = contactCard.getBoundingClientRect();
+        const rect = formPane.getBoundingClientRect();
         const vh = window.innerHeight || document.documentElement.clientHeight;
-        // Start flying as card enters lower 82% of viewport; land cleanly when card top reaches 18% of viewport
-        const startTop = vh * 0.82;
-        const endTop = vh * 0.18;
-        const span = Math.max(180, startTop - endTop);
+        // Track .talk-form-pane directly so stacked mobile layout ("Contact us" above "Let's talk")
+        // doesn't finish the flight before "Let's talk" even enters the viewport.
+        const startTop = vh * 0.78;
+        const endTop = vh * 0.14;
+        const span = Math.max(200, startTop - endTop);
         return clamp01((startTop - rect.top) / span);
       };
 
@@ -1033,7 +1034,7 @@ function initThinMargin() {
           rafId = null;
           return;
         }
-        currentProgress += diff * 0.14;
+        currentProgress += diff * 0.095;
         renderPlane(currentProgress);
         rafId = requestAnimationFrame(tick);
       };
