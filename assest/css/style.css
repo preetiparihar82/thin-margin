@@ -991,12 +991,13 @@ div[id] {
   pointer-events: auto;
 }
 
-/* Minimal Vertical Bars Reveal Curtain for Hero Background */
+/* Minimal Vertical Bar Flip Reveal for Hero Background */
 .hero-bars-reveal {
   position: absolute;
   inset: 0;
   display: grid;
   grid-template-columns: repeat(6, 1fr);
+  perspective: 1200px;
   z-index: 2;
   pointer-events: none;
   overflow: hidden;
@@ -1007,11 +1008,14 @@ div[id] {
   width: 100%;
   height: 100%;
   background: var(--color-dark);
-  border-right: 1px solid rgba(255, 255, 255, 0.04);
-  transform-origin: top center;
-  transform: scaleY(0);
-  transition: transform 0.68s cubic-bezier(0.77, 0, 0.175, 1);
-  will-change: transform;
+  border-right: 1px solid rgba(255, 255, 255, 0.05);
+  transform-origin: center center;
+  transform-style: preserve-3d;
+  backface-visibility: hidden;
+  transform: rotateY(90deg);
+  opacity: 0;
+  transition: transform 0.62s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.48s ease;
+  will-change: transform, opacity;
 }
 
 .hero-bars-reveal span:last-child {
@@ -1019,31 +1023,61 @@ div[id] {
 }
 
 .hero-bars-reveal span:nth-child(1) { transition-delay: 0.00s; }
-.hero-bars-reveal span:nth-child(2) { transition-delay: 0.06s; }
-.hero-bars-reveal span:nth-child(3) { transition-delay: 0.12s; }
-.hero-bars-reveal span:nth-child(4) { transition-delay: 0.18s; }
-.hero-bars-reveal span:nth-child(5) { transition-delay: 0.24s; }
-.hero-bars-reveal span:nth-child(6) { transition-delay: 0.30s; }
+.hero-bars-reveal span:nth-child(2) { transition-delay: 0.055s; }
+.hero-bars-reveal span:nth-child(3) { transition-delay: 0.11s; }
+.hero-bars-reveal span:nth-child(4) { transition-delay: 0.165s; }
+.hero-bars-reveal span:nth-child(5) { transition-delay: 0.22s; }
+.hero-bars-reveal span:nth-child(6) { transition-delay: 0.275s; }
 
 .hero-bars-reveal.is-closing span {
   transition-duration: 0.34s;
 }
 
 .hero-bars-reveal.is-closing span:nth-child(1) { transition-delay: 0.00s; }
-.hero-bars-reveal.is-closing span:nth-child(2) { transition-delay: 0.035s; }
-.hero-bars-reveal.is-closing span:nth-child(3) { transition-delay: 0.07s; }
-.hero-bars-reveal.is-closing span:nth-child(4) { transition-delay: 0.105s; }
-.hero-bars-reveal.is-closing span:nth-child(5) { transition-delay: 0.14s; }
-.hero-bars-reveal.is-closing span:nth-child(6) { transition-delay: 0.175s; }
+.hero-bars-reveal.is-closing span:nth-child(2) { transition-delay: 0.03s; }
+.hero-bars-reveal.is-closing span:nth-child(3) { transition-delay: 0.06s; }
+.hero-bars-reveal.is-closing span:nth-child(4) { transition-delay: 0.09s; }
+.hero-bars-reveal.is-closing span:nth-child(5) { transition-delay: 0.12s; }
+.hero-bars-reveal.is-closing span:nth-child(6) { transition-delay: 0.15s; }
 
 .hero-bars-reveal.is-covered span {
-  transform-origin: bottom center;
-  transform: scaleY(1);
+  transform: rotateY(0deg);
+  opacity: 1;
+}
+
+/* Hero Text Sequence: Animates smoothly right after background image is visible */
+.hero-center-content .hero-cursive-kicker,
+.hero-center-content .hero-main-title,
+.hero-center-content .hero-subtext,
+.hero-center-content .hero-btn-row {
+  transition: opacity 0.65s cubic-bezier(0.16, 1, 0.3, 1), transform 0.65s cubic-bezier(0.16, 1, 0.3, 1) !important;
+}
+
+.hero-center-content:not(.is-text-hidden) .hero-cursive-kicker { transition-delay: 0.00s !important; }
+.hero-center-content:not(.is-text-hidden) .hero-main-title    { transition-delay: 0.10s !important; }
+.hero-center-content:not(.is-text-hidden) .hero-subtext       { transition-delay: 0.20s !important; }
+.hero-center-content:not(.is-text-hidden) .hero-btn-row       { transition-delay: 0.30s !important; }
+
+.hero-center-content.is-text-hidden .hero-cursive-kicker,
+.hero-center-content.is-text-hidden .hero-main-title,
+.hero-center-content.is-text-hidden .hero-subtext,
+.hero-center-content.is-text-hidden .hero-btn-row {
+  opacity: 0 !important;
+  transform: translateY(18px) !important;
+  transition: opacity 0.24s ease, transform 0.24s ease !important;
+  transition-delay: 0s !important;
 }
 
 @media (prefers-reduced-motion: reduce) {
   .hero-bars-reveal {
     display: none !important;
+  }
+  .hero-center-content.is-text-hidden .hero-cursive-kicker,
+  .hero-center-content.is-text-hidden .hero-main-title,
+  .hero-center-content.is-text-hidden .hero-subtext,
+  .hero-center-content.is-text-hidden .hero-btn-row {
+    opacity: 1 !important;
+    transform: none !important;
   }
 }
 

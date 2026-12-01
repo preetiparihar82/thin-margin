@@ -21,6 +21,7 @@ function initThinMargin() {
   // ==========================================================================
   const heroSlides = document.querySelectorAll('.hero-bg-slide');
   const heroBarsReveal = document.getElementById('heroBarsReveal');
+  const heroCenterContent = document.getElementById('heroCenterContent');
   const dockDots = document.querySelectorAll('.dock-dot');
   const kickerEl = document.querySelector('.hero-cursive-kicker');
   const subtextEl = document.querySelector('.hero-subtext');
@@ -58,14 +59,22 @@ function initThinMargin() {
   let heroTimer = null;
   let typingTimeout = null;
   let heroBarsTimeout = null;
+  let heroTextTimeout = null;
 
-  // Initial minimal vertical-bars reveal on first background image
+  // Initial vertical-bar flip reveal, then animate hero text once BG is visible
   if (heroBarsReveal) {
     requestAnimationFrame(() => {
       requestAnimationFrame(() => {
         heroBarsReveal.classList.remove('is-covered');
+        if (heroCenterContent) {
+          heroTextTimeout = setTimeout(() => {
+            heroCenterContent.classList.remove('is-text-hidden');
+          }, 420);
+        }
       });
     });
+  } else if (heroCenterContent) {
+    heroCenterContent.classList.remove('is-text-hidden');
   }
 
   function switchHeroSlide(targetIndex) {
@@ -73,51 +82,53 @@ function initThinMargin() {
     if (targetIndex >= heroSlides.length) targetIndex = 0;
     if (targetIndex < 0) targetIndex = heroSlides.length - 1;
 
-    // 1. Toggle background slides with minimal vertical bars reveal
+    const data = heroSlideData[targetIndex];
+
+    // 1. Toggle dock dots
+    dockDots.forEach((dot, idx) => {
+      dot.classList.toggle('active', idx === targetIndex);
+    });
+
+    // 2. Flip vertical bars closed -> swap BG -> flip bars open -> animate text after BG is visible
     if (heroBarsReveal && targetIndex !== currentSlideIndex) {
       clearTimeout(heroBarsTimeout);
+      clearTimeout(heroTextTimeout);
+      if (heroCenterContent) {
+        heroCenterContent.classList.add('is-text-hidden');
+      }
       heroBarsReveal.classList.add('is-closing', 'is-covered');
       heroBarsTimeout = setTimeout(() => {
         heroSlides.forEach((slide, idx) => {
           slide.classList.toggle('active', idx === targetIndex);
         });
+        if (data && kickerEl && subtextEl) {
+          kickerEl.textContent = data.kicker;
+          subtextEl.textContent = data.subtext;
+        }
         heroBarsReveal.classList.remove('is-closing');
         requestAnimationFrame(() => {
           heroBarsReveal.classList.remove('is-covered');
+          heroTextTimeout = setTimeout(() => {
+            if (heroCenterContent) {
+              heroCenterContent.classList.remove('is-text-hidden');
+            }
+            if (data && typingElement) {
+              typeSpecificPhrase(data.phrase);
+            }
+          }, 420);
         });
-      }, 480);
+      }, 440);
     } else {
       heroSlides.forEach((slide, idx) => {
         slide.classList.toggle('active', idx === targetIndex);
       });
-    }
-
-    // 2. Toggle dock dots
-    dockDots.forEach((dot, idx) => {
-      dot.classList.toggle('active', idx === targetIndex);
-    });
-
-    // 3. Smoothly update kicker & subtext with quick opacity fade
-    const data = heroSlideData[targetIndex];
-    if (data && kickerEl && subtextEl) {
-      kickerEl.style.opacity = '0';
-      kickerEl.style.transform = 'translateY(-4px)';
-      subtextEl.style.opacity = '0';
-      subtextEl.style.transform = 'translateY(4px)';
-
-      setTimeout(() => {
+      if (data && kickerEl && subtextEl) {
         kickerEl.textContent = data.kicker;
         subtextEl.textContent = data.subtext;
-        kickerEl.style.opacity = '1';
-        kickerEl.style.transform = 'translateY(0)';
-        subtextEl.style.opacity = '1';
-        subtextEl.style.transform = 'translateY(0)';
-      }, 220);
-    }
-
-    // 4. Trigger typing of the slide's specific phrase
-    if (data && typingElement) {
-      typeSpecificPhrase(data.phrase);
+      }
+      if (data && typingElement) {
+        typeSpecificPhrase(data.phrase);
+      }
     }
 
     currentSlideIndex = targetIndex;
