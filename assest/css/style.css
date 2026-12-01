@@ -3859,35 +3859,37 @@ div[id] {
    DYNAMIC WAVEFORM HEADING ANIMATION (ACROSS ENTIRE WEBSITE)
    ========================================================================== */
 @keyframes headingWaveMotion {
-  0%, 100% {
+  0% {
+    opacity: 0;
+    transform: translateY(18px);
+  }
+  55% {
+    opacity: 1;
+    transform: translateY(-6px);
+  }
+  100% {
+    opacity: 1;
     transform: translateY(0);
-  }
-  30% {
-    transform: translateY(-5px);
-  }
-  60% {
-    transform: translateY(2px);
   }
 }
 
 .reveal-fade-up.revealed .word-anim {
-  opacity: 1 !important;
   display: inline-block;
-  animation: headingWaveMotion 3.6s ease-in-out infinite;
+  animation: headingWaveMotion 0.72s cubic-bezier(0.22, 1, 0.36, 1) both;
 }
 
-.reveal-fade-up.revealed .word-anim:nth-child(1) { animation-delay: 0.08s; }
-.reveal-fade-up.revealed .word-anim:nth-child(2) { animation-delay: 0.22s; }
-.reveal-fade-up.revealed .word-anim:nth-child(3) { animation-delay: 0.36s; }
-.reveal-fade-up.revealed .word-anim:nth-child(4) { animation-delay: 0.50s; }
-.reveal-fade-up.revealed .word-anim:nth-child(5) { animation-delay: 0.64s; }
-.reveal-fade-up.revealed .word-anim:nth-child(6) { animation-delay: 0.78s; }
-.reveal-fade-up.revealed .word-anim:nth-child(7) { animation-delay: 0.92s; }
-.reveal-fade-up.revealed .word-anim:nth-child(8) { animation-delay: 1.06s; }
-.reveal-fade-up.revealed .word-anim:nth-child(9) { animation-delay: 1.20s; }
-.reveal-fade-up.revealed .word-anim:nth-child(10) { animation-delay: 1.34s; }
-.reveal-fade-up.revealed .word-anim:nth-child(11) { animation-delay: 1.48s; }
-.reveal-fade-up.revealed .word-anim:nth-child(12) { animation-delay: 1.62s; }
+.reveal-fade-up.revealed .word-anim:nth-child(1) { animation-delay: 0.04s; }
+.reveal-fade-up.revealed .word-anim:nth-child(2) { animation-delay: 0.11s; }
+.reveal-fade-up.revealed .word-anim:nth-child(3) { animation-delay: 0.18s; }
+.reveal-fade-up.revealed .word-anim:nth-child(4) { animation-delay: 0.25s; }
+.reveal-fade-up.revealed .word-anim:nth-child(5) { animation-delay: 0.32s; }
+.reveal-fade-up.revealed .word-anim:nth-child(6) { animation-delay: 0.39s; }
+.reveal-fade-up.revealed .word-anim:nth-child(7) { animation-delay: 0.46s; }
+.reveal-fade-up.revealed .word-anim:nth-child(8) { animation-delay: 0.53s; }
+.reveal-fade-up.revealed .word-anim:nth-child(9) { animation-delay: 0.60s; }
+.reveal-fade-up.revealed .word-anim:nth-child(10) { animation-delay: 0.67s; }
+.reveal-fade-up.revealed .word-anim:nth-child(11) { animation-delay: 0.74s; }
+.reveal-fade-up.revealed .word-anim:nth-child(12) { animation-delay: 0.81s; }
 
 /* Visual Equalizer Waveform Indicator for Section Kickers */
 .heading-waveform {
