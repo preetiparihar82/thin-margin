@@ -245,6 +245,7 @@ function initThinMargin() {
 
   // Ensure every section heading (h2) has word-wave spans and scroll-reveal hook
   document.querySelectorAll('section h2').forEach((heading) => {
+    if (heading.classList.contains('ref-header-title')) return;
     const revealParent = heading.closest('.reveal-fade-up');
     if (!revealParent) {
       heading.classList.add('reveal-fade-up');
