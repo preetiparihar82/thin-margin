@@ -2679,7 +2679,7 @@ div[id] {
 /* --- Section Header (Tag Upward, Dot Removed, Heading Centered Below) --- */
 .ref-testi-header {
   text-align: center;
-  margin-bottom: 56px;
+  margin-bottom: 24px;
   position: relative;
   z-index: 1;
   display: flex;
