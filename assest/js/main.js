@@ -238,6 +238,11 @@ function initThinMargin() {
   // Whenever user scrolls to any section (down or up, multiple times),
   // animations and heading transitions re-trigger cleanly.
   // ==========================================================================
+  // Ensure key section content containers also trigger scroll-reveal cleanly
+  document.querySelectorAll('.ref-section-header, .upfronts-counters-row, .achieve-left-content').forEach((el) => {
+    el.classList.add('reveal-fade-up');
+  });
+
   // Ensure every section heading (h2) has word-wave spans and scroll-reveal hook
   document.querySelectorAll('section h2').forEach((heading) => {
     const revealParent = heading.closest('.reveal-fade-up');
@@ -273,11 +278,6 @@ function initThinMargin() {
     heading.querySelectorAll('.word-anim').forEach((wordEl, idx) => {
       wordEl.style.setProperty('--word-i', idx);
     });
-  });
-
-  // Ensure key section content containers also trigger scroll-reveal cleanly
-  document.querySelectorAll('.ref-section-header, .upfronts-counters-row, .achieve-left-content').forEach((el) => {
-    el.classList.add('reveal-fade-up');
   });
 
   const revealElements = document.querySelectorAll('.reveal-fade-up');

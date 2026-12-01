@@ -4129,6 +4129,15 @@ div[id] {
   animation: headingWaveMotion 0.68s cubic-bezier(0.16, 1, 0.3, 1) calc(var(--word-i, 0) * 55ms) both;
 }
 
+/* Preserve gradient text visibility on .ref-header-title when split into inline-block .word-anim spans */
+.ref-header-title .word-anim {
+  background: linear-gradient(115deg, #0b192c 0%, #ee2130 55%, #0b192c 100%);
+  background-size: 200% 100%;
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
 /* Visual Equalizer Waveform Indicator for Section Kickers */
 .heading-waveform {
   display: inline-flex;
