@@ -575,9 +575,9 @@ function initThinMargin() {
     if (!consultModal) return;
     // Close mobile navigation drawer if open so modal appears cleanly
     const tmNavEl = document.querySelector('.tm-nav');
-    const mobileToggleEl = document.getElementById('mobileNavToggle');
-    if (tmNavEl?.classList.contains('is-open')) {
-      tmNavEl.classList.remove('is-open');
+    const mobileToggleEl = document.getElementById('mobileToggle');
+    if (tmNavEl?.classList.contains('is-open') || mobileToggleEl?.classList.contains('is-active')) {
+      tmNavEl?.classList.remove('is-open');
       mobileToggleEl?.classList.remove('is-active');
       document.body.classList.remove('mobile-nav-lock');
     }
@@ -590,6 +590,9 @@ function initThinMargin() {
     if (!consultModal) return;
     consultModal.classList.remove('open');
     document.body.style.overflow = '';
+    document.querySelector('.tm-nav')?.classList.remove('is-open');
+    document.getElementById('mobileToggle')?.classList.remove('is-active');
+    document.body.classList.remove('mobile-nav-lock');
   };
 
   openButtons.forEach((btn) => {
