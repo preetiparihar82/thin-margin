@@ -4931,7 +4931,7 @@ div[id] {
   color: #ffffff !important;
   padding: 10px 14px 10px 20px;
   border-radius: 30px;
-  box-shadow: 0 4px 16px rgba(238, 33, 48, 0.4);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
   border: 1.5px solid var(--color-accent) !important;
   cursor: pointer;
   position: relative;
@@ -4984,7 +4984,7 @@ div[id] {
   transform: translateY(-2px);
   background: #ffffff !important;
   border-color: #ffffff !important;
-  box-shadow: 0 8px 24px rgba(238, 33, 48, 0.5) !important;
+  box-shadow: 0 6px 16px rgba(0, 0, 0, 0.28) !important;
 }
 
 .footer-cta-btn:hover::before {
