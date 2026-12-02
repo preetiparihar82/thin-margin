@@ -21,7 +21,7 @@
 
   <!-- Shared & About Stylesheets -->
   <link rel="stylesheet" href="assest/css/style.css?v=156.0">
-  <link rel="stylesheet" href="assest/css/about.css?v=4.0">
+  <link rel="stylesheet" href="assest/css/about.css?v=5.0">
 </head>
 <body class="tm-body">
 
@@ -151,21 +151,25 @@
     </div>
   </header>
 
-  <!-- 3. COMPACT BREADCRUMB BANNER WITH THREE.JS 3D LOGISTICS MESH -->
+  <!-- 3. ARCHITECTURAL BREADCRUMB BANNER WITH THREE.JS 3D LOGISTICS MESH -->
   <section class="about-hero-banner">
+    <div class="about-hero-photo" style="background-image: url('assest/images/hero_supply_chain.jpg');"></div>
+    <div class="about-hero-grid-pattern" aria-hidden="true"></div>
     <canvas id="aboutThreeCanvas" aria-hidden="true"></canvas>
     <div class="about-hero-overlay"></div>
 
     <div class="tm-container about-hero-inner">
       <div class="about-breadcrumb-pill gsap-hero-el">
-        <a href="index.html">Home</a>
-        <span class="sep">/</span>
+        <a href="index.html"><i class="fa-solid fa-house"></i> Home</a>
+        <span class="sep"><i class="fa-solid fa-chevron-right"></i></span>
         <span>About Us</span>
       </div>
 
       <h1 class="about-hero-title gsap-hero-el">
-        About <span class="text-accent">Us</span>
+        About <span class="text-accent">Thin Margin</span>
       </h1>
+
+      <div class="about-hero-accent-line gsap-hero-el"></div>
 
       <p class="about-hero-subtitle gsap-hero-el">
         Techno-commercial material stewardship and zero-demurrage supply chain execution across India and abroad.
@@ -207,12 +211,6 @@
         </div>
 
         <div class="about-video-showcase gsap-reveal-right">
-          <div class="about-exp-card">
-            <span class="about-exp-kicker">Driven by Precision</span>
-            <div class="about-exp-num"><span class="about-count-val" data-target="15">0</span>+ Years</div>
-            <p class="about-exp-sub">Trusted operational leaders delivering institutional stewardship across India &amp; abroad.</p>
-          </div>
-
           <div class="about-video-frame" id="aboutVideoFrame1">
             <video class="about-video-player scroll-scrub-video" autoplay muted loop playsinline poster="assest/images/why_choose_us_crystal.jpg">
               <source src="assest/images/working in managemnet.mp4" type="video/mp4">
@@ -222,6 +220,12 @@
               <span class="live-dot-pulse"></span>
               <span>Live Yard Operations</span>
             </div>
+          </div>
+
+          <div class="about-exp-card">
+            <span class="about-exp-kicker">Driven by Precision</span>
+            <div class="about-exp-num"><span class="about-count-val" data-target="15">0</span>+ Years</div>
+            <p class="about-exp-sub">Trusted operational leaders delivering institutional stewardship across India &amp; abroad.</p>
           </div>
         </div>
 
@@ -241,6 +245,7 @@
 
       <div class="about-mv-grid">
         <div class="vm-card vm-card-mission gsap-reveal-left">
+          <span class="vm-num-watermark" aria-hidden="true">01</span>
           <div class="vm-card-top">
             <div class="vm-icon-badge"><i class="fa-solid fa-bullseye"></i></div>
             <div>
@@ -259,6 +264,7 @@
         </div>
 
         <div class="vm-card vm-card-vision gsap-reveal-right">
+          <span class="vm-num-watermark" aria-hidden="true">02</span>
           <div class="vm-card-top">
             <div class="vm-icon-badge"><i class="fa-solid fa-eye"></i></div>
             <div>
@@ -431,24 +437,28 @@
 
       <div class="why-grid-4">
         <div class="why-feature-card gsap-stagger-card">
+          <span class="why-step-num" aria-hidden="true">01</span>
           <div class="why-icon-wrap"><i class="fa-solid fa-bolt"></i></div>
           <h4>24-Hr Port Turnaround</h4>
           <p>Rapid de-stuffing at Mundra, Kandla &amp; Nhava Sheva preventing costly shipping line detention.</p>
         </div>
 
         <div class="why-feature-card gsap-stagger-card">
+          <span class="why-step-num" aria-hidden="true">02</span>
           <div class="why-icon-wrap"><i class="fa-solid fa-database"></i></div>
           <h4>Direct SAP S/4HANA Sync</h4>
           <p>Instant MIGO/GRN digital receipts and daily cycle counts with zero variance against ledgers.</p>
         </div>
 
         <div class="why-feature-card gsap-stagger-card">
+          <span class="why-step-num" aria-hidden="true">03</span>
           <div class="why-icon-wrap"><i class="fa-solid fa-user-tie"></i></div>
           <h4>Veteran EPC Leadership</h4>
           <p>Techno-commercial directors with 15+ years managing multi-gigawatt solar &amp; power plants.</p>
         </div>
 
         <div class="why-feature-card gsap-stagger-card">
+          <span class="why-step-num" aria-hidden="true">04</span>
           <div class="why-icon-wrap"><i class="fa-solid fa-certificate"></i></div>
           <h4>100% EHS &amp; Audit Ready</h4>
           <p>Strict statutory PF/ESIC compliance, perimeter security staging, and preservation checks.</p>
