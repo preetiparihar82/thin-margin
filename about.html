@@ -4,1171 +4,677 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta http-equiv="X-UA-Compatible" content="ie=edge">
-  <title>Thin Margin</title>
-  
+  <title>About Us | Thin Margin - Techno-Commercial Supply Chain &amp; Custody Leaders</title>
+
   <!-- Favicon -->
   <link rel="icon" type="image/jpeg" href="assest/images/thin_margin_favicon.jpeg">
   <link rel="shortcut icon" type="image/jpeg" href="assest/images/thin_margin_favicon.jpeg">
   <link rel="apple-touch-icon" href="assest/images/thin_margin_favicon.jpeg">
 
-  <!-- Google Fonts: Plus Jakarta Sans, Outfit & Inter (Modern, Stylish, Executive Typography) -->
+  <!-- Google Fonts -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500;1,600;1,700&family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;0,800;0,900;1,400;1,500;1,600;1,700;1,800;1,900&family=Plus+Jakarta+Sans:ital,wght@0,400;0,500;0,600;0,700;1,400&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Alex+Brush&family=Allerta+Stencil&family=Big+Shoulders+Stencil+Display:wght@700;800;900&family=Caveat:wght@500;600;700&family=Inter:wght@400;500;600;700&family=Manrope:wght@500;600;700;800&family=Montserrat:wght@500;600;700;800;900&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Saira+Stencil+One&family=Sirin+Stencil&display=swap" rel="stylesheet">
 
   <!-- Font Awesome 6 Icons -->
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" crossorigin="anonymous" referrerpolicy="no-referrer" />
 
-  <!-- Main Stylesheet & Bespoke Panoramic About Page Styles -->
-  <link rel="stylesheet" href="assest/css/style.css?v=3.1">
-  <link rel="stylesheet" href="assest/css/about.css?v=3.1">
+  <!-- Shared & About Stylesheets -->
+  <link rel="stylesheet" href="assest/css/style.css?v=153.0">
+  <link rel="stylesheet" href="assest/css/about.css?v=1.0">
 </head>
-<body class="about-page">
+<body class="tm-body">
 
-  <!-- Smooth Page Preloader -->
-  <div class="page-loader" id="pageLoader">
-    <div class="loader-content">
-      <div class="loader-logo-wrap">
-        <img src="assest/images/thin_margin_logo.png" alt="Thin Margin TM Logo" class="loader-logo-img">
-        <div class="loader-logo-glow"></div>
+  <!-- 1. TOPBAR -->
+  <div class="tm-topbar">
+    <div class="tm-container topbar-flex">
+      <div class="topbar-left">
+        <div class="topbar-item">
+          <i class="fa-solid fa-location-dot"></i>
+          <span>Pan-India Ports: Mundra &bull; Kandla &bull; Nhava Sheva</span>
+        </div>
+        <div class="topbar-item">
+          <i class="fa-solid fa-shield-halved"></i>
+          <span>24/7 Warehouse Operations &amp; SAP-Integrated Management</span>
+        </div>
       </div>
-      <div class="loader-track">
-        <div class="loader-bar"></div>
+      <div class="topbar-right">
+        <a href="mailto:info@thinmargin.in" class="topbar-link">
+          <i class="fa-solid fa-envelope"></i>
+          <span>info@thinmargin.in</span>
+        </a>
+        <a href="https://wa.me/919558035477?text=Hello%20Thin%20Margin%20Team" class="topbar-link" target="_blank" rel="noopener noreferrer">
+          <i class="fa-brands fa-whatsapp" style="color: #25D366;"></i>
+          <span>+91 95580 35477</span>
+        </a>
       </div>
-      <span class="loader-brand-text">ABOUT THIN MARGIN</span>
     </div>
   </div>
 
-  <!-- Header / Navigation Bar -->
-  <header class="site-header">
-    <div class="header-container">
-      
-      <!-- Thin Margin Brand Logo -->
-      <a href="index.html" class="header-logo" aria-label="Thin Margin Home">
-        <img src="assest/images/thin_margin_logo_white_tight.png" alt="Thin Margin Logo" class="logo-img" onerror="this.src='assest/images/thin_margin_logo.png'">
+  <!-- 2. STICKY HEADER & NAVIGATION -->
+  <header class="tm-header" id="siteHeader">
+    <div class="tm-container header-flex">
+      <a href="index.html" class="tm-logo" aria-label="Thin Margin Home">
+        <img src="assest/images/thin_margin_logo_tight.png" alt="Thin Margin Logo" class="brand-logo-img" onerror="this.src='assest/images/thin_margin_logo.png'">
       </a>
 
-      <!-- Center Floating Pill Navigation Capsule -->
-      <nav class="header-nav" aria-label="Primary Navigation">
-        <ul class="nav-capsule">
-          
-          <!-- Home -->
+      <nav class="tm-nav" aria-label="Primary Navigation">
+        <ul class="tm-nav-list">
           <li class="nav-item">
-            <a href="index.html" class="nav-link">Home</a>
+            <a href="index.html" class="nav-link">HOME</a>
           </li>
-
-          <!-- About Us (Active) -->
-          <li class="nav-item active">
-            <a href="about.html" class="nav-link">About Us</a>
+          <li class="nav-item">
+            <a href="about.html" class="nav-link active">ABOUT US</a>
           </li>
-
-          <!-- Services (Enhanced Mega Dropdown with all 8 Services) -->
-          <li class="nav-item nav-item-dropdown">
+          <li class="nav-item has-dropdown">
             <a href="index.html#services" class="nav-link">
-              Services <i class="fa-solid fa-chevron-down chevron"></i>
+              <span>SERVICES</span>
+              <i class="fa-solid fa-chevron-down nav-arrow"></i>
             </a>
-            <div class="dropdown-menu-mega">
-              <!-- Service 1: Warehouse & Stores Management -->
-              <a href="index.html#service-warehouse" class="dropdown-link-mega">
-                <i class="fa-solid fa-warehouse service-icon"></i>
-                <div class="service-text-wrap">
-                  <span class="service-name">Warehouse &amp; Stores Management</span>
+            <div class="tm-dropdown-panel">
+              <a href="index.html#services" class="dropdown-item">
+                <i class="fa-solid fa-warehouse"></i>
+                <div>
+                  <div class="dropdown-title">Warehouse &amp; Stores Management</div>
+                  <div class="dropdown-sub">Laydown yards &amp; RFID tracking</div>
                 </div>
               </a>
-
-              <!-- Service 2: Material & Inventory Management -->
-              <a href="index.html#service-inventory" class="dropdown-link-mega">
-                <i class="fa-solid fa-boxes-stacked service-icon"></i>
-                <div class="service-text-wrap">
-                  <span class="service-name">Material &amp; Inventory Management</span>
+              <a href="index.html#services" class="dropdown-item">
+                <i class="fa-solid fa-boxes-stacked"></i>
+                <div>
+                  <div class="dropdown-title">Material &amp; Inventory Management</div>
+                  <div class="dropdown-sub">Zero-variance reconciliation</div>
                 </div>
               </a>
-
-              <!-- Service 3: Logistics & Supply Chain -->
-              <a href="index.html#service-supplychain" class="dropdown-link-mega">
-                <i class="fa-solid fa-network-wired service-icon"></i>
-                <div class="service-text-wrap">
-                  <span class="service-name">Logistics &amp; Supply Chain</span>
+              <a href="index.html#services" class="dropdown-item">
+                <i class="fa-solid fa-truck-fast"></i>
+                <div>
+                  <div class="dropdown-title">Logistics &amp; Supply Chain</div>
+                  <div class="dropdown-sub">24-hr port decantation &amp; transit</div>
                 </div>
               </a>
-
-              <!-- Service 4: Procurement & Material Handling -->
-              <a href="index.html#service-procurement" class="dropdown-link-mega">
-                <i class="fa-solid fa-dolly service-icon"></i>
-                <div class="service-text-wrap">
-                  <span class="service-name">Procurement &amp; Material Handling</span>
+              <a href="index.html#services" class="dropdown-item">
+                <i class="fa-solid fa-network-wired"></i>
+                <div>
+                  <div class="dropdown-title">SAP / ERP Solutions</div>
+                  <div class="dropdown-sub">S/4HANA MIGO/GRN sync</div>
                 </div>
               </a>
-
-              <!-- Service 5: SAP / ERP Solutions -->
-              <a href="index.html#service-saperp" class="dropdown-link-mega">
-                <i class="fa-solid fa-laptop-code service-icon"></i>
-                <div class="service-text-wrap">
-                  <span class="service-name">SAP / ERP Solutions</span>
+              <a href="index.html#services" class="dropdown-item">
+                <i class="fa-solid fa-shield-halved"></i>
+                <div>
+                  <div class="dropdown-title">EHS &amp; Compliance</div>
+                  <div class="dropdown-sub">ISO 45001 / Zero-harm execution</div>
                 </div>
               </a>
-
-              <!-- Service 6: EHS & Compliance -->
-              <a href="index.html#service-ehs" class="dropdown-link-mega">
-                <i class="fa-solid fa-shield-halved service-icon"></i>
-                <div class="service-text-wrap">
-                  <span class="service-name">EHS &amp; Compliance</span>
-                </div>
-              </a>
-
-              <!-- Service 7: Asset & Facility Management -->
-              <a href="index.html#service-asset" class="dropdown-link-mega">
-                <i class="fa-solid fa-building-shield service-icon"></i>
-                <div class="service-text-wrap">
-                  <span class="service-name">Asset &amp; Facility Management</span>
-                </div>
-              </a>
-
-              <!-- Service 8: EXIM & Industrial Services -->
-              <a href="index.html#service-exim" class="dropdown-link-mega">
-                <i class="fa-solid fa-ship service-icon"></i>
-                <div class="service-text-wrap">
-                  <span class="service-name">EXIM &amp; Industrial Services</span>
+              <a href="index.html#services" class="dropdown-item">
+                <i class="fa-solid fa-ship"></i>
+                <div>
+                  <div class="dropdown-title">EXIM &amp; Port Operations</div>
+                  <div class="dropdown-sub">Customs bonded clearance</div>
                 </div>
               </a>
             </div>
           </li>
-
-          <!-- Blog -->
           <li class="nav-item">
-            <a href="https://thinmargin.in/blog/" target="_blank" rel="noopener noreferrer" class="nav-link">Blog</a>
+            <a href="index.html#why-choose-us" class="nav-link">WHY CHOOSE US</a>
           </li>
-
-          <!-- Contact Us -->
           <li class="nav-item">
-            <a href="index.html#contact" class="nav-link">Contact Us</a>
+            <a href="index.html#clients" class="nav-link">OUR CLIENTS</a>
           </li>
-
+          <li class="nav-item">
+            <a href="index.html#career" class="nav-link">CAREER</a>
+          </li>
+          <li class="nav-item">
+            <a href="index.html#blogs" class="nav-link">BLOGS</a>
+          </li>
+          <li class="nav-item mobile-only-nav-item">
+            <a href="#contact" class="mobile-menu-cta-btn open-consult-modal" data-drawer-tab="consultation">
+              <span>GET FREE CONSULTATION</span>
+              <i class="fa-solid fa-arrow-right"></i>
+            </a>
+          </li>
         </ul>
       </nav>
 
-      <!-- Right Header Actions (Socials + Book Consult CTA) -->
       <div class="header-actions">
-        
-        <!-- Social Icons -->
-        <div class="header-socials">
-          <a href="https://facebook.com" target="_blank" rel="noopener noreferrer" class="social-icon" aria-label="Facebook">
-            <i class="fa-brands fa-facebook-f"></i>
-          </a>
-          <a href="https://twitter.com" target="_blank" rel="noopener noreferrer" class="social-icon" aria-label="Twitter / X">
-            <i class="fa-brands fa-x-twitter"></i>
-          </a>
-          <a href="https://linkedin.com" target="_blank" rel="noopener noreferrer" class="social-icon" aria-label="LinkedIn">
-            <i class="fa-brands fa-linkedin-in"></i>
-          </a>
-          <a href="https://instagram.com" target="_blank" rel="noopener noreferrer" class="social-icon" aria-label="Instagram">
-            <i class="fa-brands fa-instagram"></i>
-          </a>
-          <a href="https://wa.me/919558035477?text=Hello%20Thin%20Margin%20Team%2C%20inquiry%20via%20About%20Us" target="_blank" rel="noopener noreferrer" class="social-icon whatsapp-social" aria-label="WhatsApp (+91 95580 35477)">
-            <i class="fa-brands fa-whatsapp"></i>
-          </a>
-        </div>
-
-        <!-- Book Consult Pill Button -->
-        <a href="#book-consult" class="btn-book-consult open-consult-modal">
-          <span>Book Consult</span>
-          <span class="arrow-circle">
-            <svg class="arrow-icon" width="13" height="13" viewBox="0 0 14 14" fill="none" xmlns="http://www.w3.org/2000/svg">
-              <path d="M2.5 11.5L11.5 2.5M11.5 2.5H4.5M11.5 2.5V9.5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
-            </svg>
-          </span>
+        <a href="#contact" class="btn-custom btn-nav-cta open-consult-modal">
+          <span class="btn-text">CONTACT US</span>
+          <span class="btn-circle-badge"><i class="fa-solid fa-arrow-right"></i></span>
         </a>
-
-        <!-- Mobile Menu Toggle -->
-        <button type="button" class="mobile-toggle" aria-label="Toggle Navigation Menu">
+        <button type="button" class="mobile-nav-toggle" id="mobileToggle" aria-label="Toggle navigation">
           <span></span>
           <span></span>
           <span></span>
         </button>
-
       </div>
-
     </div>
   </header>
 
-  <!-- =========================================================================
-       1. FULL-WIDTH PANORAMIC HERO BANNER (Matches User Reference Image Exactly)
-       ========================================================================= -->
-  <section class="about-panoramic-hero" id="hero-banner">
-    <div class="panoramic-hero-container">
-      <h1 class="panoramic-title">About Us</h1>
-      <nav class="panoramic-breadcrumb" aria-label="Breadcrumb">
-        <a href="index.html">Home</a>
-        <span class="panoramic-sep"><i class="fa-solid fa-angle-right"></i></span>
-        <span class="panoramic-current">About Us</span>
-      </nav>
+  <!-- 3. CINEMATIC ABOUT HERO BANNER -->
+  <section class="about-hero-banner">
+    <div class="about-hero-bg" style="background-image: url('assest/images/warehouseimgcompany.webp');"></div>
+    <div class="hero-bars-reveal is-covered" id="heroBarsReveal" aria-hidden="true">
+      <span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span>
+    </div>
+    <div class="about-hero-overlay"></div>
+
+    <div class="tm-container about-hero-inner">
+      <div class="hero-center-content is-text-hidden" id="heroCenterContent">
+        <div class="about-breadcrumb-pill hero-cursive-kicker">
+          <a href="index.html">Home</a>
+          <span class="sep">/</span>
+          <span>About Thin Margin</span>
+        </div>
+
+        <h1 class="about-hero-title hero-main-title">
+          Techno-Commercial Precision <br>
+          <span class="text-accent">In Every Metric Ton</span>
+        </h1>
+
+        <p class="about-hero-subtitle hero-subtext">
+          Established by seasoned EPC &amp; infrastructure leaders, The Thin Margin transforms high-friction port gates, laydown yards, and project stores into zero-variance, audit-ready operational assets.
+        </p>
+
+        <div class="about-hero-stats-strip hero-btn-row">
+          <div class="about-hero-stat-chip">
+            <i class="fa-solid fa-award"></i>
+            <span>15+ Years On-Ground Legacy</span>
+          </div>
+          <div class="about-hero-stat-chip">
+            <i class="fa-solid fa-expand"></i>
+            <span>100+ Acre Yards Managed</span>
+          </div>
+          <div class="about-hero-stat-chip">
+            <i class="fa-solid fa-shield-halved"></i>
+            <span>Zero Demurrage Mandate</span>
+          </div>
+        </div>
+      </div>
     </div>
   </section>
 
-  <!-- =========================================================================
-       2. EXECUTIVE INTRO & FLUID METRIC STRIP (Zero Container Boxes)
-       ========================================================================= -->
-  <section class="about-intro-section" id="executive-intro">
-    <div class="about-intro-container">
-      
-      <div class="intro-tag-pill">
-        <i class="fa-solid fa-compass-drafting"></i>
-        <span>Techno-Commercial Leadership</span>
-      </div>
+  <!-- 4. CORPORATE GENESIS & LIVE SCROLL-DRIVEN MILESTONE TIMELINE -->
+  <section class="about-story-section">
+    <div class="tm-container">
+      <div class="about-story-grid">
 
-      <h2 class="intro-headline">
-        Where The Margin of Error is Thin, Our Precision Defines The Entire Project.
-      </h2>
+        <div class="about-story-narrative reveal-fade-up">
+          <span class="section-kicker-pill">OUR GENESIS <span class="heading-waveform" aria-hidden="true"><span></span><span></span><span></span><span></span><span></span></span></span>
+          <h2 class="section-heading-large">
+            From Industry Professionals to <span class="text-accent">Entrepreneurial Leaders</span>
+          </h2>
+          <p>
+            <strong>The Thin Margin (TM)</strong> was founded by professionals with deep techno-commercial expertise gained across landmark global and national infrastructure projects—guiding material management from initial break-ground through steady-state commercial operations.
+          </p>
+          <p>
+            United by an <em>employees-to-entrepreneurs</em> mindset, our team bridges the critical operational gap between corporate project schedules and the high-stakes reality of maritime ports, customs corridors, and mega solar or power laydown yards.
+          </p>
 
-      <p class="intro-lead-text">
-        Thin Margin delivers institutional-grade turnkey material management, 24-hour container decantation, zero-defect laydown yard custody, and synchronized ERP tracking for India's foremost renewable energy, thermal power, and industrial infrastructure conglomerates.
-      </p>
-
-      <!-- FLUID 3D FLIP METRIC STRIP (100% Non-Container, Borderless Editorial Layout) -->
-      <div class="fluid-metric-strip" id="statsStrip">
-        
-        <!-- Metric 1: Track Record -->
-        <div class="fluid-metric-flip-col" data-card-index="0" tabindex="0" role="button" aria-label="Track Record statistics: 10+ Years">
-          <div class="metric-flip-inner">
-            <!-- FRONT: Little Title & Number Only (Zero Box Container) -->
-            <div class="metric-flip-face metric-flip-front">
-              <span class="metric-kicker"><i class="fa-solid fa-calendar-check"></i> Track Record</span>
-              <div class="fluid-metric-number" data-target="10" data-decimals="0" data-suffix="+" data-unit="Years">
-                <span class="metric-val-wrap"><span class="metric-val">0</span></span><span class="metric-accent">+</span> <span class="metric-unit">Years</span>
-              </div>
-            </div>
-            <!-- BACK: Clean Editorial Description in Place -->
-            <div class="metric-flip-face metric-flip-back">
-              <span class="metric-back-kicker"><i class="fa-solid fa-calendar-check"></i> Track Record</span>
-              <p class="fluid-metric-label">Industrial logistics and turnkey mega-project leadership across pan-India corridors.</p>
-            </div>
+          <div class="about-quote-callout">
+            <p>“Where margins are thin, execution precision protects every rupee of capital asset.”</p>
+            <span>&mdash; Thin Margin Operating Principle</span>
           </div>
         </div>
 
-        <!-- Metric 2: Mega Solar -->
-        <div class="fluid-metric-flip-col" data-card-index="1" tabindex="0" role="button" aria-label="Mega Solar statistics: 1.2GW+">
-          <div class="metric-flip-inner">
-            <!-- FRONT: Little Title & Number Only (Zero Box Container) -->
-            <div class="metric-flip-face metric-flip-front">
-              <span class="metric-kicker"><i class="fa-solid fa-solar-panel"></i> Mega Solar</span>
-              <div class="fluid-metric-number" data-target="1.2" data-decimals="1" data-suffix="GW+" data-unit="">
-                <span class="metric-val-wrap"><span class="metric-val">0.0</span></span><span class="metric-accent">GW+</span>
-              </div>
-            </div>
-            <!-- BACK: Clean Editorial Description in Place -->
-            <div class="metric-flip-face metric-flip-back">
-              <span class="metric-back-kicker"><i class="fa-solid fa-solar-panel"></i> Mega Solar</span>
-              <p class="fluid-metric-label">Single-location mega solar park material custody executed with zero loss.</p>
-            </div>
-          </div>
-        </div>
+        <!-- Live Scroll-Driven Timeline -->
+        <div class="about-live-timeline" id="aboutTimeline">
+          <div class="about-timeline-rail-bg" aria-hidden="true"></div>
+          <div class="about-timeline-rail-fill" id="aboutTimelineFill" aria-hidden="true"></div>
 
-        <!-- Metric 3: Port Velocity -->
-        <div class="fluid-metric-flip-col" data-card-index="2" tabindex="0" role="button" aria-label="Port Velocity statistics: 24Hrs">
-          <div class="metric-flip-inner">
-            <!-- FRONT: Little Title & Number Only (Zero Box Container) -->
-            <div class="metric-flip-face metric-flip-front">
-              <span class="metric-kicker"><i class="fa-solid fa-stopwatch-24"></i> Port Velocity</span>
-              <div class="fluid-metric-number" data-target="24" data-decimals="0" data-suffix="Hrs" data-unit="">
-                <span class="metric-val-wrap"><span class="metric-val">0</span></span><span class="metric-accent">Hrs</span>
-              </div>
-            </div>
-            <!-- BACK: Clean Editorial Description in Place -->
-            <div class="metric-flip-face metric-flip-back">
-              <span class="metric-back-kicker"><i class="fa-solid fa-stopwatch-24"></i> Port Velocity</span>
-              <p class="fluid-metric-label">Guaranteed container de-stuffing &amp; empty return turnaround to prevent demurrage.</p>
-            </div>
+          <div class="about-milestone-card reveal-fade-up">
+            <span class="about-milestone-dot" aria-hidden="true"></span>
+            <span class="about-milestone-step">Phase 01 &bull; Foundation</span>
+            <h4>Techno-Commercial Roots</h4>
+            <p>Built by EPC &amp; industrial supply chain veterans with decades of experience managing complex capital equipment.</p>
           </div>
-        </div>
 
-        <!-- Metric 4: Governance -->
-        <div class="fluid-metric-flip-col" data-card-index="3" tabindex="0" role="button" aria-label="Governance statistics: 100%">
-          <div class="metric-flip-inner">
-            <!-- FRONT: Little Title & Number Only (Zero Box Container) -->
-            <div class="metric-flip-face metric-flip-front">
-              <span class="metric-kicker"><i class="fa-solid fa-shield-halved"></i> Governance</span>
-              <div class="fluid-metric-number" data-target="100" data-decimals="0" data-suffix="%" data-unit="">
-                <span class="metric-val-wrap"><span class="metric-val">0</span></span><span class="metric-accent">%</span>
-              </div>
-            </div>
-            <!-- BACK: Clean Editorial Description in Place -->
-            <div class="metric-flip-face metric-flip-back">
-              <span class="metric-back-kicker"><i class="fa-solid fa-shield-halved"></i> Governance</span>
-              <p class="fluid-metric-label">Zero-compromise EHS compliance, certified rigging, and statutory labor governance.</p>
-            </div>
+          <div class="about-milestone-card reveal-fade-up">
+            <span class="about-milestone-dot" aria-hidden="true"></span>
+            <span class="about-milestone-step">Phase 02 &bull; Port Shield</span>
+            <h4>24-Hr Seaport Decantation Mandate</h4>
+            <p>Deployed rapid de-stuffing squads at Mundra, Kandla &amp; Nhava Sheva to eliminate container detention penalties.</p>
+          </div>
+
+          <div class="about-milestone-card reveal-fade-up">
+            <span class="about-milestone-dot" aria-hidden="true"></span>
+            <span class="about-milestone-step">Phase 03 &bull; Digital Twin</span>
+            <h4>Sub-Meter GPS &amp; SAP S/4HANA Sync</h4>
+            <p>Integrated spatial yard geotagging with instant MIGO/GRN booking directly into enterprise client ERPs.</p>
+          </div>
+
+          <div class="about-milestone-card reveal-fade-up">
+            <span class="about-milestone-dot" aria-hidden="true"></span>
+            <span class="about-milestone-step">Phase 04 &bull; Pan-India Scale</span>
+            <h4>Institutional Partner Across Mega Corridors</h4>
+            <p>Trusted by leading conglomerates across renewable energy, power plants, and heavy infrastructure.</p>
           </div>
         </div>
 
       </div>
-
     </div>
   </section>
 
-  <!-- =========================================================================
-       3. GUIDING PRINCIPLES & GROUND OPERATIONS (Bento Grid Visual Showcase)
-       ========================================================================= -->
-  <section class="mv-editorial-section" id="mission-vision">
-    <div class="mv-editorial-container">
-      <div class="mv-bento-layout">
-        
-        <!-- Left Side: Editorial Content & Side-by-Side Mission/Vision Cards -->
-        <div class="mv-info-side">
-          
-          <div class="mv-tag-pill">
-            <span class="tag-dot"></span>
-            <span>Guiding Principles</span>
-          </div>
+  <!-- 5. LEADERSHIP SPOTLIGHT -->
+  <section class="about-leadership-section">
+    <div class="tm-container">
+      <div class="about-leader-grid">
 
-          <h2 class="mv-editorial-title">
-            Engineered on Ground Realities
+        <div class="about-leader-visual reveal-fade-up">
+          <div class="about-leader-top">
+            <img src="assest/images/rajesh_kulshreshtha.jpeg" alt="Rajesh Kulshreshtha - CEO & Founder" class="about-leader-photo">
+            <div>
+              <h3 class="about-leader-name">Rajesh Kulshreshtha</h3>
+              <p class="about-leader-role">CEO &amp; Founder</p>
+            </div>
+          </div>
+          <p class="about-leader-quote">
+            “Where margins are thin, precision defines every capital asset. We pride ourselves on providing institutional-grade custody and zero demurrage execution across India and abroad.”
+          </p>
+          <div class="about-leader-sign">Rajesh Kulshreshtha</div>
+        </div>
+
+        <div class="about-leader-content reveal-fade-up">
+          <span class="section-kicker-pill">EXECUTIVE STEWARDSHIP <span class="heading-waveform" aria-hidden="true"><span></span><span></span><span></span><span></span><span></span></span></span>
+          <h2 class="section-heading-large">
+            Institutional Custody <span class="text-accent">Built on Accountability</span>
           </h2>
 
-          <p class="mv-lead-desc">
-            We bridge the critical gap between high-level engineering schedules and the gritty realities of on-site material custody. We assume total techno-commercial ownership so our clients' capital investments remain on time and on budget.
-          </p>
-
-          <!-- Side-by-Side Dual Feature Cards (Inspired by Reference) -->
-          <div class="mv-dual-features">
-            
-            <div class="mv-dual-card">
-              <div class="dual-card-icon">
-                <i class="fa-solid fa-bullseye"></i>
+          <div class="about-pillars-stack">
+            <div class="about-pillar-row">
+              <div class="about-pillar-icon"><i class="fa-solid fa-location-crosshairs"></i></div>
+              <div>
+                <h4>Sub-Meter Laydown Spatial Indexing</h4>
+                <p>Every transformer, solar module, and structural steel lot is GPS-tagged and cycle-counted with zero variance.</p>
               </div>
-              <h3 class="dual-card-title">Our Mission</h3>
-              <p class="dual-card-text">
-                To eliminate the margin of error in industrial material management through turnkey custody, 24-hr container de-stuffing, and synchronized ERP telemetry.
-              </p>
             </div>
-
-            <div class="mv-dual-card">
-              <div class="dual-card-icon">
-                <i class="fa-solid fa-eye"></i>
+            <div class="about-pillar-row">
+              <div class="about-pillar-icon"><i class="fa-solid fa-ship"></i></div>
+              <div>
+                <h4>Zero-Detention Maritime Turnaround</h4>
+                <p>Synchronized line-haul and mechanized crane rigging return empty containers well within port free windows.</p>
               </div>
-              <h3 class="dual-card-title">Our Vision</h3>
-              <p class="dual-card-text">
-                To be India's preeminent techno-commercial logistics partner, setting national benchmarks in zero-defect laydown storage and GW-scale velocity.
-              </p>
             </div>
-
-          </div>
-
-        </div>
-
-        <!-- Right Side: Multi-Cell Asymmetric Bento Visual Grid (Matches Reference Exactly) -->
-        <div class="mv-bento-visual">
-          
-          <!-- Top Row: Core Values & Ethics Card + Operations Video Card -->
-          <div class="bento-top-row">
-            
-            <!-- Bento Cell 1: Core Values & Ethics -->
-            <div class="bento-cell bento-trust-card">
-              <div class="trust-icon-box">
-                <i class="fa-solid fa-shield-halved"></i>
+            <div class="about-pillar-row">
+              <div class="about-pillar-icon"><i class="fa-solid fa-shield-halved"></i></div>
+              <div>
+                <h4>100% EHS &amp; Statutory Compliance</h4>
+                <p>ISO-aligned safety protocols, PF/ESIC compliance, and weatherproof preservation across every operational yard.</p>
               </div>
-              <h4 class="trust-number">Core Values &amp; Ethics</h4>
-              <p class="trust-text">
-                Techno-commercial precision, absolute demurrage neutrality, radical operational transparency, and a zero-harm safety culture.
-              </p>
-            </div>
-
-            <!-- Bento Cell 2: Operations Video Preview with Interactive Play Button -->
-            <div class="bento-cell bento-video-card">
-              <img src="assest/images/why_choose_us_crystal.jpg" alt="Ground Operations Telemetry" class="bento-card-bg" loading="lazy">
-              <div class="bento-video-overlay"></div>
-              <a href="#why-thin-margin" class="bento-play-btn" aria-label="Watch Ground Operations Video">
-                <i class="fa-solid fa-play"></i>
-              </a>
-              <span class="video-card-tag">
-                <span class="pulse-dot"></span> Live Operations
-              </span>
-            </div>
-
-          </div>
-
-          <!-- Bottom Row: Wide Panoramic Industrial Equipment & Yard Operations -->
-          <div class="bento-cell bento-wide-panoramic">
-            <img src="assest/images/warehouseimgcompany.webp" alt="High-Density Warehouse &amp; Laydown Yard Operations" class="bento-panoramic-img" loading="lazy">
-            <div class="panoramic-glass-badge">
-              <i class="fa-solid fa-boxes-stacked" style="color: #ee2130;"></i>
-              <span>Turnkey Material Custody &amp; Racking SLA</span>
             </div>
           </div>
-
         </div>
 
       </div>
     </div>
   </section>
 
-  <!-- =========================================================================
-       4. WHY THIN MARGIN & REAL OPERATIONS VIDEO SHOWCASE (Interactive Telemetry Stream)
-       ========================================================================= -->
-  <section class="why-video-section" id="why-thin-margin">
-    <div class="why-video-container">
-      <div class="why-video-grid">
-        
-        <!-- Left: Cinema Telemetry Video Player -->
-        <div class="cinema-video-frame">
-          
-          <video id="aboutWorkVideo" class="cinema-video-element" playsinline loop muted autoplay poster="assest/images/warehouseimgcompany.webp" src="assest/images/working in managemnet.mp4">
-            <source src="assest/images/working in managemnet.mp4" type="video/mp4">
-            Your browser does not support the video tag.
-          </video>
-
-          <!-- Subtle Top Ambient Vignette -->
-          <div class="cinema-ambient-vignette"></div>
-
-          <!-- Floating Live HUD Pill -->
-          <div class="video-hud-pill">
-            <span class="hud-live-dot"></span>
-            <span id="videoHudStatus">GROUND OPS &bull; CONTAINER DECANTATION</span>
-          </div>
-
-          <!-- Floating Dynamic Telemetry Badge -->
-          <div class="video-telemetry-badge" id="videoTelemetryBadge">
-            <i class="fa-solid fa-satellite-dish"></i>
-            <span id="videoTelemetryText">Live Yard Telemetry</span>
-          </div>
-
-          <!-- Real-Time Video Progress Scrubber Bar -->
-          <div class="video-progress-tracker" aria-hidden="true">
-            <div class="video-progress-fill" id="videoProgressFill"></div>
-          </div>
-
-          <!-- Interactive Cinema Controls Bar -->
-          <div class="cinema-controls-bar">
-            <div class="cinema-controls-left">
-              <button type="button" class="cinema-ctrl-btn" id="videoPlayPauseBtn" aria-label="Pause or play ground operations video">
-                <i class="fa-solid fa-pause"></i>
-              </button>
-              <button type="button" class="cinema-ctrl-btn" id="videoMuteBtn" aria-label="Mute or unmute video audio">
-                <i class="fa-solid fa-volume-xmark"></i>
-              </button>
-              <div class="cinema-live-caption">
-                <span class="caption-label">Telemetry Stream</span>
-                <span class="caption-title" id="videoActiveCaption">Techno-Commercial Leadership</span>
-              </div>
-            </div>
-
-            <div class="cinema-controls-right">
-              <span class="cinema-meta-tag tag-rigging" id="cinemaTag1"><i class="fa-solid fa-check"></i> GW-Scale Logistics</span>
-              <span class="cinema-meta-tag tag-turnaround" id="cinemaTag2"><i class="fa-solid fa-check"></i> Milestone Defense</span>
-            </div>
-          </div>
-
-        </div>
-
-        <!-- Right: Interactive Dynamic Capability Stream -->
-        <div class="why-flow-stream">
-          
-          <div class="why-tag-pill">
-            <span class="why-tag-dot"></span>
-            <span>The Thin Margin Edge</span>
-          </div>
-
-          <h2 class="why-flow-title">
-            Why India's Foremost Enterprise Leaders <span class="title-highlight">Choose Us</span>
-          </h2>
-
-          <p class="why-flow-subtitle">
-            How our engineered techno-commercial methodology outperforms conventional transport brokers and fragmented logistics vendors.
-          </p>
-
-          <!-- Interactive Dynamic Cards Deck with Live Telemetry Sync -->
-          <div class="why-interactive-deck" id="whyCapabilitiesDeck">
-            
-            <!-- Card 01 -->
-            <div class="why-deck-card active cycling" data-index="0" data-hud="GROUND OPS &bull; GW SOLAR &amp; THERMAL" data-telemetry="GW-Scale Infrastructure" data-caption="Techno-Commercial Leadership" data-tag1="GW-Scale Logistics" data-tag2="Milestone Defense">
-              <div class="deck-card-progress">
-                <div class="deck-progress-bar"></div>
-              </div>
-              <div class="deck-card-header">
-                <div class="deck-num-badge">
-                  <span class="num-val">01</span>
-                  <i class="fa-solid fa-compass-drafting num-icon"></i>
-                </div>
-                <div class="deck-title-wrap">
-                  <h4 class="deck-card-title">Techno-Commercial Leadership</h4>
-                  <span class="deck-card-chip"><i class="fa-solid fa-award"></i> Decade+ GW Expertise</span>
-                </div>
-              </div>
-              <p class="deck-card-desc">
-                Managed by veterans with over a decade of hands-on leadership executing GW-scale solar parks and thermal power stations. We understand civil milestone dependencies, crane idle costs, and balance sheet protection.
-              </p>
-            </div>
-
-            <!-- Card 02 -->
-            <div class="why-deck-card" data-index="1" data-hud="PORT VELOCITY &bull; 24-HR CONTAINER DECANTATION" data-telemetry="Zero Demurrage Guaranteed" data-caption="Demurrage Neutrality Guarantee" data-tag1="24-Hr Port Turnaround" data-tag2="Penal Fee Shield">
-              <div class="deck-card-progress">
-                <div class="deck-progress-bar"></div>
-              </div>
-              <div class="deck-card-header">
-                <div class="deck-num-badge">
-                  <span class="num-val">02</span>
-                  <i class="fa-solid fa-stopwatch-24 num-icon"></i>
-                </div>
-                <div class="deck-title-wrap">
-                  <h4 class="deck-card-title">Demurrage Neutrality Guarantee</h4>
-                  <span class="deck-card-chip"><i class="fa-solid fa-anchor"></i> 24-Hr Port Turnaround</span>
-                </div>
-              </div>
-              <p class="deck-card-desc">
-                Dedicated rapid decantation crews stationed near key ports (Mundra, Kandla, Tuticorin) and ICD railheads ensure imported containers are de-stuffed and returned within 24 hours, shielding clients from penal shipping fees.
-              </p>
-            </div>
-
-            <!-- Card 03 -->
-            <div class="why-deck-card" data-index="2" data-hud="TELEMETRY &bull; REAL-TIME SAP/ERP SYNC" data-telemetry="Serialized QR Logging" data-caption="Real-Time SAP/ERP Sync" data-tag1="Digital GRN Logging" data-tag2="Instant Telemetry">
-              <div class="deck-card-progress">
-                <div class="deck-progress-bar"></div>
-              </div>
-              <div class="deck-card-header">
-                <div class="deck-num-badge">
-                  <span class="num-val">03</span>
-                  <i class="fa-solid fa-network-wired num-icon"></i>
-                </div>
-                <div class="deck-title-wrap">
-                  <h4 class="deck-card-title">Real-Time SAP/ERP Sync</h4>
-                  <span class="deck-card-chip"><i class="fa-solid fa-qrcode"></i> Serialized ERP Sync</span>
-                </div>
-              </div>
-              <p class="deck-card-desc">
-                Eliminating blind spots through serialized barcode/QR tagging, digital Good Receipt Note (GRN) logging, and instant synchronization with client ERP suites (SAP S/4HANA, Oracle).
-              </p>
-            </div>
-
-            <!-- Card 04 -->
-            <div class="why-deck-card" data-index="3" data-hud="CUSTODY &bull; TURNKEY PORT-TO-FOUNDATION" data-telemetry="Unbroken Chain of Custody" data-caption="Turnkey Port-to-Foundation Execution" data-tag1="Heavy Multi-Axle Haulage" data-tag2="Precision Crane Placement">
-              <div class="deck-card-progress">
-                <div class="deck-progress-bar"></div>
-              </div>
-              <div class="deck-card-header">
-                <div class="deck-num-badge">
-                  <span class="num-val">04</span>
-                  <i class="fa-solid fa-truck-ramp-box num-icon"></i>
-                </div>
-                <div class="deck-title-wrap">
-                  <h4 class="deck-card-title">Turnkey Port-to-Foundation Execution</h4>
-                  <span class="deck-card-chip"><i class="fa-solid fa-shield-halved"></i> Unbroken Chain of Custody</span>
-                </div>
-              </div>
-              <p class="deck-card-desc">
-                A single, unbroken line of accountability from maritime port discharge through heavy multi-axle haulage, engineered laydown storage, and precision crane placement directly at the foundation.
-              </p>
-            </div>
-
-          </div>
-
-        </div>
-
-      </div>
-    </div>
-  </section>
-
-  <!-- =========================================================================
-       5. WHAT WE OFFER (Alternating Visual Capability Rows, Non-Boxed)
-       ========================================================================= -->
-  <section class="offer-showcase-section" id="what-we-offer">
-    <div class="offer-showcase-container">
-      
-      <div class="offer-showcase-header">
-        <span class="mv-section-tag">
-          <i class="fa-solid fa-cubes"></i> Core Capabilities
-        </span>
-        <h2>What We Offer</h2>
-        <p>Institutional-grade logistics and material management solutions engineered for high-value infrastructure developments.</p>
-      </div>
-
-      <!-- Capability Pair 1: Material Management & Container Decantation -->
-      <div class="offer-row">
-        <div class="offer-row-visual">
-          <img src="assest/images/why_choose_us_hd.png" alt="Turnkey Material Management Facility" loading="lazy">
-          <span class="offer-row-badge">Port &amp; Laydown Staging</span>
-        </div>
-        <div class="offer-row-content">
-          <span class="offer-row-tag">Primary Capability 01</span>
-          <h3>Turnkey Material Management &amp; 24-Hr Container Decantation</h3>
-          <p>
-            We take complete physical custody of high-value capital assets—solar PV modules, wind turbines, structural trackers, and heavy electrical components. Our specialized port-side decantation crews un-stuff import containers within 24 hours to eliminate carrier demurrage.
-          </p>
-          <ul class="offer-row-features">
-            <li><i class="fa-solid fa-circle-check"></i> Multi-tier perimeter security, 24/7 CCTV surveillance &amp; gated access</li>
-            <li><i class="fa-solid fa-circle-check"></i> 24-hr container de-stuffing protocol at Mundra, Kandla, Tuticorin &amp; ICD hubs</li>
-            <li><i class="fa-solid fa-circle-check"></i> Photographic condition audit upon unsealing with instant discrepancy filing</li>
-          </ul>
-        </div>
-      </div>
-
-      <!-- Capability Pair 2: Warehouse Engineering & ODC Heavy Haulage (Reverse) -->
-      <div class="offer-row reverse">
-        <div class="offer-row-visual">
-          <img src="assest/images/about-truck-clean.jpg" alt="Dedicated Heavy Transport Fleet" loading="lazy">
-          <span class="offer-row-badge">Haulage &amp; Sizing</span>
-        </div>
-        <div class="offer-row-content">
-          <span class="offer-row-tag">Primary Capability 02</span>
-          <h3>Engineered Laydowns &amp; ODC Heavy Haulage</h3>
-          <p>
-            Custom laydown engineering designed around crane reach and vehicular ingress. Paired with our specialized multi-axle trailers and hydraulic low-beds for Over-Dimensional Cargo (ODC), supercritical transformers, and heavy plant machinery.
-          </p>
-          <ul class="offer-row-features">
-            <li><i class="fa-solid fa-circle-check"></i> Graded, weather-proofed laydowns with demarcated grid coordinates</li>
-            <li><i class="fa-solid fa-circle-check"></i> Optimized aisle widths allowing 40-ton pick-and-carry cranes without double-handling</li>
-            <li><i class="fa-solid fa-circle-check"></i> GPS-telemetry escorted heavy multi-axle freight with route civil surveys</li>
-          </ul>
-        </div>
-      </div>
-
-      <!-- Capability Pair 3: Inventory Analytics & Integrated EHS -->
-      <div class="offer-row">
-        <div class="offer-row-visual">
-          <img src="assest/images/slider-truck-clean.jpg" alt="Warehouse Inventory Operations" loading="lazy">
-          <span class="offer-row-badge">Systems &amp; Safety</span>
-        </div>
-        <div class="offer-row-content">
-          <span class="offer-row-tag">Primary Capability 03</span>
-          <h3>Inventory Analytics (SAP) &amp; Integrated EHS Zero-Harm</h3>
-          <p>
-            Bridging site movements with boardroom systems. We log Good Receipt Notes (GRN), barcoding, and daily stock reconciliations directly into SAP S/4HANA, backed by strict ISO-certified EHS protocols with 100% PPE compliance.
-          </p>
-          <ul class="offer-row-features">
-            <li><i class="fa-solid fa-circle-check"></i> QR and barcode serialization for serialized component traceability</li>
-            <li><i class="fa-solid fa-circle-check"></i> Automated shortage &amp; transit damage dossiers for rapid insurance settlement</li>
-            <li><i class="fa-solid fa-circle-check"></i> Certified riggers, daily toolbox meetings, and zero-accident work sites</li>
-          </ul>
-        </div>
-      </div>
-
-    </div>
-  </section>
-
-  <!-- =========================================================================
-       6. TOP MANAGEMENT LEADERSHIP & FOUNDER STORY
-       ========================================================================= -->
-  <section class="leadership-showcase-section" id="leadership">
-    <div class="leadership-showcase-container">
-      <div class="leadership-showcase-grid">
-        
-        <!-- Left: Founder Photo with Organic Frame & Seal -->
-        <div class="founder-visual-wrap">
-          <div class="founder-photo-cut">
-            <img src="assest/images/rajesh_kulshreshtha.jpeg" alt="Rajesh Kulshreshtha - Founder & Managing Director" loading="lazy">
-          </div>
-          <div class="founder-seal-badge">
-            <div class="seal-icon">
-              <i class="fa-solid fa-award"></i>
-            </div>
-            <div class="seal-text">
-              <strong>10+ Years Leadership</strong>
-              <span>Executive Project Direction</span>
-            </div>
-          </div>
-        </div>
-
-        <!-- Right: Executive Narrative -->
-        <div class="founder-narrative">
-          <span class="mv-section-tag">
-            <i class="fa-solid fa-user-tie"></i> Executive Stewardship
-          </span>
-          <h2>Rajesh Kulshreshtha</h2>
-          <span class="founder-role-title">Founder &amp; Managing Director</span>
-          
-          <div class="founder-quote-box">
-            "In mega-projects, logistics is never just moving cargo. It is the techno-commercial heartbeat of the capital asset. When you manage materials with absolute precision, you insulate your client's margins from catastrophic delays."
-          </div>
-
-          <p class="founder-bio-text">
-            Under Mr. Kulshreshtha's leadership, Thin Margin has directed turnkey material management and port operations for India's largest infrastructure conglomerates. From orchestrating 3,000+ container decantations for Adani's 1.2 GW Mundra Solar project to managing critical supply chains for SB Energy (SoftBank Group) and Aditya Birla, our executive team brings boardroom rigor straight to the laydown yard.
-          </p>
-
-          <!-- Client Trust Strip -->
-          <div class="executive-client-strip">
-            <img src="assest/images/adanilogo_clean.png" alt="Adani Group" class="client-logo-item">
-            <img src="assest/images/SBENERGY_clean.png" alt="SB Energy SoftBank" class="client-logo-item">
-            <img src="assest/images/ADITYA_BIRLA_clean.png" alt="Aditya Birla Group" class="client-logo-item">
-            <img src="assest/images/IRCCLASS_clean.png" alt="IRClass" class="client-logo-item">
-          </div>
-
-        </div>
-
-      </div>
-    </div>
-  </section>
-
-  <!-- =========================================================================
-       7. HOW THIN MARGIN BRIDGES THE GAP (Dynamic Stream, Non-Boxed)
-       ========================================================================= -->
-  <section class="bridge-flow-section" id="bridge-gap">
-    <div class="bridge-flow-container">
-      
-      <div class="bridge-flow-header">
-        <span class="mv-section-tag">
-          <i class="fa-solid fa-code-compare"></i> Strategic Differentiation
-        </span>
-        <h2>How Thin Margin Bridges the Gap Between Site Chaos &amp; Operational Margins</h2>
-        <p>Traditional transport brokers abandon responsibility once cargo hits the yard gate. Thin Margin engineers an unbroken chain of accountability.</p>
-      </div>
-
-      <div class="bridge-stream-list">
-        
-        <!-- Stream 1: Demurrage -->
-        <div class="bridge-stream-item">
-          <div class="bridge-col-challenge">
-            <span class="bridge-tag-challenge">Conventional Bottleneck</span>
-            <h4>Delayed Port De-stuffing (7–14 Days Demurrage)</h4>
-            <p>Containers sit at port berths awaiting site clearances, accumulating crippling shipping detention penalties.</p>
-          </div>
-          <div class="bridge-flow-arrow">
-            <i class="fa-solid fa-arrow-right"></i>
-          </div>
-          <div class="bridge-col-solution">
-            <span class="bridge-tag-solution">Thin Margin Precision Solution</span>
-            <h4>24-Hour Rapid Turnaround Protocol</h4>
-            <p>Mechanized 24-hr container de-stuffing at nearby ICD hubs, returning empty boxes immediately to eliminate detention fees.</p>
-          </div>
-        </div>
-
-        <!-- Stream 2: Laydown -->
-        <div class="bridge-stream-item">
-          <div class="bridge-col-challenge">
-            <span class="bridge-tag-challenge">Conventional Bottleneck</span>
-            <h4>Unorganized Laydown Chaos &amp; Double-Handling</h4>
-            <p>Materials dumped haphazardly in unlevelled fields; solar modules damaged by moisture and excessive crane shuffling.</p>
-          </div>
-          <div class="bridge-flow-arrow">
-            <i class="fa-solid fa-arrow-right"></i>
-          </div>
-          <div class="bridge-col-solution">
-            <span class="bridge-tag-solution">Thin Margin Precision Solution</span>
-            <h4>Engineered Modular Yards with Coordinate Grids</h4>
-            <p>Graded, weather-proofed laydowns with demarcated coordinates, enabling direct pick-and-carry crane access without double-handling.</p>
-          </div>
-        </div>
-
-        <!-- Stream 3: Discrepancy & ERP -->
-        <div class="bridge-stream-item">
-          <div class="bridge-col-challenge">
-            <span class="bridge-tag-challenge">Conventional Bottleneck</span>
-            <h4>Untracked In-Transit Shortages Discovered Too Late</h4>
-            <p>Discrepancies discovered weeks after receipt during erection; warranty claims rejected due to missing delivery photo-evidence.</p>
-          </div>
-          <div class="bridge-flow-arrow">
-            <i class="fa-solid fa-arrow-right"></i>
-          </div>
-          <div class="bridge-col-solution">
-            <span class="bridge-tag-solution">Thin Margin Precision Solution</span>
-            <h4>Immediate GRN &amp; High-Res Photographic Audits</h4>
-            <p>Real-time physical tally upon unsealing, high-res photo documentation, and instant discrepancy logging into client SAP systems.</p>
-          </div>
-        </div>
-
-        <!-- Stream 4: Safety & EHS -->
-        <div class="bridge-stream-item">
-          <div class="bridge-col-challenge">
-            <span class="bridge-tag-challenge">Conventional Bottleneck</span>
-            <h4>Casual Labor &amp; High Risk Rigging Incidents</h4>
-            <p>Unskilled manual laborers attempting heavy lifts without certified rigging equipment, leading to site accidents and work-stoppages.</p>
-          </div>
-          <div class="bridge-flow-arrow">
-            <i class="fa-solid fa-arrow-right"></i>
-          </div>
-          <div class="bridge-col-solution">
-            <span class="bridge-tag-solution">Thin Margin Precision Solution</span>
-            <h4>Certified Rigging, Daily Toolboxes &amp; Zero Harm</h4>
-            <p>Strict EHS compliance, daily safety briefings, certified slingers, and 100% PPE enforcement across all storage operations.</p>
-          </div>
-        </div>
-
-      </div>
-
-    </div>
-  </section>
-
-  <!-- =========================================================================
-       8. TRIPLE IMPACT FRAMEWORK (Luminous Light Tab Interface)
-       ========================================================================= -->
-  <section class="impact-tabs-section" id="triple-impact">
-    <div class="impact-tabs-container">
-      
-      <div class="impact-tabs-header">
-        <span class="mv-section-tag">
-          <i class="fa-solid fa-globe"></i> Holistic Value Creation
-        </span>
-        <h2>The Triple Impact Framework</h2>
-        <p>How Thin Margin balances aggressive commercial efficiency with environmental sustainability and human capital empowerment.</p>
-      </div>
-
-      <div class="impact-tabs-bar" role="tablist">
-        <button type="button" class="impact-pill-btn active" data-tab="economy" role="tab" aria-selected="true">
-          <i class="fa-solid fa-chart-line" style="margin-right: 8px;"></i> Economic &amp; Capital Impact
-        </button>
-        <button type="button" class="impact-pill-btn" data-tab="environment" role="tab" aria-selected="false">
-          <i class="fa-solid fa-leaf" style="margin-right: 8px;"></i> Environmental Sustainability
-        </button>
-        <button type="button" class="impact-pill-btn" data-tab="society" role="tab" aria-selected="false">
-          <i class="fa-solid fa-people-group" style="margin-right: 8px;"></i> Workforce &amp; Social Governance
-        </button>
-      </div>
-
-      <!-- Tab 1: Economy -->
-      <div class="impact-editorial-pane active" id="pane-economy" role="tabpanel">
-        <div class="impact-pane-words">
-          <h3>Capital Preservation &amp; Zero Downtime</h3>
-          <p>
-            When managing projects capitalized at hundreds of millions of dollars, material slippage is the number one cause of project IRR erosion. Our logistics protocols protect bottom-line project margins by removing friction from every link of the supply chain.
-          </p>
-          <ul class="impact-bullets-list">
-            <li><i class="fa-solid fa-check-circle"></i> Direct savings of over ₹2.4 Crores in port demurrage and container detention avoided for tier-1 clients.</li>
-            <li><i class="fa-solid fa-check-circle"></i> 99.8% material availability rate on site, ensuring erection teams and EPC cranes never idle.</li>
-            <li><i class="fa-solid fa-check-circle"></i> Complete elimination of cargo shrinkage and untracked theft through fenced, 24/7 guarded laydowns.</li>
-            <li><i class="fa-solid fa-check-circle"></i> Streamlined cash flow via prompt digital GRN generation and invoice clearance.</li>
-          </ul>
-        </div>
-        <div class="impact-pane-visual">
-          <img src="assest/images/about-truck-clean.jpg" alt="Commercial Fleet and Heavy Freight Logistics" loading="lazy">
-        </div>
-      </div>
-
-      <!-- Tab 2: Environment -->
-      <div class="impact-editorial-pane" id="pane-environment" role="tabpanel">
-        <div class="impact-pane-words">
-          <h3>Low-Emission Haulage &amp; Sustainable Yards</h3>
-          <p>
-            Large-scale material movement must tread lightly on the surrounding biosphere. Thin Margin enforces strict environmental containment standards, optimizing route payloads to drastically curb diesel fuel burn and managing packaging recycling.
-          </p>
-          <ul class="impact-bullets-list">
-            <li><i class="fa-solid fa-check-circle"></i> Route telemetry optimization reducing empty backhauls by 28% across interstate corridors.</li>
-            <li><i class="fa-solid fa-check-circle"></i> 100% recycling and return protocol for wooden pallets, metal strapping, and industrial tarpaulins.</li>
-            <li><i class="fa-solid fa-check-circle"></i> Dust-suppression gravel surfacing in arid solar parks to protect surrounding agricultural lands.</li>
-            <li><i class="fa-solid fa-check-circle"></i> Fleet transition protocol prioritizing BS-VI emission compliant heavy multi-axle prime movers.</li>
-          </ul>
-        </div>
-        <div class="impact-pane-visual">
-          <img src="assest/images/why_choose_us_hd.png" alt="Eco-conscious Yard and Logistics Facility" loading="lazy">
-        </div>
-      </div>
-
-      <!-- Tab 3: Society & Workforce -->
-      <div class="impact-editorial-pane" id="pane-society" role="tabpanel">
-        <div class="impact-pane-words">
-          <h3>Human Safety, Skill Upliftment &amp; Fair Governance</h3>
-          <p>
-            Ground operations succeed because of the people on the frontlines. We invest heavily in our workforce, providing advanced rigging certifications, fair living wages, and humane on-site amenities across remote rural job sites.
-          </p>
-          <ul class="impact-bullets-list">
-            <li><i class="fa-solid fa-check-circle"></i> Over 450+ local rural youth trained in mechanized forklift driving and digital inventory scanning.</li>
-            <li><i class="fa-solid fa-check-circle"></i> Zero fatal incident record maintained across more than 3.5 million man-hours worked.</li>
-            <li><i class="fa-solid fa-check-circle"></i> Modern rest facilities, clean drinking water, and round-the-clock medical first-aid on all laydowns.</li>
-            <li><i class="fa-solid fa-check-circle"></i> 100% statutory PF, ESIC, and labor insurance compliance for all on-ground contract personnel.</li>
-          </ul>
-        </div>
-        <div class="impact-pane-visual">
-          <img src="assest/images/warehouseimgcompany.webp" alt="Trained Warehouse and Laydown Crew" loading="lazy">
-        </div>
-      </div>
-
-    </div>
-  </section>
-
-  <!-- =========================================================================
-       9. LANDMARK MEGA-PROJECTS TRACK RECORD
-       ========================================================================= -->
-  <section class="projects-stream-section" id="projects">
-    <div class="projects-stream-container">
-      
-      <div class="projects-stream-header">
-        <span class="mv-section-tag">
-          <i class="fa-solid fa-monument"></i> Proven Track Record
-        </span>
-        <h2>Landmark Infrastructure Delivered With Zero Failure</h2>
-        <p>Our leadership has directed turnkey logistics for some of the largest energy assets ever constructed in South Asia.</p>
-      </div>
-
-      <div class="projects-stream-grid">
-        
-        <div class="project-stream-card">
-          <span class="project-scale-badge">1,200 MW &bull; SOLAR PV</span>
-          <h4>Adani Mundra Mega Solar Project</h4>
-          <p>Complete turnkey handling, decantation of over 3,000+ shipping containers, laydown yard sizing, and staggered field dispatch across Kutch, Gujarat.</p>
-          <div class="project-meta-row">
-            <span>Client: Adani Power / Solar</span>
-            <i class="fa-solid fa-circle-check" style="color: #22c55e;"></i>
-          </div>
-        </div>
-
-        <div class="project-stream-card">
-          <span class="project-scale-badge">648 MW &bull; SOLAR PARK</span>
-          <h4>Kamuthi Ultra Mega Solar Park</h4>
-          <p>Synchronized logistics and ODC inverter station transport in Ramanathapuram, Tamil Nadu. Delivered at record-breaking pace within stringent statutory windows.</p>
-          <div class="project-meta-row">
-            <span>Client: SB Energy (SoftBank Group)</span>
-            <i class="fa-solid fa-circle-check" style="color: #22c55e;"></i>
-          </div>
-        </div>
-
-        <div class="project-stream-card">
-          <span class="project-scale-badge">2 x 660 MW &bull; THERMAL</span>
-          <h4>Kawai Supercritical Thermal Power</h4>
-          <p>Heavy equipment warehousing, boiler-turbine generator (BTG) auxiliary staging, and synchronized material management in Baran, Rajasthan.</p>
-          <div class="project-meta-row">
-            <span>Client: Adani Power Rajasthan Ltd</span>
-            <i class="fa-solid fa-circle-check" style="color: #22c55e;"></i>
-          </div>
-        </div>
-
-        <div class="project-stream-card">
-          <span class="project-scale-badge">HEAVY INDUSTRY &bull; PAN-INDIA</span>
-          <h4>Industrial Chemical &amp; Fiber Plants</h4>
-          <p>Continuous raw material supply chain staging, customs-bonded warehouse coordination, and expedited haulage across central and western India.</p>
-          <div class="project-meta-row">
-            <span>Client: Aditya Birla Group</span>
-            <i class="fa-solid fa-circle-check" style="color: #22c55e;"></i>
-          </div>
-        </div>
-
-      </div>
-
-    </div>
-  </section>
-
-  <!-- =========================================================================
-       10. EXECUTIVE CTA BANNER
-       ========================================================================= -->
-  <section class="about-cta-banner">
-    <div class="about-cta-container">
-      
-      <div class="about-cta-content">
-        <h3>Have a Critical Laydown or Demurrage Challenge?</h3>
-        <p>
-          Speak directly with our senior logistics leadership. We will evaluate your cargo volume, port of entry, and site laydown layout to engineer a zero-defect material management blueprint.
+  <!-- 6. MISSION, VISION & CORE VALUES -->
+  <section class="about-mvv-section">
+    <div class="tm-container">
+      <div class="section-title-wrap center-align reveal-fade-up">
+        <span class="section-kicker-pill">OUR COMPASS <span class="heading-waveform" aria-hidden="true"><span></span><span></span><span></span><span></span><span></span></span></span>
+        <h2 class="section-heading-large">
+          Mission, Vision &amp; <span class="text-accent">Operating Ethos</span>
+        </h2>
+        <p class="section-lead-text">
+          Engineered around measurable turnaround SLAs, transparent ERP custody, and relentless ground discipline.
         </p>
       </div>
 
-      <div class="about-cta-actions">
-        <a href="#book-consult" class="btn-book-consult open-consult-modal">
-          <span>Schedule Consultation</span>
-          <span class="arrow-circle">
-            <svg class="arrow-icon" width="13" height="13" viewBox="0 0 14 14" fill="none" xmlns="http://www.w3.org/2000/svg">
-              <path d="M2.5 11.5L11.5 2.5M11.5 2.5H4.5M11.5 2.5V9.5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
-            </svg>
-          </span>
-        </a>
+      <div class="about-mvv-grid">
+        <div class="about-mvv-card reveal-fade-up">
+          <div class="about-mvv-icon"><i class="fa-solid fa-bullseye"></i></div>
+          <h3>Our Mission</h3>
+          <p>Eliminate demurrage exposure, material shrinkage, and reconciliation blindspots for large-scale EPC and industrial projects through rapid port decantation and digitized yard stewardship.</p>
+        </div>
 
-        <a href="https://wa.me/919558035477?text=Hello%20Thin%20Margin%20Team%2C%20I%20would%20like%20to%20discuss%20a%20turnkey%20material%20management%20proposal." target="_blank" rel="noopener noreferrer" class="btn-book-consult" style="background: #ffffff; color: #0f172a; border-color: #cbd5e1;">
-          <span><i class="fa-brands fa-whatsapp" style="margin-right: 6px; color: #22c55e;"></i> +91 95580 35477</span>
-        </a>
+        <div class="about-mvv-card reveal-fade-up">
+          <div class="about-mvv-icon"><i class="fa-solid fa-compass"></i></div>
+          <h3>Our Vision</h3>
+          <p>Become the most trusted techno-commercial material management partner for mega infrastructure corridors across India and international maritime gateways.</p>
+        </div>
+
+        <div class="about-mvv-card reveal-fade-up">
+          <div class="about-mvv-icon"><i class="fa-solid fa-gem"></i></div>
+          <h3>Core Values</h3>
+          <p>Uncompromising custody integrity, zero-harm EHS execution, sub-meter spatial accuracy, and real-time commercial transparency directly inside client SAP S/4HANA systems.</p>
+        </div>
       </div>
-
     </div>
   </section>
 
-  <!-- ==========================================================================
-       EXECUTIVE ENTERPRISE FOOTER (100% Matching Home Page index.html)
-       ========================================================================== -->
-  <footer class="site-footer">
-    
-    <!-- 4-Column Structured Footer -->
-    <div class="footer-grid">
-      
-      <!-- Brand Column -->
-      <div class="footer-col footer-col-brand">
-        <a href="index.html">
-          <img src="assest/images/thin_margin_logo_white_tight.png" alt="Thin Margin Logistics" class="footer-logo" onerror="this.src='assest/images/thin_margin_logo.png'">
-        </a>
-        <p>
-          Delivering techno-commercial excellence, turnkey warehouse operations, and zero-defect project execution for India's foremost enterprise leaders.
-        </p>
-        <div class="header-socials">
-          <a href="https://facebook.com" target="_blank" rel="noopener noreferrer" class="social-icon" aria-label="Facebook"><i class="fa-brands fa-facebook-f"></i></a>
-          <a href="https://twitter.com" target="_blank" rel="noopener noreferrer" class="social-icon" aria-label="Twitter"><i class="fa-brands fa-x-twitter"></i></a>
-          <a href="https://linkedin.com" target="_blank" rel="noopener noreferrer" class="social-icon" aria-label="LinkedIn"><i class="fa-brands fa-linkedin-in"></i></a>
-          <a href="https://instagram.com" target="_blank" rel="noopener noreferrer" class="social-icon" aria-label="Instagram"><i class="fa-brands fa-instagram"></i></a>
-          <a href="https://wa.me/919558035477?text=Hello%20Thin%20Margin%20Team" target="_blank" rel="noopener noreferrer" class="social-icon whatsapp-social" aria-label="WhatsApp"><i class="fa-brands fa-whatsapp"></i></a>
-        </div>
-      </div>
+  <!-- 7. LIVE SCROLL-TRIGGERED SLA METRICS & CORRIDOR FOOTPRINT -->
+  <section class="about-metrics-section" id="aboutMetricsSection">
+    <div class="tm-container">
+      <div class="about-metrics-grid">
 
-      <!-- Quick Navigation -->
-      <div class="footer-col">
-        <h5>Quick Links</h5>
-        <ul class="footer-links">
-          <li><a href="index.html">Home</a></li>
-          <li><a href="about.html">About Thin Margin</a></li>
-          <li><a href="index.html#services">Our Services</a></li>
-          <li><a href="index.html#awards">Recognition &amp; Awards</a></li>
-          <li><a href="#book-consult" class="open-consult-modal">Free Estimate</a></li>
-          <li><a href="index.html#contact">Corporate Contact</a></li>
-        </ul>
-      </div>
+        <div class="reveal-fade-up">
+          <span class="section-kicker-pill">VERIFIED BENCHMARKS <span class="heading-waveform" aria-hidden="true"><span></span><span></span><span></span><span></span><span></span></span></span>
+          <h2 class="section-heading-large">
+            Execution Certainty <span class="text-accent">Measured Live</span>
+          </h2>
 
-      <!-- Dedicated Supply Chain Capabilities -->
-      <div class="footer-col">
-        <h5>Supply Chain Solutions</h5>
-        <ul class="footer-links">
-          <li><a href="index.html#service-warehouse">Warehouse &amp; Stores Management</a></li>
-          <li><a href="index.html#service-inventory">Material &amp; Inventory Management</a></li>
-          <li><a href="index.html#service-supplychain">Logistics &amp; Supply Chain</a></li>
-          <li><a href="index.html#service-procurement">Procurement &amp; Material Handling</a></li>
-          <li><a href="index.html#service-saperp">SAP / ERP Solutions</a></li>
-          <li><a href="index.html#service-ehs">EHS &amp; Compliance</a></li>
-          <li><a href="index.html#service-asset">Asset &amp; Facility Management</a></li>
-          <li><a href="index.html#service-exim">EXIM &amp; Industrial Services</a></li>
-        </ul>
-      </div>
+          <div class="sla-bars-list">
+            <div class="sla-bar-item">
+              <div class="sla-bar-head">
+                <span class="sla-bar-label">24-Hr Port Container Decantation SLA</span>
+                <span class="sla-bar-pct">99.8%</span>
+              </div>
+              <div class="sla-bar-track"><div class="sla-bar-fill" data-width="99.8%"></div></div>
+            </div>
 
-      <!-- Registered Headquarters & Contacts -->
-      <div class="footer-col">
-        <h5>Registered Headquarters</h5>
-        <div class="footer-contact-item">
-          <i class="fa-solid fa-location-dot"></i>
-          <span>131, Riddhi Siddhi Nagar-1st, Kunhari, Kota &ndash; 324008, Rajasthan, India</span>
-        </div>
-        <div class="footer-contact-item">
-          <i class="fa-solid fa-phone"></i>
-          <div>
-            <a href="https://wa.me/919558035477" target="_blank" rel="noopener noreferrer"><strong>+91 95580 35477</strong></a> (WhatsApp)<br>
-            <a href="tel:+918905650042">+91 89056 50042</a>
+            <div class="sla-bar-item">
+              <div class="sla-bar-head">
+                <span class="sla-bar-label">SAP S/4HANA MIGO / GRN Sync Accuracy</span>
+                <span class="sla-bar-pct">100%</span>
+              </div>
+              <div class="sla-bar-track"><div class="sla-bar-fill" data-width="100%"></div></div>
+            </div>
+
+            <div class="sla-bar-item">
+              <div class="sla-bar-head">
+                <span class="sla-bar-label">Statutory EHS &amp; Labor Compliance</span>
+                <span class="sla-bar-pct">100%</span>
+              </div>
+              <div class="sla-bar-track"><div class="sla-bar-fill" data-width="100%"></div></div>
+            </div>
           </div>
         </div>
-        <div class="footer-contact-item">
-          <i class="fa-solid fa-envelope"></i>
-          <div>
-            <a href="mailto:info@thinmargin.in"><strong>info@thinmargin.in</strong></a>
-          </div>
-        </div>
-        <div class="footer-contact-item">
-          <i class="fa-solid fa-certificate"></i>
-          <div style="font-size: 11px; color: rgba(255, 255, 255, 0.45); line-height: 1.4;">
-            GSTIN: 08AEDPK0504Q1ZG<br>MSME: UDYAM-RJ-24-0003207
-          </div>
-        </div>
-        
-      </div>
 
+        <div class="about-corridors-grid reveal-fade-up">
+          <div class="about-corridor-card">
+            <div class="corridor-status"><span class="corridor-pulse-dot"></span> Active 24/7</div>
+            <h4>Mundra Port Gateway</h4>
+            <p>High-throughput container de-stuffing &amp; CFS staging with zero detention.</p>
+          </div>
+          <div class="about-corridor-card">
+            <div class="corridor-status"><span class="corridor-pulse-dot"></span> Active 24/7</div>
+            <h4>Kandla Port Hub</h4>
+            <p>Heavy capital equipment handling, customs escort &amp; rapid dispatch.</p>
+          </div>
+          <div class="about-corridor-card">
+            <div class="corridor-status"><span class="corridor-pulse-dot"></span> Active 24/7</div>
+            <h4>Nhava Sheva Desk</h4>
+            <p>EXIM bonded clearance, multimodal fleet staging &amp; urgent air/sea sync.</p>
+          </div>
+          <div class="about-corridor-card">
+            <div class="corridor-status"><span class="corridor-pulse-dot"></span> Pan-India</div>
+            <h4>Solar &amp; Power Corridors</h4>
+            <p>100+ acre GPS-indexed laydown yards across Rajasthan, Gujarat &amp; beyond.</p>
+          </div>
+        </div>
+
+      </div>
     </div>
+  </section>
 
-    <!-- Bottom Legal Bar -->
-    <div class="footer-bottom">
-      <p>&copy; 2026 Thin Margin Logistics. All Rights Reserved. Headquartered in Kota, Rajasthan, India.</p>
-      <div class="footer-bottom-links">
-        <a href="index.html#contact">Privacy Policy</a>
+  <!-- 8. CALL TO ACTION BANNER -->
+  <section class="about-cta-section">
+    <div class="tm-container">
+      <div class="about-cta-box reveal-fade-up">
+        <div>
+          <h2>Ready to Eliminate Demurrage &amp; Yard Variance?</h2>
+          <p>Partner with Thin Margin for institutional-grade material stewardship and seamless SAP reconciliation.</p>
+        </div>
+        <a href="#contact" class="btn-custom open-consult-modal" data-drawer-tab="consultation">
+          <span class="btn-text">SCHEDULE SITE AUDIT</span>
+          <span class="btn-circle-badge"><i class="fa-solid fa-arrow-right"></i></span>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- 9. SHARED FOOTER -->
+  <footer class="tm-footer" id="siteFooter">
+    <div class="tm-container">
+      <div class="footer-grid-4">
+        <div class="footer-brand-col">
+          <a href="index.html" class="footer-brand-logo">
+            <img src="assest/images/thin_margin_logo_white_tight.png" alt="Thin Margin Logo" onerror="this.src='assest/images/thin_margin_logo_white.png'">
+          </a>
+          <p class="footer-desc-text">
+            The Thin Margin provides institutional-grade Material Management, Laydown Yard Stewardship, and Port Demurrage Shields for large-scale infrastructure projects across India and abroad.
+          </p>
+          <div class="footer-social-row">
+            <a href="https://linkedin.com" target="_blank" rel="noopener noreferrer" class="social-circle linkedin" aria-label="LinkedIn"><i class="fa-brands fa-linkedin-in"></i></a>
+            <a href="https://twitter.com" target="_blank" rel="noopener noreferrer" class="social-circle twitter" aria-label="X / Twitter"><i class="fa-brands fa-x-twitter"></i></a>
+            <a href="https://facebook.com" target="_blank" rel="noopener noreferrer" class="social-circle facebook" aria-label="Facebook"><i class="fa-brands fa-facebook-f"></i></a>
+            <a href="https://instagram.com" target="_blank" rel="noopener noreferrer" class="social-circle instagram" aria-label="Instagram"><i class="fa-brands fa-instagram"></i></a>
+            <a href="https://wa.me/919558035477" target="_blank" rel="noopener noreferrer" class="social-circle whatsapp" aria-label="WhatsApp"><i class="fa-brands fa-whatsapp"></i></a>
+          </div>
+        </div>
+
+        <div class="footer-col">
+          <h4 class="footer-title">8 Core Capabilities</h4>
+          <ul class="footer-links">
+            <li><a href="index.html#services">Warehouse &amp; Stores Management</a></li>
+            <li><a href="index.html#services">Material &amp; Inventory Management</a></li>
+            <li><a href="index.html#services">Logistics &amp; Supply Chain</a></li>
+            <li><a href="index.html#services">SAP / ERP Solutions</a></li>
+            <li><a href="index.html#services">EXIM &amp; Port Operations</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-col">
+          <h4 class="footer-title">Navigation</h4>
+          <ul class="footer-links">
+            <li><a href="index.html">Home</a></li>
+            <li><a href="about.html">About Thin Margin</a></li>
+            <li><a href="index.html#services">Capabilities</a></li>
+            <li><a href="index.html#why-choose-us">Why Choose Us</a></li>
+            <li><a href="index.html#career">Careers</a></li>
+            <li><a href="index.html#faq">FAQ</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-col footer-contact-col">
+          <h4 class="footer-title">Contact &amp; Dispatch</h4>
+          <div class="footer-contact-item">
+            <i class="fa-solid fa-location-dot"></i>
+            <span>Headquarters &amp; Maritime Corridors: Mundra &bull; Kandla &bull; Ahmedabad &bull; Nhava Sheva</span>
+          </div>
+          <div class="footer-contact-item">
+            <i class="fa-solid fa-phone"></i>
+            <a href="tel:+919558035477">+91 95580 35477</a> / <a href="tel:+912261234567">+91 22 6123 4567</a>
+          </div>
+          <div class="footer-contact-item">
+            <i class="fa-solid fa-envelope"></i>
+            <a href="mailto:info@thinmargin.in">info@thinmargin.in</a>
+          </div>
+          <div class="footer-btn-wrap">
+            <a href="#contact" class="footer-cta-btn open-consult-modal">
+              <span class="btn-text">SCHEDULE SITE AUDIT</span>
+              <span class="btn-circle-badge"><i class="fa-solid fa-arrow-right"></i></span>
+            </a>
+          </div>
+        </div>
+      </div>
+
+      <div class="footer-bottom-row">
+        <div>&copy; 2026 <strong>Thin Margin</strong>. All Rights Reserved. Engineered for Capital Infrastructure.</div>
+        <div class="footer-legal">
+          <a href="#">Privacy Policy</a>
+          <a href="#">Terms of Custody</a>
+        </div>
       </div>
     </div>
   </footer>
 
-  <!-- =========================================================================
-       BOOK A CONSULTATION MODAL (Matching User Specification)
-       ========================================================================= -->
-  <div class="modal-overlay" id="consultModal">
-    <div class="consult-modal-box">
-      <button type="button" class="modal-close-btn" aria-label="Close consultation modal">
-        <i class="fa-solid fa-xmark"></i>
-      </button>
-
-      <div class="consult-modal-header">
-        <h3 class="consult-modal-title">Book a Consultation</h3>
-        <p class="consult-modal-desc">Schedule a session with our supply chain &amp; logistics leadership.</p>
+  <!-- 10. SHARED CONSULTATION & ENQUIRY MODAL -->
+  <div class="consult-modal-backdrop" id="consultModal">
+    <div class="consult-modal-container side-drawer-container">
+      <div class="side-drawer-header">
+        <span class="section-kicker-pill" style="margin-bottom: 0;">GET IN TOUCH</span>
+        <button type="button" class="side-drawer-close" id="closeConsultModal" aria-label="Close dialog">
+          <i class="fa-solid fa-xmark"></i>
+        </button>
       </div>
 
-      <form id="consultForm">
-        <div class="form-grid">
-          
-          <!-- Row 1: Name & Email Id -->
-          <div class="form-group">
-            <label for="consultName">Name</label>
-            <input type="text" id="consultName" class="form-control" placeholder="Enter your name" required>
-          </div>
+      <div class="drawer-tabs-nav">
+        <button type="button" class="drawer-tab-btn active" data-tab="enquiry" id="tabBtnEnquiry">
+          <i class="fa-solid fa-clipboard-list"></i> Enquiry Form
+        </button>
+        <button type="button" class="drawer-tab-btn" data-tab="consultation" id="tabBtnConsultation">
+          <i class="fa-solid fa-calendar-check"></i> Free Consultation
+        </button>
+      </div>
 
-          <div class="form-group">
-            <label for="consultEmail">Email Id</label>
-            <input type="email" id="consultEmail" class="form-control" placeholder="Enter email id" required>
-          </div>
-
-          <!-- Row 2: Phone Number & Company Name -->
-          <div class="form-group">
-            <label for="consultPhone">Phone Number</label>
-            <input type="tel" id="consultPhone" class="form-control" placeholder="Enter your phone number" required>
-          </div>
-
-          <div class="form-group">
-            <label for="consultCompany">Company Name</label>
-            <input type="text" id="consultCompany" class="form-control" placeholder="Enter your company name">
-          </div>
-
-          <!-- Row 3: Meeting Date & Time of Meeting -->
-          <div class="form-group">
-            <label for="consultDate">Meeting Date</label>
-            <input type="date" id="consultDate" class="form-control" placeholder="dd-mm-yyyy" required>
-          </div>
-
-          <div class="form-group">
-            <label for="consultTime">Time of Meeting</label>
-            <input type="time" id="consultTime" class="form-control" placeholder="--:--" required>
-          </div>
-
-          <!-- Row 4: Query Points -->
-          <div class="form-group form-full">
-            <label for="consultQuery">Query Points</label>
-            <textarea id="consultQuery" class="form-control" rows="3" placeholder="Query Points for the Meeting..."></textarea>
-          </div>
-
-          <!-- Row 5: Submit Button -->
-          <div class="form-full" style="margin-top: 10px;">
-            <button type="submit" class="form-submit-btn">
-              <span>Book Consult</span>
-              <span class="arrow-circle">
-                <svg class="arrow-icon" width="13" height="13" viewBox="0 0 14 14" fill="none" xmlns="http://www.w3.org/2000/svg">
-                  <path d="M2.5 11.5L11.5 2.5M11.5 2.5H4.5M11.5 2.5V9.5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
-                </svg>
-              </span>
+      <div class="side-drawer-body">
+        <div class="drawer-tab-pane active" id="paneEnquiry">
+          <h3 class="drawer-pane-title">Enquiry Form</h3>
+          <p class="drawer-pane-sub">Submit your details and our team will get back to you promptly.</p>
+          <form class="side-drawer-form" id="enquiryForm">
+            <div class="form-row">
+              <div class="form-group">
+                <label for="enquiryFullName">Full Name *</label>
+                <input type="text" id="enquiryFullName" name="full_name" required placeholder="Enter your full name">
+              </div>
+              <div class="form-group">
+                <label for="enquiryEmail">Email Id *</label>
+                <input type="email" id="enquiryEmail" name="email_id" required placeholder="Enter email id">
+              </div>
+            </div>
+            <div class="form-group">
+              <label for="enquiryMobile">Mobile Number *</label>
+              <input type="tel" id="enquiryMobile" name="mobile_number" required placeholder="Enter your mobile number">
+            </div>
+            <div class="form-group">
+              <label for="enquiryMessage">Message *</label>
+              <textarea id="enquiryMessage" name="message" rows="2" required placeholder="Enter your message"></textarea>
+            </div>
+            <button type="submit" class="side-drawer-submit-btn">
+              <span>SUBMIT ENQUIRY</span>
+              <i class="fa-solid fa-arrow-right"></i>
             </button>
-          </div>
-
+          </form>
         </div>
-      </form>
-    </div>
-  </div>
 
-  <!-- Mobile Drawer Menu -->
-  <div class="mobile-nav-drawer" aria-label="Mobile Navigation">
-    <div class="mobile-nav-list">
-      <a href="index.html" class="mobile-nav-link">Home</a>
-      <a href="about.html" class="mobile-nav-link active">About Us</a>
-      <a href="index.html#services" class="mobile-nav-link">Services</a>
-      <a href="index.html#contact" class="mobile-nav-link">Contact Us</a>
-    </div>
-
-    <div class="mobile-drawer-footer">
-      <a href="#book-consult" class="btn-book-consult open-consult-modal" style="display: inline-flex; width: 100%; justify-content: space-between;">
-        <span>Book Consult</span>
-        <span class="arrow-circle">
-          <svg class="arrow-icon" width="13" height="13" viewBox="0 0 14 14" fill="none" xmlns="http://www.w3.org/2000/svg">
-            <path d="M2.5 11.5L11.5 2.5M11.5 2.5H4.5M11.5 2.5V9.5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
-          </svg>
-        </span>
-      </a>
-
-      <div class="mobile-socials" style="margin-top: 14px;">
-        <a href="https://facebook.com" class="social-icon" aria-label="Facebook"><i class="fa-brands fa-facebook-f"></i></a>
-        <a href="https://twitter.com" class="social-icon" aria-label="Twitter"><i class="fa-brands fa-x-twitter"></i></a>
-        <a href="https://linkedin.com" class="social-icon" aria-label="LinkedIn"><i class="fa-brands fa-linkedin-in"></i></a>
-        <a href="https://instagram.com" class="social-icon" aria-label="Instagram"><i class="fa-brands fa-instagram"></i></a>
-        <a href="https://wa.me/919558035477" class="social-icon whatsapp-social" aria-label="WhatsApp"><i class="fa-brands fa-whatsapp"></i></a>
+        <div class="drawer-tab-pane" id="paneConsultation">
+          <h3 class="drawer-pane-title">Free Consultation</h3>
+          <p class="drawer-pane-sub">Schedule a 1-on-1 operational review with our yard &amp; supply chain experts.</p>
+          <form class="side-drawer-form" id="consultationForm">
+            <div class="form-row">
+              <div class="form-group">
+                <label for="consultName">Name *</label>
+                <input type="text" id="consultName" name="name" required placeholder="Enter your name">
+              </div>
+              <div class="form-group">
+                <label for="consultEmail">Email Id *</label>
+                <input type="email" id="consultEmail" name="email_id" required placeholder="Enter email id">
+              </div>
+            </div>
+            <div class="form-row">
+              <div class="form-group">
+                <label for="consultPhone">Phone Number *</label>
+                <input type="tel" id="consultPhone" name="phone_number" required placeholder="Enter your phone number">
+              </div>
+              <div class="form-group">
+                <label for="consultCompany">Company Name *</label>
+                <input type="text" id="consultCompany" name="company_name" required placeholder="Enter your company name">
+              </div>
+            </div>
+            <div class="form-row">
+              <div class="form-group">
+                <label for="consultDate">Meeting Date *</label>
+                <input type="date" id="consultDate" name="meeting_date" required placeholder="dd-mm-yyyy">
+              </div>
+              <div class="form-group">
+                <label for="consultTime">Time of Meeting *</label>
+                <input type="time" id="consultTime" name="meeting_time" required placeholder="--:--">
+              </div>
+            </div>
+            <div class="form-group">
+              <label for="consultQuery">Query Points *</label>
+              <textarea id="consultQuery" name="query_points" rows="2" required placeholder="Enter your query points"></textarea>
+            </div>
+            <button type="submit" class="side-drawer-submit-btn">
+              <span>BOOK FREE CONSULTATION</span>
+              <i class="fa-solid fa-calendar-check"></i>
+            </button>
+          </form>
+        </div>
       </div>
     </div>
   </div>
 
-  <!-- Floating Action Button (WhatsApp) -->
-  <div class="floating-actions-stack">
-    <a href="https://wa.me/919558035477?text=Hello%20Thin%20Margin%20Team%2C%20inquiry%20via%20About%20Us%20page." 
-       target="_blank" 
-       rel="noopener noreferrer" 
-       class="floating-action-btn btn-floating-whatsapp" 
-       aria-label="Chat on WhatsApp (+91 95580 35477)">
+  <!-- 11. STICKY ACTION TABS & WHATSAPP -->
+  <div class="sticky-side-bar" id="stickySideBar">
+    <button type="button" class="side-tab-btn side-tab-enquiry open-consult-modal" data-drawer-tab="enquiry" aria-label="Service Enquiry">
+      <i class="fa-solid fa-clipboard-list"></i>
+      <span>Service Enquiry</span>
+    </button>
+    <button type="button" class="side-tab-btn side-tab-consult open-consult-modal" data-drawer-tab="consultation" aria-label="Free Consultation">
+      <i class="fa-solid fa-calendar-check"></i>
+      <span>Free Consultation</span>
+    </button>
+  </div>
+
+  <div class="floating-whatsapp-wrap" id="whatsappWrap">
+    <a href="https://wa.me/919558035477?text=Hello%20Thin%20Margin%20Team,%20I%20would%20like%20to%20enquire%20about%20your%20services."
+       class="floating-whatsapp-btn"
+       id="floatingWhatsappBtn"
+       target="_blank"
+       rel="noopener noreferrer"
+       aria-label="Chat with Thin Margin on WhatsApp">
       <i class="fa-brands fa-whatsapp"></i>
+      <span class="whatsapp-ping"></span>
     </a>
   </div>
 
-  <!-- JavaScript Files -->
-  <script src="assest/js/about.js?v=3.1"></script>
+  <!-- Main Script -->
+  <script src="assest/js/main.js?v=120.0"></script>
+
+  <!-- About Page Live Scroll-Driven Timeline & SLA Progress Bars -->
+  <script>
+    (function () {
+      const timeline = document.getElementById('aboutTimeline');
+      const timelineFill = document.getElementById('aboutTimelineFill');
+      const milestones = document.querySelectorAll('.about-milestone-card');
+      const metricsSection = document.getElementById('aboutMetricsSection');
+      const slaFills = document.querySelectorAll('.sla-bar-fill');
+
+      function updateAboutScrollAnimations() {
+        const vh = window.innerHeight || document.documentElement.clientHeight;
+
+        if (timeline && timelineFill) {
+          const rect = timeline.getBoundingClientRect();
+          const start = vh * 0.78;
+          const total = Math.max(1, rect.height);
+          const progress = Math.max(0, Math.min(1, (start - rect.top) / total));
+          timelineFill.style.height = (progress * 100).toFixed(1) + '%';
+
+          milestones.forEach((card) => {
+            const cRect = card.getBoundingClientRect();
+            card.classList.toggle('is-lit', cRect.top < vh * 0.72);
+          });
+        }
+      }
+
+      if (metricsSection && slaFills.length && 'IntersectionObserver' in window) {
+        const slaObserver = new IntersectionObserver((entries) => {
+          entries.forEach((entry) => {
+            if (entry.isIntersecting) {
+              slaFills.forEach((bar) => {
+                bar.style.width = bar.getAttribute('data-width') || '100%';
+              });
+            } else {
+              const r = entry.boundingClientRect;
+              if (r.top > window.innerHeight || r.bottom < 0) {
+                slaFills.forEach((bar) => {
+                  bar.style.width = '0%';
+                });
+              }
+            }
+          });
+        }, { threshold: 0.15 });
+        slaObserver.observe(metricsSection);
+      }
+
+      window.addEventListener('scroll', updateAboutScrollAnimations, { passive: true });
+      window.addEventListener('resize', updateAboutScrollAnimations, { passive: true });
+      updateAboutScrollAnimations();
+    })();
+  </script>
 </body>
 </html>
