@@ -21,7 +21,7 @@
 
   <!-- Shared & About Stylesheets -->
   <link rel="stylesheet" href="assest/css/style.css?v=153.0">
-  <link rel="stylesheet" href="assest/css/about.css?v=3.0">
+  <link rel="stylesheet" href="assest/css/about.css?v=4.0">
 </head>
 <body class="tm-body">
 
@@ -151,7 +151,7 @@
     </div>
   </header>
 
-  <!-- 3. COMPACT BREADCRUMB BANNER WITH THREE.JS 3D LOGISTICS NETWORK -->
+  <!-- 3. COMPACT BREADCRUMB BANNER WITH THREE.JS 3D LOGISTICS MESH -->
   <section class="about-hero-banner">
     <canvas id="aboutThreeCanvas" aria-hidden="true"></canvas>
     <div class="about-hero-overlay"></div>
@@ -164,71 +164,63 @@
       </div>
 
       <h1 class="about-hero-title gsap-hero-el">
-        About <span class="text-accent">Thin Margin</span>
+        About <span class="text-accent">Us</span>
       </h1>
 
       <p class="about-hero-subtitle gsap-hero-el">
-        Institutional-grade material stewardship, rapid port decantation, and SAP-integrated yard control across India and abroad.
+        Techno-commercial material stewardship and zero-demurrage supply chain execution across India and abroad.
       </p>
     </div>
   </section>
 
-  <!-- 4. ABOUT OUR COMPANY & INTERACTIVE WHO WE ARE -->
+  <!-- 4. ABOUT OUR COMPANY (ASYMMETRIC SPLIT + SCROLL-INTERACTIVE VIDEO) -->
   <section class="about-company-section">
     <div class="tm-container">
       <div class="about-company-grid">
 
-        <div class="about-company-text gsap-reveal-left">
+        <div class="gsap-reveal-left">
           <span class="section-kicker-pill">ABOUT OUR COMPANY <span class="heading-waveform" aria-hidden="true"><span></span><span></span><span></span><span></span><span></span></span></span>
           <h2 class="section-heading-large">
-            Techno-Commercial <span class="text-accent">Material Stewardship</span>
+            Complete Material Custody <span class="text-accent">for Every Infrastructure Need</span>
           </h2>
-          <p>
-            <strong>The Thin Margin (TM)</strong> is established by professionals with deep techno-commercial backgrounds who contributed to landmark national and global infrastructure projects—managing materials from break-ground construction to steady-state operations.
-          </p>
-          <p>
-            Led by CEO &amp; Founder <strong>Rajesh Kulshreshtha</strong>, we bridge the operational gap between corporate project schedules and the high-friction realities of port gates, customs corridors, and 100+ acre laydown yards.
+          <p class="about-company-lead">
+            From port container decantation to 100+ acre laydown yard stewardship, our experienced techno-commercial leaders deliver tailored, zero-variance execution to protect your capital assets flawlessly.
           </p>
 
-          <!-- Interactive Who We Are Switcher -->
-          <div class="who-tabs-wrap">
-            <div class="who-tabs-nav" role="tablist" aria-label="Who We Are">
-              <button type="button" class="who-tab-btn active" data-who-tab="who1" role="tab" aria-selected="true">
-                <i class="fa-solid fa-users-gear"></i> Who We Are
-              </button>
-              <button type="button" class="who-tab-btn" data-who-tab="who2" role="tab" aria-selected="false">
-                <i class="fa-solid fa-compass-drafting"></i> Entrepreneurial Ethos
-              </button>
-              <button type="button" class="who-tab-btn" data-who-tab="who3" role="tab" aria-selected="false">
-                <i class="fa-solid fa-globe"></i> Global Reach
-              </button>
+          <div class="about-support-list">
+            <div class="about-support-item">
+              <div class="about-support-icon"><i class="fa-solid fa-location-crosshairs"></i></div>
+              <div>
+                <h4>Proactive Yard &amp; SAP Support</h4>
+                <p>Sub-meter GPS spatial indexing and digitized MIGO/GRN receipts synced directly with client SAP S/4HANA.</p>
+              </div>
             </div>
-            <div class="who-tab-pane active" id="who1">
-              <p>A dedicated team of supply chain engineers, SAP reconciliation specialists, and port execution veterans serving as an institutional Material Management Partner for mega solar, power, and heavy industrial projects.</p>
-            </div>
-            <div class="who-tab-pane" id="who2">
-              <p>Built on an <em>employees-to-entrepreneurs</em> foundation where every site lead takes direct ownership of custody, cycle-count accuracy, and demurrage elimination.</p>
-            </div>
-            <div class="who-tab-pane" id="who3">
-              <p>Active across India’s busiest maritime gateways—Mundra, Kandla, and Nhava Sheva—and supporting large-scale EPC corridors across India and abroad.</p>
+
+            <div class="about-support-item">
+              <div class="about-support-icon"><i class="fa-solid fa-clock-rotate-left"></i></div>
+              <div>
+                <h4>24/7 Demurrage Shield</h4>
+                <p>Round-the-clock container de-stuffing at Mundra, Kandla &amp; Nhava Sheva within port free windows.</p>
+              </div>
             </div>
           </div>
         </div>
 
-        <!-- 3D Tilt & Scroll-Parallax Showcase -->
-        <div class="about-visual-frame gsap-reveal-right">
-          <div class="about-visual-card-3d" id="aboutVisual3D">
-            <img src="assest/images/why_choose_us_crystal.jpg" alt="Thin Margin Warehouse and Yard Stewardship Operations" class="about-visual-img">
-            <div class="about-floating-badge-top">
+        <div class="about-video-showcase gsap-reveal-right">
+          <div class="about-exp-card">
+            <span class="about-exp-kicker">Driven by Precision</span>
+            <div class="about-exp-num"><span class="about-count-val" data-target="15">0</span>+ Years</div>
+            <p class="about-exp-sub">Trusted operational leaders delivering institutional stewardship across India &amp; abroad.</p>
+          </div>
+
+          <div class="about-video-frame" id="aboutVideoFrame1">
+            <video class="about-video-player scroll-scrub-video" autoplay muted loop playsinline poster="assest/images/why_choose_us_crystal.jpg">
+              <source src="assest/images/working in managemnet.mp4" type="video/mp4">
+            </video>
+            <div class="about-video-overlay"></div>
+            <div class="about-video-live-pill">
               <span class="live-dot-pulse"></span>
-              <span>SAP S/4HANA Synced</span>
-            </div>
-            <div class="about-floating-badge">
-              <i class="fa-solid fa-award"></i>
-              <div>
-                <strong>15+ Years On-Ground</strong>
-                <span>Zero-Variance Material Custody</span>
-              </div>
+              <span>Live Yard Operations</span>
             </div>
           </div>
         </div>
@@ -237,96 +229,57 @@
     </div>
   </section>
 
-  <!-- 5. OUR APPROACH & OUR CORE PRIORITY (SCROLL-SCRUBBED CENTER SPINE) -->
-  <section class="about-approach-section" id="approachSection">
+  <!-- 5. OUR APPROACH (MISSION & VISION) -->
+  <section class="about-approach-section">
     <div class="tm-container">
       <div class="section-title-wrap center-align reveal-fade-up">
-        <span class="section-kicker-pill">EXECUTION BLUEPRINT <span class="heading-waveform" aria-hidden="true"><span></span><span></span><span></span><span></span><span></span></span></span>
+        <span class="section-kicker-pill">OUR APPROACH <span class="heading-waveform" aria-hidden="true"><span></span><span></span><span></span><span></span><span></span></span></span>
         <h2 class="section-heading-large">
-          Our Approach &amp; <span class="text-accent">Core Priority</span>
+          Powering Mega Projects with <span class="text-accent">Safe &amp; Reliable Custody</span>
         </h2>
-        <p class="section-lead-text">
-          Every container, transformer, and solar module is tracked with engineering precision from port berth to final commissioning.
-        </p>
       </div>
 
-      <div class="approach-spine-wrap">
-        <div class="approach-center-rail" aria-hidden="true">
-          <div class="approach-center-rail-fill" id="approachRailFill"></div>
+      <div class="about-mv-grid">
+        <div class="vm-card vm-card-mission gsap-reveal-left">
+          <div class="vm-card-top">
+            <div class="vm-icon-badge"><i class="fa-solid fa-bullseye"></i></div>
+            <div>
+              <span class="vm-tag">Our Mission</span>
+              <h3>Zero-Variance Execution</h3>
+            </div>
+          </div>
+          <p class="vm-card-desc">
+            To eliminate container detention exposure, material shrinkage, and physical-to-ERP blindspots through rapid port decantation, disciplined ground custody, and transparent SAP reconciliation.
+          </p>
+          <ul class="vm-bullet-list">
+            <li><i class="fa-solid fa-circle-check"></i> 24-Hr Seaport Decantation Mandate</li>
+            <li><i class="fa-solid fa-circle-check"></i> 100% MIGO/GRN Digital Ledger Sync</li>
+            <li><i class="fa-solid fa-circle-check"></i> Zero-Harm EHS &amp; Statutory Compliance</li>
+          </ul>
         </div>
 
-        <div class="approach-priority-grid">
-          <div class="approach-panel gsap-stagger-card">
-            <div class="approach-panel-head">
-              <div class="approach-head-icon"><i class="fa-solid fa-route"></i></div>
-              <div>
-                <h3>Our Approach</h3>
-                <span>Structured Port-to-Yard Custody Protocol</span>
-              </div>
-            </div>
-            <div class="approach-item-list">
-              <div class="approach-item-row">
-                <div class="approach-row-icon"><i class="fa-solid fa-ship"></i></div>
-                <div>
-                  <h4>24-Hr Seaport Decantation</h4>
-                  <p>Rapid de-stuffing at Mundra, Kandla &amp; Nhava Sheva returning empty boxes within the free window.</p>
-                </div>
-              </div>
-              <div class="approach-item-row">
-                <div class="approach-row-icon"><i class="fa-solid fa-location-crosshairs"></i></div>
-                <div>
-                  <h4>Sub-Meter Spatial Yard Indexing</h4>
-                  <p>GPS grid tagging and barcode/RFID tracking across 100+ acre laydown yards to eradicate lost materials.</p>
-                </div>
-              </div>
-              <div class="approach-item-row">
-                <div class="approach-row-icon"><i class="fa-solid fa-network-wired"></i></div>
-                <div>
-                  <h4>Real-Time SAP S/4HANA Sync</h4>
-                  <p>Digitized MIGO/GRN postings and automated ledger reconciliation synced directly with client ERPs.</p>
-                </div>
-              </div>
+        <div class="vm-card vm-card-vision gsap-reveal-right">
+          <div class="vm-card-top">
+            <div class="vm-icon-badge"><i class="fa-solid fa-eye"></i></div>
+            <div>
+              <span class="vm-tag">Our Vision</span>
+              <h3>Institutional Leadership</h3>
             </div>
           </div>
-
-          <div class="approach-panel gsap-stagger-card">
-            <div class="approach-panel-head">
-              <div class="approach-head-icon"><i class="fa-solid fa-shield-halved"></i></div>
-              <div>
-                <h3>Our Core Priority</h3>
-                <span>Uncompromising Asset &amp; Compliance Protection</span>
-              </div>
-            </div>
-            <div class="approach-item-list">
-              <div class="approach-item-row">
-                <div class="approach-row-icon"><i class="fa-solid fa-clock-rotate-left"></i></div>
-                <div>
-                  <h4>Zero Demurrage &amp; Detention Exposure</h4>
-                  <p>Eliminating multimillion-dollar port penalties through proactive customs coordination and fleet staging.</p>
-                </div>
-              </div>
-              <div class="approach-item-row">
-                <div class="approach-row-icon"><i class="fa-solid fa-helmet-safety"></i></div>
-                <div>
-                  <h4>100% Statutory &amp; EHS Compliance</h4>
-                  <p>ISO-aligned safety norms, PF/ESIC labor compliance, and zero-harm mechanized rigging operations.</p>
-                </div>
-              </div>
-              <div class="approach-item-row">
-                <div class="approach-row-icon"><i class="fa-solid fa-boxes-packing"></i></div>
-                <div>
-                  <h4>Capital Equipment Preservation</h4>
-                  <p>Weatherproof staging, nitrogen purging checks, and daily cycle-count audits protecting high-value assets.</p>
-                </div>
-              </div>
-            </div>
-          </div>
+          <p class="vm-card-desc">
+            To be the most trusted techno-commercial Material Management Partner for large-scale solar, power, and industrial infrastructure corridors across India and international gateways.
+          </p>
+          <ul class="vm-bullet-list">
+            <li><i class="fa-solid fa-circle-check"></i> Benchmark for zero-demurrage port operations</li>
+            <li><i class="fa-solid fa-circle-check"></i> Sub-meter digital twins across 100+ acre yards</li>
+            <li><i class="fa-solid fa-circle-check"></i> Employees-to-entrepreneurs ownership culture</li>
+          </ul>
         </div>
       </div>
     </div>
   </section>
 
-  <!-- 6. OUR DNA / VALUES THAT DEFINE OUR IMPACT (3D TILT + CURSOR GLOW) -->
+  <!-- 6. OUR DNA / VALUES THAT DEFINE OUR IMPACT (SHARED IMAGE REFERENCE) -->
   <section class="about-dna-section">
     <div class="tm-container">
       <div class="section-title-wrap center-align reveal-fade-up">
@@ -352,79 +305,128 @@
         <div class="dna-value-card tilt-glow-card gsap-stagger-card">
           <div class="dna-icon-box"><i class="fa-solid fa-handshake"></i></div>
           <h3>Implicit Trust</h3>
-          <p>Building lasting enterprise partnerships through transparent audit trails, zero-variance custody, and dependable ground leadership.</p>
+          <p>Building lifelong enterprise relationships through uncompromising custody integrity and transparent audit-ready mastery.</p>
         </div>
       </div>
 
       <div class="dna-vision-ribbon gsap-stagger-card">
         <p>
-          “We envision every mega infrastructure corridor operating with zero demurrage, complete material transparency, and stewardship teams you can <strong>implicitly trust.</strong>”
+          “We envision every infrastructure corridor operating with zero demurrage, complete material transparency, and stewardship teams you can <strong>implicitly trust.</strong>”
         </p>
       </div>
-    </div>
-  </section>
 
-  <!-- 7. OUR VISION & OUR MISSION -->
-  <section class="about-vm-section">
-    <div class="tm-container">
-      <div class="section-title-wrap center-align reveal-fade-up">
-        <span class="section-kicker-pill">STRATEGIC DIRECTION <span class="heading-waveform" aria-hidden="true"><span></span><span></span><span></span><span></span><span></span></span></span>
-        <h2 class="section-heading-large">
-          Our Vision &amp; <span class="text-accent">Our Mission</span>
-        </h2>
-      </div>
-
-      <div class="about-vm-grid">
-        <div class="vm-card vm-card-vision gsap-reveal-left">
-          <div class="vm-card-top">
-            <div class="vm-icon-badge"><i class="fa-solid fa-eye"></i></div>
-            <div>
-              <span class="vm-tag">Looking Ahead</span>
-              <h3>Our Vision</h3>
-            </div>
-          </div>
-          <p class="vm-card-desc">
-            To be recognized as the premier techno-commercial Material Management Partner for large-scale solar, power, and industrial infrastructure projects across India and international maritime corridors.
-          </p>
-          <ul class="vm-bullet-list">
-            <li><i class="fa-solid fa-circle-check"></i> Benchmark for zero-demurrage port execution</li>
-            <li><i class="fa-solid fa-circle-check"></i> Real-time digital custody across 100+ acre sites</li>
-            <li><i class="fa-solid fa-circle-check"></i> Long-term enterprise trust built on audit certainty</li>
-          </ul>
+      <div class="dna-stats-bar gsap-stagger-card">
+        <div>
+          <div class="dna-stat-num"><span class="about-count-val" data-target="15">0</span>+ Years</div>
+          <div class="dna-stat-label">On-Ground Industry Experience</div>
         </div>
-
-        <div class="vm-card vm-card-mission gsap-reveal-right">
-          <div class="vm-card-top">
-            <div class="vm-icon-badge"><i class="fa-solid fa-bullseye"></i></div>
-            <div>
-              <span class="vm-tag">Daily Mandate</span>
-              <h3>Our Mission</h3>
-            </div>
-          </div>
-          <p class="vm-card-desc">
-            To eliminate container detention exposure, material variance, and physical-to-ERP blindspots by deploying disciplined ground teams, mechanized rigging, and synchronized SAP workflows.
-          </p>
-          <ul class="vm-bullet-list">
-            <li><i class="fa-solid fa-circle-check"></i> 24-hour container decantation SLA at major ports</li>
-            <li><i class="fa-solid fa-circle-check"></i> 100% MIGO/GRN reconciliation with zero shrinkage</li>
-            <li><i class="fa-solid fa-circle-check"></i> Full statutory EHS &amp; labor compliance on every site</li>
-          </ul>
+        <div>
+          <div class="dna-stat-num">India &amp; Abroad</div>
+          <div class="dna-stat-label">Pan-India Ports &amp; Global Corridors</div>
+        </div>
+        <div>
+          <div class="dna-stat-num"><span class="about-count-val" data-target="100">0</span>% Compliant</div>
+          <div class="dna-stat-label">Safety, EHS &amp; Statutory Audits</div>
         </div>
       </div>
     </div>
   </section>
 
-  <!-- 8. WHY CHOOSE US + LIVE TELEMETRY & SLA GAUGES -->
-  <section class="about-why-section" id="aboutMetricsSection">
+  <!-- 7. WHO WE ARE (SCROLL-INTERACTIVE VIDEO LEFT + STORY & CONNECT RIGHT) -->
+  <section class="about-who-section">
     <div class="tm-container">
+      <div class="about-who-grid">
+
+        <div class="who-video-frame gsap-reveal-left" id="aboutVideoFrame2">
+          <video class="about-video-player scroll-scrub-video" autoplay muted loop playsinline poster="assest/images/why_choose_us_hd.png">
+            <source src="assest/images/warehousevid.mp4" type="video/mp4">
+          </video>
+          <div class="about-video-overlay"></div>
+          <div class="who-founder-badge">
+            <img src="assest/images/rajesh_kulshreshtha.jpeg" alt="Rajesh Kulshreshtha">
+            <div>
+              <strong>Rajesh Kulshreshtha</strong>
+              <span>CEO &amp; Founder &bull; Thin Margin</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="who-story-content gsap-reveal-right">
+          <span class="section-kicker-pill">WHO WE ARE <span class="heading-waveform" aria-hidden="true"><span></span><span></span><span></span><span></span><span></span></span></span>
+          <h2 class="section-heading-large">
+            Trusted Leaders in <span class="text-accent">Material Management</span>
+          </h2>
+          <p>
+            <strong>The Thin Margin (TM)</strong> is established by professionals with deep techno-commercial backgrounds who contributed significantly to landmark construction projects—managing materials from break-ground to steady-state commercial operation.
+          </p>
+          <p>
+            What sets Thin Margin apart is our <em>employees-to-entrepreneurs</em> ownership culture. Our core specialists bring decades of hands-on mastery executing complex laydown yards, heavy crane rigging, and zero-demurrage port clearance across Mundra, Kandla, and Nhava Sheva.
+          </p>
+
+          <div class="who-connect-row">
+            <a href="#contact" class="btn-custom open-consult-modal" data-drawer-tab="consultation">
+              <span class="btn-text">LET'S CONNECT</span>
+              <span class="btn-circle-badge"><i class="fa-solid fa-arrow-right"></i></span>
+            </a>
+            <a href="tel:+919558035477" class="who-call-box">
+              <i class="fa-solid fa-phone-volume"></i>
+              <div>
+                <small>Call Us 24/7</small>
+                <strong>+91 95580 35477</strong>
+              </div>
+            </a>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- 8. OUR CORE PRIORITY & WHY CHOOSE US -->
+  <section class="about-priority-why-section" id="aboutMetricsSection">
+    <div class="tm-container">
+
+      <!-- Our Core Priority Banner with Live SLA Bars -->
+      <div class="priority-banner-card gsap-stagger-card">
+        <div>
+          <span class="section-kicker-pill" style="background: rgba(238,33,48,0.18); color: #ff6b76; border-color: rgba(238,33,48,0.4);">OUR CORE PRIORITY</span>
+          <h3>Health, Safety, Environment (EHS) &amp; Zero Demurrage</h3>
+          <p>
+            At Thin Margin, institutional custody means protecting high-value transformers, solar modules, and project personnel with strict ISO-aligned EHS compliance, PF/ESIC labor norms, and guaranteed 24-hour port turnaround.
+          </p>
+        </div>
+
+        <div class="sla-bars-list">
+          <div class="sla-bar-item">
+            <div class="sla-bar-head">
+              <span class="sla-bar-label">Port Container Decantation SLA</span>
+              <span class="sla-bar-pct">99.8%</span>
+            </div>
+            <div class="sla-bar-track"><div class="sla-bar-fill" data-width="99.8%"></div></div>
+          </div>
+          <div class="sla-bar-item">
+            <div class="sla-bar-head">
+              <span class="sla-bar-label">SAP S/4HANA MIGO / GRN Accuracy</span>
+              <span class="sla-bar-pct">100%</span>
+            </div>
+            <div class="sla-bar-track"><div class="sla-bar-fill" data-width="100%"></div></div>
+          </div>
+          <div class="sla-bar-item">
+            <div class="sla-bar-head">
+              <span class="sla-bar-label">Statutory EHS &amp; Audit Compliance</span>
+              <span class="sla-bar-pct">100%</span>
+            </div>
+            <div class="sla-bar-track"><div class="sla-bar-fill" data-width="100%"></div></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Why Choose Us -->
       <div class="section-title-wrap center-align reveal-fade-up">
         <span class="section-kicker-pill">WHY CHOOSE US <span class="heading-waveform" aria-hidden="true"><span></span><span></span><span></span><span></span><span></span></span></span>
         <h2 class="section-heading-large">
-          Why Leading Enterprises <span class="text-accent">Choose Thin Margin</span>
+          Why Enterprises <span class="text-accent">Choose Thin Margin</span>
         </h2>
-        <p class="section-lead-text">
-          Measurable operational certainty backed by veteran leadership, port speed, and real-time digital accountability.
-        </p>
       </div>
 
       <div class="why-grid-4">
@@ -453,71 +455,10 @@
         </div>
       </div>
 
-      <!-- Dark Telemetry & Live Scroll-Triggered Counters + Progress Bars -->
-      <div class="about-telemetry-panel gsap-stagger-card">
-        <div class="telemetry-counters-row">
-          <div>
-            <div class="telemetry-stat-num"><span class="about-count-val" data-target="15">0</span>+</div>
-            <div class="telemetry-stat-label">Years On-Ground Legacy</div>
-          </div>
-          <div>
-            <div class="telemetry-stat-num"><span class="about-count-val" data-target="100">0</span>+</div>
-            <div class="telemetry-stat-label">Acre Laydown Yards Managed</div>
-          </div>
-          <div>
-            <div class="telemetry-stat-num"><span class="about-count-val" data-target="24">0</span> Hr</div>
-            <div class="telemetry-stat-label">Port Decantation SLA</div>
-          </div>
-          <div>
-            <div class="telemetry-stat-num"><span class="about-count-val" data-target="100">0</span>%</div>
-            <div class="telemetry-stat-label">SAP MIGO / GRN Accuracy</div>
-          </div>
-        </div>
-
-        <div class="about-sla-strip">
-          <div class="sla-bar-item">
-            <div class="sla-bar-head">
-              <span class="sla-bar-label">Port Decantation SLA</span>
-              <span class="sla-bar-pct">99.8%</span>
-            </div>
-            <div class="sla-bar-track"><div class="sla-bar-fill" data-width="99.8%"></div></div>
-          </div>
-          <div class="sla-bar-item">
-            <div class="sla-bar-head">
-              <span class="sla-bar-label">SAP MIGO/GRN Sync Accuracy</span>
-              <span class="sla-bar-pct">100%</span>
-            </div>
-            <div class="sla-bar-track"><div class="sla-bar-fill" data-width="100%"></div></div>
-          </div>
-          <div class="sla-bar-item">
-            <div class="sla-bar-head">
-              <span class="sla-bar-label">Statutory EHS Compliance</span>
-              <span class="sla-bar-pct">100%</span>
-            </div>
-            <div class="sla-bar-track"><div class="sla-bar-fill" data-width="100%"></div></div>
-          </div>
-        </div>
-      </div>
     </div>
   </section>
 
-  <!-- 9. CALL TO ACTION BANNER -->
-  <section class="about-cta-section">
-    <div class="tm-container">
-      <div class="about-cta-box gsap-stagger-card">
-        <div>
-          <h2>Ready to Eliminate Demurrage &amp; Yard Variance?</h2>
-          <p>Partner with Thin Margin for institutional-grade material stewardship and seamless SAP reconciliation.</p>
-        </div>
-        <a href="#contact" class="btn-custom open-consult-modal" data-drawer-tab="consultation">
-          <span class="btn-text">SCHEDULE SITE AUDIT</span>
-          <span class="btn-circle-badge"><i class="fa-solid fa-arrow-right"></i></span>
-        </a>
-      </div>
-    </div>
-  </section>
-
-  <!-- 10. SHARED FOOTER -->
+  <!-- 9. SHARED FOOTER -->
   <footer class="tm-footer" id="siteFooter">
     <div class="tm-container">
       <div class="footer-grid-4">
@@ -593,7 +534,7 @@
     </div>
   </footer>
 
-  <!-- 11. SHARED CONSULTATION & ENQUIRY MODAL -->
+  <!-- 10. SHARED CONSULTATION & ENQUIRY MODAL -->
   <div class="consult-modal-backdrop" id="consultModal">
     <div class="consult-modal-container side-drawer-container">
       <div class="side-drawer-header">
@@ -690,7 +631,7 @@
     </div>
   </div>
 
-  <!-- 12. STICKY ACTION TABS & WHATSAPP -->
+  <!-- 11. STICKY ACTION TABS & WHATSAPP -->
   <div class="sticky-side-bar" id="stickySideBar">
     <button type="button" class="side-tab-btn side-tab-enquiry open-consult-modal" data-drawer-tab="enquiry" aria-label="Service Enquiry">
       <i class="fa-solid fa-clipboard-list"></i>
@@ -714,18 +655,18 @@
     </a>
   </div>
 
-  <!-- Animation & 3D Libraries: Three.js + GSAP + ScrollTrigger -->
+  <!-- Three.js + GSAP + ScrollTrigger Libraries -->
   <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
 
-  <!-- Main Shared Script -->
+  <!-- Shared Main Script -->
   <script src="assest/js/main.js?v=120.0"></script>
 
-  <!-- About Page Three.js + GSAP ScrollTrigger Choreography -->
+  <!-- About Page Three.js + GSAP Scroll-Interactive Video & Choreography -->
   <script>
     (function () {
-      // 1. Three.js Interactive 3D Logistics Particle & Corridor Network in Breadcrumb Header
+      // 1. Three.js WebGL Interactive Particle Mesh in Breadcrumb Banner
       const canvas = document.getElementById('aboutThreeCanvas');
       if (canvas && typeof THREE !== 'undefined') {
         const banner = canvas.parentElement;
@@ -762,13 +703,7 @@
         geo.setAttribute('position', new THREE.BufferAttribute(positions, 3));
         geo.setAttribute('color', new THREE.BufferAttribute(colors, 3));
 
-        const mat = new THREE.PointsMaterial({
-          size: 2.6,
-          vertexColors: true,
-          transparent: true,
-          opacity: 0.85
-        });
-
+        const mat = new THREE.PointsMaterial({ size: 2.6, vertexColors: true, transparent: true, opacity: 0.85 });
         const points = new THREE.Points(geo, mat);
         scene.add(points);
 
@@ -805,37 +740,7 @@
         }, { passive: true });
       }
 
-      // 2. Interactive Who We Are Tabs
-      const whoBtns = document.querySelectorAll('.who-tab-btn');
-      const whoPanes = document.querySelectorAll('.who-tab-pane');
-      whoBtns.forEach((btn) => {
-        btn.addEventListener('click', () => {
-          const targetId = btn.getAttribute('data-who-tab');
-          whoBtns.forEach((b) => {
-            b.classList.remove('active');
-            b.setAttribute('aria-selected', 'false');
-          });
-          whoPanes.forEach((p) => p.classList.remove('active'));
-          btn.classList.add('active');
-          btn.setAttribute('aria-selected', 'true');
-          document.getElementById(targetId)?.classList.add('active');
-        });
-      });
-
-      // 3. 3D Mouse-Tilt & Cursor Glow on Visual & DNA Cards
-      const visual3D = document.getElementById('aboutVisual3D');
-      if (visual3D) {
-        visual3D.addEventListener('mousemove', (e) => {
-          const r = visual3D.getBoundingClientRect();
-          const rx = ((e.clientY - r.top) / r.height - 0.5) * -10;
-          const ry = ((e.clientX - r.left) / r.width - 0.5) * 12;
-          visual3D.style.transform = `rotateX(${rx.toFixed(2)}deg) rotateY(${ry.toFixed(2)}deg)`;
-        });
-        visual3D.addEventListener('mouseleave', () => {
-          visual3D.style.transform = 'rotateX(0deg) rotateY(0deg)';
-        });
-      }
-
+      // 2. 3D Tilt + Radial Spotlight Glow on DNA Cards
       document.querySelectorAll('.tilt-glow-card').forEach((card) => {
         card.addEventListener('mousemove', (e) => {
           const r = card.getBoundingClientRect();
@@ -852,7 +757,7 @@
         });
       });
 
-      // 4. GSAP + ScrollTrigger Choreography
+      // 3. GSAP + ScrollTrigger Choreography + Scroll-Interactive Videos
       if (typeof gsap !== 'undefined' && typeof ScrollTrigger !== 'undefined') {
         gsap.registerPlugin(ScrollTrigger);
 
@@ -862,6 +767,25 @@
           duration: 0.75,
           stagger: 0.12,
           ease: 'power3.out'
+        });
+
+        // Scroll-interactive dynamic video zoom & subtle parallax
+        document.querySelectorAll('.scroll-scrub-video').forEach((vid) => {
+          gsap.fromTo(
+            vid,
+            { scale: 1.0, yPercent: -4 },
+            {
+              scale: 1.14,
+              yPercent: 4,
+              ease: 'none',
+              scrollTrigger: {
+                trigger: vid.parentElement,
+                start: 'top bottom',
+                end: 'bottom top',
+                scrub: 0.9
+              }
+            }
+          );
         });
 
         gsap.utils.toArray('.gsap-reveal-left').forEach((el) => {
@@ -907,40 +831,32 @@
           });
         });
 
-        // Scroll-scrubbed center rail in Our Approach & Core Priority
-        const approachRailFill = document.getElementById('approachRailFill');
-        if (approachRailFill) {
-          gsap.to(approachRailFill, {
-            height: '100%',
-            ease: 'none',
+        // Live Count-Up Numbers
+        document.querySelectorAll('.about-count-val').forEach((numEl) => {
+          const target = parseInt(numEl.getAttribute('data-target'), 10) || 0;
+          const obj = { val: 0 };
+          gsap.to(obj, {
+            val: target,
+            duration: 1.4,
+            ease: 'power2.out',
             scrollTrigger: {
-              trigger: '#approachSection',
-              start: 'top 65%',
-              end: 'bottom 80%',
-              scrub: 0.8
+              trigger: numEl,
+              start: 'top 88%',
+              once: true
+            },
+            onUpdate: () => {
+              numEl.textContent = Math.round(obj.val);
             }
           });
-        }
+        });
 
-        // Live Count-Up + SLA Bars on Scroll Entry
+        // Live SLA Progress Bars on Scroll Entry
         const metricsSection = document.getElementById('aboutMetricsSection');
         if (metricsSection) {
           ScrollTrigger.create({
-            trigger: '.about-telemetry-panel',
+            trigger: '.priority-banner-card',
             start: 'top 84%',
             onEnter: () => {
-              document.querySelectorAll('.about-count-val').forEach((numEl) => {
-                const target = parseInt(numEl.getAttribute('data-target'), 10) || 0;
-                const obj = { val: 0 };
-                gsap.to(obj, {
-                  val: target,
-                  duration: 1.4,
-                  ease: 'power2.out',
-                  onUpdate: () => {
-                    numEl.textContent = Math.round(obj.val);
-                  }
-                });
-              });
               document.querySelectorAll('.sla-bar-fill').forEach((bar) => {
                 gsap.to(bar, {
                   width: bar.getAttribute('data-width') || '100%',
