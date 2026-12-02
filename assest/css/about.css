@@ -1,39 +1,40 @@
 /* ==========================================================================
-   THIN MARGIN - ABOUT US PAGE STYLES (RED & BLACK ARCHITECTURE)
+   THIN MARGIN - DYNAMIC ABOUT US PAGE (THREE.JS + GSAP SCROLLTRIGGER)
    ========================================================================== */
 
-/* 1. Compact Breadcrumb Header */
+/* 1. Compact Breadcrumb Banner with Three.js 3D WebGL Logistics Mesh */
 .about-hero-banner {
   position: relative;
-  padding: 52px 0 48px;
-  background-color: #0c0e12;
+  padding: 46px 0 42px;
+  background: radial-gradient(circle at 20% 20%, #1c1014 0%, #0c0e12 60%, #08090c 100%);
   overflow: hidden;
   color: #ffffff;
-  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+  border-bottom: 1px solid rgba(238, 33, 48, 0.25);
 }
 
-.about-hero-bg {
+#aboutThreeCanvas {
   position: absolute;
   inset: 0;
-  background-size: cover;
-  background-position: center;
-  opacity: 0.34;
-  transform: scale(1.04);
+  width: 100%;
+  height: 100%;
   z-index: 1;
+  pointer-events: none;
+  opacity: 0.85;
 }
 
 .about-hero-overlay {
   position: absolute;
   inset: 0;
-  background: linear-gradient(125deg, rgba(12, 14, 18, 0.92) 0%, rgba(16, 20, 26, 0.80) 60%, rgba(184, 34, 50, 0.25) 100%);
-  z-index: 3;
+  background: radial-gradient(circle at 50% 50%, rgba(12, 14, 18, 0.25) 0%, rgba(12, 14, 18, 0.78) 100%);
+  z-index: 2;
+  pointer-events: none;
 }
 
 .about-hero-inner {
   position: relative;
   z-index: 4;
   text-align: center;
-  max-width: 780px;
+  max-width: 760px;
   margin: 0 auto;
 }
 
@@ -51,7 +52,8 @@
   font-weight: 700;
   letter-spacing: 0.08em;
   text-transform: uppercase;
-  margin-bottom: 14px;
+  margin-bottom: 12px;
+  backdrop-filter: blur(8px);
 }
 
 .about-breadcrumb-pill a {
@@ -70,7 +72,7 @@
 
 .about-hero-title {
   font-family: var(--font-heading);
-  font-size: clamp(2rem, 3.4vw, 2.75rem);
+  font-size: clamp(2rem, 3.3vw, 2.7rem);
   font-weight: 800;
   line-height: 1.18;
   letter-spacing: -0.025em;
@@ -80,22 +82,24 @@
 
 .about-hero-subtitle {
   font-size: 15px;
-  line-height: 1.65;
+  line-height: 1.6;
   color: rgba(255, 255, 255, 0.82);
-  max-width: 640px;
+  max-width: 620px;
   margin: 0 auto;
 }
 
-/* 2. About Our Company & Who We Are */
+/* 2. About Our Company & Interactive Who We Are */
 .about-company-section {
-  padding: 76px 0;
+  padding: 80px 0;
   background: #ffffff;
+  position: relative;
+  overflow: hidden;
 }
 
 .about-company-grid {
   display: grid;
-  grid-template-columns: 1.05fr 0.95fr;
-  gap: 52px;
+  grid-template-columns: 1.06fr 0.94fr;
+  gap: 54px;
   align-items: center;
 }
 
@@ -106,70 +110,110 @@
   margin-bottom: 16px;
 }
 
-.about-who-box {
-  margin-top: 22px;
-  padding: 20px 24px;
-  border-radius: 12px;
+/* Interactive Who We Are Tab Switcher */
+.who-tabs-wrap {
+  margin-top: 24px;
+  border-radius: 14px;
   background: #f8fafc;
-  border: 1px solid rgba(238, 33, 48, 0.16);
-  border-left: 4px solid var(--color-accent);
-  box-shadow: 0 6px 20px rgba(15, 23, 42, 0.04);
+  border: 1.5px solid #e2e8f0;
+  padding: 20px 22px;
+  box-shadow: 0 10px 28px rgba(15, 23, 42, 0.04);
 }
 
-.about-who-label {
-  display: inline-flex;
-  align-items: center;
+.who-tabs-nav {
+  display: flex;
+  flex-wrap: wrap;
   gap: 8px;
+  margin-bottom: 14px;
+}
+
+.who-tab-btn {
+  border: 1px solid #e2e8f0;
+  background: #ffffff;
+  color: #334155;
+  padding: 7px 14px;
+  border-radius: 999px;
   font-family: var(--font-heading);
   font-size: 12px;
-  font-weight: 800;
-  text-transform: uppercase;
-  letter-spacing: 0.09em;
-  color: var(--color-accent);
-  margin-bottom: 6px;
+  font-weight: 700;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  transition: all 0.28s cubic-bezier(0.16, 1, 0.3, 1);
 }
 
-.about-who-box p {
-  font-size: 14.5px;
+.who-tab-btn:hover {
+  border-color: rgba(238, 33, 48, 0.4);
+  color: var(--color-accent);
+}
+
+.who-tab-btn.active {
+  background: var(--color-accent);
+  border-color: var(--color-accent);
+  color: #ffffff;
+  box-shadow: 0 6px 16px rgba(238, 33, 48, 0.25);
+}
+
+.who-tab-pane {
+  display: none;
+  animation: whoPaneFade 0.35s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+.who-tab-pane.active {
+  display: block;
+}
+
+@keyframes whoPaneFade {
+  from { opacity: 0; transform: translateY(8px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.who-tab-pane p {
+  font-size: 14.2px;
   line-height: 1.65;
   color: #1e293b;
   margin: 0;
 }
 
+/* 3D Parallax Visual Showcase */
 .about-visual-frame {
   position: relative;
-  border-radius: 18px;
-  overflow: visible;
+  border-radius: 20px;
+  perspective: 1000px;
+}
+
+.about-visual-card-3d {
+  position: relative;
+  border-radius: 20px;
+  transform-style: preserve-3d;
+  transition: transform 0.2s ease-out;
 }
 
 .about-visual-img {
   width: 100%;
-  height: 410px;
+  height: 430px;
   object-fit: cover;
-  border-radius: 18px;
+  border-radius: 20px;
   display: block;
-  box-shadow: 0 20px 46px rgba(15, 23, 42, 0.14);
+  box-shadow: 0 24px 54px rgba(15, 23, 42, 0.16);
 }
 
 .about-floating-badge {
   position: absolute;
-  bottom: 20px;
-  left: -18px;
-  background: #0c0e12;
+  bottom: 22px;
+  left: -20px;
+  background: rgba(12, 14, 18, 0.94);
+  backdrop-filter: blur(10px);
   color: #ffffff;
   padding: 14px 20px;
-  border-radius: 12px;
+  border-radius: 14px;
   display: flex;
   align-items: center;
   gap: 12px;
-  box-shadow: 0 14px 32px rgba(12, 14, 18, 0.28);
-  border: 1px solid rgba(238, 33, 48, 0.35);
-  animation: floatGentle 4s ease-in-out infinite;
-}
-
-@keyframes floatGentle {
-  0%, 100% { transform: translateY(0); }
-  50% { transform: translateY(-6px); }
+  box-shadow: 0 18px 36px rgba(12, 14, 18, 0.32);
+  border: 1px solid rgba(238, 33, 48, 0.45);
+  transform: translateZ(35px);
 }
 
 .about-floating-badge i {
@@ -186,37 +230,94 @@
 
 .about-floating-badge span {
   font-size: 11.5px;
-  color: rgba(255, 255, 255, 0.76);
+  color: rgba(255, 255, 255, 0.78);
 }
 
-/* 3. Our Approach & Our Core Priority */
+.about-floating-badge-top {
+  position: absolute;
+  top: 20px;
+  right: -14px;
+  background: #ffffff;
+  color: #0f172a;
+  padding: 10px 16px;
+  border-radius: 999px;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-family: var(--font-heading);
+  font-size: 12px;
+  font-weight: 800;
+  box-shadow: 0 12px 28px rgba(15, 23, 42, 0.14);
+  border: 1px solid rgba(238, 33, 48, 0.25);
+  transform: translateZ(30px);
+}
+
+.live-dot-pulse {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: #22c55e;
+  box-shadow: 0 0 0 0 rgba(34, 197, 94, 0.6);
+  animation: livePulseRing 1.8s infinite;
+}
+
+@keyframes livePulseRing {
+  0% { box-shadow: 0 0 0 0 rgba(34, 197, 94, 0.6); }
+  70% { box-shadow: 0 0 0 8px rgba(34, 197, 94, 0); }
+  100% { box-shadow: 0 0 0 0 rgba(34, 197, 94, 0); }
+}
+
+/* 3. Our Approach & Our Core Priority (Scroll-Scrubbed Spine) */
 .about-approach-section {
-  padding: 76px 0;
+  padding: 84px 0;
   background: #f8fafc;
   border-top: 1px solid #eef2f7;
   border-bottom: 1px solid #eef2f7;
 }
 
+.approach-spine-wrap {
+  position: relative;
+  margin-top: 44px;
+}
+
+.approach-center-rail {
+  position: absolute;
+  left: 50%;
+  top: 12px;
+  bottom: 12px;
+  width: 3px;
+  transform: translateX(-50%);
+  background: #e2e8f0;
+  border-radius: 999px;
+  overflow: hidden;
+}
+
+.approach-center-rail-fill {
+  width: 100%;
+  height: 0%;
+  background: linear-gradient(180deg, #ee2130 0%, #f59e0b 65%, #ee2130 100%);
+  box-shadow: 0 0 12px rgba(238, 33, 48, 0.5);
+}
+
 .approach-priority-grid {
   display: grid;
   grid-template-columns: 1fr 1fr;
-  gap: 32px;
-  margin-top: 38px;
+  gap: 56px;
 }
 
 .approach-panel {
   background: #ffffff;
-  border-radius: 16px;
+  border-radius: 18px;
   padding: 32px 30px;
   border: 1.5px solid #e2e8f0;
-  box-shadow: 0 10px 30px rgba(15, 23, 42, 0.04);
-  transition: transform 0.32s cubic-bezier(0.16, 1, 0.3, 1), border-color 0.32s ease, box-shadow 0.32s ease;
+  box-shadow: 0 12px 32px rgba(15, 23, 42, 0.04);
+  transition: transform 0.35s cubic-bezier(0.16, 1, 0.3, 1), border-color 0.35s ease, box-shadow 0.35s ease;
 }
 
 .approach-panel:hover {
   transform: translateY(-4px);
-  border-color: rgba(238, 33, 48, 0.35);
-  box-shadow: 0 18px 40px rgba(15, 23, 42, 0.08);
+  border-color: rgba(238, 33, 48, 0.38);
+  box-shadow: 0 20px 44px rgba(15, 23, 42, 0.08);
 }
 
 .approach-panel-head {
@@ -259,30 +360,31 @@
 .approach-item-list {
   display: flex;
   flex-direction: column;
-  gap: 16px;
+  gap: 14px;
 }
 
 .approach-item-row {
   display: flex;
   align-items: flex-start;
   gap: 14px;
-  padding: 14px 16px;
-  border-radius: 10px;
+  padding: 15px 16px;
+  border-radius: 12px;
   background: #f8fafc;
   border: 1px solid #edf2f7;
-  transition: transform 0.28s ease, background 0.28s ease, border-color 0.28s ease;
+  transition: transform 0.28s ease, background 0.28s ease, border-color 0.28s ease, box-shadow 0.28s ease;
 }
 
 .approach-item-row:hover {
-  transform: translateX(5px);
+  transform: translateX(6px);
   background: #ffffff;
-  border-color: rgba(238, 33, 48, 0.3);
+  border-color: rgba(238, 33, 48, 0.35);
+  box-shadow: 0 8px 20px rgba(238, 33, 48, 0.07);
 }
 
 .approach-row-icon {
-  width: 36px;
-  height: 36px;
-  border-radius: 9px;
+  width: 38px;
+  height: 38px;
+  border-radius: 10px;
   background: rgba(238, 33, 48, 0.10);
   color: var(--color-accent);
   display: flex;
@@ -290,6 +392,12 @@
   justify-content: center;
   font-size: 15px;
   flex-shrink: 0;
+  transition: background 0.25s ease, color 0.25s ease;
+}
+
+.approach-item-row:hover .approach-row-icon {
+  background: var(--color-accent);
+  color: #ffffff;
 }
 
 .approach-item-row h4 {
@@ -307,9 +415,9 @@
   margin: 0;
 }
 
-/* 4. Shared Image Section: "• OUR DNA / Values that define our impact" */
+/* 4. Shared Image Section: "• OUR DNA / Values that define our impact" (3D Tilt + Cursor Glow) */
 .about-dna-section {
-  padding: 78px 0;
+  padding: 84px 0;
   background: #ffffff;
 }
 
@@ -337,42 +445,60 @@
   display: grid;
   grid-template-columns: repeat(3, 1fr);
   gap: 26px;
-  margin-top: 36px;
+  margin-top: 38px;
+  perspective: 1000px;
 }
 
 .dna-value-card {
+  position: relative;
   background: #ffffff;
   border: 1.5px solid rgba(238, 33, 48, 0.16);
   border-radius: 16px;
   padding: 36px 26px 32px;
   text-align: center;
-  box-shadow: 0 8px 24px rgba(15, 23, 42, 0.03);
-  transition: transform 0.35s cubic-bezier(0.16, 1, 0.3, 1), border-color 0.35s ease, box-shadow 0.35s ease;
+  box-shadow: 0 8px 24px rgba(15, 23, 42, 0.04);
+  transform-style: preserve-3d;
+  overflow: hidden;
+  transition: border-color 0.35s ease, box-shadow 0.35s ease;
+}
+
+.dna-value-card::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(280px circle at var(--mx, 50%) var(--my, 50%), rgba(238, 33, 48, 0.08), transparent 70%);
+  opacity: 0;
+  transition: opacity 0.3s ease;
+  pointer-events: none;
+}
+
+.dna-value-card:hover::before {
+  opacity: 1;
 }
 
 .dna-value-card:hover {
-  transform: translateY(-6px);
-  border-color: rgba(238, 33, 48, 0.45);
-  box-shadow: 0 18px 42px rgba(238, 33, 48, 0.10);
+  border-color: rgba(238, 33, 48, 0.48);
+  box-shadow: 0 20px 44px rgba(238, 33, 48, 0.12);
 }
 
 .dna-icon-box {
-  width: 56px;
-  height: 56px;
+  width: 58px;
+  height: 58px;
   border-radius: 14px;
   background: #0c0e12;
   color: var(--color-accent);
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  font-size: 22px;
+  font-size: 23px;
   margin: 0 auto 20px;
-  box-shadow: 0 10px 22px rgba(12, 14, 18, 0.18);
+  box-shadow: 0 12px 24px rgba(12, 14, 18, 0.2);
+  transform: translateZ(24px);
   transition: transform 0.35s cubic-bezier(0.34, 1.56, 0.64, 1), background 0.3s ease, color 0.3s ease;
 }
 
 .dna-value-card:hover .dna-icon-box {
-  transform: scale(1.1) rotate(-4deg);
+  transform: translateZ(34px) scale(1.1) rotate(-4deg);
   background: var(--color-accent);
   color: #ffffff;
 }
@@ -393,13 +519,13 @@
 }
 
 .dna-vision-ribbon {
-  margin-top: 28px;
+  margin-top: 30px;
   background: #0c0e12;
   border-radius: 14px;
   padding: 24px 36px;
   text-align: center;
   box-shadow: 0 16px 36px rgba(12, 14, 18, 0.18);
-  border: 1px solid rgba(238, 33, 48, 0.25);
+  border: 1px solid rgba(238, 33, 48, 0.28);
 }
 
 .dna-vision-ribbon p {
@@ -416,12 +542,13 @@
   font-style: italic;
 }
 
-/* 5. Our Vision & Our Mission (Attractive Dual Executive Cards) */
+/* 5. Our Vision & Our Mission */
 .about-vm-section {
-  padding: 76px 0;
+  padding: 84px 0;
   background: #f8fafc;
   border-top: 1px solid #eef2f7;
   border-bottom: 1px solid #eef2f7;
+  overflow: hidden;
 }
 
 .about-vm-grid {
@@ -447,7 +574,7 @@
   background: linear-gradient(145deg, #0c0e12 0%, #171b22 100%);
   color: #ffffff;
   border: 1px solid rgba(255, 255, 255, 0.12);
-  box-shadow: 0 20px 44px rgba(12, 14, 18, 0.22);
+  box-shadow: 0 22px 46px rgba(12, 14, 18, 0.24);
 }
 
 .vm-card-mission {
@@ -529,9 +656,9 @@
   font-size: 14px;
 }
 
-/* 6. Why Choose Us + Live SLA Gauges */
+/* 6. Why Choose Us + Live Telemetry & SLA Dashboard */
 .about-why-section {
-  padding: 76px 0;
+  padding: 84px 0;
   background: #ffffff;
 }
 
@@ -551,10 +678,10 @@
 }
 
 .why-feature-card:hover {
-  transform: translateY(-5px);
+  transform: translateY(-6px);
   background: #ffffff;
-  border-color: rgba(238, 33, 48, 0.4);
-  box-shadow: 0 14px 32px rgba(15, 23, 42, 0.07);
+  border-color: rgba(238, 33, 48, 0.42);
+  box-shadow: 0 16px 36px rgba(15, 23, 42, 0.08);
 }
 
 .why-icon-wrap {
@@ -592,12 +719,42 @@
   margin: 0;
 }
 
-.about-sla-strip {
+.about-telemetry-panel {
   margin-top: 42px;
-  padding: 32px 34px;
-  border-radius: 16px;
-  background: #f8fafc;
-  border: 1.5px solid #e2e8f0;
+  padding: 36px 34px;
+  border-radius: 18px;
+  background: #0c0e12;
+  color: #ffffff;
+  box-shadow: 0 22px 48px rgba(12, 14, 18, 0.18);
+  border: 1px solid rgba(238, 33, 48, 0.25);
+}
+
+.telemetry-counters-row {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 20px;
+  padding-bottom: 28px;
+  margin-bottom: 28px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.10);
+  text-align: center;
+}
+
+.telemetry-stat-num {
+  font-family: var(--font-number);
+  font-size: 36px;
+  font-weight: 800;
+  color: var(--color-accent);
+  line-height: 1.1;
+  margin-bottom: 4px;
+}
+
+.telemetry-stat-label {
+  font-size: 13px;
+  color: rgba(255, 255, 255, 0.78);
+  font-weight: 600;
+}
+
+.about-sla-strip {
   display: grid;
   grid-template-columns: repeat(3, 1fr);
   gap: 28px;
@@ -612,9 +769,9 @@
 
 .sla-bar-label {
   font-family: var(--font-heading);
-  font-size: 14px;
+  font-size: 13.8px;
   font-weight: 700;
-  color: #0f172a;
+  color: #ffffff;
 }
 
 .sla-bar-pct {
@@ -628,7 +785,7 @@
   width: 100%;
   height: 9px;
   border-radius: 999px;
-  background: #e2e8f0;
+  background: rgba(255, 255, 255, 0.12);
   overflow: hidden;
 }
 
@@ -637,25 +794,24 @@
   width: 0%;
   border-radius: 999px;
   background: linear-gradient(90deg, #ee2130 0%, #f59e0b 100%);
-  transition: width 1.25s cubic-bezier(0.16, 1, 0.3, 1);
 }
 
 /* 7. Bottom CTA Banner */
 .about-cta-section {
-  padding: 0 0 76px;
+  padding: 0 0 80px;
   background: #ffffff;
 }
 
 .about-cta-box {
   border-radius: 18px;
   padding: 42px 40px;
-  background: linear-gradient(135deg, #0c0e12 0%, #1a1d24 65%, #2b0f14 100%);
+  background: linear-gradient(135deg, #ee2130 0%, #b81521 100%);
   color: #ffffff;
   display: flex;
   align-items: center;
   justify-content: space-between;
   gap: 28px;
-  box-shadow: 0 20px 48px rgba(12, 14, 18, 0.22);
+  box-shadow: 0 22px 48px rgba(238, 33, 48, 0.25);
 }
 
 .about-cta-box h2 {
@@ -668,14 +824,27 @@
 
 .about-cta-box p {
   font-size: 14.8px;
-  color: rgba(255, 255, 255, 0.78);
+  color: rgba(255, 255, 255, 0.9);
   margin: 0;
+}
+
+.about-cta-box .btn-custom {
+  background: #0c0e12;
+  border-color: #0c0e12;
+}
+
+.about-cta-box .btn-custom .btn-circle-badge {
+  background: var(--color-accent);
 }
 
 /* Responsive Breakpoints */
 @media screen and (max-width: 1024px) {
-  .why-grid-4 {
+  .why-grid-4,
+  .telemetry-counters-row {
     grid-template-columns: repeat(2, 1fr);
+  }
+  .approach-center-rail {
+    display: none;
   }
 }
 
@@ -689,8 +858,12 @@
     gap: 24px;
   }
   .about-floating-badge {
-    left: 16px;
-    bottom: 16px;
+    left: 14px;
+    bottom: 14px;
+  }
+  .about-floating-badge-top {
+    right: 14px;
+    top: 14px;
   }
   .about-cta-box {
     flex-direction: column;
@@ -701,7 +874,7 @@
 
 @media screen and (max-width: 576px) {
   .about-hero-banner {
-    padding: 38px 0 34px;
+    padding: 36px 0 32px;
   }
   .about-company-section,
   .about-approach-section,
@@ -713,7 +886,8 @@
   .about-visual-img {
     height: 290px;
   }
-  .why-grid-4 {
+  .why-grid-4,
+  .telemetry-counters-row {
     grid-template-columns: 1fr;
   }
   .about-cta-section {
