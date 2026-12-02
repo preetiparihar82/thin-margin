@@ -998,7 +998,7 @@
   filter: brightness(1.1);
 }
 
-/* 8. OUR TEAM (Modern Unique 3+2 Centered Grid with All 5 Members) */
+/* 8. OUR TEAM (Interactive Executive Spotlight Stage + 5-Member Roster Stack) */
 .about-team-section {
   padding: 84px 0;
   background: #f8fafc;
@@ -1006,129 +1006,142 @@
   overflow: hidden;
 }
 
-.team-grid-top {
+.team-interactive-grid {
   display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: 26px;
-  margin-top: 40px;
+  grid-template-columns: 0.96fr 1.04fr;
+  gap: 36px;
+  align-items: stretch;
+  margin-top: 42px;
 }
 
-.team-grid-bottom {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 380px));
-  justify-content: center;
-  gap: 26px;
-  margin-top: 26px;
-}
-
-.team-modern-card {
+.team-spotlight-stage {
   position: relative;
-  border-radius: 20px;
-  background: #ffffff;
-  border: 1.5px solid #e2e8f0;
-  padding: 28px 24px 24px;
-  box-shadow: 0 10px 28px rgba(15, 23, 42, 0.05);
-  overflow: hidden;
+  border-radius: 22px;
+  background: linear-gradient(155deg, #0c0e12 0%, #171217 65%, #3c0c13 100%);
+  padding: 40px 34px;
+  color: #ffffff;
+  border: 1px solid rgba(238, 33, 48, 0.35);
+  box-shadow: 0 26px 56px rgba(12, 14, 18, 0.24);
   display: flex;
   flex-direction: column;
   justify-content: space-between;
-  transition: transform 0.35s cubic-bezier(0.16, 1, 0.3, 1), border-color 0.35s ease, box-shadow 0.35s ease;
+  overflow: hidden;
 }
 
-.team-modern-card::before {
+.team-spotlight-stage::after {
   content: '';
   position: absolute;
-  top: 0;
-  left: 0;
-  right: 0;
-  height: 4px;
-  background: linear-gradient(90deg, #0c0e12 0%, #ee2130 60%, #ff5263 100%);
-}
-
-.team-modern-card:hover {
-  transform: translateY(-7px);
-  border-color: rgba(238, 33, 48, 0.45);
-  box-shadow: 0 22px 46px rgba(238, 33, 48, 0.11);
-}
-
-.team-card-head {
-  display: flex;
-  align-items: center;
-  gap: 16px;
-  margin-bottom: 16px;
-}
-
-.team-avatar-ring {
-  width: 72px;
-  height: 72px;
+  width: 260px;
+  height: 260px;
   border-radius: 50%;
-  padding: 3px;
-  background: linear-gradient(135deg, #ee2130 0%, #0c0e12 100%);
-  flex-shrink: 0;
-  box-shadow: 0 8px 18px rgba(238, 33, 48, 0.22);
+  background: radial-gradient(circle, rgba(238, 33, 48, 0.22) 0%, transparent 70%);
+  top: -90px;
+  right: -90px;
+  pointer-events: none;
 }
 
-.team-avatar-ring img {
+.team-spotlight-content {
+  position: relative;
+  z-index: 2;
+  animation: teamSpotlightIn 0.42s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+@keyframes teamSpotlightIn {
+  from { opacity: 0; transform: translateY(12px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.team-spotlight-avatar-wrap {
+  position: relative;
+  width: 108px;
+  height: 108px;
+  margin-bottom: 24px;
+}
+
+.team-spotlight-orbit {
+  position: absolute;
+  inset: -7px;
+  border-radius: 50%;
+  border: 1.5px dashed rgba(238, 33, 48, 0.65);
+  animation: teamOrbitSpin 16s linear infinite;
+  pointer-events: none;
+}
+
+@keyframes teamOrbitSpin {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+
+.team-spotlight-avatar {
   width: 100%;
   height: 100%;
   border-radius: 50%;
-  object-fit: cover;
-  display: block;
-  background: #ffffff;
-}
-
-.team-avatar-monogram {
-  width: 100%;
-  height: 100%;
-  border-radius: 50%;
-  background: #0c0e12;
-  color: #ffffff;
+  border: 3px solid #ffffff;
+  overflow: hidden;
+  background: #1a1d24;
   display: flex;
   align-items: center;
   justify-content: center;
   font-family: var(--font-heading);
-  font-size: 20px;
+  font-size: 30px;
   font-weight: 800;
-  letter-spacing: 0.04em;
+  color: #ffffff;
+  box-shadow: 0 12px 26px rgba(0, 0, 0, 0.35);
 }
 
-.team-member-name {
-  font-family: var(--font-heading);
-  font-size: 18px;
-  font-weight: 800;
-  color: #0f172a;
-  margin: 0 0 4px;
+.team-spotlight-avatar img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
 }
 
-.team-member-role {
+.team-spotlight-role-pill {
   display: inline-block;
-  font-size: 12px;
+  padding: 5px 14px;
+  border-radius: 999px;
+  background: rgba(238, 33, 48, 0.18);
+  border: 1px solid rgba(238, 33, 48, 0.45);
+  color: #ff6b76;
+  font-family: var(--font-heading);
+  font-size: 11.5px;
   font-weight: 700;
-  color: var(--color-accent);
-  line-height: 1.35;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  margin-bottom: 12px;
 }
 
-.team-member-bio {
-  font-size: 13.8px;
-  line-height: 1.62;
-  color: #475569;
-  margin: 0 0 18px;
+.team-spotlight-name {
+  font-family: var(--font-heading);
+  font-size: clamp(1.5rem, 2.2vw, 1.95rem);
+  font-weight: 800;
+  color: #ffffff;
+  margin: 0 0 12px;
 }
 
-.team-card-footer {
+.team-spotlight-bio {
+  font-size: 15.2px;
+  line-height: 1.72;
+  color: rgba(255, 255, 255, 0.84);
+  margin: 0 0 26px;
+}
+
+.team-spotlight-footer {
+  position: relative;
+  z-index: 2;
   display: flex;
   align-items: center;
   justify-content: space-between;
-  padding-top: 14px;
-  border-top: 1px solid #f1f5f9;
+  padding-top: 18px;
+  border-top: 1px solid rgba(255, 255, 255, 0.12);
 }
 
-.team-role-tag {
-  font-size: 11px;
+.team-spotlight-region {
+  font-size: 11.5px;
   font-weight: 700;
+  letter-spacing: 0.1em;
   text-transform: uppercase;
-  letter-spacing: 0.08em;
-  color: #64748b;
+  color: rgba(255, 255, 255, 0.68);
 }
 
 .team-socials {
@@ -1137,23 +1150,135 @@
 }
 
 .team-socials a {
-  width: 30px;
-  height: 30px;
+  width: 34px;
+  height: 34px;
   border-radius: 50%;
-  background: #f1f5f9;
-  color: #0f172a;
+  background: rgba(255, 255, 255, 0.10);
+  color: #ffffff;
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  font-size: 12px;
+  font-size: 13px;
   text-decoration: none;
-  transition: background 0.25s ease, color 0.25s ease, transform 0.25s ease;
+  transition: background 0.25s ease, transform 0.25s ease;
 }
 
 .team-socials a:hover {
   background: var(--color-accent);
-  color: #ffffff;
   transform: translateY(-2px);
+}
+
+/* Right Interactive Roster Stack */
+.team-roster-list {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.team-roster-item {
+  width: 100%;
+  text-align: left;
+  border: 1.5px solid #e2e8f0;
+  background: #ffffff;
+  border-radius: 14px;
+  padding: 14px 18px;
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  cursor: pointer;
+  box-shadow: 0 6px 18px rgba(15, 23, 42, 0.03);
+  transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.team-roster-num {
+  font-family: var(--font-number);
+  font-size: 16px;
+  font-weight: 800;
+  color: #94a3b8;
+  width: 24px;
+  flex-shrink: 0;
+  transition: color 0.3s ease;
+}
+
+.team-roster-mini-avatar {
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  overflow: hidden;
+  background: #0c0e12;
+  color: #ffffff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: var(--font-heading);
+  font-size: 14px;
+  font-weight: 800;
+  flex-shrink: 0;
+  border: 2px solid #e2e8f0;
+  transition: border-color 0.3s ease, background 0.3s ease;
+}
+
+.team-roster-mini-avatar img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.team-roster-meta {
+  flex: 1;
+}
+
+.team-roster-meta strong {
+  display: block;
+  font-family: var(--font-heading);
+  font-size: 15.5px;
+  font-weight: 800;
+  color: #0f172a;
+  margin-bottom: 2px;
+}
+
+.team-roster-meta span {
+  font-size: 12.5px;
+  font-weight: 600;
+  color: #64748b;
+}
+
+.team-roster-arrow {
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  background: #f1f5f9;
+  color: #475569;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 12px;
+  transition: all 0.3s ease;
+}
+
+.team-roster-item:hover,
+.team-roster-item.active {
+  border-color: var(--color-accent);
+  transform: translateX(6px);
+  box-shadow: 0 12px 28px rgba(238, 33, 48, 0.10);
+}
+
+.team-roster-item.active .team-roster-num,
+.team-roster-item:hover .team-roster-num {
+  color: var(--color-accent);
+}
+
+.team-roster-item.active .team-roster-mini-avatar,
+.team-roster-item:hover .team-roster-mini-avatar {
+  border-color: var(--color-accent);
+  background: var(--color-accent);
+}
+
+.team-roster-item.active .team-roster-arrow,
+.team-roster-item:hover .team-roster-arrow {
+  background: var(--color-accent);
+  color: #ffffff;
 }
 
 /* Responsive Breakpoints */
@@ -1161,11 +1286,7 @@
   .roadmap-track-line {
     display: none;
   }
-  .roadmap-grid-4,
-  .team-grid-top {
-    grid-template-columns: repeat(2, 1fr);
-  }
-  .team-grid-bottom {
+  .roadmap-grid-4 {
     grid-template-columns: repeat(2, 1fr);
   }
 }
@@ -1175,7 +1296,8 @@
   .about-mv-grid,
   .dna-cards-grid,
   .about-who-grid,
-  .why-arch-grid {
+  .why-arch-grid,
+  .team-interactive-grid {
     grid-template-columns: 1fr;
     gap: 30px;
   }
@@ -1207,9 +1329,7 @@
 }
 
 @media screen and (max-width: 640px) {
-  .roadmap-grid-4,
-  .team-grid-top,
-  .team-grid-bottom {
+  .roadmap-grid-4 {
     grid-template-columns: 1fr;
   }
   .about-hero-banner {
@@ -1227,5 +1347,8 @@
   .who-founder-chip {
     position: static;
     margin-top: 12px;
+  }
+  .team-spotlight-stage {
+    padding: 28px 22px;
   }
 }
