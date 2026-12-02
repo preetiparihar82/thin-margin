@@ -6590,3 +6590,46 @@ div[id] {
     transition: none !important;
   }
 }
+
+
+/* ==========================================================================
+   HOME PAGE IMAGE REVEAL ANIMATION (CLIP-CURTAIN + SUBTLE ZOOM SETTLE)
+   ========================================================================== */
+.about-col-center:not(.revealed) .about-hero-img,
+.career-banner-box:not(.is-in-view) .career-visual-img,
+.blog-card:not(.revealed) .blog-media-wrap img {
+  clip-path: inset(0 0 100% 0);
+  transform: scale(1.12);
+  filter: blur(4px);
+}
+
+.about-col-center .about-hero-img,
+.career-banner-box .career-visual-img,
+.blog-card .blog-media-wrap img {
+  transition: clip-path 0.9s cubic-bezier(0.16, 1, 0.3, 1),
+              transform 1.05s cubic-bezier(0.16, 1, 0.3, 1),
+              filter 0.7s ease;
+  will-change: clip-path, transform;
+}
+
+.about-col-center.revealed .about-hero-img,
+.career-banner-box.is-in-view .career-visual-img,
+.blog-card.revealed .blog-media-wrap img {
+  clip-path: inset(0 0 0% 0);
+  transform: scale(1);
+  filter: blur(0);
+}
+
+.blog-card.revealed:hover .blog-media-wrap img {
+  transform: scale(1.06);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .about-col-center:not(.revealed) .about-hero-img,
+  .career-banner-box:not(.is-in-view) .career-visual-img,
+  .blog-card:not(.revealed) .blog-media-wrap img {
+    clip-path: none !important;
+    transform: none !important;
+    filter: none !important;
+  }
+}
