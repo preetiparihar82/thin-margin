@@ -6595,7 +6595,12 @@ div[id] {
 /* ==========================================================================
    HOME PAGE IMAGE REVEAL ANIMATION (CLIP-CURTAIN + SUBTLE ZOOM SETTLE)
    ========================================================================== */
-.about-col-center:not(.revealed) .about-hero-img,
+.about-col-center:not(.revealed) .about-hero-img {
+  clip-path: polygon(0 0, 0 0, 0 100%, 0 100%);
+  transform: scale(1.14);
+  filter: blur(4px);
+}
+
 .career-banner-box:not(.is-in-view) .career-visual-img,
 .blog-card:not(.revealed) .blog-media-wrap img {
   clip-path: inset(0 0 100% 0);
@@ -6603,7 +6608,13 @@ div[id] {
   filter: blur(4px);
 }
 
-.about-col-center .about-hero-img,
+.about-col-center .about-hero-img {
+  transition: clip-path 1.05s cubic-bezier(0.16, 1, 0.3, 1) 0.14s,
+              transform 1.2s cubic-bezier(0.16, 1, 0.3, 1) 0.14s,
+              filter 0.8s ease 0.14s;
+  will-change: clip-path, transform;
+}
+
 .career-banner-box .career-visual-img,
 .blog-card .blog-media-wrap img {
   transition: clip-path 0.9s cubic-bezier(0.16, 1, 0.3, 1),
@@ -6612,12 +6623,83 @@ div[id] {
   will-change: clip-path, transform;
 }
 
-.about-col-center.revealed .about-hero-img,
+.about-col-center.revealed .about-hero-img {
+  clip-path: polygon(0 0, 100% 0, 100% 100%, 0 100%);
+  transform: scale(1);
+  filter: blur(0);
+}
+
 .career-banner-box.is-in-view .career-visual-img,
 .blog-card.revealed .blog-media-wrap img {
   clip-path: inset(0 0 0% 0);
   transform: scale(1);
   filter: blur(0);
+}
+
+/* About Circular Rotating Badge & Red Leadership Card Staggered Scroll Animation */
+.about-col-center:not(.revealed) .about-circular-badge {
+  opacity: 0;
+  transform: scale(0.55);
+}
+
+.about-col-center .about-circular-badge {
+  transition: opacity 0.6s cubic-bezier(0.34, 1.56, 0.64, 1) 0.42s,
+              transform 0.65s cubic-bezier(0.34, 1.56, 0.64, 1) 0.42s;
+}
+
+.about-col-center.revealed .about-circular-badge {
+  opacity: 1;
+  transform: scale(1);
+}
+
+.about-col-right.reveal-fade-up:not(.revealed) .leadership-card-red {
+  opacity: 0;
+  transform: translateX(34px) scale(0.96);
+}
+
+.about-col-right .leadership-card-red {
+  transition: opacity 0.8s cubic-bezier(0.16, 1, 0.3, 1) 0.16s,
+              transform 0.8s cubic-bezier(0.16, 1, 0.3, 1) 0.16s,
+              box-shadow 0.35s ease;
+}
+
+.about-col-right.reveal-fade-up.revealed .leadership-card-red {
+  opacity: 1;
+  transform: translateX(0) scale(1);
+}
+
+.about-col-right:not(.revealed) .leader-avatar-circle,
+.about-col-right:not(.revealed) .leader-name,
+.about-col-right:not(.revealed) .leader-role,
+.about-col-right:not(.revealed) .leader-quote,
+.about-col-right:not(.revealed) .leader-signature {
+  opacity: 0;
+  transform: translateY(16px);
+}
+
+.about-col-right .leader-avatar-circle {
+  transition: opacity 0.55s ease 0.30s, transform 0.6s cubic-bezier(0.34, 1.56, 0.64, 1) 0.30s;
+}
+.about-col-right .leader-name {
+  transition: opacity 0.55s ease 0.40s, transform 0.55s cubic-bezier(0.16, 1, 0.3, 1) 0.40s;
+}
+.about-col-right .leader-role {
+  transition: opacity 0.55s ease 0.48s, transform 0.55s cubic-bezier(0.16, 1, 0.3, 1) 0.48s;
+}
+.about-col-right .leader-quote {
+  transition: opacity 0.6s ease 0.56s, transform 0.6s cubic-bezier(0.16, 1, 0.3, 1) 0.56s;
+}
+.about-col-right .leader-signature {
+  transition: opacity 0.65s ease 0.66s, transform 0.65s cubic-bezier(0.16, 1, 0.3, 1) 0.66s;
+}
+
+.about-col-right.revealed .leader-avatar-circle,
+.about-col-right.revealed .leader-name,
+.about-col-right.revealed .leader-role,
+.about-col-right.revealed .leader-quote,
+.about-col-right.revealed .leader-signature {
+  opacity: 1;
+  transform: translateY(0);
 }
 
 .blog-card.revealed:hover .blog-media-wrap img {

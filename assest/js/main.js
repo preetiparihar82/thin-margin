@@ -296,8 +296,8 @@ function initThinMargin() {
       }
     });
   }, {
-    threshold: 0.10,
-    rootMargin: '0px 0px -30px 0px'
+    threshold: 0.18,
+    rootMargin: '0px 0px -60px 0px'
   });
 
   revealElements.forEach((el) => {
