@@ -1,5 +1,5 @@
 /* ==========================================================================
-   THIN MARGIN - REDESIGNED ABOUT US PAGE & ARCHITECTURAL BREADCRUMB
+   THIN MARGIN - ABOUT US PAGE (MODERN DYNAMIC RED & BLACK ARCHITECTURE)
    ========================================================================== */
 
 /* 1. Architectural Breadcrumb Banner (Compact, Layered Depth + Three.js) */
@@ -121,7 +121,7 @@
   margin: 0 auto;
 }
 
-/* 2. ABOUT OUR COMPANY (Asymmetric Split + Clean Offset Video Frame) */
+/* 2. ABOUT OUR COMPANY (Asymmetric Split + Offset Video Showcase) */
 .about-company-section {
   padding: 80px 0;
   background: #ffffff;
@@ -200,7 +200,6 @@
   margin: 0;
 }
 
-/* Video Showcase */
 .about-video-showcase {
   position: relative;
   padding: 12px 0 14px 14px;
@@ -239,7 +238,7 @@
 .about-video-overlay {
   position: absolute;
   inset: 0;
-  background: linear-gradient(180deg, rgba(12, 14, 18, 0.1) 0%, rgba(12, 14, 18, 0.58) 100%);
+  background: linear-gradient(180deg, rgba(12, 14, 18, 0.08) 0%, rgba(12, 14, 18, 0.45) 100%);
   pointer-events: none;
 }
 
@@ -319,7 +318,7 @@
   100% { box-shadow: 0 0 0 0 rgba(34, 197, 94, 0); }
 }
 
-/* 3. OUR APPROACH (Mission & Vision Dual Architecture) */
+/* 3. OUR APPROACH (Our Vision & Our Mission Exact Copy) */
 .about-approach-section {
   padding: 80px 0;
   background: #f8fafc;
@@ -415,13 +414,13 @@
 .vm-card-mission h3 { color: #0f172a; }
 
 .vm-card-desc {
-  font-size: 14.8px;
-  line-height: 1.72;
+  font-size: 15.2px;
+  line-height: 1.75;
   margin: 0 0 18px;
 }
 
-.vm-card-vision .vm-card-desc { color: rgba(255, 255, 255, 0.82); }
-.vm-card-mission .vm-card-desc { color: #475569; }
+.vm-card-vision .vm-card-desc { color: rgba(255, 255, 255, 0.86); }
+.vm-card-mission .vm-card-desc { color: #334155; }
 
 .vm-bullet-list {
   list-style: none;
@@ -444,7 +443,7 @@
   color: var(--color-accent);
 }
 
-/* 4. OUR DNA / Values That Define Our Impact */
+/* 4. OUR DNA / OUR CORE VALUES (3D Tilt Cards + Dark Core Values Ribbon) */
 .about-dna-section {
   padding: 80px 0;
   background: #ffffff;
@@ -562,7 +561,7 @@
   line-height: 1.65;
   font-style: italic;
   color: rgba(255, 255, 255, 0.92);
-  max-width: 820px;
+  max-width: 840px;
   margin: 0 auto;
 }
 
@@ -571,34 +570,7 @@
   font-style: italic;
 }
 
-.dna-stats-bar {
-  margin-top: 26px;
-  display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: 20px;
-  padding: 22px 28px;
-  border-radius: 14px;
-  background: #f8fafc;
-  border: 1.5px solid #e2e8f0;
-  text-align: center;
-}
-
-.dna-stat-num {
-  font-family: var(--font-number);
-  font-size: 30px;
-  font-weight: 800;
-  color: var(--color-accent);
-  line-height: 1.15;
-}
-
-.dna-stat-label {
-  font-size: 13px;
-  font-weight: 600;
-  color: #334155;
-  margin-top: 3px;
-}
-
-/* 5. WHO WE ARE */
+/* 5. WHO WE ARE (Clean Modern Video Frame Without Bulky Bottom Overlay) */
 .about-who-section {
   padding: 80px 0;
   background: #f8fafc;
@@ -614,51 +586,55 @@
   align-items: center;
 }
 
+.who-video-wrap {
+  position: relative;
+}
+
 .who-video-frame {
   position: relative;
-  border-radius: 20px;
+  border-radius: 22px;
   overflow: hidden;
   background: #0c0e12;
-  height: 440px;
+  height: 410px;
   box-shadow: 0 24px 54px rgba(15, 23, 42, 0.16);
-  border: 1.5px solid rgba(238, 33, 48, 0.25);
+  border: 2px solid rgba(238, 33, 48, 0.25);
 }
 
-.who-founder-badge {
+.who-founder-chip {
   position: absolute;
-  bottom: 20px;
-  left: 20px;
-  right: 20px;
-  z-index: 3;
-  background: rgba(12, 14, 18, 0.90);
-  backdrop-filter: blur(10px);
-  border: 1px solid rgba(238, 33, 48, 0.4);
-  border-radius: 14px;
-  padding: 14px 18px;
-  display: flex;
+  bottom: -16px;
+  right: 24px;
+  z-index: 4;
+  background: #ffffff;
+  border: 1.5px solid rgba(238, 33, 48, 0.35);
+  box-shadow: 0 14px 32px rgba(15, 23, 42, 0.14);
+  border-radius: 999px;
+  padding: 8px 18px 8px 8px;
+  display: inline-flex;
   align-items: center;
-  gap: 14px;
-  color: #ffffff;
+  gap: 12px;
 }
 
-.who-founder-badge img {
-  width: 52px;
-  height: 52px;
+.who-founder-chip img {
+  width: 44px;
+  height: 44px;
   border-radius: 50%;
   object-fit: cover;
-  border: 2px solid #ffffff;
+  border: 2px solid var(--color-accent);
 }
 
-.who-founder-badge strong {
+.who-founder-chip strong {
   display: block;
   font-family: var(--font-heading);
-  font-size: 15px;
+  font-size: 13.5px;
   font-weight: 800;
+  color: #0f172a;
 }
 
-.who-founder-badge span {
-  font-size: 12px;
-  color: rgba(255, 255, 255, 0.78);
+.who-founder-chip span {
+  font-size: 11px;
+  font-weight: 700;
+  color: var(--color-accent);
 }
 
 .who-story-content p {
@@ -721,154 +697,475 @@
   color: #0f172a;
 }
 
-/* 6. OUR CORE PRIORITY & WHY CHOOSE US */
-.about-priority-why-section {
-  padding: 80px 0;
-  background: #ffffff;
-}
-
-.priority-banner-card {
-  border-radius: 18px;
-  padding: 36px 38px;
+/* 6. OUR CORE PRIORITY - DYNAMIC INTERACTIVE ROADMAP */
+.about-roadmap-section {
+  padding: 84px 0;
   background: #0c0e12;
   color: #ffffff;
-  display: grid;
-  grid-template-columns: 1.1fr 0.9fr;
-  gap: 40px;
-  align-items: center;
-  margin-bottom: 54px;
-  border: 1px solid rgba(238, 33, 48, 0.3);
-  box-shadow: 0 22px 48px rgba(12, 14, 18, 0.2);
-}
-
-.priority-banner-card h3 {
-  font-family: var(--font-heading);
-  font-size: clamp(1.45rem, 2.2vw, 1.95rem);
-  font-weight: 800;
-  color: #ffffff;
-  margin: 10px 0 12px;
-}
-
-.priority-banner-card p {
-  font-size: 14.8px;
-  line-height: 1.68;
-  color: rgba(255, 255, 255, 0.8);
-  margin: 0;
-}
-
-.sla-bars-list {
-  display: flex;
-  flex-direction: column;
-  gap: 18px;
-}
-
-.sla-bar-head {
-  display: flex;
-  justify-content: space-between;
-  align-items: baseline;
-  margin-bottom: 6px;
-}
-
-.sla-bar-label {
-  font-family: var(--font-heading);
-  font-size: 13.5px;
-  font-weight: 700;
-  color: #ffffff;
-}
-
-.sla-bar-pct {
-  font-family: var(--font-number);
-  font-size: 15px;
-  font-weight: 800;
-  color: var(--color-accent);
-}
-
-.sla-bar-track {
-  width: 100%;
-  height: 8px;
-  border-radius: 999px;
-  background: rgba(255, 255, 255, 0.14);
   overflow: hidden;
+  position: relative;
 }
 
-.sla-bar-fill {
+.about-roadmap-section .section-heading-large {
+  color: #ffffff;
+}
+
+.about-roadmap-section .section-lead-text {
+  color: rgba(255, 255, 255, 0.78);
+}
+
+.roadmap-stage {
+  position: relative;
+  margin-top: 52px;
+  padding-top: 28px;
+}
+
+.roadmap-track-line {
+  position: absolute;
+  top: 56px;
+  left: 8%;
+  right: 8%;
+  height: 4px;
+  background: rgba(255, 255, 255, 0.12);
+  border-radius: 999px;
+  z-index: 1;
+}
+
+.roadmap-track-fill {
   height: 100%;
   width: 0%;
   border-radius: 999px;
-  background: linear-gradient(90deg, #ee2130 0%, #f59e0b 100%);
+  background: linear-gradient(90deg, #ee2130 0%, #f59e0b 55%, #ee2130 100%);
+  box-shadow: 0 0 14px rgba(238, 33, 48, 0.65);
 }
 
-.why-grid-4 {
+.roadmap-grid-4 {
   display: grid;
   grid-template-columns: repeat(4, 1fr);
-  gap: 22px;
-  margin-top: 34px;
-}
-
-.why-feature-card {
+  gap: 24px;
   position: relative;
-  background: #f8fafc;
-  border: 1.5px solid #e2e8f0;
-  border-radius: 14px;
-  padding: 26px 22px;
-  transition: transform 0.32s cubic-bezier(0.16, 1, 0.3, 1), border-color 0.32s ease, background 0.32s ease, box-shadow 0.32s ease;
+  z-index: 2;
 }
 
-.why-feature-card:hover {
-  transform: translateY(-6px);
-  background: #ffffff;
-  border-color: rgba(238, 33, 48, 0.42);
-  box-shadow: 0 16px 34px rgba(15, 23, 42, 0.08);
+.roadmap-step-card {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
 }
 
-.why-step-num {
-  position: absolute;
-  top: 18px;
-  right: 20px;
+.roadmap-node-circle {
+  width: 58px;
+  height: 58px;
+  border-radius: 50%;
+  background: #171a21;
+  border: 3px solid var(--color-accent);
+  color: #ffffff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 21px;
+  margin-bottom: 22px;
+  box-shadow: 0 0 0 6px rgba(238, 33, 48, 0.16), 0 10px 24px rgba(0, 0, 0, 0.4);
+  transition: transform 0.35s cubic-bezier(0.34, 1.56, 0.64, 1), background 0.3s ease;
+}
+
+.roadmap-step-card:hover .roadmap-node-circle {
+  transform: scale(1.14);
+  background: var(--color-accent);
+}
+
+.roadmap-card-body {
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid rgba(255, 255, 255, 0.10);
+  border-radius: 16px;
+  padding: 24px 20px;
+  width: 100%;
+  height: 100%;
+  transition: transform 0.32s ease, border-color 0.32s ease, background 0.32s ease;
+}
+
+.roadmap-step-card:hover .roadmap-card-body {
+  transform: translateY(-5px);
+  border-color: rgba(238, 33, 48, 0.55);
+  background: rgba(255, 255, 255, 0.08);
+}
+
+.roadmap-phase-tag {
+  display: inline-block;
   font-family: var(--font-number);
-  font-size: 22px;
+  font-size: 11px;
   font-weight: 800;
-  color: rgba(15, 23, 42, 0.10);
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--color-accent);
+  margin-bottom: 8px;
 }
 
-.why-icon-wrap {
-  width: 46px;
-  height: 46px;
-  border-radius: 11px;
+.roadmap-card-body h4 {
+  font-family: var(--font-heading);
+  font-size: 16.5px;
+  font-weight: 700;
+  color: #ffffff;
+  margin: 0 0 8px;
+}
+
+.roadmap-card-body p {
+  font-size: 13.4px;
+  line-height: 1.58;
+  color: rgba(255, 255, 255, 0.76);
+  margin: 0;
+}
+
+/* 7. WHY CHOOSE US (Matching 2nd Reference Image + Light Sweep on Image Hover) */
+.about-why-arch-section {
+  padding: 84px 0;
+  background: #ffffff;
+  overflow: hidden;
+}
+
+.why-arch-grid {
+  display: grid;
+  grid-template-columns: 1.05fr 0.95fr;
+  gap: 54px;
+  align-items: center;
+  margin-top: 42px;
+}
+
+.why-cards-stack {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.why-stack-card {
+  display: flex;
+  align-items: flex-start;
+  gap: 16px;
+  padding: 20px 22px;
+  border-radius: 14px;
+  background: #ffffff;
+  border: 1.5px solid #e2e8f0;
+  box-shadow: 0 6px 18px rgba(15, 23, 42, 0.03);
+  cursor: pointer;
+  transition: all 0.32s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.why-stack-icon {
+  width: 44px;
+  height: 44px;
+  border-radius: 10px;
   background: rgba(238, 33, 48, 0.10);
   color: var(--color-accent);
   display: flex;
   align-items: center;
   justify-content: center;
-  font-size: 19px;
-  margin-bottom: 16px;
-  transition: background 0.3s ease, color 0.3s ease, transform 0.3s ease;
+  font-size: 18px;
+  flex-shrink: 0;
+  transition: all 0.3s ease;
 }
 
-.why-feature-card:hover .why-icon-wrap {
-  background: var(--color-accent);
-  color: #ffffff;
-  transform: scale(1.08);
-}
-
-.why-feature-card h4 {
+.why-stack-card h4 {
   font-family: var(--font-heading);
-  font-size: 16px;
+  font-size: 16.5px;
   font-weight: 800;
   color: #0f172a;
-  margin: 0 0 8px;
+  margin: 0 0 4px;
+  transition: color 0.3s ease;
 }
 
-.why-feature-card p {
-  font-size: 13.5px;
-  line-height: 1.6;
+.why-stack-card p {
+  font-size: 13.8px;
+  line-height: 1.58;
   color: #475569;
   margin: 0;
+  transition: color 0.3s ease;
+}
+
+.why-stack-card.is-highlighted,
+.why-stack-card:hover {
+  background: linear-gradient(135deg, #0c0e12 0%, #1d1216 65%, #8f1622 100%);
+  border-color: var(--color-accent);
+  transform: translateX(8px);
+  box-shadow: 0 16px 34px rgba(12, 14, 18, 0.18);
+}
+
+.why-stack-card.is-highlighted .why-stack-icon,
+.why-stack-card:hover .why-stack-icon {
+  background: var(--color-accent);
+  color: #ffffff;
+}
+
+.why-stack-card.is-highlighted h4,
+.why-stack-card:hover h4 {
+  color: #ffffff;
+}
+
+.why-stack-card.is-highlighted p,
+.why-stack-card:hover p {
+  color: rgba(255, 255, 255, 0.86);
+}
+
+/* Right Arch Image Showcase + Light Sweep Hover Effect */
+.why-arch-visual {
+  position: relative;
+  display: flex;
+  justify-content: center;
+  padding: 18px 18px 24px 36px;
+}
+
+.why-dot-matrix {
+  position: absolute;
+  top: 6px;
+  right: 8px;
+  width: 96px;
+  height: 96px;
+  background-image: radial-gradient(rgba(238, 33, 48, 0.35) 2px, transparent 2px);
+  background-size: 14px 14px;
+  z-index: 1;
+  pointer-events: none;
+}
+
+.why-arch-frame {
+  position: relative;
+  width: 100%;
+  max-width: 440px;
+  height: 490px;
+  border-radius: 230px 230px 26px 26px;
+  overflow: hidden;
+  border: 6px solid #ffffff;
+  box-shadow: 0 24px 56px rgba(15, 23, 42, 0.16);
+  z-index: 2;
+  background: #0c0e12;
+}
+
+.why-arch-frame img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  transition: transform 0.65s cubic-bezier(0.16, 1, 0.3, 1), filter 0.45s ease;
+}
+
+/* Light Sweep Overlay When Hovering the Image */
+.why-arch-frame::after {
+  content: '';
+  position: absolute;
+  top: -10%;
+  left: -85%;
+  width: 65%;
+  height: 120%;
+  background: linear-gradient(110deg, transparent 0%, rgba(255, 255, 255, 0.48) 50%, transparent 100%);
+  transform: skewX(-18deg);
+  transition: left 0.85s cubic-bezier(0.16, 1, 0.3, 1);
+  pointer-events: none;
+  z-index: 3;
+}
+
+.why-arch-frame:hover img {
+  transform: scale(1.05);
+  filter: brightness(1.08);
+}
+
+.why-arch-frame:hover::after {
+  left: 135%;
+}
+
+.why-circle-inset {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 175px;
+  height: 175px;
+  border-radius: 50%;
+  overflow: hidden;
+  border: 6px solid #ffffff;
+  box-shadow: 0 18px 40px rgba(15, 23, 42, 0.22);
+  z-index: 4;
+  background: #0c0e12;
+}
+
+.why-circle-inset img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  transition: transform 0.55s ease, filter 0.4s ease;
+}
+
+.why-circle-inset:hover img {
+  transform: scale(1.08);
+  filter: brightness(1.1);
+}
+
+/* 8. OUR TEAM (Modern Unique 3+2 Centered Grid with All 5 Members) */
+.about-team-section {
+  padding: 84px 0;
+  background: #f8fafc;
+  border-top: 1px solid #eef2f7;
+  overflow: hidden;
+}
+
+.team-grid-top {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 26px;
+  margin-top: 40px;
+}
+
+.team-grid-bottom {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 380px));
+  justify-content: center;
+  gap: 26px;
+  margin-top: 26px;
+}
+
+.team-modern-card {
+  position: relative;
+  border-radius: 20px;
+  background: #ffffff;
+  border: 1.5px solid #e2e8f0;
+  padding: 28px 24px 24px;
+  box-shadow: 0 10px 28px rgba(15, 23, 42, 0.05);
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  transition: transform 0.35s cubic-bezier(0.16, 1, 0.3, 1), border-color 0.35s ease, box-shadow 0.35s ease;
+}
+
+.team-modern-card::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 4px;
+  background: linear-gradient(90deg, #0c0e12 0%, #ee2130 60%, #ff5263 100%);
+}
+
+.team-modern-card:hover {
+  transform: translateY(-7px);
+  border-color: rgba(238, 33, 48, 0.45);
+  box-shadow: 0 22px 46px rgba(238, 33, 48, 0.11);
+}
+
+.team-card-head {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  margin-bottom: 16px;
+}
+
+.team-avatar-ring {
+  width: 72px;
+  height: 72px;
+  border-radius: 50%;
+  padding: 3px;
+  background: linear-gradient(135deg, #ee2130 0%, #0c0e12 100%);
+  flex-shrink: 0;
+  box-shadow: 0 8px 18px rgba(238, 33, 48, 0.22);
+}
+
+.team-avatar-ring img {
+  width: 100%;
+  height: 100%;
+  border-radius: 50%;
+  object-fit: cover;
+  display: block;
+  background: #ffffff;
+}
+
+.team-avatar-monogram {
+  width: 100%;
+  height: 100%;
+  border-radius: 50%;
+  background: #0c0e12;
+  color: #ffffff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: var(--font-heading);
+  font-size: 20px;
+  font-weight: 800;
+  letter-spacing: 0.04em;
+}
+
+.team-member-name {
+  font-family: var(--font-heading);
+  font-size: 18px;
+  font-weight: 800;
+  color: #0f172a;
+  margin: 0 0 4px;
+}
+
+.team-member-role {
+  display: inline-block;
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--color-accent);
+  line-height: 1.35;
+}
+
+.team-member-bio {
+  font-size: 13.8px;
+  line-height: 1.62;
+  color: #475569;
+  margin: 0 0 18px;
+}
+
+.team-card-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding-top: 14px;
+  border-top: 1px solid #f1f5f9;
+}
+
+.team-role-tag {
+  font-size: 11px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: #64748b;
+}
+
+.team-socials {
+  display: inline-flex;
+  gap: 8px;
+}
+
+.team-socials a {
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  background: #f1f5f9;
+  color: #0f172a;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 12px;
+  text-decoration: none;
+  transition: background 0.25s ease, color 0.25s ease, transform 0.25s ease;
+}
+
+.team-socials a:hover {
+  background: var(--color-accent);
+  color: #ffffff;
+  transform: translateY(-2px);
 }
 
 /* Responsive Breakpoints */
 @media screen and (max-width: 1024px) {
-  .why-grid-4 {
+  .roadmap-track-line {
+    display: none;
+  }
+  .roadmap-grid-4,
+  .team-grid-top {
+    grid-template-columns: repeat(2, 1fr);
+  }
+  .team-grid-bottom {
     grid-template-columns: repeat(2, 1fr);
   }
 }
@@ -877,11 +1174,10 @@
   .about-company-grid,
   .about-mv-grid,
   .dna-cards-grid,
-  .dna-stats-bar,
   .about-who-grid,
-  .priority-banner-card {
+  .why-arch-grid {
     grid-template-columns: 1fr;
-    gap: 28px;
+    gap: 30px;
   }
   .about-video-showcase {
     padding: 0;
@@ -898,9 +1194,24 @@
   .who-video-frame {
     height: 320px;
   }
+  .why-arch-visual {
+    padding: 12px 0 20px;
+  }
+  .why-arch-frame {
+    height: 410px;
+  }
+  .why-circle-inset {
+    width: 135px;
+    height: 135px;
+  }
 }
 
-@media screen and (max-width: 576px) {
+@media screen and (max-width: 640px) {
+  .roadmap-grid-4,
+  .team-grid-top,
+  .team-grid-bottom {
+    grid-template-columns: 1fr;
+  }
   .about-hero-banner {
     padding: 40px 0 36px;
   }
@@ -908,13 +1219,13 @@
   .about-approach-section,
   .about-dna-section,
   .about-who-section,
-  .about-priority-why-section {
+  .about-roadmap-section,
+  .about-why-arch-section,
+  .about-team-section {
     padding: 54px 0;
   }
-  .why-grid-4 {
-    grid-template-columns: 1fr;
-  }
-  .priority-banner-card {
-    padding: 28px 22px;
+  .who-founder-chip {
+    position: static;
+    margin-top: 12px;
   }
 }
