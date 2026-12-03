@@ -66,8 +66,8 @@
 .about-breadcrumb-pill {
   display: inline-flex;
   align-items: center;
-  gap: 8px;
-  padding: 5px 6px 5px 14px;
+  gap: 10px;
+  padding: 6px 16px;
   border-radius: 999px;
   background: rgba(12, 14, 18, 0.55);
   border: 1px solid rgba(255, 255, 255, 0.22);
@@ -82,11 +82,8 @@
 }
 
 .about-breadcrumb-pill .crumb-current {
-  background: var(--color-accent);
-  color: #ffffff;
-  padding: 4px 12px;
-  border-radius: 999px;
-  box-shadow: 0 4px 12px rgba(238, 33, 48, 0.35);
+  color: var(--color-accent);
+  font-weight: 800;
 }
 
 .about-breadcrumb-pill a {
