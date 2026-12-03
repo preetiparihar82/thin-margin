@@ -21,7 +21,7 @@
 
   <!-- Shared & About Stylesheets -->
   <link rel="stylesheet" href="assest/css/style.css?v=156.0">
-  <link rel="stylesheet" href="assest/css/about.css?v=16.0">
+  <link rel="stylesheet" href="assest/css/about.css?v=17.0">
 </head>
 <body class="tm-body">
 
@@ -238,7 +238,7 @@
       <div class="section-title-wrap center-align reveal-fade-up">
         <span class="section-kicker-pill">OUR APPROACH <span class="heading-waveform" aria-hidden="true"><span></span><span></span><span></span><span></span><span></span></span></span>
         <h2 class="section-heading-large">
-          Setting Benchmarks in <span class="text-accent">Safety &amp; Efficiency</span>
+          Leading in <span class="text-accent">Safety &amp; Efficiency</span>
         </h2>
       </div>
 
@@ -246,6 +246,7 @@
         <!-- Row 1: Our Vision (Open Left-Anchored Editorial Flow) -->
         <div class="approach-flow-row approach-flow-vision">
           <div class="approach-orb-wrap">
+            <div class="approach-orb-aura" aria-hidden="true"></div>
             <div class="approach-orb-ring" aria-hidden="true"></div>
             <div class="approach-orb-core">
               <i class="fa-solid fa-eye"></i>
@@ -256,6 +257,7 @@
           <div class="approach-flow-body">
             <span class="approach-flow-kicker">Strategic Direction</span>
             <h3 class="approach-flow-title">Our <span>Vision</span></h3>
+            <span class="approach-title-bar" aria-hidden="true"></span>
             <p class="approach-flow-desc">
               To be India’s most trusted material and logistics management partner, setting benchmarks in safety, innovation, and efficiency through sustainable and technology-driven operations.
             </p>
@@ -266,17 +268,27 @@
           </div>
         </div>
 
-        <!-- Animated SVG S-Curve Connector -->
+        <!-- Animated SVG Flowing Wave Connector -->
         <div class="approach-wave-connector" aria-hidden="true">
-          <svg viewBox="0 0 800 110" fill="none" preserveAspectRatio="none">
-            <path class="approach-wave-track" d="M 110 8 C 280 8, 520 102, 690 102" />
-            <path class="approach-wave-path" id="approachWavePath" d="M 110 8 C 280 8, 520 102, 690 102" />
+          <svg viewBox="0 0 1000 130" fill="none" preserveAspectRatio="none">
+            <defs>
+              <linearGradient id="approachWaveGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+                <stop offset="0%" stop-color="#ee2130" />
+                <stop offset="50%" stop-color="#ff5a67" />
+                <stop offset="100%" stop-color="#0f172a" />
+              </linearGradient>
+            </defs>
+            <path class="approach-wave-track" d="M 68 18 C 210 18, 250 112, 430 65 C 610 18, 690 112, 932 112" />
+            <path class="approach-wave-path" id="approachWavePath" stroke="url(#approachWaveGrad)" d="M 68 18 C 210 18, 250 112, 430 65 C 610 18, 690 112, 932 112" />
+            <circle class="approach-wave-anchor" cx="68" cy="18" r="5.5" fill="#ee2130" />
+            <circle class="approach-wave-anchor" cx="932" cy="112" r="5.5" fill="#0f172a" />
           </svg>
         </div>
 
         <!-- Row 2: Our Mission (Open Right-Anchored Editorial Flow) -->
         <div class="approach-flow-row approach-flow-mission">
           <div class="approach-orb-wrap approach-orb-dark">
+            <div class="approach-orb-aura" aria-hidden="true"></div>
             <div class="approach-orb-ring" aria-hidden="true"></div>
             <div class="approach-orb-core">
               <i class="fa-solid fa-bullseye"></i>
@@ -287,6 +299,7 @@
           <div class="approach-flow-body">
             <span class="approach-flow-kicker">Execution Mandate</span>
             <h3 class="approach-flow-title">Our <span>Mission</span></h3>
+            <span class="approach-title-bar" aria-hidden="true"></span>
             <p class="approach-flow-desc">
               Deliver reliable, cost-effective, and innovative logistics solutions through skilled teams, advanced technology, and a commitment to safety, client satisfaction, and continuous improvement.
             </p>

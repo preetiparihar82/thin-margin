@@ -429,12 +429,30 @@
 /* Circular Orbital Medallion */
 .approach-orb-wrap {
   position: relative;
-  width: 136px;
-  height: 136px;
+  width: 140px;
+  height: 140px;
   flex-shrink: 0;
   display: flex;
   align-items: center;
   justify-content: center;
+}
+
+.approach-orb-aura {
+  position: absolute;
+  inset: -12px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(238, 33, 48, 0.16) 0%, transparent 70%);
+  animation: approachOrbPulse 3.2s ease-in-out infinite;
+  pointer-events: none;
+}
+
+.approach-orb-dark .approach-orb-aura {
+  background: radial-gradient(circle, rgba(15, 23, 42, 0.14) 0%, transparent 70%);
+}
+
+@keyframes approachOrbPulse {
+  0%, 100% { transform: scale(0.94); opacity: 0.7; }
+  50% { transform: scale(1.08); opacity: 1; }
 }
 
 .approach-orb-ring {
@@ -523,12 +541,26 @@
   font-size: 32px;
   font-weight: 800;
   color: #0f172a;
-  margin: 0 0 12px;
+  margin: 0 0 10px;
   line-height: 1.15;
 }
 
 .approach-flow-title span {
   color: var(--color-accent);
+}
+
+.approach-title-bar {
+  display: block;
+  width: 58px;
+  height: 3.5px;
+  border-radius: 999px;
+  background: linear-gradient(90deg, #ee2130 0%, rgba(238, 33, 48, 0.12) 100%);
+  margin: 0 0 14px;
+}
+
+.approach-flow-mission .approach-title-bar {
+  margin-left: auto;
+  background: linear-gradient(270deg, #ee2130 0%, rgba(238, 33, 48, 0.12) 100%);
 }
 
 .approach-flow-desc {
@@ -572,12 +604,12 @@
   color: var(--color-accent);
 }
 
-/* Flowing SVG S-Curve Wave Connector */
+/* Flowing SVG Wave Connector */
 .approach-wave-connector {
   width: 100%;
-  max-width: 820px;
-  height: 92px;
-  margin: 4px auto;
+  max-width: 960px;
+  height: 112px;
+  margin: -4px auto;
   pointer-events: none;
 }
 
@@ -588,16 +620,19 @@
 }
 
 .approach-wave-track {
-  stroke: rgba(238, 33, 48, 0.14);
+  stroke: rgba(238, 33, 48, 0.16);
   stroke-width: 2.5;
-  stroke-dasharray: 6 6;
+  stroke-dasharray: 6 7;
 }
 
 .approach-wave-path {
-  stroke: var(--color-accent);
-  stroke-width: 3;
+  stroke-width: 3.5;
   stroke-linecap: round;
-  filter: drop-shadow(0 4px 10px rgba(238, 33, 48, 0.28));
+  filter: drop-shadow(0 5px 12px rgba(238, 33, 48, 0.25));
+}
+
+.approach-wave-anchor {
+  filter: drop-shadow(0 0 6px rgba(238, 33, 48, 0.45));
 }
 
 /* 4. OUR DNA / OUR CORE VALUES (3D Tilt Cards + Dark Core Values Ribbon) */
@@ -1459,6 +1494,10 @@
   .approach-flow-pills,
   .approach-flow-mission .approach-flow-pills {
     justify-content: center;
+  }
+  .approach-title-bar,
+  .approach-flow-mission .approach-title-bar {
+    margin: 0 auto 14px;
   }
   .approach-wave-connector {
     display: none;
