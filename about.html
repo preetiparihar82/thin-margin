@@ -21,7 +21,7 @@
 
   <!-- Shared & About Stylesheets -->
   <link rel="stylesheet" href="assest/css/style.css?v=156.0">
-  <link rel="stylesheet" href="assest/css/about.css?v=14.0">
+  <link rel="stylesheet" href="assest/css/about.css?v=15.0">
 </head>
 <body class="tm-body">
 
@@ -230,8 +230,9 @@
     </div>
   </section>
 
-  <!-- 5. OUR APPROACH: OUR VISION & OUR MISSION -->
-  <section class="about-approach-section">
+  <!-- 5. OUR APPROACH: INTERACTIVE STRATEGIC STAGE (VISION & MISSION) -->
+  <section class="about-approach-section" id="ourApproachSection">
+    <div class="approach-bg-glow" aria-hidden="true"></div>
     <div class="tm-container">
       <div class="section-title-wrap center-align reveal-fade-up">
         <span class="section-kicker-pill">OUR APPROACH <span class="heading-waveform" aria-hidden="true"><span></span><span></span><span></span><span></span><span></span></span></span>
@@ -240,41 +241,97 @@
         </h2>
       </div>
 
-      <div class="about-mv-grid">
-        <div class="vm-card vm-card-vision gsap-reveal-left">
-          <span class="vm-num-watermark" aria-hidden="true">01</span>
-          <div class="vm-card-top">
-            <div class="vm-icon-badge"><i class="fa-solid fa-eye"></i></div>
-            <div>
-              <span class="vm-tag">Strategic Direction</span>
-              <h3>Our Vision</h3>
+      <div class="approach-stage-grid" id="approachStage">
+        <!-- Left Interactive Selector Rail -->
+        <div class="approach-rail" role="tablist" aria-label="Our Vision and Mission">
+          <button type="button" class="approach-tab-btn is-active" data-approach="vision" role="tab" aria-selected="true">
+            <div class="approach-tab-head">
+              <span class="approach-tab-num">01</span>
+              <span class="approach-tab-icon"><i class="fa-solid fa-eye"></i></span>
+              <div class="approach-tab-meta">
+                <span class="approach-tab-kicker">Strategic Direction</span>
+                <h3>Our Vision</h3>
+              </div>
+              <span class="approach-tab-arrow"><i class="fa-solid fa-arrow-right"></i></span>
             </div>
-          </div>
-          <p class="vm-card-desc">
-            To be India’s most trusted material and logistics management partner, setting benchmarks in safety, innovation, and efficiency through sustainable and technology-driven operations.
-          </p>
-          <ul class="vm-bullet-list">
-            <li><i class="fa-solid fa-circle-check"></i> Sustainable, technology-driven yard operations</li>
-            <li><i class="fa-solid fa-circle-check"></i> Benchmarks in safety &amp; custody efficiency</li>
-          </ul>
+            <p class="approach-tab-preview">India’s most trusted material &amp; logistics management partner.</p>
+            <span class="approach-tab-progress" aria-hidden="true"><span></span></span>
+          </button>
+
+          <button type="button" class="approach-tab-btn" data-approach="mission" role="tab" aria-selected="false">
+            <div class="approach-tab-head">
+              <span class="approach-tab-num">02</span>
+              <span class="approach-tab-icon"><i class="fa-solid fa-bullseye"></i></span>
+              <div class="approach-tab-meta">
+                <span class="approach-tab-kicker">Execution Mandate</span>
+                <h3>Our Mission</h3>
+              </div>
+              <span class="approach-tab-arrow"><i class="fa-solid fa-arrow-right"></i></span>
+            </div>
+            <p class="approach-tab-preview">Reliable, cost-effective &amp; innovative logistics solutions.</p>
+            <span class="approach-tab-progress" aria-hidden="true"><span></span></span>
+          </button>
         </div>
 
-        <div class="vm-card vm-card-mission gsap-reveal-right">
-          <span class="vm-num-watermark" aria-hidden="true">02</span>
-          <div class="vm-card-top">
-            <div class="vm-icon-badge"><i class="fa-solid fa-bullseye"></i></div>
-            <div>
-              <span class="vm-tag">Execution Mandate</span>
-              <h3>Our Mission</h3>
+        <!-- Right Kinetic Blueprint Stage -->
+        <div class="approach-canvas">
+          <div class="approach-blueprint-grid" aria-hidden="true"></div>
+          <div class="approach-orbit-ring" aria-hidden="true"></div>
+          <div class="approach-orbit-ring approach-orbit-ring-inner" aria-hidden="true"></div>
+
+          <!-- Panel 1: Vision -->
+          <div class="approach-panel is-active" data-approach-panel="vision" role="tabpanel">
+            <div class="approach-panel-top">
+              <div class="approach-panel-badge">
+                <i class="fa-solid fa-eye"></i>
+                <span>Strategic Direction</span>
+              </div>
+              <span class="approach-panel-index" aria-hidden="true">01</span>
+            </div>
+
+            <h3 class="approach-panel-title">Our <span>Vision</span></h3>
+            <p class="approach-panel-desc">
+              To be India’s most trusted material and logistics management partner, setting benchmarks in safety, innovation, and efficiency through sustainable and technology-driven operations.
+            </p>
+
+            <div class="approach-pillars-row">
+              <div class="approach-pillar-chip">
+                <i class="fa-solid fa-circle-check"></i>
+                <span>Sustainable, technology-driven yard operations</span>
+              </div>
+              <div class="approach-pillar-chip">
+                <i class="fa-solid fa-circle-check"></i>
+                <span>Benchmarks in safety &amp; custody efficiency</span>
+              </div>
             </div>
           </div>
-          <p class="vm-card-desc">
-            Deliver reliable, cost-effective, and innovative logistics solutions through skilled teams, advanced technology, and a commitment to safety, client satisfaction, and continuous improvement.
-          </p>
-          <ul class="vm-bullet-list">
-            <li><i class="fa-solid fa-circle-check"></i> Skilled execution teams &amp; advanced SAP tech</li>
-            <li><i class="fa-solid fa-circle-check"></i> Client satisfaction &amp; continuous improvement</li>
-          </ul>
+
+          <!-- Panel 2: Mission -->
+          <div class="approach-panel" data-approach-panel="mission" role="tabpanel" hidden>
+            <div class="approach-panel-top">
+              <div class="approach-panel-badge">
+                <i class="fa-solid fa-bullseye"></i>
+                <span>Execution Mandate</span>
+              </div>
+              <span class="approach-panel-index" aria-hidden="true">02</span>
+            </div>
+
+            <h3 class="approach-panel-title">Our <span>Mission</span></h3>
+            <p class="approach-panel-desc">
+              Deliver reliable, cost-effective, and innovative logistics solutions through skilled teams, advanced technology, and a commitment to safety, client satisfaction, and continuous improvement.
+            </p>
+
+            <div class="approach-pillars-row">
+              <div class="approach-pillar-chip">
+                <i class="fa-solid fa-circle-check"></i>
+                <span>Skilled execution teams &amp; advanced SAP tech</span>
+              </div>
+              <div class="approach-pillar-chip">
+                <i class="fa-solid fa-circle-check"></i>
+                <span>Client satisfaction &amp; continuous improvement</span>
+              </div>
+            </div>
+          </div>
         </div>
       </div>
     </div>
@@ -1136,6 +1193,38 @@
           });
         });
 
+        // OUR APPROACH: Replayable ScrollTrigger entrance
+        const approachSection = document.getElementById('ourApproachSection');
+        if (approachSection) {
+          gsap.from('.approach-tab-btn', {
+            x: -32,
+            opacity: 0,
+            duration: 0.7,
+            stagger: 0.14,
+            ease: 'power3.out',
+            scrollTrigger: {
+              trigger: approachSection,
+              start: 'top 84%',
+              end: 'bottom 8%',
+              toggleActions: 'restart none restart reset'
+            }
+          });
+
+          gsap.from('.approach-canvas', {
+            scale: 0.93,
+            y: 28,
+            opacity: 0,
+            duration: 0.9,
+            ease: 'power3.out',
+            scrollTrigger: {
+              trigger: approachSection,
+              start: 'top 84%',
+              end: 'bottom 8%',
+              toggleActions: 'restart none restart reset'
+            }
+          });
+        }
+
         // Live Count-Up Numbers (replays when scrolled back into view)
         document.querySelectorAll('.about-count-val').forEach((numEl) => {
           const target = parseInt(numEl.getAttribute('data-target'), 10) || 0;
@@ -1155,6 +1244,70 @@
             }
           });
         });
+      }
+
+      // 5. OUR APPROACH: Interactive Strategic Stage Switcher + Auto-Cycle
+      const approachTabs = Array.from(document.querySelectorAll('.approach-tab-btn'));
+      const approachPanels = Array.from(document.querySelectorAll('.approach-panel'));
+      const approachStage = document.getElementById('approachStage');
+      if (approachTabs.length && approachPanels.length) {
+        let currentIdx = 0;
+        let approachTimer = null;
+        let isHovered = false;
+
+        const activateApproach = (idx) => {
+          currentIdx = idx;
+          const targetKey = approachTabs[idx].getAttribute('data-approach');
+
+          approachTabs.forEach((btn, i) => {
+            const active = i === idx;
+            btn.classList.toggle('is-active', active);
+            btn.setAttribute('aria-selected', active ? 'true' : 'false');
+            const bar = btn.querySelector('.approach-tab-progress span');
+            if (bar) {
+              bar.style.animation = 'none';
+              void bar.offsetWidth;
+              bar.style.animation = active ? 'approachProgressFill 6s linear forwards' : 'none';
+            }
+          });
+
+          approachPanels.forEach((panel) => {
+            const match = panel.getAttribute('data-approach-panel') === targetKey;
+            panel.classList.toggle('is-active', match);
+            panel.hidden = !match;
+            if (match && typeof gsap !== 'undefined') {
+              gsap.fromTo(
+                panel.querySelectorAll('.approach-panel-top, .approach-panel-title, .approach-panel-desc, .approach-pillar-chip'),
+                { y: 18, opacity: 0 },
+                { y: 0, opacity: 1, duration: 0.55, stagger: 0.08, ease: 'power3.out' }
+              );
+            }
+          });
+        };
+
+        const startCycle = () => {
+          clearInterval(approachTimer);
+          approachTimer = setInterval(() => {
+            if (!isHovered) {
+              activateApproach((currentIdx + 1) % approachTabs.length);
+            }
+          }, 6000);
+        };
+
+        approachTabs.forEach((btn, i) => {
+          btn.addEventListener('click', () => {
+            activateApproach(i);
+            startCycle();
+          });
+        });
+
+        if (approachStage) {
+          approachStage.addEventListener('mouseenter', () => { isHovered = true; });
+          approachStage.addEventListener('mouseleave', () => { isHovered = false; });
+        }
+
+        activateApproach(0);
+        startCycle();
       }
     })();
   </script>
