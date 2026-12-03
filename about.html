@@ -21,7 +21,7 @@
 
   <!-- Shared & About Stylesheets -->
   <link rel="stylesheet" href="assest/css/style.css?v=156.0">
-  <link rel="stylesheet" href="assest/css/about.css?v=12.0">
+  <link rel="stylesheet" href="assest/css/about.css?v=13.0">
 </head>
 <body class="tm-body">
 
@@ -950,8 +950,30 @@
           ease: 'power3.out'
         });
 
-        // Smooth word-by-word stagger on lead paragraphs when entering view
-        document.querySelectorAll('.about-company-lead, .who-story-content p, .vm-card-desc, .dna-vision-ribbon p').forEach((pEl) => {
+        // Word-by-word reveal animation on About Our Company descriptions (replays on scroll)
+        document.querySelectorAll('.about-company-lead, .about-support-item p').forEach((descEl) => {
+          const words = descEl.textContent.trim().split(/\s+/);
+          descEl.innerHTML = words
+            .map((w) => `<span class="word-reveal">${w}</span>`)
+            .join(' ');
+          gsap.from(descEl.querySelectorAll('.word-reveal'), {
+            y: 14,
+            opacity: 0,
+            filter: 'blur(4px)',
+            duration: 0.5,
+            stagger: 0.022,
+            ease: 'power3.out',
+            scrollTrigger: {
+              trigger: descEl,
+              start: 'top 88%',
+              end: 'bottom 10%',
+              toggleActions: 'restart reset restart reset'
+            }
+          });
+        });
+
+        // Smooth reveal on other section lead paragraphs when entering view
+        document.querySelectorAll('.who-story-content p, .vm-card-desc, .dna-vision-ribbon p').forEach((pEl) => {
           gsap.from(pEl, {
             y: 18,
             opacity: 0,
@@ -960,7 +982,8 @@
             scrollTrigger: {
               trigger: pEl,
               start: 'top 88%',
-              toggleActions: 'play none none reverse'
+              end: 'bottom 10%',
+              toggleActions: 'restart reset restart reset'
             }
           });
         });

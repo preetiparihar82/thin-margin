@@ -221,7 +221,7 @@
 
 .about-video-showcase {
   position: relative;
-  padding: 12px 0 28px 14px;
+  padding: 12px 0 38px 14px;
 }
 
 .about-video-showcase::before {
@@ -285,7 +285,7 @@
 
 .about-exp-card {
   position: absolute;
-  bottom: -6px;
+  bottom: -18px;
   left: 0;
   z-index: 4;
   background: linear-gradient(135deg, rgba(20, 26, 40, 0.96) 0%, rgba(74, 16, 28, 0.95) 54%, rgba(212, 27, 44, 0.94) 100%);
@@ -313,8 +313,21 @@
   font-size: 22px;
   font-weight: 800;
   line-height: 1.12;
+  letter-spacing: 0.06em;
+  font-variant-numeric: tabular-nums;
   color: #ffffff;
   margin-bottom: 3px;
+}
+
+.about-exp-num .about-count-val {
+  display: inline-block;
+  letter-spacing: 0.08em;
+  margin-right: 1px;
+}
+
+.word-reveal {
+  display: inline-block;
+  will-change: transform, opacity, filter;
 }
 
 .about-exp-sub {
