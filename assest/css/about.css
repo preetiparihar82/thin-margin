@@ -66,19 +66,27 @@
 .about-breadcrumb-pill {
   display: inline-flex;
   align-items: center;
-  gap: 10px;
-  padding: 6px 16px;
+  gap: 8px;
+  padding: 5px 6px 5px 14px;
   border-radius: 999px;
-  background: rgba(255, 255, 255, 0.08);
-  border: 1px solid rgba(255, 255, 255, 0.18);
-  color: rgba(255, 255, 255, 0.9);
+  background: rgba(12, 14, 18, 0.55);
+  border: 1px solid rgba(255, 255, 255, 0.22);
+  color: rgba(255, 255, 255, 0.92);
   font-family: var(--font-heading);
-  font-size: 11.5px;
+  font-size: 11px;
   font-weight: 700;
-  letter-spacing: 0.1em;
+  letter-spacing: 0.08em;
   text-transform: uppercase;
-  margin-bottom: 14px;
+  margin-bottom: 16px;
   backdrop-filter: blur(10px);
+}
+
+.about-breadcrumb-pill .crumb-current {
+  background: var(--color-accent);
+  color: #ffffff;
+  padding: 4px 12px;
+  border-radius: 999px;
+  box-shadow: 0 4px 12px rgba(238, 33, 48, 0.35);
 }
 
 .about-breadcrumb-pill a {
@@ -100,14 +108,23 @@
 }
 
 .about-hero-title {
-  font-family: var(--font-cursive);
-  font-size: clamp(2.65rem, 4.6vw, 3.65rem);
-  font-weight: 700;
-  line-height: 1.12;
-  letter-spacing: 0.01em;
+  font-family: 'Alex Brush', cursive;
+  font-size: clamp(3.15rem, 5.5vw, 4.35rem);
+  font-weight: 400;
+  line-height: 1.08;
+  letter-spacing: 0.02em;
   color: #ffffff;
-  text-shadow: 0 4px 18px rgba(0, 0, 0, 0.45);
+  text-shadow: 0 4px 20px rgba(0, 0, 0, 0.5);
   margin: 0 auto 10px;
+}
+
+.about-hero-title .hero-word {
+  display: inline-block;
+  margin-right: 0.16em;
+}
+
+.about-hero-title .hero-word:last-child {
+  margin-right: 0;
 }
 
 .about-hero-accent-line {

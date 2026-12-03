@@ -21,7 +21,7 @@
 
   <!-- Shared & About Stylesheets -->
   <link rel="stylesheet" href="assest/css/style.css?v=156.0">
-  <link rel="stylesheet" href="assest/css/about.css?v=8.0">
+  <link rel="stylesheet" href="assest/css/about.css?v=9.0">
 </head>
 <body class="tm-body">
 
@@ -161,11 +161,13 @@
       <div class="about-breadcrumb-pill gsap-hero-el">
         <a href="index.html"><i class="fa-solid fa-house"></i> Home</a>
         <span class="sep"><i class="fa-solid fa-chevron-right"></i></span>
-        <span>About Us</span>
+        <span class="crumb-current">About Us</span>
       </div>
 
-      <h1 class="about-hero-title gsap-hero-el">
-        About <span class="text-accent">Thin Margin</span>
+      <h1 class="about-hero-title">
+        <span class="hero-word">About</span>
+        <span class="hero-word text-accent">Thin</span>
+        <span class="hero-word text-accent">Margin</span>
       </h1>
 
       <div class="about-hero-accent-line gsap-hero-el"></div>
@@ -930,16 +932,41 @@
         });
       }
 
-      // 4. GSAP + ScrollTrigger Choreography + Scroll-Interactive Videos & Roadmap
+      // 4. GSAP + ScrollTrigger Choreography + Scroll-Interactive Videos & Word Animations
       if (typeof gsap !== 'undefined' && typeof ScrollTrigger !== 'undefined') {
         gsap.registerPlugin(ScrollTrigger);
 
-        gsap.from('.gsap-hero-el', {
-          y: 22,
+        gsap.from('.about-hero-title .hero-word', {
+          y: 26,
           opacity: 0,
+          filter: 'blur(5px)',
           duration: 0.75,
           stagger: 0.12,
           ease: 'power3.out'
+        });
+
+        gsap.from('.gsap-hero-el', {
+          y: 20,
+          opacity: 0,
+          duration: 0.75,
+          stagger: 0.12,
+          delay: 0.15,
+          ease: 'power3.out'
+        });
+
+        // Smooth word-by-word stagger on lead paragraphs when entering view
+        document.querySelectorAll('.about-company-lead, .who-story-content p, .vm-card-desc, .dna-vision-ribbon p').forEach((pEl) => {
+          gsap.from(pEl, {
+            y: 18,
+            opacity: 0,
+            duration: 0.75,
+            ease: 'power3.out',
+            scrollTrigger: {
+              trigger: pEl,
+              start: 'top 88%',
+              toggleActions: 'play none none reverse'
+            }
+          });
         });
 
         // Scroll-interactive video zoom & parallax
