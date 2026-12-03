@@ -21,7 +21,7 @@
 
   <!-- Shared & About Stylesheets -->
   <link rel="stylesheet" href="assest/css/style.css?v=156.0">
-  <link rel="stylesheet" href="assest/css/about.css?v=17.0">
+  <link rel="stylesheet" href="assest/css/about.css?v=18.0">
 </head>
 <body class="tm-body">
 
@@ -221,7 +221,7 @@
 
           <div class="about-exp-card">
             <span class="about-exp-kicker">Driven by Precision</span>
-            <div class="about-exp-num"><span class="about-count-val" data-target="15">0</span>+ Years</div>
+            <div class="about-exp-num"><span class="about-count-val" data-target="15">15</span>+ Years</div>
             <p class="about-exp-sub">Trusted operational leaders delivering institutional stewardship across India &amp; abroad.</p>
           </div>
         </div>
@@ -238,7 +238,7 @@
       <div class="section-title-wrap center-align reveal-fade-up">
         <span class="section-kicker-pill">OUR APPROACH <span class="heading-waveform" aria-hidden="true"><span></span><span></span><span></span><span></span><span></span></span></span>
         <h2 class="section-heading-large">
-          Leading in <span class="text-accent">Safety &amp; Efficiency</span>
+          Our <span class="text-accent">Vision &amp; Mission</span>
         </h2>
       </div>
 
@@ -251,7 +251,6 @@
             <div class="approach-orb-core">
               <i class="fa-solid fa-eye"></i>
             </div>
-            <span class="approach-orb-num">01</span>
           </div>
 
           <div class="approach-flow-body">
@@ -268,20 +267,27 @@
           </div>
         </div>
 
-        <!-- Animated SVG Flowing Wave Connector -->
+        <!-- Animated Multi-Layer Flowing Wave Connector -->
         <div class="approach-wave-connector" aria-hidden="true">
-          <svg viewBox="0 0 1000 130" fill="none" preserveAspectRatio="none">
+          <svg viewBox="0 0 1000 140" fill="none" preserveAspectRatio="none">
             <defs>
               <linearGradient id="approachWaveGrad" x1="0%" y1="0%" x2="100%" y2="0%">
                 <stop offset="0%" stop-color="#ee2130" />
                 <stop offset="50%" stop-color="#ff5a67" />
                 <stop offset="100%" stop-color="#0f172a" />
               </linearGradient>
+              <linearGradient id="approachWaveAreaGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+                <stop offset="0%" stop-color="rgba(238, 33, 48, 0.10)" />
+                <stop offset="50%" stop-color="rgba(255, 90, 103, 0.06)" />
+                <stop offset="100%" stop-color="rgba(15, 23, 42, 0.08)" />
+              </linearGradient>
             </defs>
-            <path class="approach-wave-track" d="M 68 18 C 210 18, 250 112, 430 65 C 610 18, 690 112, 932 112" />
-            <path class="approach-wave-path" id="approachWavePath" stroke="url(#approachWaveGrad)" d="M 68 18 C 210 18, 250 112, 430 65 C 610 18, 690 112, 932 112" />
-            <circle class="approach-wave-anchor" cx="68" cy="18" r="5.5" fill="#ee2130" />
-            <circle class="approach-wave-anchor" cx="932" cy="112" r="5.5" fill="#0f172a" />
+            <path class="approach-wave-echo" d="M 68 30 C 210 10, 310 124, 500 72 C 690 20, 790 132, 932 108" />
+            <path class="approach-wave-track" d="M 68 20 C 220 20, 290 118, 500 68 C 710 18, 780 120, 932 120" />
+            <path class="approach-wave-path" id="approachWavePath" stroke="url(#approachWaveGrad)" d="M 68 20 C 220 20, 290 118, 500 68 C 710 18, 780 120, 932 120" />
+            <path class="approach-wave-pulse" stroke="#ffffff" d="M 68 20 C 220 20, 290 118, 500 68 C 710 18, 780 120, 932 120" />
+            <circle class="approach-wave-anchor" cx="68" cy="20" r="6" fill="#ee2130" />
+            <circle class="approach-wave-anchor" cx="932" cy="120" r="6" fill="#0f172a" />
           </svg>
         </div>
 
@@ -293,7 +299,6 @@
             <div class="approach-orb-core">
               <i class="fa-solid fa-bullseye"></i>
             </div>
-            <span class="approach-orb-num">02</span>
           </div>
 
           <div class="approach-flow-body">
@@ -1244,22 +1249,29 @@
           });
         }
 
-        // Live Count-Up Numbers (replays when scrolled back into view)
+        // Live Count-Up Numbers (counts cleanly to 15 on time and stays visible)
         document.querySelectorAll('.about-count-val').forEach((numEl) => {
-          const target = parseInt(numEl.getAttribute('data-target'), 10) || 0;
+          const target = parseInt(numEl.getAttribute('data-target'), 10) || 15;
           const obj = { val: 0 };
           gsap.to(obj, {
             val: target,
-            duration: 1.4,
+            duration: 0.85,
             ease: 'power2.out',
             scrollTrigger: {
-              trigger: numEl,
-              start: 'top 88%',
-              end: 'bottom 10%',
-              toggleActions: 'restart reset restart reset'
+              trigger: '.about-company-section',
+              start: 'top 90%',
+              end: 'bottom 5%',
+              toggleActions: 'restart none restart reset'
+            },
+            onStart: () => {
+              obj.val = 0;
+              numEl.textContent = '0';
             },
             onUpdate: () => {
               numEl.textContent = Math.round(obj.val);
+            },
+            onComplete: () => {
+              numEl.textContent = target;
             }
           });
         });
