@@ -282,7 +282,7 @@
             <circle class="approach-wave-anchor" cx="72" cy="22" r="6" fill="#ee2130" />
             <circle class="approach-wave-anchor" cx="928" cy="114" r="6" fill="#0f172a" />
             <circle class="approach-wave-traveler" r="5" fill="#ffffff" stroke="#ee2130" stroke-width="2.5">
-              <animateMotion dur="3.6s" repeatCount="indefinite" path="M 72 22 C 260 22, 300 114, 500 68 C 700 22, 740 114, 928 114" />
+              <animateMotion dur="8s" repeatCount="indefinite" path="M 72 22 C 260 22, 300 114, 500 68 C 700 22, 740 114, 928 114" />
             </circle>
           </svg>
         </div>
@@ -1289,7 +1289,7 @@
             gsap.set(wavePath, { strokeDasharray: pathLen, strokeDashoffset: pathLen });
             gsap.to(wavePath, {
               strokeDashoffset: 0,
-              duration: 1.25,
+              duration: 1.8,
               ease: 'power2.inOut',
               scrollTrigger: {
                 trigger: '.approach-wave-connector',
@@ -1299,6 +1299,59 @@
               }
             });
           }
+
+          // Word-by-word description animation & staggered pill reveal for Vision & Mission
+          document.querySelectorAll('.approach-flow-desc').forEach((descEl) => {
+            const words = descEl.textContent.trim().split(/\s+/);
+            descEl.innerHTML = words
+              .map((w) => `<span class="word-reveal">${w}</span>`)
+              .join(' ');
+            const rowTrigger = descEl.closest('.approach-flow-row') || descEl;
+            gsap.fromTo(
+              descEl.querySelectorAll('.word-reveal'),
+              { y: 14, opacity: 0, filter: 'blur(4px)' },
+              {
+                y: 0,
+                opacity: 1,
+                filter: 'blur(0px)',
+                duration: 0.55,
+                delay: 0.15,
+                stagger: 0.025,
+                ease: 'power3.out',
+                scrollTrigger: {
+                  trigger: rowTrigger,
+                  start: 'top 86%',
+                  end: 'bottom 8%',
+                  toggleActions: 'restart none restart reset'
+                }
+              }
+            );
+          });
+
+          document.querySelectorAll('.approach-flow-row').forEach((row) => {
+            const pills = row.querySelectorAll('.approach-flow-pills span');
+            if (pills.length) {
+              gsap.fromTo(
+                pills,
+                { y: 16, scale: 0.92, opacity: 0 },
+                {
+                  y: 0,
+                  scale: 1,
+                  opacity: 1,
+                  duration: 0.55,
+                  delay: 0.35,
+                  stagger: 0.12,
+                  ease: 'back.out(1.4)',
+                  scrollTrigger: {
+                    trigger: row,
+                    start: 'top 86%',
+                    end: 'bottom 8%',
+                    toggleActions: 'restart none restart reset'
+                  }
+                }
+              );
+            }
+          });
 
           gsap.from('.approach-flow-mission .approach-orb-wrap', {
             scale: 0.55,
