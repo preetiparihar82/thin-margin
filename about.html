@@ -21,7 +21,7 @@
 
   <!-- Shared & About Stylesheets -->
   <link rel="stylesheet" href="assest/css/style.css?v=160.0">
-  <link rel="stylesheet" href="assest/css/about.css?v=25.0">
+  <link rel="stylesheet" href="assest/css/about.css?v=26.0">
 </head>
 <body class="tm-body">
 
@@ -335,51 +335,63 @@
     </div>
   </section>
 
-  <!-- 6. OUR DNA / OUR CORE VALUES (LIGHT THEME + THREE.JS 3D LOGISTICS NETWORK) -->
+  <!-- 6. OUR DNA / OUR CORE VALUES (ASYMMETRIC SPLIT + STAGGERED CASCADE) -->
   <section class="about-dna-section" id="ourDnaSection">
-    <canvas id="dnaThreeCanvas" class="dna-three-canvas" aria-hidden="true"></canvas>
+    <div class="dna-minimal-dots" aria-hidden="true"></div>
     <div class="tm-container dna-content-layer">
-      <div class="section-title-wrap center-align reveal-fade-up">
-        <span class="section-kicker-pill">OUR DNA <span class="heading-waveform" aria-hidden="true"><span></span><span></span><span></span><span></span><span></span></span></span>
-        <h2 class="section-heading-large">
-          Our Core <span class="text-accent">Values</span>
-        </h2>
-      </div>
+      <div class="dna-split-layout">
+        <!-- Left Anchor: Kicker + Heading + Compact Dark Quote -->
+        <div class="dna-left-anchor">
+          <div class="section-title-wrap reveal-fade-up">
+            <span class="section-kicker-pill">OUR DNA <span class="heading-waveform" aria-hidden="true"><span></span><span></span><span></span><span></span><span></span></span></span>
+            <h2 class="section-heading-large">
+              Our Core <span class="text-accent">Values</span>
+            </h2>
+          </div>
 
-      <div class="dna-constellation-grid">
-        <article class="dna-node-card tilt-glow-card">
-          <div class="dna-node-head">
+          <div class="dna-glass-quote">
+            <span class="dna-quote-mark" aria-hidden="true"><i class="fa-solid fa-quote-left"></i></span>
+            <p>
+              “We operate with <strong>integrity</strong>, embrace innovation, prioritize safety, and focus on customer satisfaction to achieve excellence and build lasting partnerships based on <strong>trust.</strong>”
+            </p>
+          </div>
+        </div>
+
+        <!-- Right Staggered Asymmetric Cascade -->
+        <div class="dna-cascade-list">
+          <article class="dna-node-card dna-step-1 tilt-glow-card">
             <div class="dna-node-hex"><i class="fa-solid fa-microchip"></i></div>
-            <span class="dna-node-pill">01 · Tech &amp; Custody</span>
-          </div>
-          <h3>Integrity &amp; Innovation</h3>
-          <p>Operating with uncompromising custody integrity while embracing GPS yard indexing and live SAP S/4HANA technology.</p>
-        </article>
+            <div class="dna-node-body">
+              <div class="dna-node-top">
+                <h3>Integrity &amp; Innovation</h3>
+                <span class="dna-node-pill">01 · Tech &amp; Custody</span>
+              </div>
+              <p>Operating with uncompromising custody integrity while embracing GPS yard indexing and live SAP S/4HANA technology.</p>
+            </div>
+          </article>
 
-        <article class="dna-node-card dna-node-featured tilt-glow-card">
-          <div class="dna-node-head">
+          <article class="dna-node-card dna-step-2 tilt-glow-card">
             <div class="dna-node-hex"><i class="fa-solid fa-shield-halved"></i></div>
-            <span class="dna-node-pill">02 · Zero Harm</span>
-          </div>
-          <h3>Safety First</h3>
-          <p>Prioritizing zero-harm operations, ISO-aligned EHS compliance, and weatherproof preservation across every site.</p>
-        </article>
+            <div class="dna-node-body">
+              <div class="dna-node-top">
+                <h3>Safety First</h3>
+                <span class="dna-node-pill">02 · Zero Harm</span>
+              </div>
+              <p>Prioritizing zero-harm operations, ISO-aligned EHS compliance, and weatherproof preservation across every site.</p>
+            </div>
+          </article>
 
-        <article class="dna-node-card tilt-glow-card">
-          <div class="dna-node-head">
+          <article class="dna-node-card dna-step-3 tilt-glow-card">
             <div class="dna-node-hex"><i class="fa-solid fa-handshake"></i></div>
-            <span class="dna-node-pill">03 · Partnerships</span>
-          </div>
-          <h3>Client Trust</h3>
-          <p>Focusing relentlessly on customer satisfaction to achieve operational excellence and lasting partnerships.</p>
-        </article>
-      </div>
-
-      <div class="dna-glass-quote">
-        <span class="dna-quote-mark" aria-hidden="true"><i class="fa-solid fa-quote-left"></i></span>
-        <p>
-          “We operate with <strong>integrity</strong>, embrace innovation, prioritize safety, and focus on customer satisfaction to achieve excellence and build lasting partnerships based on <strong>trust.</strong>”
-        </p>
+            <div class="dna-node-body">
+              <div class="dna-node-top">
+                <h3>Client Trust</h3>
+                <span class="dna-node-pill">03 · Partnerships</span>
+              </div>
+              <p>Focusing relentlessly on customer satisfaction to achieve operational excellence and lasting partnerships.</p>
+            </div>
+          </article>
+        </div>
       </div>
     </div>
   </section>
@@ -857,10 +869,9 @@
     </a>
   </div>
 
-  <!-- GSAP + ScrollTrigger + Three.js Libraries -->
+  <!-- GSAP + ScrollTrigger Libraries -->
   <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
-  <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
 
   <!-- Shared Main Script -->
   <script src="assest/js/main.js?v=125.0"></script>
@@ -1420,16 +1431,15 @@
           });
         }
 
-        // OUR DNA: Replayable 3D Constellation Node & Quote Reveal
+        // OUR DNA: Replayable Asymmetric Split & Staggered Cascade Reveal
         const dnaSection = document.getElementById('ourDnaSection');
         if (dnaSection) {
           gsap.from('.dna-node-card', {
-            y: 52,
-            scale: 0.86,
-            transformPerspective: 1000,
-            rotateX: 16,
+            x: 42,
+            y: 22,
+            scale: 0.94,
             opacity: 0,
-            duration: 0.85,
+            duration: 0.8,
             stagger: 0.14,
             ease: 'power3.out',
             clearProps: 'transform',
@@ -1442,15 +1452,15 @@
           });
 
           gsap.from('.dna-glass-quote', {
-            y: 30,
-            scale: 0.94,
+            x: -32,
+            y: 18,
             opacity: 0,
             duration: 0.8,
-            delay: 0.25,
+            delay: 0.18,
             ease: 'power3.out',
             scrollTrigger: {
-              trigger: '.dna-glass-quote',
-              start: 'top 90%',
+              trigger: dnaSection,
+              start: 'top 84%',
               end: 'bottom 8%',
               toggleActions: 'restart none restart reset'
             }
@@ -1484,135 +1494,6 @@
             }
           });
         });
-      }
-
-      // 5. REAL-TIME THREE.JS 3D ERP / EHS & MANAGEMENT PRECISION NETWORK (NO BOXES)
-      const dnaCanvas = document.getElementById('dnaThreeCanvas');
-      const dnaHost = document.getElementById('ourDnaSection');
-      if (dnaCanvas && dnaHost && typeof THREE !== 'undefined') {
-        try {
-          const scene = new THREE.Scene();
-          const camera = new THREE.PerspectiveCamera(48, dnaHost.clientWidth / Math.max(dnaHost.clientHeight, 1), 0.1, 100);
-          camera.position.z = 12;
-
-          const renderer = new THREE.WebGLRenderer({ canvas: dnaCanvas, alpha: true, antialias: true });
-          renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
-          renderer.setSize(dnaHost.clientWidth, dnaHost.clientHeight);
-
-          const networkGroup = new THREE.Group();
-          scene.add(networkGroup);
-
-          // Precision Orbital Torus Rings (Enterprise Governance & ERP Sync)
-          const ringConfigs = [
-            { r: 4.8, tube: 0.022, color: 0xee2130, opacity: 0.36, rx: 1.15, ry: 0.35 },
-            { r: 3.7, tube: 0.018, color: 0x334155, opacity: 0.28, rx: -0.9, ry: 0.65 },
-            { r: 5.9, tube: 0.015, color: 0xee2130, opacity: 0.22, rx: 0.55, ry: -0.8 }
-          ];
-          const rings = ringConfigs.map((cfg) => {
-            const geo = new THREE.TorusGeometry(cfg.r, cfg.tube, 12, 96);
-            const mat = new THREE.MeshBasicMaterial({ color: cfg.color, transparent: true, opacity: cfg.opacity });
-            const ring = new THREE.Mesh(geo, mat);
-            ring.rotation.set(cfg.rx, cfg.ry, 0);
-            networkGroup.add(ring);
-            return ring;
-          });
-
-          // Floating 3D EHS Shield & ERP Octahedron / Icosahedron Polyhedra (zero cargo boxes)
-          const crystals = [];
-          const icoGeo = new THREE.IcosahedronGeometry(0.72, 0);
-          const octGeo = new THREE.OctahedronGeometry(0.65, 0);
-          const redWireMat = new THREE.MeshBasicMaterial({ color: 0xee2130, wireframe: true, transparent: true, opacity: 0.42 });
-          const slateWireMat = new THREE.MeshBasicMaterial({ color: 0x334155, wireframe: true, transparent: true, opacity: 0.34 });
-
-          const crystalCoords = [
-            [-6.4, 2.5, -1.0], [6.2, 2.2, -1.2], [-5.2, -2.3, 0.4],
-            [5.6, -2.1, -0.6], [0.0, 3.1, -2.0], [-2.5, -2.7, -1.4], [2.6, 2.4, -1.3]
-          ];
-
-          crystalCoords.forEach(([cx, cy, cz], idx) => {
-            const mesh = new THREE.Mesh(idx % 2 === 0 ? icoGeo : octGeo, idx % 2 === 0 ? redWireMat : slateWireMat);
-            mesh.position.set(cx, cy, cz);
-            const s = 0.65 + (idx % 3) * 0.22;
-            mesh.scale.set(s, s, s);
-            networkGroup.add(mesh);
-            crystals.push({ mesh, speedX: 0.005 + idx * 0.0009, speedY: 0.006 + idx * 0.0008, baseY: cy, phase: idx });
-          });
-
-          // Connected ERP & EHS Telemetry Mesh Nodes
-          const nodeCount = 30;
-          const nodePositions = [];
-          const nodeSphereGeo = new THREE.SphereGeometry(0.10, 12, 12);
-          const nodeRedMat = new THREE.MeshBasicMaterial({ color: 0xee2130, transparent: true, opacity: 0.52 });
-          const nodeSlateMat = new THREE.MeshBasicMaterial({ color: 0x334155, transparent: true, opacity: 0.38 });
-
-          for (let i = 0; i < nodeCount; i++) {
-            const x = (Math.random() - 0.5) * 18;
-            const y = (Math.random() - 0.5) * 8.5;
-            const z = (Math.random() - 0.5) * 4.5 - 1.2;
-            const pos = new THREE.Vector3(x, y, z);
-            nodePositions.push(pos);
-            const dot = new THREE.Mesh(nodeSphereGeo, i % 3 === 0 ? nodeRedMat : nodeSlateMat);
-            dot.position.copy(pos);
-            networkGroup.add(dot);
-          }
-
-          const lineVerts = [];
-          for (let i = 0; i < nodeCount; i++) {
-            for (let j = i + 1; j < nodeCount; j++) {
-              if (nodePositions[i].distanceTo(nodePositions[j]) < 4.5) {
-                lineVerts.push(nodePositions[i], nodePositions[j]);
-              }
-            }
-          }
-          const routeGeo = new THREE.BufferGeometry().setFromPoints(lineVerts);
-          const routeMat = new THREE.LineBasicMaterial({ color: 0x64748b, transparent: true, opacity: 0.26 });
-          networkGroup.add(new THREE.LineSegments(routeGeo, routeMat));
-
-          let targetMouseX = 0;
-          let targetMouseY = 0;
-          let isDnaVisible = false;
-          let clockTick = 0;
-
-          dnaHost.addEventListener('mousemove', (e) => {
-            const rect = dnaHost.getBoundingClientRect();
-            targetMouseX = ((e.clientX - rect.left) / rect.width - 0.5) * 0.85;
-            targetMouseY = ((e.clientY - rect.top) / rect.height - 0.5) * 0.55;
-          });
-
-          const resizeDna = () => {
-            const w = dnaHost.clientWidth;
-            const h = Math.max(dnaHost.clientHeight, 1);
-            camera.aspect = w / h;
-            camera.updateProjectionMatrix();
-            renderer.setSize(w, h);
-          };
-          window.addEventListener('resize', resizeDna);
-
-          const dnaObserver = new IntersectionObserver((entries) => {
-            isDnaVisible = entries[0].isIntersecting;
-          }, { threshold: 0.05 });
-          dnaObserver.observe(dnaHost);
-
-          const animateDna = () => {
-            requestAnimationFrame(animateDna);
-            if (!isDnaVisible) return;
-            clockTick += 0.015;
-            rings[0].rotation.z += 0.003;
-            rings[1].rotation.z -= 0.0025;
-            rings[2].rotation.y += 0.002;
-            crystals.forEach((c) => {
-              c.mesh.rotation.x += c.speedX;
-              c.mesh.rotation.y += c.speedY;
-              c.mesh.position.y = c.baseY + Math.sin(clockTick + c.phase) * 0.24;
-            });
-            networkGroup.rotation.y += (targetMouseX * 0.24 - networkGroup.rotation.y) * 0.04;
-            networkGroup.rotation.x += (-targetMouseY * 0.18 - networkGroup.rotation.x) * 0.04;
-            renderer.render(scene, camera);
-          };
-          animateDna();
-        } catch (err) {
-          // Graceful fallback if WebGL context is unavailable
-        }
       }
     })();
   </script>
