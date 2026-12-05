@@ -670,17 +670,27 @@
   filter: drop-shadow(0 0 8px rgba(238, 33, 48, 0.45));
 }
 
-/* 4. OUR DNA / OUR CORE VALUES (Light Theme + Real-Time Three.js 3D Logistics Network) */
+/* 4. OUR DNA / OUR CORE VALUES (Sticky Three.js Minimal BG + Scrolling Foreground) */
 .about-dna-section {
   position: relative;
-  padding: 80px 0;
+  padding: 0;
+  color: #0f172a;
+  overflow-x: clip;
+  border-top: 1px solid #e2e8f0;
+  border-bottom: 1px solid #e2e8f0;
+}
+
+.dna-sticky-bg {
+  position: sticky;
+  top: 0;
+  height: 100vh;
+  width: 100%;
+  z-index: 1;
+  pointer-events: none;
   background: radial-gradient(circle at 14% 18%, rgba(238, 33, 48, 0.08) 0%, transparent 45%),
               radial-gradient(circle at 86% 82%, rgba(15, 23, 42, 0.07) 0%, transparent 46%),
               linear-gradient(135deg, #f4f7fb 0%, #fff5f6 52%, #edf2f7 100%);
-  color: #0f172a;
   overflow: hidden;
-  border-top: 1px solid #e2e8f0;
-  border-bottom: 1px solid #e2e8f0;
 }
 
 .dna-three-canvas {
@@ -690,12 +700,14 @@
   height: 100%;
   pointer-events: none;
   z-index: 1;
-  opacity: 0.92;
+  opacity: 0.95;
 }
 
 .dna-content-layer {
   position: relative;
   z-index: 3;
+  margin-top: -100vh;
+  padding: 80px 0;
 }
 
 .dna-constellation-grid {
@@ -1637,13 +1649,19 @@
   }
   .about-company-section,
   .about-approach-section,
-  .about-dna-section,
   .about-who-section,
   .about-roadmap-section,
   .about-why-arch-section,
   .about-team-section {
     padding: 48px 0;
     overflow-x: hidden;
+  }
+  .about-dna-section {
+    padding: 0;
+    overflow-x: clip;
+  }
+  .dna-content-layer {
+    padding: 48px 0;
   }
   .about-support-item {
     padding: 14px 15px;

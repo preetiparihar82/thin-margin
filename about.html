@@ -21,7 +21,7 @@
 
   <!-- Shared & About Stylesheets -->
   <link rel="stylesheet" href="assest/css/style.css?v=160.0">
-  <link rel="stylesheet" href="assest/css/about.css?v=25.0">
+  <link rel="stylesheet" href="assest/css/about.css?v=27.0">
 </head>
 <body class="tm-body">
 
@@ -335,9 +335,11 @@
     </div>
   </section>
 
-  <!-- 6. OUR DNA / OUR CORE VALUES (LIGHT THEME + THREE.JS 3D LOGISTICS NETWORK) -->
+  <!-- 6. OUR DNA / OUR CORE VALUES (STICKY THREE.JS MINIMAL BG + SCROLLING FOREGROUND) -->
   <section class="about-dna-section" id="ourDnaSection">
-    <canvas id="dnaThreeCanvas" class="dna-three-canvas" aria-hidden="true"></canvas>
+    <div class="dna-sticky-bg" aria-hidden="true">
+      <canvas id="dnaThreeCanvas" class="dna-three-canvas"></canvas>
+    </div>
     <div class="tm-container dna-content-layer">
       <div class="section-title-wrap center-align reveal-fade-up">
         <span class="section-kicker-pill">OUR DNA <span class="heading-waveform" aria-hidden="true"><span></span><span></span><span></span><span></span><span></span></span></span>
@@ -1486,102 +1488,78 @@
         });
       }
 
-      // 5. REAL-TIME THREE.JS 3D ERP / EHS & MANAGEMENT PRECISION NETWORK (NO BOXES)
+      // 5. REAL-TIME THREE.JS MINIMAL EDGE-SPREAD 3D SCENE (STICKY BG, ZERO CENTER CLUTTER)
       const dnaCanvas = document.getElementById('dnaThreeCanvas');
       const dnaHost = document.getElementById('ourDnaSection');
       if (dnaCanvas && dnaHost && typeof THREE !== 'undefined') {
         try {
           const scene = new THREE.Scene();
-          const camera = new THREE.PerspectiveCamera(48, dnaHost.clientWidth / Math.max(dnaHost.clientHeight, 1), 0.1, 100);
-          camera.position.z = 12;
+          const camera = new THREE.PerspectiveCamera(45, dnaCanvas.clientWidth / Math.max(dnaCanvas.clientHeight, 1), 0.1, 100);
+          camera.position.z = 13;
 
           const renderer = new THREE.WebGLRenderer({ canvas: dnaCanvas, alpha: true, antialias: true });
           renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
-          renderer.setSize(dnaHost.clientWidth, dnaHost.clientHeight);
+          renderer.setSize(dnaCanvas.clientWidth, dnaCanvas.clientHeight);
 
-          const networkGroup = new THREE.Group();
-          scene.add(networkGroup);
+          const ambientGroup = new THREE.Group();
+          scene.add(ambientGroup);
 
-          // Precision Orbital Torus Rings (Enterprise Governance & ERP Sync)
-          const ringConfigs = [
-            { r: 4.8, tube: 0.022, color: 0xee2130, opacity: 0.36, rx: 1.15, ry: 0.35 },
-            { r: 3.7, tube: 0.018, color: 0x334155, opacity: 0.28, rx: -0.9, ry: 0.65 },
-            { r: 5.9, tube: 0.015, color: 0xee2130, opacity: 0.22, rx: 0.55, ry: -0.8 }
-          ];
-          const rings = ringConfigs.map((cfg) => {
-            const geo = new THREE.TorusGeometry(cfg.r, cfg.tube, 12, 96);
-            const mat = new THREE.MeshBasicMaterial({ color: cfg.color, transparent: true, opacity: cfg.opacity });
-            const ring = new THREE.Mesh(geo, mat);
-            ring.rotation.set(cfg.rx, cfg.ry, 0);
-            networkGroup.add(ring);
-            return ring;
-          });
+          // Minimal, non-dense 3D elements spread to left & right edges (center stays clean)
+          const floaters = [];
+          const icoGeo = new THREE.IcosahedronGeometry(0.62, 0);
+          const octGeo = new THREE.OctahedronGeometry(0.55, 0);
+          const ringGeo = new THREE.TorusGeometry(0.85, 0.018, 10, 48);
 
-          // Floating 3D EHS Shield & ERP Octahedron / Icosahedron Polyhedra (zero cargo boxes)
-          const crystals = [];
-          const icoGeo = new THREE.IcosahedronGeometry(0.72, 0);
-          const octGeo = new THREE.OctahedronGeometry(0.65, 0);
-          const redWireMat = new THREE.MeshBasicMaterial({ color: 0xee2130, wireframe: true, transparent: true, opacity: 0.42 });
-          const slateWireMat = new THREE.MeshBasicMaterial({ color: 0x334155, wireframe: true, transparent: true, opacity: 0.34 });
+          const redMat = new THREE.MeshBasicMaterial({ color: 0xee2130, wireframe: true, transparent: true, opacity: 0.24 });
+          const slateMat = new THREE.MeshBasicMaterial({ color: 0x475569, wireframe: true, transparent: true, opacity: 0.18 });
+          const ringMat = new THREE.MeshBasicMaterial({ color: 0xee2130, transparent: true, opacity: 0.20 });
 
-          const crystalCoords = [
-            [-6.4, 2.5, -1.0], [6.2, 2.2, -1.2], [-5.2, -2.3, 0.4],
-            [5.6, -2.1, -0.6], [0.0, 3.1, -2.0], [-2.5, -2.7, -1.4], [2.6, 2.4, -1.3]
+          const placements = [
+            { type: 'ico', x: -7.8, y: 2.8, z: -0.5, s: 1.0, mat: redMat },
+            { type: 'ring', x: 7.9, y: 2.7, z: -1.0, s: 1.15, mat: ringMat },
+            { type: 'oct', x: -7.2, y: -2.6, z: 0.2, s: 0.9, mat: slateMat },
+            { type: 'ico', x: 7.4, y: -2.5, z: -0.4, s: 0.95, mat: redMat },
+            { type: 'ring', x: -5.4, y: 0.2, z: -2.0, s: 0.85, mat: ringMat },
+            { type: 'oct', x: 5.5, y: 0.1, z: -2.2, s: 0.8, mat: slateMat }
           ];
 
-          crystalCoords.forEach(([cx, cy, cz], idx) => {
-            const mesh = new THREE.Mesh(idx % 2 === 0 ? icoGeo : octGeo, idx % 2 === 0 ? redWireMat : slateWireMat);
-            mesh.position.set(cx, cy, cz);
-            const s = 0.65 + (idx % 3) * 0.22;
-            mesh.scale.set(s, s, s);
-            networkGroup.add(mesh);
-            crystals.push({ mesh, speedX: 0.005 + idx * 0.0009, speedY: 0.006 + idx * 0.0008, baseY: cy, phase: idx });
+          placements.forEach((cfg, idx) => {
+            const geo = cfg.type === 'ico' ? icoGeo : (cfg.type === 'oct' ? octGeo : ringGeo);
+            const mesh = new THREE.Mesh(geo, cfg.mat);
+            mesh.position.set(cfg.x, cfg.y, cfg.z);
+            mesh.scale.set(cfg.s, cfg.s, cfg.s);
+            ambientGroup.add(mesh);
+            floaters.push({ mesh, baseY: cfg.y, speedX: 0.003 + idx * 0.0005, speedY: 0.004 + idx * 0.0005, phase: idx * 1.1 });
           });
 
-          // Connected ERP & EHS Telemetry Mesh Nodes
-          const nodeCount = 30;
-          const nodePositions = [];
-          const nodeSphereGeo = new THREE.SphereGeometry(0.10, 12, 12);
-          const nodeRedMat = new THREE.MeshBasicMaterial({ color: 0xee2130, transparent: true, opacity: 0.52 });
-          const nodeSlateMat = new THREE.MeshBasicMaterial({ color: 0x334155, transparent: true, opacity: 0.38 });
-
-          for (let i = 0; i < nodeCount; i++) {
-            const x = (Math.random() - 0.5) * 18;
-            const y = (Math.random() - 0.5) * 8.5;
-            const z = (Math.random() - 0.5) * 4.5 - 1.2;
-            const pos = new THREE.Vector3(x, y, z);
-            nodePositions.push(pos);
-            const dot = new THREE.Mesh(nodeSphereGeo, i % 3 === 0 ? nodeRedMat : nodeSlateMat);
-            dot.position.copy(pos);
-            networkGroup.add(dot);
+          // Sparse, calm floating dust particles
+          const pCount = 24;
+          const pPos = new Float32Array(pCount * 3);
+          for (let i = 0; i < pCount; i++) {
+            pPos[i * 3] = (Math.random() - 0.5) * 20;
+            pPos[i * 3 + 1] = (Math.random() - 0.5) * 10;
+            pPos[i * 3 + 2] = (Math.random() - 0.5) * 4 - 1;
           }
-
-          const lineVerts = [];
-          for (let i = 0; i < nodeCount; i++) {
-            for (let j = i + 1; j < nodeCount; j++) {
-              if (nodePositions[i].distanceTo(nodePositions[j]) < 4.5) {
-                lineVerts.push(nodePositions[i], nodePositions[j]);
-              }
-            }
-          }
-          const routeGeo = new THREE.BufferGeometry().setFromPoints(lineVerts);
-          const routeMat = new THREE.LineBasicMaterial({ color: 0x64748b, transparent: true, opacity: 0.26 });
-          networkGroup.add(new THREE.LineSegments(routeGeo, routeMat));
+          const pGeo = new THREE.BufferGeometry();
+          pGeo.setAttribute('position', new THREE.BufferAttribute(pPos, 3));
+          const pMat = new THREE.PointsMaterial({ color: 0xee2130, size: 0.09, transparent: true, opacity: 0.30 });
+          const dust = new THREE.Points(pGeo, pMat);
+          ambientGroup.add(dust);
 
           let targetMouseX = 0;
           let targetMouseY = 0;
           let isDnaVisible = false;
-          let clockTick = 0;
+          let tick = 0;
 
           dnaHost.addEventListener('mousemove', (e) => {
             const rect = dnaHost.getBoundingClientRect();
-            targetMouseX = ((e.clientX - rect.left) / rect.width - 0.5) * 0.85;
-            targetMouseY = ((e.clientY - rect.top) / rect.height - 0.5) * 0.55;
+            targetMouseX = ((e.clientX - rect.left) / rect.width - 0.5) * 0.6;
+            targetMouseY = ((e.clientY - rect.top) / rect.height - 0.5) * 0.4;
           });
 
           const resizeDna = () => {
-            const w = dnaHost.clientWidth;
-            const h = Math.max(dnaHost.clientHeight, 1);
+            const w = dnaCanvas.clientWidth || dnaHost.clientWidth;
+            const h = Math.max(dnaCanvas.clientHeight || window.innerHeight, 1);
             camera.aspect = w / h;
             camera.updateProjectionMatrix();
             renderer.setSize(w, h);
@@ -1590,23 +1568,20 @@
 
           const dnaObserver = new IntersectionObserver((entries) => {
             isDnaVisible = entries[0].isIntersecting;
-          }, { threshold: 0.05 });
+          }, { threshold: 0.02 });
           dnaObserver.observe(dnaHost);
 
           const animateDna = () => {
             requestAnimationFrame(animateDna);
             if (!isDnaVisible) return;
-            clockTick += 0.015;
-            rings[0].rotation.z += 0.003;
-            rings[1].rotation.z -= 0.0025;
-            rings[2].rotation.y += 0.002;
-            crystals.forEach((c) => {
-              c.mesh.rotation.x += c.speedX;
-              c.mesh.rotation.y += c.speedY;
-              c.mesh.position.y = c.baseY + Math.sin(clockTick + c.phase) * 0.24;
+            tick += 0.012;
+            floaters.forEach((f) => {
+              f.mesh.rotation.x += f.speedX;
+              f.mesh.rotation.y += f.speedY;
+              f.mesh.position.y = f.baseY + Math.sin(tick + f.phase) * 0.28;
             });
-            networkGroup.rotation.y += (targetMouseX * 0.24 - networkGroup.rotation.y) * 0.04;
-            networkGroup.rotation.x += (-targetMouseY * 0.18 - networkGroup.rotation.x) * 0.04;
+            ambientGroup.rotation.y += (targetMouseX * 0.16 - ambientGroup.rotation.y) * 0.035;
+            ambientGroup.rotation.x += (-targetMouseY * 0.12 - ambientGroup.rotation.x) * 0.035;
             renderer.render(scene, camera);
           };
           animateDna();
