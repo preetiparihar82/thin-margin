@@ -133,18 +133,41 @@
 }
 
 .about-hero-subtitle {
-  font-size: 15px;
+  font-size: clamp(13.5px, 2vw, 15.5px);
   line-height: 1.62;
   color: rgba(255, 255, 255, 0.84);
   max-width: 620px;
   margin: 0 auto;
 }
 
+.about-company-section .section-kicker-pill,
+.about-approach-section .section-kicker-pill,
+.about-dna-section .section-kicker-pill,
+.about-who-section .section-kicker-pill,
+.about-roadmap-section .section-kicker-pill,
+.about-why-arch-section .section-kicker-pill,
+.about-team-section .section-kicker-pill {
+  white-space: nowrap;
+  max-width: 100%;
+  font-size: clamp(10px, 2.5vw, 12px);
+}
+
+.about-company-section .section-heading-large,
+.about-approach-section .section-heading-large,
+.about-dna-section .section-heading-large,
+.about-who-section .section-heading-large,
+.about-roadmap-section .section-heading-large,
+.about-why-arch-section .section-heading-large,
+.about-team-section .section-heading-large {
+  font-size: clamp(24px, 4.2vw, 40px);
+  line-height: 1.22;
+}
+
 /* 2. ABOUT OUR COMPANY (Asymmetric Split + Offset Video Showcase) */
 .about-company-section {
-  padding: 80px 0;
+  padding: 76px 0;
   background: #ffffff;
-  overflow: hidden;
+  overflow-x: hidden;
 }
 
 .about-company-grid {
@@ -154,8 +177,15 @@
   align-items: center;
 }
 
+.about-company-grid > *,
+.about-who-grid > *,
+.why-arch-grid > *,
+.team-interactive-grid > * {
+  min-width: 0;
+}
+
 .about-company-lead {
-  font-size: 15.5px;
+  font-size: clamp(14.5px, 2vw, 15.8px);
   line-height: 1.74;
   color: var(--color-text);
   margin-bottom: 24px;
@@ -1488,7 +1518,9 @@
 }
 
 @media screen and (max-width: 992px) {
-  .about-company-grid,
+  .approach-flow-wrap {
+    gap: 32px;
+  }
   .approach-flow-row,
   .approach-flow-mission {
     flex-direction: column;
@@ -1506,6 +1538,7 @@
   .approach-wave-connector {
     display: none;
   }
+  .about-company-grid,
   .dna-cards-grid,
   .about-who-grid,
   .why-arch-grid,
@@ -1526,13 +1559,13 @@
   }
   .about-video-frame,
   .who-video-frame {
-    height: 320px;
+    height: 300px;
   }
   .why-arch-visual {
     padding: 12px 0 20px;
   }
   .why-arch-frame {
-    height: 410px;
+    height: 400px;
   }
   .why-circle-inset {
     width: 135px;
@@ -1545,7 +1578,11 @@
     grid-template-columns: 1fr;
   }
   .about-hero-banner {
-    padding: 40px 0 36px;
+    padding: 36px 0 34px;
+  }
+  .about-breadcrumb-pill {
+    font-size: 10px;
+    padding: 5px 13px;
   }
   .about-company-section,
   .about-approach-section,
@@ -1554,13 +1591,70 @@
   .about-roadmap-section,
   .about-why-arch-section,
   .about-team-section {
-    padding: 54px 0;
+    padding: 48px 0;
+    overflow-x: hidden;
+  }
+  .about-support-item {
+    padding: 14px 15px;
+    gap: 12px;
+  }
+  .about-support-item:hover {
+    transform: none;
+  }
+  .about-video-frame,
+  .who-video-frame {
+    height: 240px;
+  }
+  .approach-orb-wrap {
+    width: 108px;
+    height: 108px;
+  }
+  .approach-orb-core {
+    width: 76px;
+    height: 76px;
+    font-size: 26px;
+  }
+  .approach-flow-title {
+    font-size: clamp(24px, 5.5vw, 30px);
+  }
+  .approach-flow-desc {
+    font-size: 14.5px;
+    line-height: 1.68;
+  }
+  .approach-flow-pills span {
+    font-size: 12.5px;
+    padding: 7px 13px;
   }
   .who-founder-chip {
     position: static;
     margin-top: 12px;
   }
+  .why-arch-frame {
+    height: 340px;
+  }
+  .why-circle-inset {
+    width: 112px;
+    height: 112px;
+  }
   .team-spotlight-stage {
-    padding: 28px 22px;
+    padding: 24px 18px;
+  }
+  .team-spotlight-top {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 14px;
+  }
+  .team-spotlight-avatar {
+    width: 78px;
+    height: 78px;
+  }
+  .team-spotlight-quote {
+    font-size: 15px;
+  }
+  .dna-vision-ribbon {
+    padding: 24px 18px;
+  }
+  .dna-vision-ribbon p {
+    font-size: 15px;
   }
 }
