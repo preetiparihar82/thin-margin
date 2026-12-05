@@ -1861,7 +1861,7 @@ div[id] {
 
 .service-card {
   position: relative;
-  height: 470px;
+  height: 440px;
   border-radius: 8px;
   overflow: hidden;
   box-shadow: 0 8px 24px rgba(0, 0, 0, 0.12);
@@ -1901,7 +1901,7 @@ div[id] {
 .service-card.reveal-fade-up.revealed.is-active,
 .service-card:not(.reveal-fade-up):hover,
 .service-card:not(.reveal-fade-up).is-active {
-  transform: translateY(-8px) scale(1) !important;
+  transform: translateY(0) scale(1) !important;
   border: none !important;
   outline: none !important;
   box-shadow: 0 20px 48px rgba(0, 0, 0, 0.28) !important;
