@@ -673,12 +673,14 @@
 /* 4. OUR DNA / OUR CORE VALUES (Light Theme + Real-Time Three.js 3D Logistics Network) */
 .about-dna-section {
   position: relative;
-  padding: 84px 0;
-  background: radial-gradient(circle at 15% 20%, rgba(238, 33, 48, 0.045) 0%, transparent 45%),
-              radial-gradient(circle at 85% 80%, rgba(15, 23, 42, 0.04) 0%, transparent 46%),
-              #ffffff;
+  padding: 80px 0;
+  background: radial-gradient(circle at 14% 18%, rgba(238, 33, 48, 0.08) 0%, transparent 45%),
+              radial-gradient(circle at 86% 82%, rgba(15, 23, 42, 0.07) 0%, transparent 46%),
+              linear-gradient(135deg, #f4f7fb 0%, #fff5f6 52%, #edf2f7 100%);
   color: #0f172a;
   overflow: hidden;
+  border-top: 1px solid #e2e8f0;
+  border-bottom: 1px solid #e2e8f0;
 }
 
 .dna-three-canvas {
@@ -806,41 +808,39 @@
 
 .dna-glass-quote {
   position: relative;
-  margin-top: 36px;
-  background: rgba(248, 250, 252, 0.92);
-  backdrop-filter: blur(12px);
-  -webkit-backdrop-filter: blur(12px);
-  border-radius: 18px;
-  padding: 26px 36px;
+  margin-top: 28px;
+  background: linear-gradient(135deg, #0f172a 0%, #1e1520 58%, #3f0e19 100%);
+  border-radius: 16px;
+  padding: 18px 28px;
   text-align: center;
-  border: 1px solid rgba(15, 23, 42, 0.08);
-  box-shadow: 0 14px 36px rgba(15, 23, 42, 0.05);
+  border: 1px solid rgba(238, 33, 48, 0.30);
+  box-shadow: 0 18px 40px rgba(15, 23, 42, 0.18);
 }
 
 .dna-quote-mark {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  width: 34px;
-  height: 34px;
+  width: 30px;
+  height: 30px;
   border-radius: 50%;
-  background: rgba(238, 33, 48, 0.10);
-  color: var(--color-accent);
-  font-size: 13px;
-  margin-bottom: 10px;
+  background: rgba(238, 33, 48, 0.22);
+  color: #ff5a67;
+  font-size: 12px;
+  margin-bottom: 8px;
 }
 
 .dna-glass-quote p {
-  font-size: clamp(14.5px, 2vw, 16px);
-  line-height: 1.7;
+  font-size: clamp(14px, 1.9vw, 15.5px);
+  line-height: 1.62;
   font-style: italic;
-  color: #1e293b;
+  color: rgba(255, 255, 255, 0.92);
   max-width: 840px;
   margin: 0 auto;
 }
 
 .dna-glass-quote strong {
-  color: var(--color-accent);
+  color: #ff5a67;
   font-style: italic;
 }
 
