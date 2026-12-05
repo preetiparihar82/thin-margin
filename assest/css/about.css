@@ -670,12 +670,12 @@
   filter: drop-shadow(0 0 8px rgba(238, 33, 48, 0.45));
 }
 
-/* 4. OUR DNA / OUR CORE VALUES (Asymmetric Split + Staggered Cascade) */
+/* 4. OUR DNA / OUR CORE VALUES (Light Theme + Real-Time Three.js 3D Logistics Network) */
 .about-dna-section {
   position: relative;
-  padding: 76px 0;
-  background: radial-gradient(circle at 14% 18%, rgba(238, 33, 48, 0.07) 0%, transparent 45%),
-              radial-gradient(circle at 86% 82%, rgba(15, 23, 42, 0.06) 0%, transparent 46%),
+  padding: 80px 0;
+  background: radial-gradient(circle at 14% 18%, rgba(238, 33, 48, 0.08) 0%, transparent 45%),
+              radial-gradient(circle at 86% 82%, rgba(15, 23, 42, 0.07) 0%, transparent 46%),
               linear-gradient(135deg, #f4f7fb 0%, #fff5f6 52%, #edf2f7 100%);
   color: #0f172a;
   overflow: hidden;
@@ -683,17 +683,14 @@
   border-bottom: 1px solid #e2e8f0;
 }
 
-.dna-minimal-dots {
+.dna-three-canvas {
   position: absolute;
-  top: 28px;
-  right: 36px;
-  width: 180px;
-  height: 180px;
-  background-image: radial-gradient(rgba(238, 33, 48, 0.22) 1.5px, transparent 1.5px);
-  background-size: 18px 18px;
-  opacity: 0.55;
+  inset: 0;
+  width: 100%;
+  height: 100%;
   pointer-events: none;
   z-index: 1;
+  opacity: 0.92;
 }
 
 .dna-content-layer {
@@ -701,56 +698,43 @@
   z-index: 3;
 }
 
-.dna-split-layout {
+.dna-constellation-grid {
   display: grid;
-  grid-template-columns: 0.88fr 1.12fr;
-  gap: 48px;
-  align-items: center;
-}
-
-.dna-left-anchor {
-  text-align: left;
-}
-
-.dna-left-anchor .section-title-wrap {
-  margin-bottom: 0;
-  text-align: left;
-}
-
-.dna-cascade-list {
-  display: flex;
-  flex-direction: column;
-  gap: 18px;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 26px;
+  margin-top: 44px;
+  align-items: stretch;
+  perspective: 1100px;
 }
 
 .dna-node-card {
   position: relative;
-  display: flex;
-  align-items: flex-start;
-  gap: 18px;
-  background: rgba(255, 255, 255, 0.92);
-  backdrop-filter: blur(12px);
-  -webkit-backdrop-filter: blur(12px);
+  background: rgba(255, 255, 255, 0.88);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
   border: 1px solid rgba(15, 23, 42, 0.08);
-  border-radius: 18px;
-  padding: 22px 24px;
+  border-radius: 22px;
+  padding: 30px 26px 28px;
   text-align: left;
-  box-shadow: 0 12px 30px rgba(15, 23, 42, 0.05);
+  box-shadow: 0 14px 36px rgba(15, 23, 42, 0.06);
+  transform-style: preserve-3d;
   overflow: hidden;
   transition: transform 0.35s cubic-bezier(0.16, 1, 0.3, 1),
               box-shadow 0.35s ease,
               background 0.35s ease;
 }
 
-.dna-step-1 { margin-right: 34px; }
-.dna-step-2 { margin-left: 34px; }
-.dna-step-3 { margin-right: 18px; margin-left: 14px; }
+.dna-node-featured {
+  transform: translateY(-14px);
+  background: linear-gradient(145deg, rgba(255, 255, 255, 0.96) 0%, rgba(255, 246, 247, 0.94) 100%);
+  box-shadow: 0 22px 50px rgba(238, 33, 48, 0.09);
+}
 
 .dna-node-card::before {
   content: '';
   position: absolute;
   inset: 0;
-  background: radial-gradient(280px circle at var(--mx, 50%) var(--my, 50%), rgba(238, 33, 48, 0.06), transparent 68%);
+  background: radial-gradient(280px circle at var(--mx, 50%) var(--my, 50%), rgba(238, 33, 48, 0.07), transparent 68%);
   opacity: 0;
   transition: opacity 0.3s ease;
   pointer-events: none;
@@ -761,22 +745,29 @@
 }
 
 .dna-node-card:hover {
-  transform: translateY(-4px);
-  box-shadow: 0 20px 44px rgba(15, 23, 42, 0.09);
+  box-shadow: 0 24px 54px rgba(15, 23, 42, 0.11);
+}
+
+.dna-node-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 20px;
+  transform: translateZ(20px);
 }
 
 .dna-node-hex {
-  width: 52px;
-  height: 52px;
-  border-radius: 14px;
+  width: 54px;
+  height: 54px;
+  border-radius: 16px;
   background: rgba(238, 33, 48, 0.09);
   color: var(--color-accent);
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  font-size: 20px;
-  flex-shrink: 0;
-  box-shadow: 0 8px 18px rgba(238, 33, 48, 0.10);
+  font-size: 21px;
+  box-shadow: 0 8px 20px rgba(238, 33, 48, 0.10);
   transition: transform 0.35s cubic-bezier(0.34, 1.56, 0.64, 1), background 0.3s ease, color 0.3s ease;
 }
 
@@ -786,27 +777,13 @@
   color: #ffffff;
 }
 
-.dna-node-body {
-  flex: 1;
-  min-width: 0;
-}
-
-.dna-node-top {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 10px;
-  flex-wrap: wrap;
-  margin-bottom: 6px;
-}
-
 .dna-node-pill {
   font-family: var(--font-heading);
-  font-size: 10px;
+  font-size: 10.5px;
   font-weight: 800;
   letter-spacing: 0.1em;
   text-transform: uppercase;
-  padding: 4px 10px;
+  padding: 5px 12px;
   border-radius: 999px;
   background: #f1f5f9;
   color: #475569;
@@ -814,49 +791,52 @@
 
 .dna-node-card h3 {
   font-family: var(--font-heading);
-  font-size: 18.5px;
+  font-size: 20px;
   font-weight: 800;
   color: #0f172a;
-  margin: 0;
+  margin: 0 0 10px;
+  transform: translateZ(14px);
 }
 
 .dna-node-card p {
-  font-size: 14px;
-  line-height: 1.62;
+  font-size: 14.4px;
+  line-height: 1.68;
   color: #475569;
   margin: 0;
+  transform: translateZ(10px);
 }
 
 .dna-glass-quote {
   position: relative;
-  margin-top: 24px;
+  margin-top: 28px;
   background: linear-gradient(135deg, #0f172a 0%, #1e1520 58%, #3f0e19 100%);
   border-radius: 16px;
-  padding: 20px 24px;
-  text-align: left;
-  border: 1px solid rgba(238, 33, 48, 0.28);
-  box-shadow: 0 18px 40px rgba(15, 23, 42, 0.16);
+  padding: 18px 28px;
+  text-align: center;
+  border: 1px solid rgba(238, 33, 48, 0.30);
+  box-shadow: 0 18px 40px rgba(15, 23, 42, 0.18);
 }
 
 .dna-quote-mark {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  width: 28px;
-  height: 28px;
+  width: 30px;
+  height: 30px;
   border-radius: 50%;
   background: rgba(238, 33, 48, 0.22);
   color: #ff5a67;
-  font-size: 11px;
+  font-size: 12px;
   margin-bottom: 8px;
 }
 
 .dna-glass-quote p {
-  font-size: clamp(13.8px, 1.8vw, 15px);
-  line-height: 1.65;
+  font-size: clamp(14px, 1.9vw, 15.5px);
+  line-height: 1.62;
   font-style: italic;
   color: rgba(255, 255, 255, 0.92);
-  margin: 0;
+  max-width: 840px;
+  margin: 0 auto;
 }
 
 .dna-glass-quote strong {
@@ -1607,18 +1587,15 @@
     display: none;
   }
   .about-company-grid,
-  .dna-split-layout,
+  .dna-constellation-grid,
   .about-who-grid,
   .why-arch-grid,
   .team-interactive-grid {
     grid-template-columns: 1fr;
     gap: 28px;
   }
-  .dna-step-1,
-  .dna-step-2,
-  .dna-step-3 {
-    margin-left: 0;
-    margin-right: 0;
+  .dna-node-featured {
+    transform: none;
   }
   .about-video-showcase {
     padding: 0;
