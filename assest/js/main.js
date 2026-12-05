@@ -302,7 +302,7 @@ function initThinMargin() {
 
   revealElements.forEach((el) => {
     const rect = el.getBoundingClientRect();
-    if (rect.top < window.innerHeight) {
+    if (rect.top < window.innerHeight && !el.classList.contains('service-card')) {
       el.classList.add('revealed');
     }
     revealObserver.observe(el);
