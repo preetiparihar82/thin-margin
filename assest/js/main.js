@@ -1192,6 +1192,48 @@ function initThinMargin() {
       }, 1250);
     });
   }
+
+  // Hero Load (Small -> Big) & Scroll-Out Shrink Animation
+  const heroSectionEl = document.querySelector('.tm-hero');
+  if (heroSectionEl && typeof gsap !== 'undefined') {
+    const setupHeroScrollShrink = () => {
+      if (typeof ScrollTrigger === 'undefined') return;
+      gsap.registerPlugin(ScrollTrigger);
+      gsap.fromTo(
+        heroSectionEl,
+        { scale: 1, borderRadius: '0px', y: 0 },
+        {
+          scale: 0.93,
+          borderRadius: '28px',
+          y: 16,
+          ease: 'none',
+          scrollTrigger: {
+            trigger: heroSectionEl,
+            start: 'top top',
+            end: 'bottom top',
+            scrub: 0.65
+          }
+        }
+      );
+    };
+
+    if (window.scrollY < 40) {
+      gsap.fromTo(
+        heroSectionEl,
+        { scale: 0.9, borderRadius: '26px', opacity: 0.85 },
+        {
+          scale: 1,
+          borderRadius: '0px',
+          opacity: 1,
+          duration: 0.9,
+          ease: 'power3.out',
+          onComplete: setupHeroScrollShrink
+        }
+      );
+    } else {
+      setupHeroScrollShrink();
+    }
+  }
 }
 
 if (document.readyState === 'loading') {

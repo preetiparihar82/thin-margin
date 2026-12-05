@@ -1046,6 +1046,8 @@ div[id] {
   padding: 85px 0;
   background-color: var(--color-dark);
   overflow: hidden;
+  transform-origin: center center;
+  will-change: transform, border-radius;
 }
 
 .hero-slides-wrapper {
