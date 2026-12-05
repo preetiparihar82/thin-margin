@@ -1871,17 +1871,8 @@ div[id] {
 }
 
 .service-card.reveal-fade-up {
-  opacity: 0;
-  transform: translateY(48px) scale(0.96);
-  transition: opacity 0.75s cubic-bezier(0.16, 1, 0.3, 1),
-    transform 0.75s cubic-bezier(0.16, 1, 0.3, 1),
-    box-shadow 0.45s cubic-bezier(0.16, 1, 0.3, 1);
-  will-change: opacity, transform;
-}
-
-.service-card.reveal-fade-up.revealed {
-  opacity: 1 !important;
-  transform: translateY(0) scale(1) !important;
+  transition: box-shadow 0.45s cubic-bezier(0.16, 1, 0.3, 1);
+  will-change: opacity, transform, clip-path;
 }
 
 .service-card:hover,
