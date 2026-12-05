@@ -21,7 +21,7 @@
 
   <!-- Shared & About Stylesheets -->
   <link rel="stylesheet" href="assest/css/style.css?v=160.0">
-  <link rel="stylesheet" href="assest/css/about.css?v=28.0">
+  <link rel="stylesheet" href="assest/css/about.css?v=29.0">
 </head>
 <body class="tm-body">
 
@@ -335,10 +335,10 @@
     </div>
   </section>
 
-  <!-- 6. OUR DNA / OUR CORE VALUES (STICKY THREE.JS MINIMAL BG + SCROLLING FOREGROUND) -->
+  <!-- 6. OUR DNA / OUR CORE VALUES (STICKY GRADIENT BG + SCROLLING FOREGROUND, NO DOTS) -->
   <section class="about-dna-section" id="ourDnaSection">
     <div class="dna-sticky-bg" aria-hidden="true">
-      <canvas id="dnaThreeCanvas" class="dna-three-canvas"></canvas>
+      <div class="dna-aurora-sweep"></div>
     </div>
     <div class="tm-container dna-content-layer">
       <div class="section-title-wrap center-align reveal-fade-up">
@@ -859,10 +859,9 @@
     </a>
   </div>
 
-  <!-- GSAP + ScrollTrigger + Three.js Libraries -->
+  <!-- GSAP + ScrollTrigger Libraries -->
   <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
-  <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
 
   <!-- Shared Main Script -->
   <script src="assest/js/main.js?v=125.0"></script>
@@ -1486,126 +1485,6 @@
             }
           });
         });
-      }
-
-      // 5. REAL-TIME THREE.JS FLOWING PARTICLE WAVE FIELD (NO GEOMETRIC SHAPES)
-      const dnaCanvas = document.getElementById('dnaThreeCanvas');
-      const dnaHost = document.getElementById('ourDnaSection');
-      if (dnaCanvas && dnaHost && typeof THREE !== 'undefined') {
-        try {
-          const scene = new THREE.Scene();
-          const camera = new THREE.PerspectiveCamera(48, dnaCanvas.clientWidth / Math.max(dnaCanvas.clientHeight, 1), 0.1, 100);
-          camera.position.set(0, 2.2, 11);
-          camera.lookAt(0, 0, 0);
-
-          const renderer = new THREE.WebGLRenderer({ canvas: dnaCanvas, alpha: true, antialias: true });
-          renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
-          renderer.setSize(dnaCanvas.clientWidth, dnaCanvas.clientHeight);
-
-          // Soft circular glow sprite texture so particles look smooth & organic (not squares)
-          const dotCanvas = document.createElement('canvas');
-          dotCanvas.width = 32;
-          dotCanvas.height = 32;
-          const ctx = dotCanvas.getContext('2d');
-          const grad = ctx.createRadialGradient(16, 16, 1, 16, 16, 16);
-          grad.addColorStop(0, 'rgba(255,255,255,1)');
-          grad.addColorStop(0.45, 'rgba(255,255,255,0.75)');
-          grad.addColorStop(1, 'rgba(255,255,255,0)');
-          ctx.fillStyle = grad;
-          ctx.fillRect(0, 0, 32, 32);
-          const dotTex = new THREE.CanvasTexture(dotCanvas);
-
-          const cols = 34;
-          const rows = 16;
-          const count = cols * rows;
-          const positions = new Float32Array(count * 3);
-          const colors = new Float32Array(count * 3);
-          const redCol = new THREE.Color(0xee2130);
-          const slateCol = new THREE.Color(0x475569);
-
-          let idx = 0;
-          for (let ix = 0; ix < cols; ix++) {
-            for (let iz = 0; iz < rows; iz++) {
-              const x = (ix - cols / 2) * 0.68;
-              const z = (iz - rows / 2) * 0.68;
-              positions[idx * 3] = x;
-              positions[idx * 3 + 1] = 0;
-              positions[idx * 3 + 2] = z;
-
-              const mixRatio = ix / cols;
-              const c = redCol.clone().lerp(slateCol, mixRatio * 0.65);
-              colors[idx * 3] = c.r;
-              colors[idx * 3 + 1] = c.g;
-              colors[idx * 3 + 2] = c.b;
-              idx++;
-            }
-          }
-
-          const waveGeo = new THREE.BufferGeometry();
-          waveGeo.setAttribute('position', new THREE.BufferAttribute(positions, 3));
-          waveGeo.setAttribute('color', new THREE.BufferAttribute(colors, 3));
-
-          const waveMat = new THREE.PointsMaterial({
-            size: 0.24,
-            map: dotTex,
-            vertexColors: true,
-            transparent: true,
-            opacity: 0.45,
-            depthWrite: false
-          });
-
-          const wavePoints = new THREE.Points(waveGeo, waveMat);
-          wavePoints.position.y = -1.6;
-          scene.add(wavePoints);
-
-          let targetMouseX = 0;
-          let targetMouseY = 0;
-          let isDnaVisible = false;
-          let time = 0;
-
-          dnaHost.addEventListener('mousemove', (e) => {
-            const rect = dnaHost.getBoundingClientRect();
-            targetMouseX = ((e.clientX - rect.left) / rect.width - 0.5) * 1.4;
-            targetMouseY = ((e.clientY - rect.top) / rect.height - 0.5) * 0.8;
-          });
-
-          const resizeDna = () => {
-            const w = dnaCanvas.clientWidth || dnaHost.clientWidth;
-            const h = Math.max(dnaCanvas.clientHeight || window.innerHeight, 1);
-            camera.aspect = w / h;
-            camera.updateProjectionMatrix();
-            renderer.setSize(w, h);
-          };
-          window.addEventListener('resize', resizeDna);
-
-          const dnaObserver = new IntersectionObserver((entries) => {
-            isDnaVisible = entries[0].isIntersecting;
-          }, { threshold: 0.02 });
-          dnaObserver.observe(dnaHost);
-
-          const animateDna = () => {
-            requestAnimationFrame(animateDna);
-            if (!isDnaVisible) return;
-            time += 0.025;
-            const posAttr = waveGeo.attributes.position;
-            let p = 0;
-            for (let ix = 0; ix < cols; ix++) {
-              for (let iz = 0; iz < rows; iz++) {
-                const y = Math.sin((ix * 0.32) + time) * 0.45 + Math.cos((iz * 0.42) + time * 0.85) * 0.35;
-                posAttr.array[p * 3 + 1] = y;
-                p++;
-              }
-            }
-            posAttr.needsUpdate = true;
-
-            wavePoints.rotation.y += (targetMouseX * 0.14 - wavePoints.rotation.y) * 0.04;
-            wavePoints.rotation.x += (targetMouseY * 0.08 - wavePoints.rotation.x) * 0.04;
-            renderer.render(scene, camera);
-          };
-          animateDna();
-        } catch (err) {
-          // Graceful fallback if WebGL context is unavailable
-        }
       }
     })();
   </script>

@@ -166,7 +166,7 @@
 
 /* 2. ABOUT OUR COMPANY (Asymmetric Split + Offset Video Showcase) */
 .about-company-section {
-  padding: 76px 0;
+  padding: 72px 0;
   background: #ffffff;
   overflow-x: hidden;
 }
@@ -401,7 +401,7 @@
 /* 3. OUR APPROACH (Interactive Strategic Stage: Vision & Mission) */
 .about-approach-section {
   position: relative;
-  padding: 58px 0;
+  padding: 72px 0;
   background: radial-gradient(circle at 12% 18%, rgba(238, 33, 48, 0.05) 0%, transparent 44%),
               radial-gradient(circle at 88% 82%, rgba(15, 23, 42, 0.05) 0%, transparent 46%),
               #f8fafc;
@@ -670,10 +670,11 @@
   filter: drop-shadow(0 0 8px rgba(238, 33, 48, 0.45));
 }
 
-/* 4. OUR DNA / OUR CORE VALUES (Sticky Three.js Minimal BG + Scrolling Foreground) */
+/* 4. OUR DNA / OUR CORE VALUES (Sticky Gradient BG + Scrolling Foreground, No Dots) */
 .about-dna-section {
   position: relative;
   padding: 0;
+  margin: 28px 0;
   color: #0f172a;
   overflow-x: clip;
   border-top: 1px solid #e2e8f0;
@@ -693,28 +694,32 @@
   overflow: hidden;
 }
 
-.dna-three-canvas {
+.dna-aurora-sweep {
   position: absolute;
-  inset: 0;
-  width: 100%;
-  height: 100%;
+  inset: -25%;
+  background: radial-gradient(circle at 30% 40%, rgba(238, 33, 48, 0.11) 0%, transparent 42%),
+              radial-gradient(circle at 72% 65%, rgba(15, 23, 42, 0.07) 0%, transparent 46%);
+  animation: dnaAuroraDrift 14s ease-in-out infinite alternate;
   pointer-events: none;
-  z-index: 1;
-  opacity: 0.95;
+}
+
+@keyframes dnaAuroraDrift {
+  0% { transform: translate3d(-3%, -2%, 0) scale(1); }
+  100% { transform: translate3d(3%, 2%, 0) scale(1.06); }
 }
 
 .dna-content-layer {
   position: relative;
   z-index: 3;
   margin-top: -100vh;
-  padding: 96px 0;
+  padding: 64px 0;
 }
 
 .dna-constellation-grid {
   display: grid;
   grid-template-columns: repeat(3, 1fr);
-  gap: 28px;
-  margin-top: 54px;
+  gap: 26px;
+  margin-top: 40px;
   align-items: stretch;
   perspective: 1100px;
 }
@@ -820,7 +825,7 @@
 
 .dna-glass-quote {
   position: relative;
-  margin-top: 42px;
+  margin-top: 32px;
   background: linear-gradient(135deg, #0f172a 0%, #1e1520 58%, #3f0e19 100%);
   border-radius: 16px;
   padding: 18px 28px;
@@ -858,7 +863,7 @@
 
 /* 5. WHO WE ARE (Clean Modern Video Frame Without Bulky Bottom Overlay) */
 .about-who-section {
-  padding: 80px 0;
+  padding: 72px 0;
   background: #f8fafc;
   border-top: 1px solid #eef2f7;
   border-bottom: 1px solid #eef2f7;
@@ -985,7 +990,7 @@
 
 /* 6. OUR CORE PRIORITY - DYNAMIC INTERACTIVE ROADMAP */
 .about-roadmap-section {
-  padding: 84px 0;
+  padding: 72px 0;
   background: #0c0e12;
   color: #ffffff;
   overflow: hidden;
@@ -1105,7 +1110,7 @@
 
 /* 7. WHY CHOOSE US (Matching 2nd Reference Image + Light Sweep on Image Hover) */
 .about-why-arch-section {
-  padding: 84px 0;
+  padding: 72px 0;
   background: #ffffff;
   overflow: hidden;
 }
@@ -1286,7 +1291,7 @@
 
 /* 8. OUR TEAM (Interactive Executive Spotlight Stage + 5-Member Roster Stack) */
 .about-team-section {
-  padding: 84px 0;
+  padding: 72px 0;
   background: #f8fafc;
   border-top: 1px solid #eef2f7;
   overflow: hidden;
