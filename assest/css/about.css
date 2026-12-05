@@ -670,11 +670,11 @@
   filter: drop-shadow(0 0 8px rgba(238, 33, 48, 0.45));
 }
 
-/* 4. OUR DNA / OUR CORE VALUES (Sticky Gradient BG + Scrolling Foreground, No Dots) */
+/* 4. OUR DNA / OUR CORE VALUES (Compact Sticky Vectors BG + Responsive Layout) */
 .about-dna-section {
   position: relative;
-  padding: 0;
-  margin: 28px 0;
+  padding: 56px 0;
+  margin: 0;
   color: #0f172a;
   overflow-x: clip;
   border-top: 1px solid #e2e8f0;
@@ -682,10 +682,8 @@
 }
 
 .dna-sticky-bg {
-  position: sticky;
-  top: 0;
-  height: 100vh;
-  width: 100%;
+  position: absolute;
+  inset: 0;
   z-index: 1;
   pointer-events: none;
   background: radial-gradient(circle at 14% 18%, rgba(238, 33, 48, 0.08) 0%, transparent 45%),
@@ -711,15 +709,19 @@
 .dna-content-layer {
   position: relative;
   z-index: 3;
-  margin-top: -100vh;
-  padding: 46px 0;
+  margin-top: 0;
+  padding: 0;
 }
 
 .dna-vectors-layer {
-  position: absolute;
-  inset: 0;
+  position: sticky;
+  top: 0;
+  height: 100vh;
+  max-height: 100%;
+  width: 100%;
   pointer-events: none;
   z-index: 2;
+  overflow: hidden;
 }
 
 .dna-bg-vec {
@@ -1687,11 +1689,16 @@
     overflow-x: hidden;
   }
   .about-dna-section {
-    padding: 0;
+    padding: 44px 0;
     overflow-x: clip;
   }
   .dna-content-layer {
-    padding: 48px 0;
+    padding: 0;
+  }
+  .dna-bg-vec {
+    width: 68px;
+    height: 68px;
+    opacity: 0.15;
   }
   .about-support-item {
     padding: 14px 15px;
