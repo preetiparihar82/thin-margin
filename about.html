@@ -21,7 +21,7 @@
 
   <!-- Shared & About Stylesheets -->
   <link rel="stylesheet" href="assest/css/style.css?v=156.0">
-  <link rel="stylesheet" href="assest/css/about.css?v=22.0">
+  <link rel="stylesheet" href="assest/css/about.css?v=23.0">
 </head>
 <body class="tm-body">
 
@@ -314,37 +314,52 @@
     </div>
   </section>
 
-  <!-- 6. OUR DNA / OUR CORE VALUES (SHARED IMAGE LAYOUT) -->
-  <section class="about-dna-section">
-    <div class="tm-container">
+  <!-- 6. OUR DNA / OUR CORE VALUES (3D THREE.JS DOUBLE HELIX + GLASS CONSTELLATION) -->
+  <section class="about-dna-section" id="ourDnaSection">
+    <canvas id="dnaThreeCanvas" class="dna-three-canvas" aria-hidden="true"></canvas>
+    <div class="dna-ambient-glow" aria-hidden="true"></div>
+    <div class="tm-container dna-content-layer">
       <div class="section-title-wrap center-align reveal-fade-up">
-        <div class="dna-kicker"><span class="dot"></span> OUR DNA</div>
-        <h2 class="section-heading-large">
+        <span class="section-kicker-pill dna-kicker-dark">OUR DNA <span class="heading-waveform" aria-hidden="true"><span></span><span></span><span></span><span></span><span></span></span></span>
+        <h2 class="section-heading-large dna-heading-light">
           Our Core <span class="text-accent">Values</span>
         </h2>
       </div>
 
-      <div class="dna-cards-grid">
-        <div class="dna-value-card tilt-glow-card gsap-stagger-card">
-          <div class="dna-icon-box"><i class="fa-solid fa-microchip"></i></div>
+      <div class="dna-constellation-grid">
+        <article class="dna-node-card tilt-glow-card">
+          <div class="dna-node-glow-bar" aria-hidden="true"></div>
+          <div class="dna-node-head">
+            <div class="dna-node-hex"><i class="fa-solid fa-microchip"></i></div>
+            <span class="dna-node-pill">01 · Tech &amp; Custody</span>
+          </div>
           <h3>Integrity &amp; Innovation</h3>
           <p>Operating with uncompromising custody integrity while embracing GPS yard indexing and live SAP S/4HANA technology.</p>
-        </div>
+        </article>
 
-        <div class="dna-value-card tilt-glow-card gsap-stagger-card">
-          <div class="dna-icon-box"><i class="fa-solid fa-shield-halved"></i></div>
+        <article class="dna-node-card dna-node-featured tilt-glow-card">
+          <div class="dna-node-glow-bar" aria-hidden="true"></div>
+          <div class="dna-node-head">
+            <div class="dna-node-hex"><i class="fa-solid fa-shield-halved"></i></div>
+            <span class="dna-node-pill">02 · Zero Harm</span>
+          </div>
           <h3>Safety First</h3>
           <p>Prioritizing zero-harm operations, ISO-aligned EHS compliance, and weatherproof preservation across every site.</p>
-        </div>
+        </article>
 
-        <div class="dna-value-card tilt-glow-card gsap-stagger-card">
-          <div class="dna-icon-box"><i class="fa-solid fa-handshake"></i></div>
+        <article class="dna-node-card tilt-glow-card">
+          <div class="dna-node-glow-bar" aria-hidden="true"></div>
+          <div class="dna-node-head">
+            <div class="dna-node-hex"><i class="fa-solid fa-handshake"></i></div>
+            <span class="dna-node-pill">03 · Partnerships</span>
+          </div>
           <h3>Client Trust</h3>
           <p>Focusing relentlessly on customer satisfaction to achieve operational excellence and lasting partnerships.</p>
-        </div>
+        </article>
       </div>
 
-      <div class="dna-vision-ribbon gsap-stagger-card">
+      <div class="dna-glass-quote">
+        <span class="dna-quote-mark" aria-hidden="true"><i class="fa-solid fa-quote-left"></i></span>
         <p>
           “We operate with <strong>integrity</strong>, embrace innovation, prioritize safety, and focus on customer satisfaction to achieve excellence and build lasting partnerships based on <strong>trust.</strong>”
         </p>
@@ -825,9 +840,10 @@
     </a>
   </div>
 
-  <!-- GSAP + ScrollTrigger Libraries -->
+  <!-- GSAP + ScrollTrigger + Three.js Libraries -->
   <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
 
   <!-- Shared Main Script -->
   <script src="assest/js/main.js?v=121.0"></script>
@@ -1387,6 +1403,43 @@
           });
         }
 
+        // OUR DNA: Replayable 3D Constellation Node & Quote Reveal
+        const dnaSection = document.getElementById('ourDnaSection');
+        if (dnaSection) {
+          gsap.from('.dna-node-card', {
+            y: 52,
+            scale: 0.86,
+            transformPerspective: 1000,
+            rotateX: 16,
+            opacity: 0,
+            duration: 0.85,
+            stagger: 0.14,
+            ease: 'power3.out',
+            clearProps: 'transform',
+            scrollTrigger: {
+              trigger: dnaSection,
+              start: 'top 84%',
+              end: 'bottom 8%',
+              toggleActions: 'restart none restart reset'
+            }
+          });
+
+          gsap.from('.dna-glass-quote', {
+            y: 30,
+            scale: 0.94,
+            opacity: 0,
+            duration: 0.8,
+            delay: 0.25,
+            ease: 'power3.out',
+            scrollTrigger: {
+              trigger: '.dna-glass-quote',
+              start: 'top 90%',
+              end: 'bottom 8%',
+              toggleActions: 'restart none restart reset'
+            }
+          });
+        }
+
         // Live Count-Up Numbers (counts visibly from 0 -> 15 right as badge appears)
         document.querySelectorAll('.about-count-val').forEach((numEl) => {
           const target = parseInt(numEl.getAttribute('data-target'), 10) || 15;
@@ -1414,6 +1467,120 @@
             }
           });
         });
+      }
+
+      // 5. REAL-TIME THREE.JS 3D DNA DOUBLE HELIX CANVAS
+      const dnaCanvas = document.getElementById('dnaThreeCanvas');
+      const dnaHost = document.getElementById('ourDnaSection');
+      if (dnaCanvas && dnaHost && typeof THREE !== 'undefined') {
+        try {
+          const scene = new THREE.Scene();
+          const camera = new THREE.PerspectiveCamera(50, dnaHost.clientWidth / Math.max(dnaHost.clientHeight, 1), 0.1, 100);
+          camera.position.z = 11.5;
+
+          const renderer = new THREE.WebGLRenderer({ canvas: dnaCanvas, alpha: true, antialias: true });
+          renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
+          renderer.setSize(dnaHost.clientWidth, dnaHost.clientHeight);
+
+          const helixGroup = new THREE.Group();
+          helixGroup.rotation.z = Math.PI / 2.35; // Sleek diagonal sweep behind cards
+          scene.add(helixGroup);
+
+          const pairs = 26;
+          const radius = 2.05;
+          const heightSpan = 14;
+          const sphereGeo = new THREE.SphereGeometry(0.11, 12, 12);
+          const redMat = new THREE.MeshBasicMaterial({ color: 0xee2130, transparent: true, opacity: 0.85 });
+          const whiteMat = new THREE.MeshBasicMaterial({ color: 0xffffff, transparent: true, opacity: 0.72 });
+          const rungMat = new THREE.LineBasicMaterial({ color: 0xee2130, transparent: true, opacity: 0.28 });
+
+          const strandAPoints = [];
+          const strandBPoints = [];
+
+          for (let i = 0; i < pairs; i++) {
+            const t = (i / (pairs - 1)) - 0.5;
+            const y = t * heightSpan;
+            const angle = i * 0.42;
+
+            const x1 = Math.cos(angle) * radius;
+            const z1 = Math.sin(angle) * radius;
+            const x2 = Math.cos(angle + Math.PI) * radius;
+            const z2 = Math.sin(angle + Math.PI) * radius;
+
+            const n1 = new THREE.Mesh(sphereGeo, redMat);
+            n1.position.set(x1, y, z1);
+            helixGroup.add(n1);
+
+            const n2 = new THREE.Mesh(sphereGeo, whiteMat);
+            n2.position.set(x2, y, z2);
+            helixGroup.add(n2);
+
+            strandAPoints.push(new THREE.Vector3(x1, y, z1));
+            strandBPoints.push(new THREE.Vector3(x2, y, z2));
+
+            const rungGeo = new THREE.BufferGeometry().setFromPoints([
+              new THREE.Vector3(x1, y, z1),
+              new THREE.Vector3(x2, y, z2)
+            ]);
+            helixGroup.add(new THREE.Line(rungGeo, rungMat));
+          }
+
+          const strandMatA = new THREE.LineBasicMaterial({ color: 0xff4d5a, transparent: true, opacity: 0.48 });
+          const strandMatB = new THREE.LineBasicMaterial({ color: 0xffffff, transparent: true, opacity: 0.32 });
+          helixGroup.add(new THREE.Line(new THREE.BufferGeometry().setFromPoints(strandAPoints), strandMatA));
+          helixGroup.add(new THREE.Line(new THREE.BufferGeometry().setFromPoints(strandBPoints), strandMatB));
+
+          // Ambient floating star-dust particles
+          const particleCount = 110;
+          const pPos = new Float32Array(particleCount * 3);
+          for (let i = 0; i < particleCount; i++) {
+            pPos[i * 3] = (Math.random() - 0.5) * 22;
+            pPos[i * 3 + 1] = (Math.random() - 0.5) * 14;
+            pPos[i * 3 + 2] = (Math.random() - 0.5) * 10;
+          }
+          const pGeo = new THREE.BufferGeometry();
+          pGeo.setAttribute('position', new THREE.BufferAttribute(pPos, 3));
+          const pMat = new THREE.PointsMaterial({ color: 0xff6b76, size: 0.08, transparent: true, opacity: 0.55 });
+          const particles = new THREE.Points(pGeo, pMat);
+          scene.add(particles);
+
+          let targetMouseX = 0;
+          let targetMouseY = 0;
+          let isDnaVisible = false;
+
+          dnaHost.addEventListener('mousemove', (e) => {
+            const rect = dnaHost.getBoundingClientRect();
+            targetMouseX = ((e.clientX - rect.left) / rect.width - 0.5) * 0.65;
+            targetMouseY = ((e.clientY - rect.top) / rect.height - 0.5) * 0.45;
+          });
+
+          const resizeDna = () => {
+            const w = dnaHost.clientWidth;
+            const h = Math.max(dnaHost.clientHeight, 1);
+            camera.aspect = w / h;
+            camera.updateProjectionMatrix();
+            renderer.setSize(w, h);
+          };
+          window.addEventListener('resize', resizeDna);
+
+          const dnaObserver = new IntersectionObserver((entries) => {
+            isDnaVisible = entries[0].isIntersecting;
+          }, { threshold: 0.05 });
+          dnaObserver.observe(dnaHost);
+
+          const animateDna = () => {
+            requestAnimationFrame(animateDna);
+            if (!isDnaVisible) return;
+            helixGroup.rotation.y += 0.0055;
+            helixGroup.rotation.x += (targetMouseY - helixGroup.rotation.x) * 0.04;
+            helixGroup.position.x += (targetMouseX * 1.4 - helixGroup.position.x) * 0.04;
+            particles.rotation.y -= 0.0012;
+            renderer.render(scene, camera);
+          };
+          animateDna();
+        } catch (err) {
+          // Graceful fallback if WebGL context is unavailable
+        }
       }
     })();
   </script>
