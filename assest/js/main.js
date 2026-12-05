@@ -1193,46 +1193,6 @@ function initThinMargin() {
     });
   }
 
-  // Service Cards Staggered 3D & Clip-Path Reveal on Scroll
-  if (serviceCards.length > 0 && typeof gsap !== 'undefined' && typeof ScrollTrigger !== 'undefined') {
-    gsap.registerPlugin(ScrollTrigger);
-    const firstRow = Array.from(serviceCards).slice(0, 4);
-    const secondRow = Array.from(serviceCards).slice(4);
-
-    [firstRow, secondRow].forEach((rowCards) => {
-      if (!rowCards.length) return;
-      gsap.fromTo(
-        rowCards,
-        {
-          y: 54,
-          scale: 0.88,
-          transformPerspective: 900,
-          rotateX: 10,
-          clipPath: 'inset(14% 0% 0% 0% round 14px)',
-          opacity: 0
-        },
-        {
-          y: 0,
-          scale: 1,
-          transformPerspective: 900,
-          rotateX: 0,
-          clipPath: 'inset(0% 0% 0% 0% round 8px)',
-          opacity: 1,
-          duration: 0.85,
-          stagger: 0.12,
-          ease: 'power3.out',
-          clearProps: 'transform,clipPath',
-          scrollTrigger: {
-            trigger: rowCards[0],
-            start: 'top 88%',
-            end: 'bottom top',
-            toggleActions: 'restart none restart reset'
-          }
-        }
-      );
-    });
-  }
-
   // Hero Load (Slow Smooth Small -> Big) & Silky Scroll-Out Shrink Animation
   const heroSectionEl = document.querySelector('.tm-hero');
   if (heroSectionEl && typeof gsap !== 'undefined') {
