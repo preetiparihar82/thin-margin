@@ -21,7 +21,7 @@
 
   <!-- Shared & About Stylesheets -->
   <link rel="stylesheet" href="assest/css/style.css?v=160.0">
-  <link rel="stylesheet" href="assest/css/about.css?v=27.0">
+  <link rel="stylesheet" href="assest/css/about.css?v=28.0">
 </head>
 <body class="tm-body">
 
@@ -1488,73 +1488,85 @@
         });
       }
 
-      // 5. REAL-TIME THREE.JS MINIMAL EDGE-SPREAD 3D SCENE (STICKY BG, ZERO CENTER CLUTTER)
+      // 5. REAL-TIME THREE.JS FLOWING PARTICLE WAVE FIELD (NO GEOMETRIC SHAPES)
       const dnaCanvas = document.getElementById('dnaThreeCanvas');
       const dnaHost = document.getElementById('ourDnaSection');
       if (dnaCanvas && dnaHost && typeof THREE !== 'undefined') {
         try {
           const scene = new THREE.Scene();
-          const camera = new THREE.PerspectiveCamera(45, dnaCanvas.clientWidth / Math.max(dnaCanvas.clientHeight, 1), 0.1, 100);
-          camera.position.z = 13;
+          const camera = new THREE.PerspectiveCamera(48, dnaCanvas.clientWidth / Math.max(dnaCanvas.clientHeight, 1), 0.1, 100);
+          camera.position.set(0, 2.2, 11);
+          camera.lookAt(0, 0, 0);
 
           const renderer = new THREE.WebGLRenderer({ canvas: dnaCanvas, alpha: true, antialias: true });
           renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
           renderer.setSize(dnaCanvas.clientWidth, dnaCanvas.clientHeight);
 
-          const ambientGroup = new THREE.Group();
-          scene.add(ambientGroup);
+          // Soft circular glow sprite texture so particles look smooth & organic (not squares)
+          const dotCanvas = document.createElement('canvas');
+          dotCanvas.width = 32;
+          dotCanvas.height = 32;
+          const ctx = dotCanvas.getContext('2d');
+          const grad = ctx.createRadialGradient(16, 16, 1, 16, 16, 16);
+          grad.addColorStop(0, 'rgba(255,255,255,1)');
+          grad.addColorStop(0.45, 'rgba(255,255,255,0.75)');
+          grad.addColorStop(1, 'rgba(255,255,255,0)');
+          ctx.fillStyle = grad;
+          ctx.fillRect(0, 0, 32, 32);
+          const dotTex = new THREE.CanvasTexture(dotCanvas);
 
-          // Minimal, non-dense 3D elements spread to left & right edges (center stays clean)
-          const floaters = [];
-          const icoGeo = new THREE.IcosahedronGeometry(0.62, 0);
-          const octGeo = new THREE.OctahedronGeometry(0.55, 0);
-          const ringGeo = new THREE.TorusGeometry(0.85, 0.018, 10, 48);
+          const cols = 34;
+          const rows = 16;
+          const count = cols * rows;
+          const positions = new Float32Array(count * 3);
+          const colors = new Float32Array(count * 3);
+          const redCol = new THREE.Color(0xee2130);
+          const slateCol = new THREE.Color(0x475569);
 
-          const redMat = new THREE.MeshBasicMaterial({ color: 0xee2130, wireframe: true, transparent: true, opacity: 0.24 });
-          const slateMat = new THREE.MeshBasicMaterial({ color: 0x475569, wireframe: true, transparent: true, opacity: 0.18 });
-          const ringMat = new THREE.MeshBasicMaterial({ color: 0xee2130, transparent: true, opacity: 0.20 });
+          let idx = 0;
+          for (let ix = 0; ix < cols; ix++) {
+            for (let iz = 0; iz < rows; iz++) {
+              const x = (ix - cols / 2) * 0.68;
+              const z = (iz - rows / 2) * 0.68;
+              positions[idx * 3] = x;
+              positions[idx * 3 + 1] = 0;
+              positions[idx * 3 + 2] = z;
 
-          const placements = [
-            { type: 'ico', x: -7.8, y: 2.8, z: -0.5, s: 1.0, mat: redMat },
-            { type: 'ring', x: 7.9, y: 2.7, z: -1.0, s: 1.15, mat: ringMat },
-            { type: 'oct', x: -7.2, y: -2.6, z: 0.2, s: 0.9, mat: slateMat },
-            { type: 'ico', x: 7.4, y: -2.5, z: -0.4, s: 0.95, mat: redMat },
-            { type: 'ring', x: -5.4, y: 0.2, z: -2.0, s: 0.85, mat: ringMat },
-            { type: 'oct', x: 5.5, y: 0.1, z: -2.2, s: 0.8, mat: slateMat }
-          ];
+              const mixRatio = ix / cols;
+              const c = redCol.clone().lerp(slateCol, mixRatio * 0.65);
+              colors[idx * 3] = c.r;
+              colors[idx * 3 + 1] = c.g;
+              colors[idx * 3 + 2] = c.b;
+              idx++;
+            }
+          }
 
-          placements.forEach((cfg, idx) => {
-            const geo = cfg.type === 'ico' ? icoGeo : (cfg.type === 'oct' ? octGeo : ringGeo);
-            const mesh = new THREE.Mesh(geo, cfg.mat);
-            mesh.position.set(cfg.x, cfg.y, cfg.z);
-            mesh.scale.set(cfg.s, cfg.s, cfg.s);
-            ambientGroup.add(mesh);
-            floaters.push({ mesh, baseY: cfg.y, speedX: 0.003 + idx * 0.0005, speedY: 0.004 + idx * 0.0005, phase: idx * 1.1 });
+          const waveGeo = new THREE.BufferGeometry();
+          waveGeo.setAttribute('position', new THREE.BufferAttribute(positions, 3));
+          waveGeo.setAttribute('color', new THREE.BufferAttribute(colors, 3));
+
+          const waveMat = new THREE.PointsMaterial({
+            size: 0.24,
+            map: dotTex,
+            vertexColors: true,
+            transparent: true,
+            opacity: 0.45,
+            depthWrite: false
           });
 
-          // Sparse, calm floating dust particles
-          const pCount = 24;
-          const pPos = new Float32Array(pCount * 3);
-          for (let i = 0; i < pCount; i++) {
-            pPos[i * 3] = (Math.random() - 0.5) * 20;
-            pPos[i * 3 + 1] = (Math.random() - 0.5) * 10;
-            pPos[i * 3 + 2] = (Math.random() - 0.5) * 4 - 1;
-          }
-          const pGeo = new THREE.BufferGeometry();
-          pGeo.setAttribute('position', new THREE.BufferAttribute(pPos, 3));
-          const pMat = new THREE.PointsMaterial({ color: 0xee2130, size: 0.09, transparent: true, opacity: 0.30 });
-          const dust = new THREE.Points(pGeo, pMat);
-          ambientGroup.add(dust);
+          const wavePoints = new THREE.Points(waveGeo, waveMat);
+          wavePoints.position.y = -1.6;
+          scene.add(wavePoints);
 
           let targetMouseX = 0;
           let targetMouseY = 0;
           let isDnaVisible = false;
-          let tick = 0;
+          let time = 0;
 
           dnaHost.addEventListener('mousemove', (e) => {
             const rect = dnaHost.getBoundingClientRect();
-            targetMouseX = ((e.clientX - rect.left) / rect.width - 0.5) * 0.6;
-            targetMouseY = ((e.clientY - rect.top) / rect.height - 0.5) * 0.4;
+            targetMouseX = ((e.clientX - rect.left) / rect.width - 0.5) * 1.4;
+            targetMouseY = ((e.clientY - rect.top) / rect.height - 0.5) * 0.8;
           });
 
           const resizeDna = () => {
@@ -1574,14 +1586,20 @@
           const animateDna = () => {
             requestAnimationFrame(animateDna);
             if (!isDnaVisible) return;
-            tick += 0.012;
-            floaters.forEach((f) => {
-              f.mesh.rotation.x += f.speedX;
-              f.mesh.rotation.y += f.speedY;
-              f.mesh.position.y = f.baseY + Math.sin(tick + f.phase) * 0.28;
-            });
-            ambientGroup.rotation.y += (targetMouseX * 0.16 - ambientGroup.rotation.y) * 0.035;
-            ambientGroup.rotation.x += (-targetMouseY * 0.12 - ambientGroup.rotation.x) * 0.035;
+            time += 0.025;
+            const posAttr = waveGeo.attributes.position;
+            let p = 0;
+            for (let ix = 0; ix < cols; ix++) {
+              for (let iz = 0; iz < rows; iz++) {
+                const y = Math.sin((ix * 0.32) + time) * 0.45 + Math.cos((iz * 0.42) + time * 0.85) * 0.35;
+                posAttr.array[p * 3 + 1] = y;
+                p++;
+              }
+            }
+            posAttr.needsUpdate = true;
+
+            wavePoints.rotation.y += (targetMouseX * 0.14 - wavePoints.rotation.y) * 0.04;
+            wavePoints.rotation.x += (targetMouseY * 0.08 - wavePoints.rotation.x) * 0.04;
             renderer.render(scene, camera);
           };
           animateDna();

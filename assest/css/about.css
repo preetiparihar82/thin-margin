@@ -707,14 +707,14 @@
   position: relative;
   z-index: 3;
   margin-top: -100vh;
-  padding: 80px 0;
+  padding: 96px 0;
 }
 
 .dna-constellation-grid {
   display: grid;
   grid-template-columns: repeat(3, 1fr);
-  gap: 26px;
-  margin-top: 44px;
+  gap: 28px;
+  margin-top: 54px;
   align-items: stretch;
   perspective: 1100px;
 }
@@ -820,7 +820,7 @@
 
 .dna-glass-quote {
   position: relative;
-  margin-top: 28px;
+  margin-top: 42px;
   background: linear-gradient(135deg, #0f172a 0%, #1e1520 58%, #3f0e19 100%);
   border-radius: 16px;
   padding: 18px 28px;
