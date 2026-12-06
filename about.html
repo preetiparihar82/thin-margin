@@ -21,7 +21,7 @@
 
   <!-- Shared & About Stylesheets -->
   <link rel="stylesheet" href="assest/css/style.css?v=163.0">
-  <link rel="stylesheet" href="assest/css/about.css?v=45.0">
+  <link rel="stylesheet" href="assest/css/about.css?v=46.0">
 </head>
 <body class="tm-body">
 
@@ -434,33 +434,12 @@
     </div>
   </section>
 
-  <!-- 7. WHO WE ARE (CLEAN VIDEO WITHOUT HEAVY BOTTOM OVERLAY) -->
-  <section class="about-who-section">
+  <!-- 7. WHO WE ARE (MODERN EDITORIAL STORY + REAL-TIME THREE.JS 3D CORRIDOR GLOBE) -->
+  <section class="about-who-section" id="whoWeAreSection">
     <div class="tm-container">
-      <div class="about-who-grid">
-
-        <div class="who-video-wrap gsap-reveal-left">
-          <div class="who-video-frame">
-            <video class="about-video-player scroll-scrub-video" autoplay muted loop playsinline disablePictureInPicture controlsList="nodownload nofullscreen noremoteplayback" poster="assest/images/why_choose_us_hd.png">
-              <source src="assest/images/warehousevid.mp4" type="video/mp4">
-            </video>
-            <div class="about-video-overlay"></div>
-            <div class="about-video-live-pill">
-              <span class="live-dot-pulse"></span>
-              <span>Pan-India Warehousing</span>
-            </div>
-          </div>
-
-          <div class="who-founder-chip">
-            <img src="assest/images/rajesh_kulshreshtha.jpeg" alt="Rajesh Kulshreshtha">
-            <div>
-              <strong>Rajesh Kulshreshtha</strong>
-              <span>CEO &amp; Founder</span>
-            </div>
-          </div>
-        </div>
-
-        <div class="who-story-content gsap-reveal-right">
+      <div class="who-modern-grid">
+        <!-- Left Editorial Story + Founder & Connect -->
+        <div class="who-story-content">
           <span class="section-kicker-pill">WHO WE ARE <span class="heading-waveform" aria-hidden="true"><span></span><span></span><span></span><span></span><span></span></span></span>
           <h2 class="section-heading-large">
             Trusted Leaders in <span class="text-accent">Material Management</span>
@@ -471,6 +450,14 @@
           <p>
             Our <em>employees-to-entrepreneurs</em> culture unites specialized port teams, crane rigging crews, and SAP inventory engineers delivering zero-demurrage clearance across Mundra, Kandla, and Nhava Sheva.
           </p>
+
+          <div class="who-founder-inline">
+            <img src="assest/images/rajesh_kulshreshtha.jpeg" alt="Rajesh Kulshreshtha">
+            <div>
+              <strong>Rajesh Kulshreshtha</strong>
+              <span>CEO &amp; Founder &bull; Thin Margin</span>
+            </div>
+          </div>
 
           <div class="who-connect-row">
             <a href="#contact" class="btn-custom open-consult-modal" data-drawer-tab="consultation">
@@ -487,6 +474,26 @@
           </div>
         </div>
 
+        <!-- Right Real-Time Three.js 3D Pan-India Port Corridor Globe -->
+        <div class="who-globe-stage" id="whoGlobeStage">
+          <div class="who-globe-header">
+            <span class="who-globe-badge"><i class="fa-solid fa-globe"></i> Pan-India Port Corridors</span>
+            <span class="who-globe-sub">Interactive 3D Network</span>
+          </div>
+
+          <div class="who-canvas-wrap">
+            <canvas id="whoThreeGlobe" aria-label="Interactive 3D Pan-India Port Corridors Globe"></canvas>
+          </div>
+
+          <div class="who-port-tabs" role="tablist" aria-label="Port Corridors">
+            <button type="button" class="who-port-btn is-active" data-port="0" role="tab" aria-selected="true">Mundra</button>
+            <button type="button" class="who-port-btn" data-port="1" role="tab" aria-selected="false">Kandla</button>
+            <button type="button" class="who-port-btn" data-port="2" role="tab" aria-selected="false">Nhava Sheva</button>
+          </div>
+          <p class="who-port-caption" id="whoPortCaption">
+            Zero-demurrage container decantation &amp; customs-bonded clearance at Mundra Port.
+          </p>
+        </div>
       </div>
     </div>
   </section>
@@ -907,9 +914,10 @@
     </a>
   </div>
 
-  <!-- GSAP + ScrollTrigger Libraries -->
+  <!-- GSAP + ScrollTrigger + Three.js Libraries -->
   <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
 
   <!-- Shared Main Script -->
   <script src="assest/js/main.js?v=127.0"></script>
@@ -1592,6 +1600,40 @@
           });
         }
 
+        // WHO WE ARE: Replayable Editorial & 3D Globe Stage Reveal
+        const whoSection = document.getElementById('whoWeAreSection');
+        if (whoSection) {
+          gsap.from('.who-founder-inline, .who-connect-row', {
+            y: 26,
+            opacity: 0,
+            duration: 0.75,
+            stagger: 0.14,
+            ease: 'expo.out',
+            clearProps: 'transform',
+            scrollTrigger: {
+              trigger: whoSection,
+              start: 'top 84%',
+              end: 'bottom 8%',
+              toggleActions: 'restart none restart reset'
+            }
+          });
+
+          gsap.from('.who-globe-stage', {
+            scale: 0.9,
+            y: 34,
+            opacity: 0,
+            duration: 0.95,
+            ease: 'expo.out',
+            clearProps: 'transform',
+            scrollTrigger: {
+              trigger: whoSection,
+              start: 'top 84%',
+              end: 'bottom 8%',
+              toggleActions: 'restart none restart reset'
+            }
+          });
+        }
+
         // Live Count-Up Numbers (counts visibly from 0 -> 15 right as badge appears)
         document.querySelectorAll('.about-count-val').forEach((numEl) => {
           const target = parseInt(numEl.getAttribute('data-target'), 10) || 15;
@@ -1619,6 +1661,169 @@
             }
           });
         });
+      }
+
+      // 5. REAL-TIME THREE.JS 3D PAN-INDIA PORT CORRIDORS GLOBE (WHO WE ARE)
+      const whoCanvas = document.getElementById('whoThreeGlobe');
+      const whoStage = document.getElementById('whoGlobeStage');
+      if (whoCanvas && whoStage && typeof THREE !== 'undefined') {
+        try {
+          const scene = new THREE.Scene();
+          const camera = new THREE.PerspectiveCamera(42, whoCanvas.clientWidth / Math.max(whoCanvas.clientHeight, 1), 0.1, 100);
+          camera.position.z = 5.6;
+
+          const renderer = new THREE.WebGLRenderer({ canvas: whoCanvas, alpha: true, antialias: true });
+          renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
+          renderer.setSize(whoCanvas.clientWidth, Math.max(whoCanvas.clientHeight, 1));
+
+          const globeGroup = new THREE.Group();
+          scene.add(globeGroup);
+
+          // Main clean wireframe globe
+          const sphereGeo = new THREE.SphereGeometry(1.78, 28, 20);
+          const wireMat = new THREE.MeshBasicMaterial({ color: 0x475569, wireframe: true, transparent: true, opacity: 0.22 });
+          const globeMesh = new THREE.Mesh(sphereGeo, wireMat);
+          globeGroup.add(globeMesh);
+
+          // Inner translucent core
+          const coreGeo = new THREE.SphereGeometry(1.74, 24, 18);
+          const coreMat = new THREE.MeshBasicMaterial({ color: 0xfff1f2, transparent: true, opacity: 0.55 });
+          globeGroup.add(new THREE.Mesh(coreGeo, coreMat));
+
+          // Sleek equatorial & corridor orbital rings
+          const eqGeo = new THREE.TorusGeometry(2.12, 0.014, 12, 96);
+          const eqMat = new THREE.MeshBasicMaterial({ color: 0xee2130, transparent: true, opacity: 0.42 });
+          const eqRing = new THREE.Mesh(eqGeo, eqMat);
+          eqRing.rotation.x = Math.PI / 2.35;
+          globeGroup.add(eqRing);
+
+          const merGeo = new THREE.TorusGeometry(2.26, 0.01, 12, 96);
+          const merMat = new THREE.MeshBasicMaterial({ color: 0x0f172a, transparent: true, opacity: 0.22 });
+          const merRing = new THREE.Mesh(merGeo, merMat);
+          merRing.rotation.set(0.45, 0.85, 0);
+          globeGroup.add(merRing);
+
+          // 3 Port Beacons (Mundra, Kandla, Nhava Sheva) on globe surface
+          const latLonToVec3 = (lat, lon, r) => {
+            const phi = (90 - lat) * (Math.PI / 180);
+            const theta = (lon + 180) * (Math.PI / 180);
+            return new THREE.Vector3(
+              -r * Math.sin(phi) * Math.cos(theta),
+              r * Math.cos(phi),
+              r * Math.sin(phi) * Math.sin(theta)
+            );
+          };
+
+          const ports = [
+            { name: 'Mundra', lat: 22.8, lon: 69.7, rotY: -1.9, caption: 'Zero-demurrage container decantation & customs-bonded clearance at Mundra Port.' },
+            { name: 'Kandla', lat: 23.0, lon: 70.2, rotY: -2.2, caption: '24/7 heavy laydown yard staging & SAP S/4HANA MIGO/GRN sync at Kandla Port.' },
+            { name: 'Nhava Sheva', lat: 18.9, lon: 72.9, rotY: -2.6, caption: 'Specialized crane rigging & turnkey EXIM port clearance at Nhava Sheva.' }
+          ];
+
+          const beaconGeo = new THREE.SphereGeometry(0.085, 16, 16);
+          const haloGeo = new THREE.RingGeometry(0.11, 0.16, 24);
+          const portVectors = [];
+
+          ports.forEach((p, idx) => {
+            const pos = latLonToVec3(p.lat, p.lon, 1.82);
+            portVectors.push(pos);
+            const bMat = new THREE.MeshBasicMaterial({ color: idx === 0 ? 0xee2130 : 0x0f172a });
+            const beacon = new THREE.Mesh(beaconGeo, bMat);
+            beacon.position.copy(pos);
+            globeGroup.add(beacon);
+
+            const hMat = new THREE.MeshBasicMaterial({ color: 0xee2130, side: THREE.DoubleSide, transparent: true, opacity: 0.65 });
+            const halo = new THREE.Mesh(haloGeo, hMat);
+            halo.position.copy(pos.clone().multiplyScalar(1.01));
+            halo.lookAt(pos.clone().multiplyScalar(2));
+            globeGroup.add(halo);
+            p.beacon = beacon;
+            p.halo = halo;
+          });
+
+          // Curved 3D Arc Routes connecting the 3 ports
+          for (let i = 0; i < portVectors.length; i++) {
+            const pA = portVectors[i];
+            const pB = portVectors[(i + 1) % portVectors.length];
+            const mid = pA.clone().add(pB).multiplyScalar(0.5).normalize().multiplyScalar(2.35);
+            const curve = new THREE.QuadraticBezierCurve3(pA, mid, pB);
+            const arcGeo = new THREE.BufferGeometry().setFromPoints(curve.getPoints(32));
+            const arcMat = new THREE.LineBasicMaterial({ color: 0xee2130, transparent: true, opacity: 0.65 });
+            globeGroup.add(new THREE.Line(arcGeo, arcMat));
+          }
+
+          let targetRotY = ports[0].rotY;
+          let mouseOffsetX = 0;
+          let mouseOffsetY = 0;
+          let isVisible = false;
+          let pulseTick = 0;
+
+          globeGroup.rotation.y = targetRotY;
+          globeGroup.rotation.x = 0.25;
+
+          const portBtns = Array.from(document.querySelectorAll('.who-port-btn'));
+          const portCaption = document.getElementById('whoPortCaption');
+          const selectPort = (idx) => {
+            const p = ports[idx];
+            if (!p) return;
+            targetRotY = p.rotY;
+            portBtns.forEach((b, i) => {
+              const active = i === idx;
+              b.classList.toggle('is-active', active);
+              b.setAttribute('aria-selected', active ? 'true' : 'false');
+            });
+            ports.forEach((item, i) => {
+              item.beacon.material.color.setHex(i === idx ? 0xee2130 : 0x0f172a);
+              item.halo.material.opacity = i === idx ? 0.9 : 0.35;
+            });
+            if (portCaption) portCaption.textContent = p.caption;
+          };
+
+          portBtns.forEach((btn) => {
+            btn.addEventListener('click', () => {
+              selectPort(parseInt(btn.getAttribute('data-port'), 10) || 0);
+            });
+          });
+
+          whoStage.addEventListener('mousemove', (e) => {
+            const r = whoStage.getBoundingClientRect();
+            mouseOffsetX = ((e.clientX - r.left) / r.width - 0.5) * 0.45;
+            mouseOffsetY = ((e.clientY - r.top) / r.height - 0.5) * 0.3;
+          });
+
+          const resizeGlobe = () => {
+            const w = whoCanvas.clientWidth || 400;
+            const h = Math.max(whoCanvas.clientHeight || 300, 1);
+            camera.aspect = w / h;
+            camera.updateProjectionMatrix();
+            renderer.setSize(w, h);
+          };
+          window.addEventListener('resize', resizeGlobe);
+
+          const obs = new IntersectionObserver((entries) => {
+            isVisible = entries[0].isIntersecting;
+          }, { threshold: 0.05 });
+          obs.observe(whoStage);
+
+          const animateGlobe = () => {
+            requestAnimationFrame(animateGlobe);
+            if (!isVisible) return;
+            pulseTick += 0.04;
+            targetRotY += 0.0032;
+            globeGroup.rotation.y += (targetRotY + mouseOffsetX - globeGroup.rotation.y) * 0.06;
+            globeGroup.rotation.x += (0.25 + mouseOffsetY - globeGroup.rotation.x) * 0.06;
+            eqRing.rotation.z += 0.004;
+            merRing.rotation.z -= 0.003;
+            ports.forEach((p, idx) => {
+              const s = 1 + Math.sin(pulseTick + idx) * 0.22;
+              p.halo.scale.set(s, s, s);
+            });
+            renderer.render(scene, camera);
+          };
+          animateGlobe();
+        } catch (err) {
+          // Graceful fallback if WebGL context is unavailable
+        }
       }
     })();
   </script>

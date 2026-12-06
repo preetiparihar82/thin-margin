@@ -977,7 +977,7 @@
   font-style: italic;
 }
 
-/* 5. WHO WE ARE (Clean Modern Video Frame Without Bulky Bottom Overlay) */
+/* 5. WHO WE ARE (Modern Editorial Story + Three.js 3D Corridor Globe) */
 .about-who-section {
   padding: 72px 0;
   background: #f8fafc;
@@ -985,62 +985,140 @@
   overflow: hidden;
 }
 
-.about-who-grid {
+.who-modern-grid {
   display: grid;
-  grid-template-columns: 0.96fr 1.04fr;
-  gap: 54px;
+  grid-template-columns: 1.05fr 0.95fr;
+  gap: 50px;
   align-items: center;
 }
 
-.who-video-wrap {
-  position: relative;
+.who-modern-grid > * {
+  min-width: 0;
 }
 
-.who-video-frame {
-  position: relative;
-  border-radius: 22px;
-  overflow: hidden;
-  background: #0c0e12;
-  height: 410px;
-  box-shadow: 0 24px 54px rgba(15, 23, 42, 0.16);
-  border: 2px solid rgba(238, 33, 48, 0.25);
-}
-
-.who-founder-chip {
-  position: absolute;
-  bottom: -16px;
-  right: 24px;
-  z-index: 4;
-  background: #ffffff;
-  border: 1.5px solid rgba(238, 33, 48, 0.35);
-  box-shadow: 0 14px 32px rgba(15, 23, 42, 0.14);
-  border-radius: 999px;
-  padding: 8px 18px 8px 8px;
+.who-founder-inline {
   display: inline-flex;
   align-items: center;
-  gap: 12px;
+  gap: 14px;
+  background: #ffffff;
+  border: 1px solid rgba(15, 23, 42, 0.08);
+  box-shadow: 0 10px 26px rgba(15, 23, 42, 0.05);
+  border-radius: 999px;
+  padding: 7px 20px 7px 8px;
+  margin-top: 8px;
 }
 
-.who-founder-chip img {
-  width: 44px;
-  height: 44px;
+.who-founder-inline img {
+  width: 46px;
+  height: 46px;
   border-radius: 50%;
   object-fit: cover;
   border: 2px solid var(--color-accent);
 }
 
-.who-founder-chip strong {
+.who-founder-inline strong {
   display: block;
   font-family: var(--font-heading);
-  font-size: 13.5px;
+  font-size: 14px;
   font-weight: 800;
   color: #0f172a;
 }
 
-.who-founder-chip span {
-  font-size: 11px;
+.who-founder-inline span {
+  font-size: 11.5px;
   font-weight: 700;
   color: var(--color-accent);
+}
+
+.who-globe-stage {
+  position: relative;
+  border-radius: 24px;
+  padding: 24px 26px 26px;
+  background: linear-gradient(145deg, #ffffff 0%, #fff6f7 56%, #f1f5f9 100%);
+  border: 1px solid rgba(15, 23, 42, 0.08);
+  box-shadow: 0 24px 56px rgba(15, 23, 42, 0.09), inset 0 1px 0 rgba(255, 255, 255, 0.95);
+  text-align: center;
+}
+
+.who-globe-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  margin-bottom: 6px;
+}
+
+.who-globe-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  font-family: var(--font-heading);
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--color-accent);
+}
+
+.who-globe-sub {
+  font-size: 11px;
+  font-weight: 700;
+  color: #64748b;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+}
+
+.who-canvas-wrap {
+  position: relative;
+  width: 100%;
+  height: 290px;
+}
+
+#whoThreeGlobe {
+  width: 100%;
+  height: 100%;
+  display: block;
+  cursor: grab;
+}
+
+.who-port-tabs {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 5px;
+  border-radius: 999px;
+  background: rgba(15, 23, 42, 0.05);
+  margin: 6px auto 12px;
+  flex-wrap: wrap;
+  justify-content: center;
+}
+
+.who-port-btn {
+  border: none;
+  background: transparent;
+  padding: 7px 16px;
+  border-radius: 999px;
+  font-family: var(--font-heading);
+  font-size: 12px;
+  font-weight: 800;
+  color: #334155;
+  cursor: pointer;
+  transition: background 0.25s ease, color 0.25s ease, box-shadow 0.25s ease;
+}
+
+.who-port-btn.is-active {
+  background: var(--color-accent);
+  color: #ffffff;
+  box-shadow: 0 6px 16px rgba(238, 33, 48, 0.28);
+}
+
+.who-port-caption {
+  font-size: 13px;
+  line-height: 1.5;
+  color: #475569;
+  margin: 0 auto;
+  max-width: 390px;
+  min-height: 40px;
 }
 
 .who-story-content p {
@@ -1720,7 +1798,7 @@
   }
   .about-company-grid,
   .dna-constellation-grid,
-  .about-who-grid,
+  .who-modern-grid,
   .why-arch-grid,
   .team-interactive-grid {
     grid-template-columns: 1fr;
@@ -1819,9 +1897,11 @@
     font-size: 12.5px;
     padding: 7px 13px;
   }
-  .who-founder-chip {
-    position: static;
-    margin-top: 12px;
+  .who-canvas-wrap {
+    height: 240px;
+  }
+  .who-globe-stage {
+    padding: 20px 16px;
   }
   .why-arch-frame {
     height: 340px;
