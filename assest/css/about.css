@@ -694,22 +694,62 @@
 
 .dna-erp-schematic {
   position: absolute;
-  width: 240px;
+  width: 220px;
   height: auto;
-  opacity: 0.16;
+  opacity: 0.22;
   pointer-events: none;
-  animation: dnaErpFloat 11s ease-in-out infinite alternate;
+  animation: dnaErpFloat 10s ease-in-out infinite alternate;
 }
 
 .dna-erp-left {
-  top: 14%;
+  top: 8%;
   left: 2.5%;
+  width: 195px;
 }
 
 .dna-erp-right {
-  bottom: 12%;
-  right: 2.5%;
-  animation-delay: 2.5s;
+  bottom: 2%;
+  right: 2%;
+  width: 245px;
+  animation-delay: 2.2s;
+}
+
+.dna-spin-slow {
+  transform-origin: 110px 110px;
+  animation: dnaSpinCW 22s linear infinite;
+}
+
+.dna-spin-rev {
+  transform-origin: 110px 110px;
+  animation: dnaSpinCCW 16s linear infinite;
+}
+
+.dna-sync-flow {
+  animation: dnaDashFlow 2.6s linear infinite;
+}
+
+.dna-pulse-dot {
+  animation: dnaDotPulse 2.2s ease-in-out infinite;
+}
+
+@keyframes dnaSpinCW {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+
+@keyframes dnaSpinCCW {
+  from { transform: rotate(360deg); }
+  to { transform: rotate(0deg); }
+}
+
+@keyframes dnaDashFlow {
+  from { stroke-dashoffset: 22; }
+  to { stroke-dashoffset: 0; }
+}
+
+@keyframes dnaDotPulse {
+  0%, 100% { opacity: 0.55; }
+  50% { opacity: 1; }
 }
 
 @keyframes dnaErpFloat {
