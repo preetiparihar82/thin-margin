@@ -724,22 +724,33 @@
   overflow: hidden;
 }
 
-.dna-bg-vec {
+.dna-ribbon-svg {
   position: absolute;
-  width: 112px;
-  height: 112px;
-  opacity: 0.22;
-  animation: dnaVecFloat 9s ease-in-out infinite;
+  inset: 0;
+  width: 100%;
+  height: 100%;
 }
 
-.dna-vec-tl { top: 10%; left: 4%; animation-delay: 0s; }
-.dna-vec-tr { top: 12%; right: 4%; animation-delay: 2.2s; }
-.dna-vec-bl { bottom: 10%; left: 5%; animation-delay: 4.4s; }
-.dna-vec-br { bottom: 10%; right: 5%; animation-delay: 1.4s; }
+.dna-contour-1 {
+  animation: dnaContourFloat1 14s ease-in-out infinite alternate;
+}
 
-@keyframes dnaVecFloat {
-  0%, 100% { transform: translateY(0) rotate(0deg); }
-  50% { transform: translateY(-14px) rotate(4deg); }
+.dna-contour-2 {
+  animation: dnaContourFloat2 18s ease-in-out infinite alternate;
+}
+
+.dna-contour-3 {
+  animation: dnaContourFloat1 16s ease-in-out infinite alternate-reverse;
+}
+
+@keyframes dnaContourFloat1 {
+  0% { transform: translateY(0px) scaleY(1); }
+  100% { transform: translateY(-16px) scaleY(1.04); }
+}
+
+@keyframes dnaContourFloat2 {
+  0% { transform: translateY(0px) scaleY(1); }
+  100% { transform: translateY(16px) scaleY(0.96); }
 }
 
 .dna-constellation-grid {

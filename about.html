@@ -21,7 +21,7 @@
 
   <!-- Shared & About Stylesheets -->
   <link rel="stylesheet" href="assest/css/style.css?v=163.0">
-  <link rel="stylesheet" href="assest/css/about.css?v=32.0">
+  <link rel="stylesheet" href="assest/css/about.css?v=33.0">
 </head>
 <body class="tm-body">
 
@@ -340,35 +340,23 @@
     <div class="dna-sticky-bg" aria-hidden="true">
       <div class="dna-aurora-sweep"></div>
       <div class="dna-vectors-layer">
-        <!-- Top-Left: SAP / ERP Database & Sync Vector -->
-        <svg class="dna-bg-vec dna-vec-tl" viewBox="0 0 120 120" fill="none">
-          <ellipse cx="60" cy="30" rx="34" ry="11" stroke="#ee2130" stroke-width="2" />
-          <path d="M26 30v26c0 6.1 15.2 11 34 11s34-4.9 34-11V30" stroke="#ee2130" stroke-width="2" />
-          <path d="M26 56v24c0 6.1 15.2 11 34 11s34-4.9 34-11V56" stroke="#334155" stroke-width="2" />
-          <path d="M44 43h32M44 68h22" stroke="#ee2130" stroke-width="2" stroke-linecap="round" />
-        </svg>
-
-        <!-- Top-Right: EHS Safety Compliance Shield Vector -->
-        <svg class="dna-bg-vec dna-vec-tr" viewBox="0 0 120 120" fill="none">
-          <path d="M60 14L22 30v28c0 24.5 16.2 46.8 38 52 21.8-5.2 38-27.5 38-52V30L60 14z" stroke="#334155" stroke-width="2" />
-          <path d="M60 24L31 36.5v21.5c0 18.8 12.2 35.8 29 40 16.8-4.2 29-21.2 29-40V36.5L60 24z" stroke="#ee2130" stroke-width="1.6" stroke-dasharray="4 4" />
-          <path d="M45 60l10 10 21-22" stroke="#ee2130" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" />
-        </svg>
-
-        <!-- Bottom-Left: Digital Yard & GPS Spatial Indexing Vector -->
-        <svg class="dna-bg-vec dna-vec-bl" viewBox="0 0 120 120" fill="none">
-          <circle cx="60" cy="52" r="34" stroke="#334155" stroke-width="1.6" stroke-dasharray="5 5" />
-          <path d="M60 22c-13.8 0-25 11.2-25 25 0 18.5 25 43 25 43s25-24.5 25-43c0-13.8-11.2-25-25-25z" stroke="#ee2130" stroke-width="2" />
-          <circle cx="60" cy="47" r="9" stroke="#334155" stroke-width="2" />
-        </svg>
-
-        <!-- Bottom-Right: Operational Excellence & Partnership Growth Vector -->
-        <svg class="dna-bg-vec dna-vec-br" viewBox="0 0 120 120" fill="none">
-          <path d="M22 92h76" stroke="#334155" stroke-width="2" stroke-linecap="round" />
-          <rect x="28" y="64" width="14" height="28" rx="3" stroke="#334155" stroke-width="2" />
-          <rect x="53" y="48" width="14" height="44" rx="3" stroke="#ee2130" stroke-width="2" />
-          <rect x="78" y="30" width="14" height="62" rx="3" stroke="#ee2130" stroke-width="2" />
-          <path d="M28 50l24-16 14 8 24-22" stroke="#334155" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+        <!-- Architectural Flowing Contour Ribbons (No Icons, No Dots) -->
+        <svg class="dna-ribbon-svg" viewBox="0 0 1440 540" fill="none" preserveAspectRatio="none">
+          <defs>
+            <linearGradient id="dnaRibbonRed" x1="0%" y1="0%" x2="100%" y2="0%">
+              <stop offset="0%" stop-color="rgba(238, 33, 48, 0)" />
+              <stop offset="50%" stop-color="rgba(238, 33, 48, 0.14)" />
+              <stop offset="100%" stop-color="rgba(238, 33, 48, 0)" />
+            </linearGradient>
+            <linearGradient id="dnaRibbonSlate" x1="0%" y1="0%" x2="100%" y2="0%">
+              <stop offset="0%" stop-color="rgba(15, 23, 42, 0)" />
+              <stop offset="50%" stop-color="rgba(15, 23, 42, 0.08)" />
+              <stop offset="100%" stop-color="rgba(15, 23, 42, 0)" />
+            </linearGradient>
+          </defs>
+          <path class="dna-contour-1" d="M-60 140 C 260 40, 520 260, 860 150 C 1140 60, 1320 200, 1500 110" stroke="url(#dnaRibbonRed)" stroke-width="2.2" />
+          <path class="dna-contour-2" d="M-60 220 C 310 340, 620 120, 960 250 C 1210 340, 1360 180, 1500 260" stroke="url(#dnaRibbonSlate)" stroke-width="1.8" />
+          <path class="dna-contour-3" d="M-60 410 C 280 310, 590 480, 940 370 C 1200 290, 1360 420, 1500 350" stroke="url(#dnaRibbonRed)" stroke-width="1.6" />
         </svg>
       </div>
     </div>
@@ -1188,24 +1176,27 @@
           Array.from(heading.childNodes).forEach(wrapWords);
 
           const secTrigger = heading.closest('section') || heading;
-          gsap.fromTo(
-            heading.querySelectorAll('.word-reveal'),
-            { y: 24, opacity: 0, rotateX: 28 },
-            {
-              y: 0,
-              opacity: 1,
-              rotateX: 0,
-              duration: 0.6,
-              stagger: 0.05,
-              ease: 'power3.out',
-              scrollTrigger: {
-                trigger: secTrigger,
-                start: 'top 90%',
-                end: 'bottom top',
-                toggleActions: 'restart none restart reset'
+          const wordEls = heading.querySelectorAll('.word-anim, .word-reveal');
+          if (wordEls.length) {
+            gsap.fromTo(
+              wordEls,
+              { y: 26, opacity: 0, filter: 'blur(4px)' },
+              {
+                y: 0,
+                opacity: 1,
+                filter: 'blur(0px)',
+                duration: 0.72,
+                stagger: 0.075,
+                ease: 'expo.out',
+                scrollTrigger: {
+                  trigger: secTrigger,
+                  start: 'top 90%',
+                  end: 'bottom top',
+                  toggleActions: 'restart none restart reset'
+                }
               }
-            }
-          );
+            );
+          }
         });
 
         gsap.utils.toArray('.gsap-reveal-left').forEach((el) => {
