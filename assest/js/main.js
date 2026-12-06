@@ -1303,6 +1303,32 @@ function initThinMargin() {
       );
     });
   }
+
+  // Nav Menu & Contact Us Button Vertical Text-Scroll Hover Roll
+  const applyTextRoll = (el) => {
+    if (!el || el.querySelector('.nav-roll-wrap')) return;
+    const text = el.textContent.trim();
+    if (!text) return;
+    el.innerHTML = `<span class="nav-roll-wrap"><span class="nav-roll-top">${text}</span><span class="nav-roll-bot" aria-hidden="true">${text}</span></span>`;
+  };
+
+  document.querySelectorAll('.tm-nav .nav-link').forEach((link) => {
+    const directSpan = Array.from(link.children).find((c) => c.tagName === 'SPAN');
+    if (directSpan) {
+      applyTextRoll(directSpan);
+    } else {
+      const textNode = Array.from(link.childNodes).find((n) => n.nodeType === Node.TEXT_NODE && n.textContent.trim());
+      if (textNode) {
+        const text = textNode.textContent.trim();
+        const wrap = document.createElement('span');
+        wrap.className = 'nav-roll-wrap';
+        wrap.innerHTML = `<span class="nav-roll-top">${text}</span><span class="nav-roll-bot" aria-hidden="true">${text}</span>`;
+        textNode.replaceWith(wrap);
+      }
+    }
+  });
+
+  document.querySelectorAll('.btn-nav-cta .btn-text, .btn-custom .btn-text').forEach(applyTextRoll);
 }
 
 if (document.readyState === 'loading') {

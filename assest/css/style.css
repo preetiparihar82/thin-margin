@@ -871,7 +871,46 @@ div[id] {
 .nav-link:hover,
 .nav-link.active {
   color: var(--color-accent) !important;
-  transform: translateY(-1.5px);
+}
+
+/* Vertical Slot-Scroll Hover Roll for Nav Links & Contact Us CTA */
+.nav-roll-wrap {
+  position: relative;
+  display: inline-block;
+  overflow: hidden;
+  vertical-align: middle;
+  line-height: 1.25;
+}
+
+.nav-roll-top,
+.nav-roll-bot {
+  display: block;
+  transition: transform 0.38s cubic-bezier(0.19, 1, 0.22, 1);
+  will-change: transform;
+}
+
+.nav-roll-bot {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 100%;
+  transform: translateY(115%);
+}
+
+.nav-link:hover .nav-roll-top,
+.btn-custom:hover .nav-roll-top,
+.btn-swipe:hover .nav-roll-top {
+  transform: translateY(-115%);
+}
+
+.nav-link:hover .nav-roll-bot,
+.btn-custom:hover .nav-roll-bot,
+.btn-swipe:hover .nav-roll-bot {
+  transform: translateY(0%);
+}
+
+.nav-link .nav-roll-bot {
+  color: var(--color-accent);
 }
 
 .nav-arrow {
