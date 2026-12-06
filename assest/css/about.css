@@ -670,15 +670,13 @@
   filter: drop-shadow(0 0 8px rgba(238, 33, 48, 0.45));
 }
 
-/* 4. OUR DNA / OUR CORE VALUES (Compact Sticky Vectors BG + Responsive Layout) */
+/* 4. OUR DNA / OUR CORE VALUES (Wave-Shaped Section Edges + Architectural Blueprint BG) */
 .about-dna-section {
   position: relative;
-  padding: 56px 0;
+  padding: 84px 0;
   margin: 0;
   color: #0f172a;
   overflow-x: clip;
-  border-top: 1px solid #e2e8f0;
-  border-bottom: 1px solid #e2e8f0;
 }
 
 .dna-sticky-bg {
@@ -686,10 +684,47 @@
   inset: 0;
   z-index: 1;
   pointer-events: none;
-  background: radial-gradient(circle at 14% 18%, rgba(238, 33, 48, 0.08) 0%, transparent 45%),
-              radial-gradient(circle at 86% 82%, rgba(15, 23, 42, 0.07) 0%, transparent 46%),
+  background: radial-gradient(circle at 14% 22%, rgba(238, 33, 48, 0.08) 0%, transparent 45%),
+              radial-gradient(circle at 86% 78%, rgba(15, 23, 42, 0.07) 0%, transparent 46%),
               linear-gradient(135deg, #f4f7fb 0%, #fff5f6 52%, #edf2f7 100%);
   overflow: hidden;
+}
+
+.dna-blueprint-backdrop {
+  position: absolute;
+  inset: 0;
+  background-image:
+    linear-gradient(rgba(15, 23, 42, 0.04) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(15, 23, 42, 0.04) 1px, transparent 1px);
+  background-size: 52px 52px;
+  mask-image: radial-gradient(ellipse at center, rgba(0, 0, 0, 0.75) 20%, transparent 82%);
+  -webkit-mask-image: radial-gradient(ellipse at center, rgba(0, 0, 0, 0.75) 20%, transparent 82%);
+  pointer-events: none;
+}
+
+.dna-edge-wave {
+  position: absolute;
+  left: 0;
+  right: 0;
+  width: 100%;
+  height: 54px;
+  z-index: 2;
+  pointer-events: none;
+  line-height: 0;
+}
+
+.dna-edge-wave svg {
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
+.dna-edge-wave-top {
+  top: -1px;
+}
+
+.dna-edge-wave-bottom {
+  bottom: -1px;
 }
 
 .dna-aurora-sweep {
@@ -711,59 +746,6 @@
   z-index: 3;
   margin-top: 0;
   padding: 0;
-}
-
-.dna-vectors-layer {
-  position: sticky;
-  top: 0;
-  height: 100vh;
-  max-height: 100%;
-  width: 100%;
-  pointer-events: none;
-  z-index: 2;
-  overflow: hidden;
-}
-
-.dna-ribbon-svg {
-  position: absolute;
-  inset: 0;
-  width: 100%;
-  height: 100%;
-}
-
-.dna-contour-1 {
-  animation: dnaContourFloat1 7.5s ease-in-out infinite alternate;
-  transform-origin: center center;
-}
-
-.dna-contour-2 {
-  animation: dnaContourFloat2 9.5s ease-in-out infinite alternate;
-  transform-origin: center center;
-}
-
-.dna-contour-3 {
-  animation: dnaContourFloat1 8.5s ease-in-out infinite alternate-reverse;
-  transform-origin: center center;
-}
-
-.dna-contour-4 {
-  animation: dnaBottomWaveDrift 10s ease-in-out infinite alternate;
-  transform-origin: bottom center;
-}
-
-@keyframes dnaContourFloat1 {
-  0% { transform: translate3d(-28px, 10px, 0) scaleY(0.96); }
-  100% { transform: translate3d(28px, -24px, 0) scaleY(1.08); }
-}
-
-@keyframes dnaContourFloat2 {
-  0% { transform: translate3d(26px, -12px, 0) scaleY(1.06); }
-  100% { transform: translate3d(-26px, 24px, 0) scaleY(0.94); }
-}
-
-@keyframes dnaBottomWaveDrift {
-  0% { transform: translate3d(-22px, 6px, 0) scaleY(0.95); }
-  100% { transform: translate3d(22px, -8px, 0) scaleY(1.07); }
 }
 
 .dna-constellation-grid {
