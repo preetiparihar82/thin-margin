@@ -672,7 +672,7 @@
 /* 4. OUR DNA / OUR CORE VALUES (Continuous Seamless Gradient + Subtle ERP/Management Schematics) */
 .about-dna-section {
   position: relative;
-  padding: 72px 0;
+  padding: 72px 0 104px;
   margin: 0;
   color: #0f172a;
   overflow-x: clip;
@@ -708,9 +708,9 @@
 }
 
 .dna-erp-right {
-  bottom: 2%;
+  bottom: 4px;
   right: 2%;
-  width: 245px;
+  width: 205px;
   animation-delay: 2.2s;
 }
 
