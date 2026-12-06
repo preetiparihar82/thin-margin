@@ -21,7 +21,7 @@
 
   <!-- Shared & About Stylesheets -->
   <link rel="stylesheet" href="assest/css/style.css?v=163.0">
-  <link rel="stylesheet" href="assest/css/about.css?v=51.0">
+  <link rel="stylesheet" href="assest/css/about.css?v=52.0">
 </head>
 <body class="tm-body">
 
@@ -488,46 +488,116 @@
       </div>
 
       <div class="roadmap-stage">
-        <div class="roadmap-track-line" aria-hidden="true">
-          <div class="roadmap-track-fill" id="roadmapTrackFill"></div>
-        </div>
+        <!-- Animated SVG Wave Path connecting the 4 custody stages -->
+        <svg class="roadmap-wave-svg" viewBox="0 0 1200 180" preserveAspectRatio="none" aria-hidden="true">
+          <defs>
+            <linearGradient id="roadmapWaveGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+              <stop offset="0%" stop-color="#ee2130" />
+              <stop offset="50%" stop-color="#f59e0b" />
+              <stop offset="100%" stop-color="#ee2130" />
+            </linearGradient>
+            <filter id="roadmapWaveGlow" x="-10%" y="-40%" width="120%" height="180%">
+              <feGaussianBlur stdDeviation="4" result="blur" />
+              <feMerge>
+                <feMergeNode in="blur" />
+                <feMergeNode in="SourceGraphic" />
+              </feMerge>
+            </filter>
+          </defs>
+          <!-- Muted dashed base wave -->
+          <path class="roadmap-wave-base"
+                d="M 110,64 C 240,64 290,128 430,128 C 570,128 630,64 770,64 C 910,64 960,128 1090,128"
+                fill="none" />
+          <!-- Scroll-drawn glowing wave -->
+          <path class="roadmap-wave-active" id="roadmapWaveActive"
+                d="M 110,64 C 240,64 290,128 430,128 C 570,128 630,64 770,64 C 910,64 960,128 1090,128"
+                fill="none" stroke="url(#roadmapWaveGrad)" filter="url(#roadmapWaveGlow)" />
+          <!-- Continuous flowing energy pulse -->
+          <path class="roadmap-wave-pulse"
+                d="M 110,64 C 240,64 290,128 430,128 C 570,128 630,64 770,64 C 910,64 960,128 1090,128"
+                fill="none" />
+        </svg>
 
         <div class="roadmap-grid-4">
-          <div class="roadmap-step-card gsap-stagger-card">
-            <div class="roadmap-node-circle"><i class="fa-solid fa-anchor"></i></div>
-            <div class="roadmap-card-body">
-              <span class="roadmap-phase-tag">Stage 01</span>
-              <h4>24-Hr Port Decantation</h4>
-              <p>Zero container detention at Mundra, Kandla &amp; Nhava Sheva within free windows.</p>
+          <article class="roadmap-step-card roadmap-crest gsap-stagger-card">
+            <div class="roadmap-node-circle">
+              <i class="fa-solid fa-anchor"></i>
+              <span class="roadmap-node-num">01</span>
             </div>
-          </div>
+            <div class="roadmap-card-body">
+              <div class="roadmap-card-media">
+                <img src="assest/images/port_container_decantation.jpg" alt="24-Hr Port Decantation at Mundra, Kandla and Nhava Sheva" loading="lazy">
+                <span class="roadmap-phase-pill">Stage 01</span>
+              </div>
+              <div class="roadmap-card-content">
+                <h4>24-Hr Port Decantation</h4>
+                <p>Zero container detention at Mundra, Kandla &amp; Nhava Sheva within port free windows via 24/7 customs clearance and direct dispatch.</p>
+                <div class="roadmap-card-meta">
+                  <span><i class="fa-solid fa-clock"></i> Free-Window Ops</span>
+                </div>
+              </div>
+            </div>
+          </article>
 
-          <div class="roadmap-step-card gsap-stagger-card">
-            <div class="roadmap-node-circle"><i class="fa-solid fa-location-crosshairs"></i></div>
-            <div class="roadmap-card-body">
-              <span class="roadmap-phase-tag">Stage 02</span>
-              <h4>GPS Yard Indexing</h4>
-              <p>Sub-meter spatial grid mapping and RFID tracking across 100+ acre laydowns.</p>
+          <article class="roadmap-step-card roadmap-trough gsap-stagger-card">
+            <div class="roadmap-node-circle">
+              <i class="fa-solid fa-location-crosshairs"></i>
+              <span class="roadmap-node-num">02</span>
             </div>
-          </div>
+            <div class="roadmap-card-body">
+              <div class="roadmap-card-media">
+                <img src="assest/images/inventory_management.webp" alt="GPS Yard Indexing and Bonded Laydown Control" loading="lazy">
+                <span class="roadmap-phase-pill">Stage 02</span>
+              </div>
+              <div class="roadmap-card-content">
+                <h4>GPS Yard Indexing</h4>
+                <p>Sub-meter spatial grid mapping, RFID asset tagging, and weatherproof bonded yard staging across 100+ acre laydowns.</p>
+                <div class="roadmap-card-meta">
+                  <span><i class="fa-solid fa-satellite-dish"></i> Sub-Meter RFID</span>
+                </div>
+              </div>
+            </div>
+          </article>
 
-          <div class="roadmap-step-card gsap-stagger-card">
-            <div class="roadmap-node-circle"><i class="fa-solid fa-network-wired"></i></div>
-            <div class="roadmap-card-body">
-              <span class="roadmap-phase-tag">Stage 03</span>
-              <h4>Live SAP S/4HANA Sync</h4>
-              <p>Instant MIGO/GRN ledger reconciliation eliminating physical-to-ERP variance.</p>
+          <article class="roadmap-step-card roadmap-crest gsap-stagger-card">
+            <div class="roadmap-node-circle">
+              <i class="fa-solid fa-network-wired"></i>
+              <span class="roadmap-node-num">03</span>
             </div>
-          </div>
+            <div class="roadmap-card-body">
+              <div class="roadmap-card-media">
+                <img src="assest/images/sap_erp_solutions.jpg" alt="Live SAP S/4HANA Sync and MIGO GRN Reconciliation" loading="lazy">
+                <span class="roadmap-phase-pill">Stage 03</span>
+              </div>
+              <div class="roadmap-card-content">
+                <h4>Live SAP S/4HANA Sync</h4>
+                <p>Real-time MIGO/GRN ledger synchronization, automated batch verification, and cycle audits eliminating physical-to-ERP variance.</p>
+                <div class="roadmap-card-meta">
+                  <span><i class="fa-solid fa-database"></i> Zero-Variance ERP</span>
+                </div>
+              </div>
+            </div>
+          </article>
 
-          <div class="roadmap-step-card gsap-stagger-card">
-            <div class="roadmap-node-circle"><i class="fa-solid fa-shield-halved"></i></div>
-            <div class="roadmap-card-body">
-              <span class="roadmap-phase-tag">Stage 04</span>
-              <h4>100% EHS &amp; Preservation</h4>
-              <p>ISO-grade safety, statutory compliance, and weatherproof asset custody.</p>
+          <article class="roadmap-step-card roadmap-trough gsap-stagger-card">
+            <div class="roadmap-node-circle">
+              <i class="fa-solid fa-shield-halved"></i>
+              <span class="roadmap-node-num">04</span>
             </div>
-          </div>
+            <div class="roadmap-card-body">
+              <div class="roadmap-card-media">
+                <img src="assest/images/EHS Commitment.jpg" alt="100% EHS Compliance and Asset Preservation" loading="lazy">
+                <span class="roadmap-phase-pill">Stage 04</span>
+              </div>
+              <div class="roadmap-card-content">
+                <h4>100% EHS &amp; Preservation</h4>
+                <p>ISO-aligned safety protocols, certified heavy rigging, statutory compliance, and asset preservation through commissioning.</p>
+                <div class="roadmap-card-meta">
+                  <span><i class="fa-solid fa-helmet-safety"></i> ISO EHS Custody</span>
+                </div>
+              </div>
+            </div>
+          </article>
         </div>
       </div>
     </div>
@@ -1109,17 +1179,23 @@
           );
         });
 
-        // Roadmap horizontal progress track fill on scroll
-        const roadmapFill = document.getElementById('roadmapTrackFill');
-        if (roadmapFill) {
-          gsap.to(roadmapFill, {
-            width: '100%',
-            duration: 1.35,
-            ease: 'power3.out',
+        // Roadmap curved SVG wave path draw-in on scroll
+        const roadmapWave = document.getElementById('roadmapWaveActive');
+        if (roadmapWave && typeof roadmapWave.getTotalLength === 'function') {
+          const waveLen = roadmapWave.getTotalLength();
+          gsap.set(roadmapWave, {
+            strokeDasharray: waveLen,
+            strokeDashoffset: waveLen
+          });
+          gsap.to(roadmapWave, {
+            strokeDashoffset: 0,
+            duration: 1.75,
+            ease: 'power2.out',
             scrollTrigger: {
               trigger: '#corePriorityRoadmap',
               start: 'top 76%',
-              toggleActions: 'play none none reverse'
+              end: 'bottom 10%',
+              toggleActions: 'restart none restart reset'
             }
           });
         }
