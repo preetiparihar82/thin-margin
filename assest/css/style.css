@@ -269,14 +269,14 @@ section,
 
 .btn-custom:hover,
 .btn-swipe:hover {
-  transform: translateY(-3px) scale(1.045);
+  transform: none;
   box-shadow: 0 10px 24px rgba(0, 0, 0, 0.24) !important;
   border-color: #0c0e12;
 }
 
 .btn-custom:active,
 .btn-swipe:active {
-  transform: translateY(1px) scale(0.96);
+  transform: scale(0.98);
   transition-duration: 0.12s;
 }
 
@@ -2128,7 +2128,7 @@ div[id] {
 
 .card-action-link:hover {
   background: var(--color-accent-hover);
-  transform: translateY(-2px) scale(1.06);
+  transform: none;
   box-shadow: 0 8px 18px rgba(238, 33, 48, 0.42);
 }
 
@@ -4682,20 +4682,20 @@ div[id] {
   background: linear-gradient(135deg, #b82232 0%, #991b28 100%);
   color: #ffffff;
   border: none;
-  border-radius: 8px;
-  padding: 10.5px 28px;
+  border-radius: 999px;
+  padding: 11px 30px;
   font-family: var(--font-heading);
   font-size: 14px;
   font-weight: 700;
   cursor: pointer;
   overflow: hidden;
   box-shadow: 0 6px 20px rgba(184, 34, 50, 0.3);
-  transition: background 0.3s ease, transform 0.2s ease, box-shadow 0.3s ease;
+  transition: background 0.3s ease, box-shadow 0.3s ease;
 }
 
 .airplane-submit-btn:hover {
   background: linear-gradient(135deg, #cb2739 0%, #a81e2d 100%);
-  transform: translateY(-2px);
+  transform: none;
   box-shadow: 0 10px 24px rgba(184, 34, 50, 0.4);
 }
 
@@ -5491,14 +5491,14 @@ div[id] {
 
 .side-drawer-submit-btn:hover,
 .consult-modal-submit-btn:hover {
-  background: var(--color-accent-hover);
-  transform: translateY(-3px) scale(1.025);
-  box-shadow: 0 10px 22px rgba(238, 33, 48, 0.36);
+  background: #0c0e12;
+  transform: none;
+  box-shadow: 0 10px 24px rgba(15, 23, 42, 0.28);
 }
 
 .side-drawer-submit-btn:active,
 .consult-modal-submit-btn:active {
-  transform: translateY(1px) scale(0.97);
+  transform: scale(0.985);
 }
 
 .form-row {
