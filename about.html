@@ -21,7 +21,7 @@
 
   <!-- Shared & About Stylesheets -->
   <link rel="stylesheet" href="assest/css/style.css?v=163.0">
-  <link rel="stylesheet" href="assest/css/about.css?v=31.0">
+  <link rel="stylesheet" href="assest/css/about.css?v=32.0">
 </head>
 <body class="tm-body">
 
@@ -383,7 +383,13 @@
       <div class="dna-constellation-grid">
         <article class="dna-node-card tilt-glow-card">
           <div class="dna-node-head">
-            <div class="dna-node-hex"><i class="fa-solid fa-microchip"></i></div>
+            <div class="dna-node-hex">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <rect x="7" y="7" width="10" height="10" rx="2" />
+                <path d="M9 1v3M15 1v3M9 20v3M15 20v3M20 9h3M20 14h3M1 9h3M1 14h3" />
+                <circle cx="12" cy="12" r="2" fill="#ff4d5a" stroke="none" />
+              </svg>
+            </div>
             <span class="dna-node-pill">01 · Tech &amp; Custody</span>
           </div>
           <h3>Integrity &amp; Innovation</h3>
@@ -392,7 +398,12 @@
 
         <article class="dna-node-card dna-node-featured tilt-glow-card">
           <div class="dna-node-head">
-            <div class="dna-node-hex"><i class="fa-solid fa-shield-halved"></i></div>
+            <div class="dna-node-hex">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M12 2.5L4.5 5.8v5.5c0 5.1 3.2 9.7 7.5 11.2 4.3-1.5 7.5-6.1 7.5-11.2V5.8L12 2.5z" />
+                <path d="M9 12l2 2 4-4.2" stroke="#ff4d5a" stroke-width="2" />
+              </svg>
+            </div>
             <span class="dna-node-pill">02 · Zero Harm</span>
           </div>
           <h3>Safety First</h3>
@@ -401,7 +412,13 @@
 
         <article class="dna-node-card tilt-glow-card">
           <div class="dna-node-head">
-            <div class="dna-node-hex"><i class="fa-solid fa-handshake"></i></div>
+            <div class="dna-node-hex">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M16 11c1.66 0 3-1.34 3-3S17.66 5 16 5s-3 1.34-3 3 1.34 3 3 3zM8 11c1.66 0 3-1.34 3-3S9.66 5 8 5 5 6.34 5 8s1.34 3 3 3z" />
+                <path d="M2 19c0-2.8 2.7-4.5 6-4.5 1.3 0 2.5.3 3.5.8M13 19c0-2.5 2.4-4.5 5.5-4.5 2.3 0 3.5 1.1 3.5 4.5" />
+                <circle cx="12" cy="17.5" r="1.6" fill="#ff4d5a" stroke="none" />
+              </svg>
+            </div>
             <span class="dna-node-pill">03 · Partnerships</span>
           </div>
           <h3>Client Trust</h3>
@@ -1453,18 +1470,33 @@
           });
         }
 
-        // OUR DNA: Replayable 3D Constellation Node & Quote Reveal
+        // OUR DNA: Replayable 3D Constellation Node, Medallion & Quote Reveal
         const dnaSection = document.getElementById('ourDnaSection');
         if (dnaSection) {
           gsap.from('.dna-node-card', {
-            y: 52,
-            scale: 0.86,
-            transformPerspective: 1000,
-            rotateX: 16,
+            y: 44,
+            scale: 0.94,
             opacity: 0,
             duration: 0.85,
             stagger: 0.14,
-            ease: 'power3.out',
+            ease: 'expo.out',
+            clearProps: 'transform',
+            scrollTrigger: {
+              trigger: dnaSection,
+              start: 'top 84%',
+              end: 'bottom 8%',
+              toggleActions: 'restart none restart reset'
+            }
+          });
+
+          gsap.from('.dna-node-hex', {
+            scale: 0.45,
+            rotation: -22,
+            opacity: 0,
+            duration: 0.75,
+            delay: 0.12,
+            stagger: 0.14,
+            ease: 'back.out(1.7)',
             clearProps: 'transform',
             scrollTrigger: {
               trigger: dnaSection,
