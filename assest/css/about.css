@@ -1122,13 +1122,29 @@
   color: #0f172a;
 }
 
-/* 6. OUR CORE PRIORITY - DYNAMIC ANIMATED WAVE ROADMAP */
+/* 6. OUR CORE PRIORITY - DYNAMIC THREE.JS + ANIMATED WAVE ROADMAP */
 .about-roadmap-section {
-  padding: 84px 0 88px;
-  background: radial-gradient(circle at 50% 0%, #1a1216 0%, #0c0e12 58%, #090b0f 100%);
+  padding: 88px 0 92px;
+  background: linear-gradient(155deg, #070b14 0%, #0d1629 52%, #140d18 100%);
   color: #ffffff;
   overflow: hidden;
   position: relative;
+}
+
+.roadmap-three-bg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  display: block;
+  pointer-events: none;
+  z-index: 0;
+  opacity: 0.92;
+}
+
+.roadmap-content-layer {
+  position: relative;
+  z-index: 2;
 }
 
 .about-roadmap-section .section-heading-large {
@@ -1136,7 +1152,7 @@
 }
 
 .about-roadmap-section .section-lead-text {
-  color: rgba(255, 255, 255, 0.78);
+  color: rgba(226, 232, 240, 0.84);
 }
 
 .roadmap-stage {
@@ -1155,7 +1171,7 @@
 }
 
 .roadmap-wave-base {
-  stroke: rgba(255, 255, 255, 0.14);
+  stroke: rgba(148, 163, 184, 0.22);
   stroke-width: 3;
   stroke-dasharray: 8 8;
 }
@@ -1166,11 +1182,11 @@
 }
 
 .roadmap-wave-pulse {
-  stroke: rgba(255, 255, 255, 0.85);
-  stroke-width: 3;
+  stroke: rgba(125, 211, 252, 0.95);
+  stroke-width: 3.2;
   stroke-linecap: round;
-  stroke-dasharray: 18 190;
-  animation: roadmapWaveFlow 4.2s linear infinite;
+  stroke-dasharray: 20 190;
+  animation: roadmapWaveFlow 4.0s linear infinite;
 }
 
 @keyframes roadmapWaveFlow {
@@ -1212,16 +1228,16 @@
   width: 64px;
   height: 64px;
   border-radius: 50%;
-  background: linear-gradient(145deg, #1a1d24 0%, #0e1015 100%);
-  border: 2.5px solid var(--color-accent);
+  background: linear-gradient(145deg, #0f172a 0%, #090d16 100%);
+  border: 2.5px solid #38bdf8;
   color: #ffffff;
   display: flex;
   align-items: center;
   justify-content: center;
   font-size: 22px;
   margin-bottom: 22px;
-  box-shadow: 0 0 0 7px rgba(238, 33, 48, 0.16), 0 12px 26px rgba(0, 0, 0, 0.45);
-  transition: transform 0.35s cubic-bezier(0.34, 1.56, 0.64, 1), background 0.3s ease, box-shadow 0.3s ease;
+  box-shadow: 0 0 0 7px rgba(56, 189, 248, 0.16), 0 12px 26px rgba(0, 0, 0, 0.45);
+  transition: transform 0.35s cubic-bezier(0.34, 1.56, 0.64, 1), background 0.3s ease, border-color 0.3s ease, box-shadow 0.3s ease;
 }
 
 .roadmap-node-num {
@@ -1231,7 +1247,7 @@
   width: 24px;
   height: 24px;
   border-radius: 50%;
-  background: var(--color-accent);
+  background: linear-gradient(135deg, #38bdf8 0%, #818cf8 100%);
   color: #ffffff;
   font-family: var(--font-number);
   font-size: 10.5px;
@@ -1239,13 +1255,14 @@
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  border: 2px solid #0c0e12;
+  border: 2px solid #090d16;
 }
 
 .roadmap-step-card:hover .roadmap-node-circle {
   transform: scale(1.12);
-  background: var(--color-accent);
-  box-shadow: 0 0 0 9px rgba(238, 33, 48, 0.24), 0 14px 30px rgba(238, 33, 48, 0.35);
+  background: linear-gradient(135deg, #0284c7 0%, #4f46e5 100%);
+  border-color: #7dd3fc;
+  box-shadow: 0 0 0 9px rgba(56, 189, 248, 0.24), 0 14px 30px rgba(56, 189, 248, 0.35);
 }
 
 .roadmap-card-body {

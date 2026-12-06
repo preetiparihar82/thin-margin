@@ -21,7 +21,7 @@
 
   <!-- Shared & About Stylesheets -->
   <link rel="stylesheet" href="assest/css/style.css?v=163.0">
-  <link rel="stylesheet" href="assest/css/about.css?v=52.0">
+  <link rel="stylesheet" href="assest/css/about.css?v=53.0">
 </head>
 <body class="tm-body">
 
@@ -476,13 +476,14 @@
 
   <!-- 8. OUR CORE PRIORITY - DYNAMIC ANIMATED ROADMAP -->
   <section class="about-roadmap-section" id="corePriorityRoadmap">
-    <div class="tm-container">
-      <div class="section-title-wrap center-align reveal-fade-up">
-        <span class="section-kicker-pill" style="background: rgba(238,33,48,0.18); color: #ff6b76; border-color: rgba(238,33,48,0.4);">OUR CORE PRIORITY</span>
+    <canvas id="roadmapThreeBg" class="roadmap-three-bg" aria-hidden="true"></canvas>
+    <div class="tm-container roadmap-content-layer">
+      <div class="section-title-wrap center-align">
+        <span class="section-kicker-pill" style="background: rgba(56,189,248,0.14); color: #7dd3fc; border-color: rgba(56,189,248,0.38);">OUR CORE PRIORITY</span>
         <h2 class="section-heading-large">
           Operational Custody <span class="text-accent">Roadmap</span>
         </h2>
-        <p class="section-lead-text">
+        <p class="section-lead-text roadmap-lead-animate">
           A four-stage execution priority protecting high-value capital equipment from seaport arrival to final ledger sign-off.
         </p>
       </div>
@@ -492,12 +493,13 @@
         <svg class="roadmap-wave-svg" viewBox="0 0 1200 180" preserveAspectRatio="none" aria-hidden="true">
           <defs>
             <linearGradient id="roadmapWaveGrad" x1="0%" y1="0%" x2="100%" y2="0%">
-              <stop offset="0%" stop-color="#ee2130" />
-              <stop offset="50%" stop-color="#f59e0b" />
-              <stop offset="100%" stop-color="#ee2130" />
+              <stop offset="0%" stop-color="#38bdf8" />
+              <stop offset="35%" stop-color="#818cf8" />
+              <stop offset="70%" stop-color="#2dd4bf" />
+              <stop offset="100%" stop-color="#f43f5e" />
             </linearGradient>
             <filter id="roadmapWaveGlow" x="-10%" y="-40%" width="120%" height="180%">
-              <feGaussianBlur stdDeviation="4" result="blur" />
+              <feGaussianBlur stdDeviation="4.5" result="blur" />
               <feMerge>
                 <feMergeNode in="blur" />
                 <feMergeNode in="SourceGraphic" />
@@ -960,9 +962,10 @@
     </a>
   </div>
 
-  <!-- GSAP + ScrollTrigger Libraries -->
+  <!-- GSAP + ScrollTrigger + Three.js Libraries -->
   <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
 
   <!-- Shared Main Script -->
   <script src="assest/js/main.js?v=127.0"></script>
@@ -1198,6 +1201,54 @@
               toggleActions: 'restart none restart reset'
             }
           });
+        }
+
+        // Roadmap lead description & stage card descriptions word/fade reveal
+        const roadmapSecEl = document.getElementById('corePriorityRoadmap');
+        if (roadmapSecEl) {
+          const leadEl = roadmapSecEl.querySelector('.roadmap-lead-animate');
+          if (leadEl) {
+            const leadWords = leadEl.textContent.trim().split(/\s+/);
+            leadEl.innerHTML = leadWords.map((w) => `<span class="word-reveal">${w}</span>`).join(' ');
+            gsap.fromTo(
+              leadEl.querySelectorAll('.word-reveal'),
+              { y: 14, opacity: 0, filter: 'blur(4px)' },
+              {
+                y: 0,
+                opacity: 1,
+                filter: 'blur(0px)',
+                duration: 0.5,
+                delay: 0.14,
+                stagger: 0.025,
+                ease: 'expo.out',
+                scrollTrigger: {
+                  trigger: roadmapSecEl,
+                  start: 'top 84%',
+                  end: 'bottom 8%',
+                  toggleActions: 'restart none restart reset'
+                }
+              }
+            );
+          }
+
+          gsap.fromTo(
+            roadmapSecEl.querySelectorAll('.roadmap-card-content h4, .roadmap-card-content p'),
+            { y: 14, opacity: 0 },
+            {
+              y: 0,
+              opacity: 1,
+              duration: 0.6,
+              stagger: 0.07,
+              delay: 0.2,
+              ease: 'power3.out',
+              scrollTrigger: {
+                trigger: roadmapSecEl,
+                start: 'top 78%',
+                end: 'bottom 8%',
+                toggleActions: 'restart none restart reset'
+              }
+            }
+          );
         }
 
         // Section Heading & Kicker Kinetic Word-by-Word Reveal (anchored to parent section so they stay visible)
@@ -1757,6 +1808,131 @@
             }
           });
         });
+      }
+
+      // 5. THREE.JS 3D TELEMETRY WAVE MESH & NETWORK CONSTELLATION FOR ROADMAP BG
+      const roadmapCanvas = document.getElementById('roadmapThreeBg');
+      const roadmapSection = document.getElementById('corePriorityRoadmap');
+      if (roadmapCanvas && roadmapSection && typeof THREE !== 'undefined') {
+        const renderer = new THREE.WebGLRenderer({ canvas: roadmapCanvas, alpha: true, antialias: true });
+        renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
+
+        const scene = new THREE.Scene();
+        const camera = new THREE.PerspectiveCamera(48, 1, 0.1, 100);
+        camera.position.set(0, 4.2, 13.5);
+        camera.lookAt(0, 0, 0);
+
+        const resizeRoadmapThree = () => {
+          const w = roadmapSection.clientWidth || window.innerWidth;
+          const h = roadmapSection.clientHeight || 620;
+          renderer.setSize(w, h, false);
+          camera.aspect = w / h;
+          camera.updateProjectionMatrix();
+        };
+        resizeRoadmapThree();
+        window.addEventListener('resize', resizeRoadmapThree);
+
+        // Undulating 3D Supply Chain Wave Particle Grid
+        const cols = 48;
+        const rows = 24;
+        const totalPts = cols * rows;
+        const positions = new Float32Array(totalPts * 3);
+        const colors = new Float32Array(totalPts * 3);
+        const cStart = new THREE.Color(0x38bdf8);
+        const cMid = new THREE.Color(0x818cf8);
+        const cEnd = new THREE.Color(0xee2130);
+
+        let ptr = 0;
+        for (let i = 0; i < cols; i++) {
+          for (let j = 0; j < rows; j++) {
+            const x = (i - cols / 2) * 0.56;
+            const z = (j - rows / 2) * 0.56;
+            positions[ptr * 3] = x;
+            positions[ptr * 3 + 1] = 0;
+            positions[ptr * 3 + 2] = z;
+
+            const t = i / (cols - 1);
+            const col = t < 0.5
+              ? cStart.clone().lerp(cMid, t * 2)
+              : cMid.clone().lerp(cEnd, (t - 0.5) * 2);
+            colors[ptr * 3] = col.r;
+            colors[ptr * 3 + 1] = col.g;
+            colors[ptr * 3 + 2] = col.b;
+            ptr++;
+          }
+        }
+
+        const waveGeo = new THREE.BufferGeometry();
+        waveGeo.setAttribute('position', new THREE.BufferAttribute(positions, 3));
+        waveGeo.setAttribute('color', new THREE.BufferAttribute(colors, 3));
+
+        const waveMat = new THREE.PointsMaterial({
+          size: 0.085,
+          vertexColors: true,
+          transparent: true,
+          opacity: 0.72,
+          blending: THREE.AdditiveBlending
+        });
+        const wavePoints = new THREE.Points(waveGeo, waveMat);
+        wavePoints.position.y = -1.6;
+        scene.add(wavePoints);
+
+        // Subtle 3D Wireframe Logistics Network Globe / Polyhedron
+        const netGeo = new THREE.IcosahedronGeometry(3.2, 1);
+        const netWire = new THREE.WireframeGeometry(netGeo);
+        const netMat = new THREE.LineBasicMaterial({
+          color: 0x38bdf8,
+          transparent: true,
+          opacity: 0.14
+        });
+        const netMesh = new THREE.LineSegments(netWire, netMat);
+        netMesh.position.set(0, 0.5, -2.5);
+        scene.add(netMesh);
+
+        let targetMouseX = 0;
+        let targetMouseY = 0;
+        roadmapSection.addEventListener('mousemove', (e) => {
+          const rect = roadmapSection.getBoundingClientRect();
+          targetMouseX = ((e.clientX - rect.left) / rect.width - 0.5) * 1.4;
+          targetMouseY = ((e.clientY - rect.top) / rect.height - 0.5) * 0.7;
+        });
+
+        let isRoadmapVisible = true;
+        if ('IntersectionObserver' in window) {
+          const io = new IntersectionObserver((entries) => {
+            isRoadmapVisible = entries[0] ? entries[0].isIntersecting : true;
+          }, { threshold: 0.05 });
+          io.observe(roadmapSection);
+        }
+
+        let clockTime = 0;
+        const animateRoadmapThree = () => {
+          requestAnimationFrame(animateRoadmapThree);
+          if (!isRoadmapVisible) return;
+
+          clockTime += 0.022;
+          const posAttr = waveGeo.attributes.position;
+          let idx = 0;
+          for (let i = 0; i < cols; i++) {
+            for (let j = 0; j < rows; j++) {
+              const y =
+                Math.sin(i * 0.24 + clockTime) * 0.65 +
+                Math.cos(j * 0.30 + clockTime * 0.85) * 0.42;
+              posAttr.setY(idx, y);
+              idx++;
+            }
+          }
+          posAttr.needsUpdate = true;
+
+          netMesh.rotation.y += 0.0022;
+          netMesh.rotation.x += 0.0011;
+          camera.position.x += (targetMouseX - camera.position.x) * 0.04;
+          camera.position.y += (4.2 - targetMouseY - camera.position.y) * 0.04;
+          camera.lookAt(0, -0.4, 0);
+
+          renderer.render(scene, camera);
+        };
+        animateRoadmapThree();
       }
 
     })();
