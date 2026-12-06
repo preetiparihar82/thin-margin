@@ -669,19 +669,44 @@
   filter: drop-shadow(0 0 8px rgba(238, 33, 48, 0.45));
 }
 
-/* 4. OUR DNA / OUR CORE VALUES (Continuous Seamless Gradient + Subtle ERP/Management Schematics) */
+/* 4. OUR DNA / OUR CORE VALUES (Wave-Shaped Section Edges + Subtle ERP/Management Schematics) */
 .about-dna-section {
   position: relative;
-  padding: 68px 0 88px;
+  padding: 82px 0 94px;
   margin: 0;
   color: #0f172a;
   overflow-x: clip;
-  background-color: #f8fafc;
+  background-color: #f4f7fb;
   background-image:
     radial-gradient(circle at 14% 26%, rgba(238, 33, 48, 0.08) 0%, transparent 44%),
     radial-gradient(circle at 86% 74%, rgba(15, 23, 42, 0.06) 0%, transparent 46%),
-    linear-gradient(180deg, #f8fafc 0%, #fff4f5 28%, #fff4f5 72%, #f8fafc 100%);
+    linear-gradient(135deg, #f4f7fb 0%, #fff1f2 52%, #edf2f7 100%);
   background-attachment: fixed;
+}
+
+.dna-edge-wave {
+  position: absolute;
+  left: 0;
+  right: 0;
+  width: 100%;
+  height: 46px;
+  z-index: 2;
+  pointer-events: none;
+  line-height: 0;
+}
+
+.dna-edge-wave svg {
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
+.dna-edge-wave-top {
+  top: -1px;
+}
+
+.dna-edge-wave-bottom {
+  bottom: -1px;
 }
 
 .dna-sticky-bg {
