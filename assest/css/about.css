@@ -401,12 +401,30 @@
 /* 3. OUR APPROACH (Interactive Strategic Stage: Vision & Mission) */
 .about-approach-section {
   position: relative;
-  padding: 64px 0 24px;
+  padding: 64px 0 68px;
   background: radial-gradient(circle at 12% 18%, rgba(238, 33, 48, 0.05) 0%, transparent 44%),
               radial-gradient(circle at 88% 82%, rgba(15, 23, 42, 0.05) 0%, transparent 46%),
               #f8fafc;
   border-top: 1px solid #eef2f7;
   overflow: hidden;
+}
+
+.approach-bottom-wave {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: -1px;
+  width: 100%;
+  height: 48px;
+  pointer-events: none;
+  line-height: 0;
+  z-index: 3;
+}
+
+.approach-bottom-wave svg {
+  width: 100%;
+  height: 100%;
+  display: block;
 }
 
 .approach-bg-glow {
@@ -672,16 +690,12 @@
 /* 4. OUR DNA / OUR CORE VALUES (Wave-Shaped Section Edges + Subtle ERP/Management Schematics) */
 .about-dna-section {
   position: relative;
-  padding: 82px 0 94px;
+  padding: 62px 0 90px;
   margin: 0;
   color: #0f172a;
   overflow-x: clip;
   background-color: #f4f7fb;
-  background-image:
-    radial-gradient(circle at 14% 26%, rgba(238, 33, 48, 0.08) 0%, transparent 44%),
-    radial-gradient(circle at 86% 74%, rgba(15, 23, 42, 0.06) 0%, transparent 46%),
-    linear-gradient(135deg, #f4f7fb 0%, #fff1f2 52%, #edf2f7 100%);
-  background-attachment: fixed;
+  background-image: linear-gradient(135deg, #f4f7fb 0%, #fff1f2 52%, #edf2f7 100%);
 }
 
 .dna-edge-wave {
