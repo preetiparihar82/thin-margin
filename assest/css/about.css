@@ -732,25 +732,38 @@
 }
 
 .dna-contour-1 {
-  animation: dnaContourFloat1 14s ease-in-out infinite alternate;
+  animation: dnaContourFloat1 7.5s ease-in-out infinite alternate;
+  transform-origin: center center;
 }
 
 .dna-contour-2 {
-  animation: dnaContourFloat2 18s ease-in-out infinite alternate;
+  animation: dnaContourFloat2 9.5s ease-in-out infinite alternate;
+  transform-origin: center center;
 }
 
 .dna-contour-3 {
-  animation: dnaContourFloat1 16s ease-in-out infinite alternate-reverse;
+  animation: dnaContourFloat1 8.5s ease-in-out infinite alternate-reverse;
+  transform-origin: center center;
+}
+
+.dna-contour-4 {
+  animation: dnaBottomWaveDrift 10s ease-in-out infinite alternate;
+  transform-origin: bottom center;
 }
 
 @keyframes dnaContourFloat1 {
-  0% { transform: translateY(0px) scaleY(1); }
-  100% { transform: translateY(-16px) scaleY(1.04); }
+  0% { transform: translate3d(-28px, 10px, 0) scaleY(0.96); }
+  100% { transform: translate3d(28px, -24px, 0) scaleY(1.08); }
 }
 
 @keyframes dnaContourFloat2 {
-  0% { transform: translateY(0px) scaleY(1); }
-  100% { transform: translateY(16px) scaleY(0.96); }
+  0% { transform: translate3d(26px, -12px, 0) scaleY(1.06); }
+  100% { transform: translate3d(-26px, 24px, 0) scaleY(0.94); }
+}
+
+@keyframes dnaBottomWaveDrift {
+  0% { transform: translate3d(-22px, 6px, 0) scaleY(0.95); }
+  100% { transform: translate3d(22px, -8px, 0) scaleY(1.07); }
 }
 
 .dna-constellation-grid {

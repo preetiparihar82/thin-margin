@@ -21,7 +21,7 @@
 
   <!-- Shared & About Stylesheets -->
   <link rel="stylesheet" href="assest/css/style.css?v=163.0">
-  <link rel="stylesheet" href="assest/css/about.css?v=33.0">
+  <link rel="stylesheet" href="assest/css/about.css?v=34.0">
 </head>
 <body class="tm-body">
 
@@ -340,30 +340,36 @@
     <div class="dna-sticky-bg" aria-hidden="true">
       <div class="dna-aurora-sweep"></div>
       <div class="dna-vectors-layer">
-        <!-- Architectural Flowing Contour Ribbons (No Icons, No Dots) -->
+        <!-- Architectural Flowing Contour Ribbons + Bottom Wave Band -->
         <svg class="dna-ribbon-svg" viewBox="0 0 1440 540" fill="none" preserveAspectRatio="none">
           <defs>
             <linearGradient id="dnaRibbonRed" x1="0%" y1="0%" x2="100%" y2="0%">
-              <stop offset="0%" stop-color="rgba(238, 33, 48, 0)" />
-              <stop offset="50%" stop-color="rgba(238, 33, 48, 0.14)" />
-              <stop offset="100%" stop-color="rgba(238, 33, 48, 0)" />
+              <stop offset="0%" stop-color="rgba(238, 33, 48, 0.02)" />
+              <stop offset="50%" stop-color="rgba(238, 33, 48, 0.28)" />
+              <stop offset="100%" stop-color="rgba(238, 33, 48, 0.02)" />
             </linearGradient>
             <linearGradient id="dnaRibbonSlate" x1="0%" y1="0%" x2="100%" y2="0%">
-              <stop offset="0%" stop-color="rgba(15, 23, 42, 0)" />
-              <stop offset="50%" stop-color="rgba(15, 23, 42, 0.08)" />
-              <stop offset="100%" stop-color="rgba(15, 23, 42, 0)" />
+              <stop offset="0%" stop-color="rgba(15, 23, 42, 0.02)" />
+              <stop offset="50%" stop-color="rgba(15, 23, 42, 0.15)" />
+              <stop offset="100%" stop-color="rgba(15, 23, 42, 0.02)" />
+            </linearGradient>
+            <linearGradient id="dnaBottomFill" x1="0%" y1="0%" x2="100%" y2="0%">
+              <stop offset="0%" stop-color="rgba(238, 33, 48, 0.06)" />
+              <stop offset="50%" stop-color="rgba(238, 33, 48, 0.11)" />
+              <stop offset="100%" stop-color="rgba(15, 23, 42, 0.06)" />
             </linearGradient>
           </defs>
-          <path class="dna-contour-1" d="M-60 140 C 260 40, 520 260, 860 150 C 1140 60, 1320 200, 1500 110" stroke="url(#dnaRibbonRed)" stroke-width="2.2" />
-          <path class="dna-contour-2" d="M-60 220 C 310 340, 620 120, 960 250 C 1210 340, 1360 180, 1500 260" stroke="url(#dnaRibbonSlate)" stroke-width="1.8" />
-          <path class="dna-contour-3" d="M-60 410 C 280 310, 590 480, 940 370 C 1200 290, 1360 420, 1500 350" stroke="url(#dnaRibbonRed)" stroke-width="1.6" />
+          <path class="dna-contour-1" d="M-120 120 C 240 20, 520 230, 860 120 C 1140 30, 1340 190, 1560 95" stroke="url(#dnaRibbonRed)" stroke-width="2.6" />
+          <path class="dna-contour-2" d="M-120 230 C 300 350, 620 110, 960 250 C 1220 345, 1380 175, 1560 265" stroke="url(#dnaRibbonSlate)" stroke-width="2.2" />
+          <path class="dna-contour-3" d="M-120 435 C 260 335, 580 500, 940 385 C 1220 295, 1380 445, 1560 365" stroke="url(#dnaRibbonRed)" stroke-width="2.2" />
+          <path class="dna-contour-4" d="M-120 485 C 280 415, 620 535, 980 445 C 1240 380, 1400 495, 1560 440 L 1560 560 L -120 560 Z" fill="url(#dnaBottomFill)" />
         </svg>
       </div>
     </div>
     <div class="tm-container dna-content-layer">
-      <div class="section-title-wrap center-align reveal-fade-up">
+      <div class="section-title-wrap center-align">
         <span class="section-kicker-pill">OUR DNA <span class="heading-waveform" aria-hidden="true"><span></span><span></span><span></span><span></span><span></span></span></span>
-        <h2 class="section-heading-large">
+        <h2 class="section-heading-large dna-heading-anim">
           Our Core <span class="text-accent">Values</span>
         </h2>
       </div>
@@ -1461,9 +1467,59 @@
           });
         }
 
-        // OUR DNA: Replayable 3D Constellation Node, Medallion & Quote Reveal
+        // OUR DNA: Replayable Heading, Card Text, Medallion & Quote Word Reveal
         const dnaSection = document.getElementById('ourDnaSection');
         if (dnaSection) {
+          // Animate "Our Core Values" heading words cleanly on scroll
+          const dnaHeadingWords = dnaSection.querySelectorAll('.dna-heading-anim .word-anim, .dna-heading-anim .word-reveal');
+          if (dnaHeadingWords.length) {
+            gsap.fromTo(
+              dnaHeadingWords,
+              { y: 30, opacity: 0, filter: 'blur(5px)' },
+              {
+                y: 0,
+                opacity: 1,
+                filter: 'blur(0px)',
+                duration: 0.75,
+                stagger: 0.1,
+                ease: 'expo.out',
+                scrollTrigger: {
+                  trigger: dnaSection,
+                  start: 'top 86%',
+                  end: 'bottom 8%',
+                  toggleActions: 'restart none restart reset'
+                }
+              }
+            );
+          }
+
+          // Animate card descriptions & quote text when displayed
+          dnaSection.querySelectorAll('.dna-node-card p, .dna-glass-quote p').forEach((txtEl) => {
+            const words = txtEl.textContent.trim().split(/\s+/);
+            // Preserve <strong> tags in quote by animating lines/words cleanly if no child elements
+            if (!txtEl.querySelector('strong')) {
+              txtEl.innerHTML = words.map((w) => `<span class="word-reveal">${w}</span>`).join(' ');
+              gsap.fromTo(
+                txtEl.querySelectorAll('.word-reveal'),
+                { y: 12, opacity: 0 },
+                {
+                  y: 0,
+                  opacity: 1,
+                  duration: 0.45,
+                  delay: 0.22,
+                  stagger: 0.018,
+                  ease: 'power3.out',
+                  scrollTrigger: {
+                    trigger: dnaSection,
+                    start: 'top 84%',
+                    end: 'bottom 8%',
+                    toggleActions: 'restart none restart reset'
+                  }
+                }
+              );
+            }
+          });
+
           gsap.from('.dna-node-card', {
             y: 44,
             scale: 0.94,
