@@ -672,7 +672,7 @@
 /* 4. OUR DNA / OUR CORE VALUES (Continuous Seamless Gradient + Subtle ERP/Management Schematics) */
 .about-dna-section {
   position: relative;
-  padding: 72px 0 104px;
+  padding: 68px 0 88px;
   margin: 0;
   color: #0f172a;
   overflow-x: clip;
@@ -935,31 +935,18 @@
   margin-top: 24px;
   background: linear-gradient(135deg, #0f172a 0%, #1e1520 58%, #3f0e19 100%);
   border-radius: 16px;
-  padding: 14px 22px;
+  padding: 12px 22px;
   text-align: center;
   border: 1px solid rgba(238, 33, 48, 0.30);
   box-shadow: 0 18px 40px rgba(15, 23, 42, 0.18);
 }
 
-.dna-quote-mark {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  width: 30px;
-  height: 30px;
-  border-radius: 50%;
-  background: rgba(238, 33, 48, 0.22);
-  color: #ff5a67;
-  font-size: 12px;
-  margin-bottom: 8px;
-}
-
 .dna-glass-quote p {
-  font-size: clamp(14px, 1.9vw, 15.5px);
+  font-size: clamp(15px, 2vw, 17px);
   line-height: 1.62;
   font-style: italic;
   color: rgba(255, 255, 255, 0.92);
-  max-width: 840px;
+  max-width: 860px;
   margin: 0 auto;
 }
 
