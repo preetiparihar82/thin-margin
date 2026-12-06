@@ -219,12 +219,14 @@ section,
   color: #ffffff !important;
   background: var(--color-accent);
   border: 1.5px solid transparent;
-  border-radius: 30px;
-  box-shadow: 0 3px 10px rgba(0, 0, 0, 0.15) !important;
-  /* Clean tactile shadow, zero glow */
+  border-radius: 999px;
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.16) !important;
   cursor: pointer;
   overflow: hidden;
-  transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+  transition: transform 0.42s cubic-bezier(0.34, 1.56, 0.64, 1),
+              box-shadow 0.35s ease,
+              border-color 0.3s ease,
+              background 0.3s ease;
   z-index: 1;
 }
 
@@ -248,7 +250,7 @@ section,
   align-items: center;
   justify-content: center;
   font-size: 11px;
-  transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+  transition: transform 0.42s cubic-bezier(0.34, 1.56, 0.64, 1), background 0.3s ease, color 0.3s ease;
   flex-shrink: 0;
 }
 
@@ -262,14 +264,20 @@ section,
   transition: none;
   /* Instant invisible reset off-screen */
   z-index: 1;
-  border-radius: 30px;
+  border-radius: 999px;
 }
 
 .btn-custom:hover,
 .btn-swipe:hover {
-  transform: translateY(-2px);
-  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.25) !important;
+  transform: translateY(-3px) scale(1.045);
+  box-shadow: 0 10px 24px rgba(0, 0, 0, 0.24) !important;
   border-color: #0c0e12;
+}
+
+.btn-custom:active,
+.btn-swipe:active {
+  transform: translateY(1px) scale(0.96);
+  transition-duration: 0.12s;
 }
 
 .btn-custom:hover::before,
@@ -290,7 +298,7 @@ section,
 .btn-custom:hover .btn-circle-badge,
 .btn-swipe:hover .btn-circle-badge {
   background: var(--color-accent);
-  transform: translateX(2px) rotate(-15deg);
+  transform: translateX(3px) scale(1.12) rotate(-12deg);
 }
 
 /* Dual Hero Action Buttons: Symmetrical Interactive Contrast Swipe */
@@ -298,7 +306,7 @@ section,
   background: var(--color-accent) !important;
   color: #ffffff !important;
   border: 1.5px solid transparent !important;
-  border-radius: 30px;
+  border-radius: 999px;
 }
 
 .btn-hero-primary .btn-circle-badge {
@@ -325,7 +333,7 @@ section,
   background: #0c0e12 !important;
   color: #ffffff !important;
   border: 1.5px solid var(--color-accent) !important;
-  border-radius: 30px;
+  border-radius: 999px;
 }
 
 .btn-hero-secondary .btn-circle-badge {
@@ -501,14 +509,15 @@ section,
 /* F) Scroll Reveal Section & Card Transitions */
 .reveal-fade-up {
   opacity: 0;
-  transform: translateY(30px);
-  transition: opacity 0.8s cubic-bezier(0.16, 1, 0.3, 1), transform 0.8s cubic-bezier(0.16, 1, 0.3, 1);
+  transform: translateY(36px) scale(0.98);
+  transition: opacity 0.95s cubic-bezier(0.19, 1, 0.22, 1),
+              transform 0.95s cubic-bezier(0.19, 1, 0.22, 1);
   will-change: opacity, transform;
 }
 
 .reveal-fade-up.revealed {
   opacity: 1 !important;
-  transform: translateY(0) !important;
+  transform: translateY(0) scale(1) !important;
 }
 
 /* Word-by-Word Scroll Entrance Animation for Headings */
@@ -2059,13 +2068,13 @@ div[id] {
   font-size: 13px;
   font-weight: 700;
   color: #ffffff;
-  padding: 6px 14px;
-  border-radius: 4px;
+  padding: 8px 18px;
+  border-radius: 999px;
   background: var(--color-accent);
   margin-top: 4px;
   opacity: 0;
   transform: translateY(8px);
-  transition: background 0.25s ease, transform 0.25s ease, box-shadow 0.25s ease, opacity 0.35s ease 0.18s;
+  transition: transform 0.4s cubic-bezier(0.34, 1.56, 0.64, 1), background 0.3s ease, box-shadow 0.3s ease, opacity 0.35s ease 0.18s;
 }
 
 .service-card:hover .card-desc,
@@ -2080,8 +2089,8 @@ div[id] {
 
 .card-action-link:hover {
   background: var(--color-accent-hover);
-  transform: translateX(4px);
-  box-shadow: 0 4px 14px rgba(238, 33, 48, 0.4);
+  transform: translateY(-2px) scale(1.06);
+  box-shadow: 0 8px 18px rgba(238, 33, 48, 0.42);
 }
 
 .card-action-link i {
@@ -5424,8 +5433,8 @@ div[id] {
 .consult-modal-submit-btn {
   width: 100%;
   margin-top: 8px;
-  padding: 10px 18px;
-  border-radius: 7px;
+  padding: 12px 22px;
+  border-radius: 999px;
   background: var(--color-accent);
   color: #ffffff;
   font-family: var(--font-heading);
@@ -5434,7 +5443,7 @@ div[id] {
   letter-spacing: 0.6px;
   border: none;
   cursor: pointer;
-  transition: all 0.25s ease;
+  transition: transform 0.4s cubic-bezier(0.34, 1.56, 0.64, 1), background 0.25s ease, box-shadow 0.3s ease;
   display: flex;
   align-items: center;
   justify-content: center;
@@ -5444,8 +5453,13 @@ div[id] {
 .side-drawer-submit-btn:hover,
 .consult-modal-submit-btn:hover {
   background: var(--color-accent-hover);
-  transform: translateY(-2px);
-  box-shadow: 0 5px 15px rgba(238, 33, 48, 0.35);
+  transform: translateY(-3px) scale(1.025);
+  box-shadow: 0 10px 22px rgba(238, 33, 48, 0.36);
+}
+
+.side-drawer-submit-btn:active,
+.consult-modal-submit-btn:active {
+  transform: translateY(1px) scale(0.97);
 }
 
 .form-row {
