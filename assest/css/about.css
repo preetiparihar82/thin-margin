@@ -401,7 +401,7 @@
 /* 3. OUR APPROACH (Interactive Strategic Stage: Vision & Mission) */
 .about-approach-section {
   position: relative;
-  padding: 64px 0 68px;
+  padding: 64px 0 54px;
   background: radial-gradient(circle at 12% 18%, rgba(238, 33, 48, 0.05) 0%, transparent 44%),
               radial-gradient(circle at 88% 82%, rgba(15, 23, 42, 0.05) 0%, transparent 46%),
               #f8fafc;
@@ -413,9 +413,9 @@
   position: absolute;
   left: 0;
   right: 0;
-  bottom: -1px;
+  bottom: -2px;
   width: 100%;
-  height: 48px;
+  height: 52px;
   pointer-events: none;
   line-height: 0;
   z-index: 3;
@@ -690,12 +690,12 @@
 /* 4. OUR DNA / OUR CORE VALUES (Wave-Shaped Section Edges + Subtle ERP/Management Schematics) */
 .about-dna-section {
   position: relative;
-  padding: 62px 0 90px;
-  margin: 0;
+  padding: 58px 0 90px;
+  margin: -2px 0 0;
   color: #0f172a;
   overflow-x: clip;
   background-color: #f4f7fb;
-  background-image: linear-gradient(135deg, #f4f7fb 0%, #fff1f2 52%, #edf2f7 100%);
+  background-image: linear-gradient(90deg, #f4f7fb 0%, #fff1f2 52%, #edf2f7 100%);
 }
 
 .dna-edge-wave {
