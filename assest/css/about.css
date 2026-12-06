@@ -669,21 +669,18 @@
   filter: drop-shadow(0 0 8px rgba(238, 33, 48, 0.45));
 }
 
-/* 4. OUR DNA / OUR CORE VALUES (Wave-Shaped Section Edges + Sticky Parallax Gradient BG) */
+/* 4. OUR DNA / OUR CORE VALUES (Continuous Seamless Gradient + Subtle ERP/Management Schematics) */
 .about-dna-section {
   position: relative;
-  padding: 86px 0;
+  padding: 72px 0;
   margin: 0;
   color: #0f172a;
   overflow-x: clip;
-  background-color: #f4f7fb;
+  background-color: #f8fafc;
   background-image:
-    linear-gradient(rgba(15, 23, 42, 0.04) 1px, transparent 1px),
-    linear-gradient(90deg, rgba(15, 23, 42, 0.04) 1px, transparent 1px),
-    radial-gradient(circle at 14% 22%, rgba(238, 33, 48, 0.09) 0%, transparent 45%),
-    radial-gradient(circle at 86% 78%, rgba(15, 23, 42, 0.07) 0%, transparent 46%),
-    linear-gradient(135deg, #f4f7fb 0%, #fff4f5 52%, #edf2f7 100%);
-  background-size: 52px 52px, 52px 52px, 100% 100%, 100% 100%, 100% 100%;
+    radial-gradient(circle at 14% 26%, rgba(238, 33, 48, 0.08) 0%, transparent 44%),
+    radial-gradient(circle at 86% 74%, rgba(15, 23, 42, 0.06) 0%, transparent 46%),
+    linear-gradient(180deg, #f8fafc 0%, #fff4f5 28%, #fff4f5 72%, #f8fafc 100%);
   background-attachment: fixed;
 }
 
@@ -695,8 +692,29 @@
   overflow: hidden;
 }
 
-.dna-blueprint-backdrop {
-  display: none;
+.dna-erp-schematic {
+  position: absolute;
+  width: 240px;
+  height: auto;
+  opacity: 0.16;
+  pointer-events: none;
+  animation: dnaErpFloat 11s ease-in-out infinite alternate;
+}
+
+.dna-erp-left {
+  top: 14%;
+  left: 2.5%;
+}
+
+.dna-erp-right {
+  bottom: 12%;
+  right: 2.5%;
+  animation-delay: 2.5s;
+}
+
+@keyframes dnaErpFloat {
+  0% { transform: translateY(0px); }
+  100% { transform: translateY(-14px); }
 }
 
 .dna-heading-anim .word-anim,
@@ -1710,17 +1728,16 @@
     overflow-x: hidden;
   }
   .about-dna-section {
-    padding: 58px 0;
+    padding: 48px 0;
     overflow-x: clip;
     background-attachment: scroll;
   }
   .dna-content-layer {
     padding: 0;
   }
-  .dna-bg-vec {
-    width: 68px;
-    height: 68px;
-    opacity: 0.15;
+  .dna-erp-schematic {
+    width: 135px;
+    opacity: 0.10;
   }
   .about-support-item {
     padding: 14px 15px;
