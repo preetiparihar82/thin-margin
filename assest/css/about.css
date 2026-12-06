@@ -1030,333 +1030,36 @@
   color: var(--color-accent);
 }
 
-.who-glass-3d-stage {
-  --rx: 0deg;
-  --ry: 0deg;
-  --gx: 50%;
-  --gy: 25%;
+.who-vector-showcase {
   position: relative;
-  padding: 18px 14px 12px;
   display: flex;
-  flex-direction: column;
-  gap: 20px;
-}
-
-.who-glass-ambient {
-  position: absolute;
-  inset: 0;
-  pointer-events: none;
-  overflow: visible;
-  z-index: 0;
-}
-
-.who-orb-one {
-  position: absolute;
-  top: 12px;
-  right: 18px;
-  width: 240px;
-  height: 240px;
-  border-radius: 50%;
-  background: radial-gradient(circle, rgba(238, 33, 48, 0.22) 0%, rgba(238, 33, 48, 0.04) 62%, transparent 72%);
-  filter: blur(18px);
-}
-
-.who-orb-two {
-  position: absolute;
-  bottom: 42px;
-  left: 6px;
-  width: 260px;
-  height: 260px;
-  border-radius: 50%;
-  background: radial-gradient(circle, rgba(15, 23, 42, 0.14) 0%, rgba(56, 189, 248, 0.12) 48%, transparent 72%);
-  filter: blur(22px);
-}
-
-.who-orb-grid {
-  position: absolute;
-  inset: 22px 26px 56px;
-  border-radius: 28px;
-  background-image: radial-gradient(rgba(15, 23, 42, 0.10) 1px, transparent 1px);
-  background-size: 18px 18px;
-  mask-image: radial-gradient(circle at 50% 50%, black 42%, transparent 82%);
-  -webkit-mask-image: radial-gradient(circle at 50% 50%, black 42%, transparent 82%);
-}
-
-.who-glass-deck {
-  position: relative;
-  z-index: 2;
-  height: 332px;
-  perspective: 1300px;
-  transform-style: preserve-3d;
-}
-
-.who-glass-card {
-  position: absolute;
-  inset: 0 28px 26px 0;
-  border-radius: 24px;
-  padding: 26px 28px;
-  display: flex;
-  flex-direction: column;
-  justify-content: space-between;
-  background: linear-gradient(145deg, rgba(255, 255, 255, 0.84) 0%, rgba(255, 255, 255, 0.56) 100%);
-  backdrop-filter: blur(22px) saturate(165%);
-  -webkit-backdrop-filter: blur(22px) saturate(165%);
-  border: 1px solid rgba(255, 255, 255, 0.90);
-  box-shadow:
-    0 24px 54px rgba(15, 23, 42, 0.10),
-    0 8px 20px rgba(238, 33, 48, 0.06),
-    inset 0 1px 0 rgba(255, 255, 255, 0.95);
-  cursor: pointer;
-  overflow: hidden;
-  transform-style: preserve-3d;
-  transition: transform 0.65s cubic-bezier(0.16, 1, 0.3, 1),
-              opacity 0.55s ease,
-              box-shadow 0.45s ease,
-              border-color 0.45s ease;
-}
-
-.who-glass-card::before {
-  content: '';
-  position: absolute;
-  inset: 0;
-  background: radial-gradient(
-    420px circle at var(--gx) var(--gy),
-    rgba(255, 255, 255, 0.72),
-    rgba(238, 33, 48, 0.06) 35%,
-    transparent 70%
-  );
-  opacity: 0;
-  pointer-events: none;
-  transition: opacity 0.3s ease;
-}
-
-.who-glass-stage-hover,
-.who-glass-3d-stage:hover .who-glass-card.is-active::before {
-  opacity: 1;
-}
-
-.who-glass-card.is-active {
-  z-index: 4;
-  opacity: 1;
-  border-color: rgba(255, 255, 255, 0.96);
-  transform: translate3d(0, 0, 44px) rotateX(var(--rx)) rotateY(var(--ry)) scale(1);
-  box-shadow:
-    0 32px 68px rgba(15, 23, 42, 0.14),
-    0 10px 26px rgba(238, 33, 48, 0.09),
-    inset 0 1px 1px rgba(255, 255, 255, 1);
-}
-
-.who-glass-card.is-next {
-  z-index: 3;
-  opacity: 0.84;
-  transform: translate3d(20px, 22px, -48px) rotateY(-5deg) scale(0.95);
-}
-
-.who-glass-card.is-far {
-  z-index: 2;
-  opacity: 0.56;
-  transform: translate3d(38px, 42px, -110px) rotateY(-9deg) scale(0.90);
-}
-
-.who-glass-card.is-prev {
-  z-index: 1;
-  opacity: 0.36;
-  transform: translate3d(-18px, 14px, -135px) rotateY(7deg) scale(0.89);
-}
-
-.who-glass-top {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 12px;
-  padding-bottom: 14px;
-  border-bottom: 1px solid rgba(15, 23, 42, 0.08);
-}
-
-.who-glass-kicker {
-  font-family: var(--font-heading);
-  font-size: 11px;
-  font-weight: 800;
-  letter-spacing: 0.12em;
-  text-transform: uppercase;
-  color: var(--color-accent);
-}
-
-.who-glass-live {
-  display: inline-flex;
-  align-items: center;
-  gap: 7px;
-  padding: 5px 11px;
-  border-radius: 999px;
-  background: rgba(255, 255, 255, 0.72);
-  border: 1px solid rgba(15, 23, 42, 0.08);
-  font-size: 11px;
-  font-weight: 700;
-  color: #1e293b;
-  letter-spacing: 0.04em;
-  text-transform: uppercase;
-}
-
-.who-pulse-dot {
-  width: 7px;
-  height: 7px;
-  border-radius: 50%;
-  background: #22c55e;
-  box-shadow: 0 0 0 4px rgba(34, 197, 94, 0.22);
-}
-
-.who-glass-mid {
-  transform: translateZ(24px);
-}
-
-.who-glass-badges {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 10px;
-  margin-bottom: 14px;
-}
-
-.who-glass-num {
-  width: 40px;
-  height: 40px;
-  border-radius: 12px;
-  background: linear-gradient(135deg, var(--color-accent) 0%, #c81927 100%);
-  color: #ffffff;
-  font-family: var(--font-number);
-  font-size: 15px;
-  font-weight: 800;
-  display: inline-flex;
   align-items: center;
   justify-content: center;
-  box-shadow: 0 10px 20px rgba(238, 33, 48, 0.24);
+  padding: 10px 6px;
 }
 
-.who-glass-tag {
-  font-family: var(--font-heading);
-  font-size: 11px;
-  font-weight: 800;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
-  padding: 6px 12px;
-  border-radius: 999px;
-  background: rgba(238, 33, 48, 0.09);
-  border: 1px solid rgba(238, 33, 48, 0.20);
-  color: var(--color-accent);
+.who-vector-showcase img {
+  width: 100%;
+  max-width: 600px;
+  height: auto;
+  display: block;
+  mix-blend-mode: multiply;
+  filter: contrast(1.03) saturate(1.05);
+  animation: whoVectorFloat 6.5s ease-in-out infinite;
+  transition: transform 0.55s cubic-bezier(0.16, 1, 0.3, 1);
 }
 
-.who-glass-mid h3 {
-  font-family: var(--font-heading);
-  font-size: 23px;
-  font-weight: 800;
-  color: #0f172a;
-  margin: 0 0 8px;
-  letter-spacing: -0.02em;
+.who-vector-showcase:hover img {
+  transform: scale(1.025);
 }
 
-.who-glass-mid p {
-  font-size: 14.5px;
-  line-height: 1.62;
-  color: #475569;
-  margin: 0;
-}
-
-.who-glass-foot {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: 10px;
-  padding-top: 14px;
-  border-top: 1px solid rgba(15, 23, 42, 0.07);
-}
-
-.who-glass-foot span {
-  display: inline-flex;
-  align-items: center;
-  gap: 7px;
-  padding: 6px 12px;
-  border-radius: 999px;
-  background: rgba(255, 255, 255, 0.76);
-  border: 1px solid rgba(15, 23, 42, 0.07);
-  font-size: 12px;
-  font-weight: 700;
-  color: #1e293b;
-}
-
-.who-glass-foot i {
-  color: var(--color-accent);
-  font-size: 12px;
-}
-
-.who-glass-controls {
-  position: relative;
-  z-index: 3;
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 12px;
-  flex-wrap: wrap;
-}
-
-.who-glass-tabs {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 7px;
-}
-
-.who-glass-tab {
-  border: 1px solid rgba(15, 23, 42, 0.10);
-  background: rgba(255, 255, 255, 0.72);
-  backdrop-filter: blur(12px);
-  -webkit-backdrop-filter: blur(12px);
-  color: #334155;
-  font-family: var(--font-heading);
-  font-size: 11.5px;
-  font-weight: 700;
-  padding: 7px 13px;
-  border-radius: 999px;
-  cursor: pointer;
-  transition: all 0.25s ease;
-}
-
-.who-glass-tab:hover {
-  border-color: rgba(238, 33, 48, 0.35);
-  color: #0f172a;
-}
-
-.who-glass-tab.is-active {
-  background: #0f172a;
-  border-color: #0f172a;
-  color: #ffffff;
-  box-shadow: 0 8px 18px rgba(15, 23, 42, 0.16);
-}
-
-.who-glass-arrows {
-  display: inline-flex;
-  align-items: center;
-  gap: 8px;
-}
-
-.who-glass-arrow {
-  width: 36px;
-  height: 36px;
-  border-radius: 50%;
-  border: 1px solid rgba(15, 23, 42, 0.12);
-  background: rgba(255, 255, 255, 0.85);
-  backdrop-filter: blur(10px);
-  color: #0f172a;
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  cursor: pointer;
-  transition: all 0.25s ease;
-}
-
-.who-glass-arrow:hover {
-  background: var(--color-accent);
-  border-color: var(--color-accent);
-  color: #ffffff;
-  transform: translateY(-2px);
+@keyframes whoVectorFloat {
+  0%, 100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-8px);
+  }
 }
 
 .who-story-content p {
@@ -2135,18 +1838,11 @@
     font-size: 12.5px;
     padding: 7px 13px;
   }
-  .who-glass-3d-stage {
-    padding: 8px 0 0;
+  .who-vector-showcase {
+    padding: 0;
   }
-  .who-glass-deck {
-    height: 360px;
-  }
-  .who-glass-card {
-    inset: 0 10px 18px 0;
-    padding: 20px 18px;
-  }
-  .who-glass-mid h3 {
-    font-size: 19px;
+  .who-vector-showcase img {
+    max-width: 100%;
   }
   .why-arch-frame {
     height: 340px;
