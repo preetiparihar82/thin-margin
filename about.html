@@ -21,7 +21,7 @@
 
   <!-- Shared & About Stylesheets -->
   <link rel="stylesheet" href="assest/css/style.css?v=163.0">
-  <link rel="stylesheet" href="assest/css/about.css?v=35.0">
+  <link rel="stylesheet" href="assest/css/about.css?v=36.0">
 </head>
 <body class="tm-body">
 
@@ -342,10 +342,10 @@
       <div class="dna-blueprint-backdrop"></div>
     </div>
 
-    <!-- Top Flowing Wave Edge -->
+    <!-- Top Flowing Wave Edge (matches #f8fafc section above) -->
     <div class="dna-edge-wave dna-edge-wave-top" aria-hidden="true">
       <svg viewBox="0 0 1440 72" fill="none" preserveAspectRatio="none">
-        <path d="M0 0 H1440 V28 C1220 72 980 4 720 38 C460 72 220 8 0 42 Z" fill="#ffffff" />
+        <path d="M0 0 H1440 V28 C1220 72 980 4 720 38 C460 72 220 8 0 42 Z" fill="#f8fafc" />
       </svg>
     </div>
 
@@ -1460,18 +1460,20 @@
         // OUR DNA: Replayable Heading, Card Text, Medallion & Quote Word Reveal
         const dnaSection = document.getElementById('ourDnaSection');
         if (dnaSection) {
-          // Animate "Our Core Values" heading words cleanly on scroll
+          // Wave-stagger word animation on "Our Core Values" heading
           const dnaHeadingWords = dnaSection.querySelectorAll('.dna-heading-anim .word-anim, .dna-heading-anim .word-reveal');
           if (dnaHeadingWords.length) {
             gsap.fromTo(
               dnaHeadingWords,
-              { y: 30, opacity: 0, filter: 'blur(5px)' },
+              { y: 34, skewY: 4, scale: 0.94, opacity: 0, filter: 'blur(5px)' },
               {
                 y: 0,
+                skewY: 0,
+                scale: 1,
                 opacity: 1,
                 filter: 'blur(0px)',
-                duration: 0.75,
-                stagger: 0.1,
+                duration: 0.78,
+                stagger: 0.14,
                 ease: 'expo.out',
                 scrollTrigger: {
                   trigger: dnaSection,

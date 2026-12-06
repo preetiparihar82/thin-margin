@@ -406,7 +406,6 @@
               radial-gradient(circle at 88% 82%, rgba(15, 23, 42, 0.05) 0%, transparent 46%),
               #f8fafc;
   border-top: 1px solid #eef2f7;
-  border-bottom: 1px solid #eef2f7;
   overflow: hidden;
 }
 
@@ -670,13 +669,22 @@
   filter: drop-shadow(0 0 8px rgba(238, 33, 48, 0.45));
 }
 
-/* 4. OUR DNA / OUR CORE VALUES (Wave-Shaped Section Edges + Architectural Blueprint BG) */
+/* 4. OUR DNA / OUR CORE VALUES (Wave-Shaped Section Edges + Sticky Parallax Gradient BG) */
 .about-dna-section {
   position: relative;
-  padding: 84px 0;
+  padding: 86px 0;
   margin: 0;
   color: #0f172a;
   overflow-x: clip;
+  background-color: #f4f7fb;
+  background-image:
+    linear-gradient(rgba(15, 23, 42, 0.04) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(15, 23, 42, 0.04) 1px, transparent 1px),
+    radial-gradient(circle at 14% 22%, rgba(238, 33, 48, 0.09) 0%, transparent 45%),
+    radial-gradient(circle at 86% 78%, rgba(15, 23, 42, 0.07) 0%, transparent 46%),
+    linear-gradient(135deg, #f4f7fb 0%, #fff4f5 52%, #edf2f7 100%);
+  background-size: 52px 52px, 52px 52px, 100% 100%, 100% 100%, 100% 100%;
+  background-attachment: fixed;
 }
 
 .dna-sticky-bg {
@@ -684,22 +692,19 @@
   inset: 0;
   z-index: 1;
   pointer-events: none;
-  background: radial-gradient(circle at 14% 22%, rgba(238, 33, 48, 0.08) 0%, transparent 45%),
-              radial-gradient(circle at 86% 78%, rgba(15, 23, 42, 0.07) 0%, transparent 46%),
-              linear-gradient(135deg, #f4f7fb 0%, #fff5f6 52%, #edf2f7 100%);
   overflow: hidden;
 }
 
 .dna-blueprint-backdrop {
-  position: absolute;
-  inset: 0;
-  background-image:
-    linear-gradient(rgba(15, 23, 42, 0.04) 1px, transparent 1px),
-    linear-gradient(90deg, rgba(15, 23, 42, 0.04) 1px, transparent 1px);
-  background-size: 52px 52px;
-  mask-image: radial-gradient(ellipse at center, rgba(0, 0, 0, 0.75) 20%, transparent 82%);
-  -webkit-mask-image: radial-gradient(ellipse at center, rgba(0, 0, 0, 0.75) 20%, transparent 82%);
-  pointer-events: none;
+  display: none;
+}
+
+.dna-heading-anim .word-anim,
+.dna-heading-anim .word-reveal {
+  display: inline-block;
+  animation: none !important;
+  transition: none !important;
+  will-change: transform, opacity, filter;
 }
 
 .dna-edge-wave {
@@ -909,7 +914,6 @@
 .about-who-section {
   padding: 72px 0;
   background: #f8fafc;
-  border-top: 1px solid #eef2f7;
   border-bottom: 1px solid #eef2f7;
   overflow: hidden;
 }
@@ -1706,8 +1710,9 @@
     overflow-x: hidden;
   }
   .about-dna-section {
-    padding: 44px 0;
+    padding: 58px 0;
     overflow-x: clip;
+    background-attachment: scroll;
   }
   .dna-content-layer {
     padding: 0;
