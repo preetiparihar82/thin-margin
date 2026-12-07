@@ -21,7 +21,7 @@
 
   <!-- Shared & About Stylesheets -->
   <link rel="stylesheet" href="assest/css/style.css?v=163.0">
-  <link rel="stylesheet" href="assest/css/about.css?v=59.0">
+  <link rel="stylesheet" href="assest/css/about.css?v=60.0">
 </head>
 <body class="tm-body">
 
@@ -554,7 +554,37 @@
           <!-- STEP 04 -->
           <article class="roadmap-phase-row is-turn-left">
             <div class="roadmap-phase-vector">
-              <img src="assest/images/roadmap-optimization-vector.png" alt="Active Custody and Inventory Optimization" loading="lazy">
+              <svg viewBox="0 0 420 260" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                <!-- Isometric Platform Base -->
+                <polygon points="210,224 46,144 210,64 374,144" fill="#f1f5f9" stroke="#cbd5e1" stroke-width="1.6"/>
+                <polygon points="210,214 66,144 210,74 354,144" fill="#ffffff" stroke="#e2e8f0" stroke-width="1.2"/>
+                <!-- Heavy-Lift Gantry Crane -->
+                <path d="M116 146V46L236 46V122" stroke="#0f172a" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/>
+                <path d="M116 74L148 46M236 74L204 46" stroke="#64748b" stroke-width="2" stroke-linecap="round"/>
+                <path d="M176 46V84" stroke="#ee2130" stroke-width="2.2" stroke-dasharray="4 3"/>
+                <!-- Hoisted Heavy Capital Equipment -->
+                <polygon points="176,120 144,104 176,88 208,104" fill="#fee2e2" stroke="#ee2130" stroke-width="2"/>
+                <polygon points="144,104 176,120 176,138 144,122" fill="#fca5a5" stroke="#ee2130" stroke-width="1.8"/>
+                <polygon points="208,104 176,120 176,138 208,122" fill="#ffffff" stroke="#ee2130" stroke-width="1.8"/>
+                <!-- ABC/XYZ Inventory Telemetry Panel -->
+                <rect x="252" y="42" width="112" height="74" rx="8" fill="#ffffff" stroke="#0f172a" stroke-width="2"/>
+                <rect x="266" y="84" width="12" height="20" rx="2" fill="#0284c7"/>
+                <rect x="284" y="72" width="12" height="32" rx="2" fill="#0f172a"/>
+                <rect x="302" y="60" width="12" height="44" rx="2" fill="#ee2130"/>
+                <rect x="320" y="68" width="12" height="36" rx="2" fill="#64748b"/>
+                <rect x="338" y="78" width="12" height="26" rx="2" fill="#cbd5e1"/>
+                <path d="M266 64L290 54L308 58L344 48" stroke="#ee2130" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                <!-- Fleet Movement Route & Nodes -->
+                <path d="M104 166C146 184 206 188 258 164C286 150 308 148 326 156" stroke="#0284c7" stroke-width="2.6" stroke-dasharray="5 4" stroke-linecap="round"/>
+                <circle cx="104" cy="166" r="6" fill="#0f172a"/>
+                <circle cx="204" cy="180" r="7" fill="#ee2130" stroke="#fee2e2" stroke-width="4"/>
+                <circle cx="326" cy="156" r="6" fill="#0284c7"/>
+                <!-- Isometric Fleet Unit -->
+                <rect x="228" y="140" width="38" height="20" rx="3" fill="#0f172a"/>
+                <rect x="266" y="146" width="14" height="14" rx="2" fill="#ee2130"/>
+                <circle cx="238" cy="162" r="4" fill="#ffffff" stroke="#0f172a" stroke-width="2"/>
+                <circle cx="272" cy="162" r="4" fill="#ffffff" stroke="#0f172a" stroke-width="2"/>
+              </svg>
             </div>
             <div class="roadmap-phase-content">
               <div class="roadmap-step-head">
@@ -1238,15 +1268,19 @@
             scrollTrigger: {
               id: 'roadmapScrub',
               trigger: roadmapStage,
-              start: 'top 68%',
-              end: 'bottom 68%',
-              scrub: 0.35,
+              start: 'top 56%',
+              end: 'bottom 76%',
+              scrub: 0.25,
               onUpdate: (self) => {
                 if (dynDot && totalLen > 0) {
                   const pt = dynPath.getPointAtLength(self.progress * totalLen);
                   dynDot.setAttribute('cx', pt.x);
                   dynDot.setAttribute('cy', pt.y);
                 }
+                const thresholds = [0.02, 0.24, 0.48, 0.72, 0.90];
+                rows.forEach((row, idx) => {
+                  row.classList.toggle('is-step-reached', self.progress >= (thresholds[idx] || 0));
+                });
               }
             }
           });

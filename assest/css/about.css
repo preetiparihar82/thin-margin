@@ -1195,7 +1195,7 @@
 .roadmap-step-head {
   display: flex;
   align-items: center;
-  gap: 18px;
+  gap: 24px;
   margin-bottom: 14px;
 }
 
@@ -1205,13 +1205,14 @@
   font-weight: 900;
   line-height: 1;
   color: rgba(15, 23, 42, 0.09);
-  letter-spacing: -0.04em;
+  letter-spacing: 0.06em;
   user-select: none;
   transition: color 0.35s ease;
 }
 
+.roadmap-phase-row.is-step-reached .roadmap-watermark-num,
 .roadmap-phase-row:hover .roadmap-watermark-num {
-  color: rgba(238, 33, 48, 0.22);
+  color: rgba(238, 33, 48, 0.24);
 }
 
 .roadmap-step-title-wrap {
