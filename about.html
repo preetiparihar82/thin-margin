@@ -21,7 +21,7 @@
 
   <!-- Shared & About Stylesheets -->
   <link rel="stylesheet" href="assest/css/style.css?v=163.0">
-  <link rel="stylesheet" href="assest/css/about.css?v=54.0">
+  <link rel="stylesheet" href="assest/css/about.css?v=55.0">
 </head>
 <body class="tm-body">
 
@@ -520,19 +520,30 @@
           <path class="rm-turn-arc rm-turn-teal" d="M 160,745 A 105,105 0 0 0 160,955" fill="none" />
         </svg>
 
-        <!-- 5 Serpentine Steps -->
+        <!-- 5 Open Serpentine Steps (No Boxes - Vectors Seated Directly on Path) -->
         <div class="roadmap-serpentine-list">
           <!-- Step 1 -->
           <article class="roadmap-serp-row is-left gsap-stagger-card">
             <div class="roadmap-serp-vector">
-              <svg viewBox="0 0 110 92" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
-                <path d="M14 78V34L54 14L94 34V78" stroke="#0f172a" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
-                <path d="M8 78H102" stroke="#0f172a" stroke-width="2.4" stroke-linecap="round"/>
-                <rect x="28" y="46" width="22" height="32" rx="2" fill="#fee2e2" stroke="#0f172a" stroke-width="2"/>
-                <rect x="58" y="54" width="22" height="24" rx="2" fill="#ffffff" stroke="#0f172a" stroke-width="2"/>
-                <circle cx="84" cy="24" r="10" fill="#ee2130" opacity="0.16"/>
-                <path d="M84 18L90 22V27C90 30.5 87.3 33.4 84 34.4C80.7 33.4 78 30.5 78 27V22L84 18Z" stroke="#ee2130" stroke-width="2" stroke-linejoin="round"/>
-                <path d="M34 56H44M34 64H44" stroke="#ee2130" stroke-width="2" stroke-linecap="round"/>
+              <svg viewBox="0 0 160 124" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                <!-- Warehouse architectural trusses & bays -->
+                <path d="M18 110V46L78 16L138 46V110" stroke="#0f172a" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+                <path d="M26 48L78 23L130 48" stroke="#94a3b8" stroke-width="1.6" stroke-dasharray="4 3"/>
+                <path d="M10 110H150" stroke="#0f172a" stroke-width="2.6" stroke-linecap="round"/>
+                <!-- Gate bay & roll-up shutter -->
+                <rect x="34" y="58" width="42" height="52" rx="2" fill="#f8fafc" stroke="#0f172a" stroke-width="2.1"/>
+                <path d="M34 68H76M34 77H76M34 86H76" stroke="#cbd5e1" stroke-width="1.6"/>
+                <!-- MHE Forklift silhouette inside bay -->
+                <path d="M44 104V92H58L62 98V104H44Z" fill="#fee2e2" stroke="#ee2130" stroke-width="1.8" stroke-linejoin="round"/>
+                <path d="M66 78V104M66 100H73" stroke="#0f172a" stroke-width="2" stroke-linecap="round"/>
+                <circle cx="48" cy="106" r="3.5" fill="#0f172a"/>
+                <circle cx="60" cy="106" r="3.5" fill="#0f172a"/>
+                <!-- Storage norm grid & EHS shield -->
+                <rect x="86" y="64" width="38" height="46" rx="2" fill="#ffffff" stroke="#0f172a" stroke-width="2"/>
+                <path d="M86 79H124M86 94H124M105 64V110" stroke="#94a3b8" stroke-width="1.5"/>
+                <circle cx="132" cy="30" r="14" fill="#fee2e2" stroke="#ee2130" stroke-width="2"/>
+                <path d="M132 22L139 26V32C139 36.2 136 39.6 132 40.8C128 39.6 125 36.2 125 32V26L132 22Z" stroke="#ee2130" stroke-width="2" stroke-linejoin="round"/>
+                <path d="M129 31L131.5 33.5L136 28.5" stroke="#ee2130" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
               </svg>
             </div>
             <div class="roadmap-serp-copy">
@@ -545,15 +556,26 @@
           <!-- Step 2 -->
           <article class="roadmap-serp-row is-right gsap-stagger-card">
             <div class="roadmap-serp-vector">
-              <svg viewBox="0 0 110 92" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
-                <rect x="12" y="34" width="52" height="30" rx="3" fill="#e0f2fe" stroke="#0f172a" stroke-width="2.2"/>
-                <path d="M64 44H84L94 54V64H64V44Z" fill="#ffffff" stroke="#0f172a" stroke-width="2.2" stroke-linejoin="round"/>
-                <circle cx="28" cy="70" r="7" fill="#ffffff" stroke="#0f172a" stroke-width="2.2"/>
-                <circle cx="78" cy="70" r="7" fill="#ffffff" stroke="#0f172a" stroke-width="2.2"/>
-                <path d="M24 44V54M34 44V54M44 44V54M54 44V54" stroke="#0ea5e9" stroke-width="2" stroke-linecap="round"/>
-                <rect x="70" y="14" width="24" height="24" rx="5" fill="#ffffff" stroke="#0f172a" stroke-width="2"/>
-                <path d="M77 26L81 30L89 22" stroke="#ee2130" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
-                <path d="M8 77H102" stroke="#0f172a" stroke-width="2.2" stroke-linecap="round"/>
+              <svg viewBox="0 0 160 124" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                <!-- Port gantry & ODC container trailer -->
+                <path d="M14 110H148" stroke="#0f172a" stroke-width="2.6" stroke-linecap="round"/>
+                <rect x="18" y="48" width="76" height="44" rx="3" fill="#e0f2fe" stroke="#0f172a" stroke-width="2.2"/>
+                <path d="M30 56V84M42 56V84M54 56V84M66 56V84M78 56V84" stroke="#0284c7" stroke-width="1.8" stroke-linecap="round"/>
+                <!-- Heavy cab -->
+                <path d="M94 60H122L136 74V92H94V60Z" fill="#ffffff" stroke="#0f172a" stroke-width="2.2" stroke-linejoin="round"/>
+                <path d="M104 66H118L126 74H104V66Z" fill="#f1f5f9" stroke="#0f172a" stroke-width="1.6"/>
+                <!-- Multi-axle ODC wheels -->
+                <circle cx="34" cy="100" r="8.5" fill="#ffffff" stroke="#0f172a" stroke-width="2.2"/>
+                <circle cx="34" cy="100" r="3" fill="#0f172a"/>
+                <circle cx="56" cy="100" r="8.5" fill="#ffffff" stroke="#0f172a" stroke-width="2.2"/>
+                <circle cx="56" cy="100" r="3" fill="#0f172a"/>
+                <circle cx="116" cy="100" r="8.5" fill="#ffffff" stroke="#0f172a" stroke-width="2.2"/>
+                <circle cx="116" cy="100" r="3" fill="#0f172a"/>
+                <!-- MDCC & SAP ERP verification terminal -->
+                <rect x="104" y="16" width="42" height="34" rx="5" fill="#ffffff" stroke="#0f172a" stroke-width="2"/>
+                <path d="M111 26H139M111 33H128" stroke="#94a3b8" stroke-width="1.8" stroke-linecap="round"/>
+                <circle cx="136" cy="39" r="7" fill="#fee2e2" stroke="#ee2130" stroke-width="1.8"/>
+                <path d="M132.5 39L135 41.5L139.5 36.5" stroke="#ee2130" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
               </svg>
             </div>
             <div class="roadmap-serp-copy">
@@ -566,15 +588,22 @@
           <!-- Step 3 -->
           <article class="roadmap-serp-row is-left gsap-stagger-card">
             <div class="roadmap-serp-vector">
-              <svg viewBox="0 0 110 92" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
-                <path d="M18 76V26H74V76" stroke="#0f172a" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"/>
-                <path d="M18 44H74M18 60H74M46 26V76" stroke="#0f172a" stroke-width="2"/>
-                <rect x="24" y="31" width="16" height="9" rx="1.5" fill="#fef3c7" stroke="#f59e0b" stroke-width="1.6"/>
-                <rect x="52" y="47" width="16" height="9" rx="1.5" fill="#fee2e2" stroke="#ee2130" stroke-width="1.6"/>
-                <rect x="24" y="63" width="16" height="9" rx="1.5" fill="#e0f2fe" stroke="#0ea5e9" stroke-width="1.6"/>
-                <circle cx="88" cy="40" r="14" fill="#fef3c7" stroke="#0f172a" stroke-width="2"/>
-                <path d="M88 32V42M84 42C84 44.2 85.8 46 88 46C90.2 46 92 44.2 92 42" stroke="#ee2130" stroke-width="2.2" stroke-linecap="round"/>
-                <path d="M10 76H100" stroke="#0f172a" stroke-width="2.3" stroke-linecap="round"/>
+              <svg viewBox="0 0 160 124" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                <!-- Multi-zone industrial racking -->
+                <path d="M10 110H150" stroke="#0f172a" stroke-width="2.6" stroke-linecap="round"/>
+                <path d="M22 110V28H102V110" stroke="#0f172a" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"/>
+                <path d="M22 54H102M22 82H102M62 28V110" stroke="#0f172a" stroke-width="2"/>
+                <!-- Segregated zone crates -->
+                <rect x="29" y="36" width="26" height="14" rx="2" fill="#fef3c7" stroke="#d97706" stroke-width="1.8"/>
+                <rect x="69" y="36" width="26" height="14" rx="2" fill="#e0f2fe" stroke="#0284c7" stroke-width="1.8"/>
+                <rect x="29" y="64" width="26" height="14" rx="2" fill="#fee2e2" stroke="#ee2130" stroke-width="1.8"/>
+                <rect x="69" y="64" width="26" height="14" rx="2" fill="#fef3c7" stroke="#d97706" stroke-width="1.8"/>
+                <rect x="29" y="90" width="26" height="16" rx="2" fill="#f1f5f9" stroke="#0f172a" stroke-width="1.8"/>
+                <rect x="69" y="90" width="26" height="16" rx="2" fill="#d1fae5" stroke="#059669" stroke-width="1.8"/>
+                <!-- Climate & FIFO preservation dial -->
+                <circle cx="128" cy="54" r="20" fill="#fffbeb" stroke="#0f172a" stroke-width="2.1"/>
+                <path d="M128 40V55M122 55C122 58.3 124.7 61 128 61C131.3 61 134 58.3 134 55" stroke="#ee2130" stroke-width="2.2" stroke-linecap="round"/>
+                <path d="M118 82H138M123 88H133" stroke="#f59e0b" stroke-width="2" stroke-linecap="round"/>
               </svg>
             </div>
             <div class="roadmap-serp-copy">
@@ -587,15 +616,22 @@
           <!-- Step 4 -->
           <article class="roadmap-serp-row is-right gsap-stagger-card">
             <div class="roadmap-serp-vector">
-              <svg viewBox="0 0 110 92" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
-                <path d="M22 76V20H88" stroke="#0f172a" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
-                <path d="M22 36L40 20M14 76H30" stroke="#0f172a" stroke-width="2.4" stroke-linecap="round"/>
-                <path d="M74 20V38" stroke="#0f172a" stroke-width="2.2"/>
-                <rect x="64" y="38" width="20" height="16" rx="2" fill="#d1fae5" stroke="#0f172a" stroke-width="2"/>
-                <rect x="34" y="54" width="8" height="22" rx="1.5" fill="#10b981"/>
-                <rect x="46" y="44" width="8" height="32" rx="1.5" fill="#0ea5e9"/>
-                <rect x="58" y="60" width="8" height="16" rx="1.5" fill="#ee2130"/>
-                <path d="M10 76H100" stroke="#0f172a" stroke-width="2.3" stroke-linecap="round"/>
+              <svg viewBox="0 0 160 124" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                <path d="M10 110H150" stroke="#0f172a" stroke-width="2.6" stroke-linecap="round"/>
+                <!-- Heavy crane boom & counterweight -->
+                <path d="M28 110V22H128" stroke="#0f172a" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
+                <path d="M28 46L54 22M20 110H36M28 22L18 32H28" stroke="#0f172a" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+                <!-- Lifting cable & capital equipment -->
+                <path d="M108 22V50" stroke="#0f172a" stroke-width="2"/>
+                <path d="M103 50L108 56L113 50" stroke="#ee2130" stroke-width="2" stroke-linecap="round"/>
+                <rect x="92" y="56" width="32" height="22" rx="3" fill="#d1fae5" stroke="#0f172a" stroke-width="2"/>
+                <path d="M98 67H118" stroke="#059669" stroke-width="2" stroke-linecap="round"/>
+                <!-- ABC/XYZ, FSN, VED telemetry bars -->
+                <rect x="44" y="76" width="10" height="34" rx="2" fill="#10b981"/>
+                <rect x="60" y="60" width="10" height="50" rx="2" fill="#0ea5e9"/>
+                <rect x="76" y="84" width="10" height="26" rx="2" fill="#ee2130"/>
+                <path d="M44 54L65 40L86 48" stroke="#0f172a" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                <circle cx="65" cy="40" r="3.5" fill="#ee2130"/>
               </svg>
             </div>
             <div class="roadmap-serp-copy">
@@ -608,13 +644,19 @@
           <!-- Step 5 -->
           <article class="roadmap-serp-row is-left gsap-stagger-card">
             <div class="roadmap-serp-vector">
-              <svg viewBox="0 0 110 92" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
-                <rect x="20" y="18" width="48" height="58" rx="6" fill="#ffffff" stroke="#0f172a" stroke-width="2.3"/>
-                <path d="M32 34H56M32 46H56M32 58H46" stroke="#0f172a" stroke-width="2.2" stroke-linecap="round"/>
-                <circle cx="78" cy="54" r="16" fill="#fee2e2" stroke="#ee2130" stroke-width="2.2"/>
-                <path d="M71 54L76 59L86 49" stroke="#ee2130" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
-                <circle cx="44" cy="18" r="5" fill="#0f172a"/>
-                <path d="M12 76H98" stroke="#0f172a" stroke-width="2.3" stroke-linecap="round"/>
+              <svg viewBox="0 0 160 124" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                <path d="M12 110H148" stroke="#0f172a" stroke-width="2.6" stroke-linecap="round"/>
+                <!-- Audit & RCA/CAPA compliance ledger -->
+                <rect x="26" y="22" width="68" height="88" rx="6" fill="#ffffff" stroke="#0f172a" stroke-width="2.3"/>
+                <rect x="46" y="15" width="28" height="12" rx="4" fill="#0f172a"/>
+                <path d="M40 46H80M40 62H80M40 78H66M40 94H58" stroke="#475569" stroke-width="2.2" stroke-linecap="round"/>
+                <!-- Handover verified seal -->
+                <circle cx="112" cy="72" r="24" fill="#fee2e2" stroke="#ee2130" stroke-width="2.4"/>
+                <circle cx="112" cy="72" r="17" fill="#ffffff" stroke="#ee2130" stroke-width="1.6" stroke-dasharray="3 3"/>
+                <path d="M103 72L109 78L122 65" stroke="#ee2130" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/>
+                <!-- Steady-state gear -->
+                <circle cx="122" cy="30" r="10" fill="#f1f5f9" stroke="#0f172a" stroke-width="2"/>
+                <circle cx="122" cy="30" r="3.5" fill="#0f172a"/>
               </svg>
             </div>
             <div class="roadmap-serp-copy">
@@ -1254,24 +1296,77 @@
             );
           }
 
-          gsap.fromTo(
-            roadmapSecEl.querySelectorAll('.roadmap-serp-copy h4, .roadmap-serp-copy p'),
-            { y: 14, opacity: 0 },
-            {
-              y: 0,
-              opacity: 1,
-              duration: 0.6,
-              stagger: 0.06,
-              delay: 0.16,
-              ease: 'power3.out',
-              scrollTrigger: {
-                trigger: roadmapSecEl,
-                start: 'top 78%',
-                end: 'bottom 8%',
-                toggleActions: 'restart none restart reset'
-              }
+          roadmapSecEl.querySelectorAll('.roadmap-serp-row').forEach((rowEl, rIdx) => {
+            const vec = rowEl.querySelector('.roadmap-serp-vector');
+            const badge = rowEl.querySelector('.roadmap-step-badge');
+            const title = rowEl.querySelector('h4');
+            const desc = rowEl.querySelector('p');
+
+            if (vec) {
+              gsap.fromTo(
+                vec,
+                { scale: 0.84, y: 20, opacity: 0 },
+                {
+                  scale: 1,
+                  y: 0,
+                  opacity: 1,
+                  duration: 0.72,
+                  delay: 0.06 + rIdx * 0.08,
+                  ease: 'back.out(1.4)',
+                  scrollTrigger: {
+                    trigger: rowEl,
+                    start: 'top 86%',
+                    end: 'bottom 8%',
+                    toggleActions: 'restart none restart reset'
+                  }
+                }
+              );
             }
-          );
+
+            if (badge || title) {
+              gsap.fromTo(
+                [badge, title].filter(Boolean),
+                { y: 14, opacity: 0 },
+                {
+                  y: 0,
+                  opacity: 1,
+                  duration: 0.55,
+                  stagger: 0.08,
+                  ease: 'expo.out',
+                  scrollTrigger: {
+                    trigger: rowEl,
+                    start: 'top 86%',
+                    end: 'bottom 8%',
+                    toggleActions: 'restart none restart reset'
+                  }
+                }
+              );
+            }
+
+            if (desc) {
+              const dWords = desc.textContent.trim().split(/\s+/);
+              desc.innerHTML = dWords.map((w) => `<span class="word-reveal">${w}</span>`).join(' ');
+              gsap.fromTo(
+                desc.querySelectorAll('.word-reveal'),
+                { y: 10, opacity: 0, filter: 'blur(3px)' },
+                {
+                  y: 0,
+                  opacity: 1,
+                  filter: 'blur(0px)',
+                  duration: 0.42,
+                  delay: 0.14,
+                  stagger: 0.015,
+                  ease: 'expo.out',
+                  scrollTrigger: {
+                    trigger: rowEl,
+                    start: 'top 86%',
+                    end: 'bottom 8%',
+                    toggleActions: 'restart none restart reset'
+                  }
+                }
+              );
+            }
+          });
         }
 
         // Section Heading & Kicker Kinetic Word-by-Word Reveal (anchored to parent section so they stay visible)

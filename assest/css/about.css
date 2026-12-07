@@ -1233,41 +1233,38 @@
 
 .roadmap-serp-row {
   display: flex;
-  align-items: center;
-  gap: 24px;
-  max-width: 660px;
-  padding: 18px 24px;
-  border-radius: 18px;
-  background: rgba(255, 255, 255, 0.92);
-  border: 1px solid rgba(15, 23, 42, 0.08);
-  box-shadow: 0 14px 36px rgba(15, 23, 42, 0.05);
-  transition: transform 0.35s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.35s ease, border-color 0.35s ease;
+  align-items: flex-end;
+  gap: 26px;
+  max-width: 680px;
+  padding: 0;
+  background: transparent;
+  border: none;
+  box-shadow: none;
+  transition: transform 0.35s cubic-bezier(0.16, 1, 0.3, 1);
 }
 
 .roadmap-serp-row:hover {
-  transform: translateY(-4px);
-  border-color: rgba(238, 33, 48, 0.32);
-  box-shadow: 0 22px 46px rgba(15, 23, 42, 0.09);
+  transform: translateY(-3px);
 }
 
 .roadmap-serp-row.is-left {
-  margin-left: 7%;
+  margin-left: 11%;
   margin-right: auto;
 }
 
 .roadmap-serp-row.is-right {
   margin-left: auto;
-  margin-right: 7%;
+  margin-right: 11%;
   flex-direction: row-reverse;
   text-align: right;
 }
 
 .roadmap-serp-vector {
-  width: 112px;
-  height: 92px;
+  width: 158px;
+  height: 122px;
   flex-shrink: 0;
   display: flex;
-  align-items: center;
+  align-items: flex-end;
   justify-content: center;
 }
 
@@ -1279,12 +1276,13 @@
 }
 
 .roadmap-serp-row:hover .roadmap-serp-vector svg {
-  transform: scale(1.07);
+  transform: scale(1.06);
 }
 
 .roadmap-serp-copy {
   flex: 1;
   min-width: 0;
+  padding-bottom: 18px;
 }
 
 .roadmap-step-badge {
