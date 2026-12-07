@@ -1122,59 +1122,23 @@
   color: #0f172a;
 }
 
-/* 6. OUR CORE PRIORITY - LIGHT SERPENTINE VECTOR ROADMAP */
+/* 6. OUR CORE PRIORITY - SERPENTINE RIBBON + TOUCH POINTS ROADMAP */
 .about-roadmap-section {
   padding: 84px 0 92px;
-  background: linear-gradient(180deg, #ffffff 0%, #f8fafc 55%, #ffffff 100%);
+  background: linear-gradient(180deg, #ffffff 0%, #f8fafc 50%, #ffffff 100%);
   color: #0f172a;
   overflow: hidden;
   position: relative;
 }
 
-.roadmap-serpentine-stage {
+.roadmap-ribbon-stage {
   position: relative;
-  max-width: 1080px;
-  margin: 48px auto 0;
-  padding: 10px 0;
+  max-width: 1100px;
+  margin: 52px auto 0;
+  padding: 18px 0 24px;
 }
 
-.roadmap-deco-marks {
-  position: absolute;
-  inset: 0;
-  pointer-events: none;
-  z-index: 1;
-}
-
-.rm-mark {
-  position: absolute;
-  display: inline-block;
-  pointer-events: none;
-}
-
-.rm-plus {
-  font-family: var(--font-heading);
-  font-size: 16px;
-  font-weight: 700;
-  color: #334155;
-  opacity: 0.55;
-}
-
-.rm-circle {
-  width: 10px;
-  height: 10px;
-  border-radius: 50%;
-  border: 2px solid #0f172a;
-  opacity: 0.45;
-}
-
-.rm-dash {
-  width: 14px;
-  height: 2px;
-  background: #0f172a;
-  opacity: 0.45;
-}
-
-.roadmap-serpentine-svg {
+.roadmap-ribbon-svg {
   position: absolute;
   inset: 0;
   width: 100%;
@@ -1183,136 +1147,131 @@
   z-index: 1;
 }
 
-.rm-path-base {
-  stroke: rgba(15, 23, 42, 0.14);
-  stroke-width: 2.2;
-  stroke-dasharray: 6 6;
-}
-
-.rm-path-active {
-  stroke: #0f172a;
-  stroke-width: 2.4;
+.rm-ribbon-track {
+  stroke: rgba(56, 189, 248, 0.18);
+  stroke-width: 14;
   stroke-linecap: round;
+  stroke-linejoin: round;
 }
 
-.rm-path-pulse {
-  stroke: #ee2130;
-  stroke-width: 3;
+.rm-ribbon-active {
+  stroke-width: 13;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.rm-ribbon-pulse {
+  stroke: rgba(255, 255, 255, 0.85);
+  stroke-width: 6;
   stroke-linecap: round;
   stroke-dasharray: 28 240;
-  animation: roadmapSerpFlow 5.5s linear infinite;
+  animation: roadmapRibbonFlow 5.5s linear infinite;
 }
 
-@keyframes roadmapSerpFlow {
-  0% {
-    stroke-dashoffset: 536;
-  }
-  100% {
-    stroke-dashoffset: 0;
-  }
+@keyframes roadmapRibbonFlow {
+  0% { stroke-dashoffset: 536; }
+  100% { stroke-dashoffset: 0; }
 }
 
-.rm-turn-arc {
-  stroke-width: 5.5;
-  stroke-linecap: round;
-  opacity: 0.85;
-}
-
-.rm-turn-red { stroke: #ee2130; }
-.rm-turn-blue { stroke: #38bdf8; }
-.rm-turn-amber { stroke: #f59e0b; }
-.rm-turn-teal { stroke: #10b981; }
-
-.roadmap-serpentine-list {
+.roadmap-ribbon-list {
   position: relative;
   z-index: 2;
   display: flex;
   flex-direction: column;
-  gap: 54px;
+  gap: 72px;
 }
 
-.roadmap-serp-row {
+.roadmap-phase-row {
   display: flex;
-  align-items: flex-end;
-  gap: 26px;
-  max-width: 680px;
-  padding: 0;
-  background: transparent;
-  border: none;
-  box-shadow: none;
-  transition: transform 0.35s cubic-bezier(0.16, 1, 0.3, 1);
+  align-items: center;
+  justify-content: space-between;
+  gap: 36px;
+  padding: 10px 60px;
 }
 
-.roadmap-serp-row:hover {
-  transform: translateY(-3px);
+.roadmap-phase-row.is-phase-right {
+  flex-direction: row;
 }
 
-.roadmap-serp-row.is-left {
-  margin-left: 11%;
-  margin-right: auto;
+.roadmap-phase-row.is-phase-left {
+  flex-direction: row;
 }
 
-.roadmap-serp-row.is-right {
-  margin-left: auto;
-  margin-right: 11%;
-  flex-direction: row-reverse;
-  text-align: right;
-}
-
-.roadmap-serp-vector {
-  width: 158px;
-  height: 122px;
-  flex-shrink: 0;
-  display: flex;
-  align-items: flex-end;
-  justify-content: center;
-}
-
-.roadmap-serp-vector svg {
-  width: 100%;
-  height: 100%;
-  display: block;
-  transition: transform 0.4s cubic-bezier(0.34, 1.56, 0.64, 1);
-}
-
-.roadmap-serp-row:hover .roadmap-serp-vector svg {
-  transform: scale(1.06);
-}
-
-.roadmap-serp-copy {
+.roadmap-phase-content {
   flex: 1;
   min-width: 0;
-  padding-bottom: 18px;
 }
 
-.roadmap-step-badge {
+.roadmap-phase-head {
+  margin-bottom: 18px;
+}
+
+.roadmap-phase-num {
   display: inline-block;
-  font-family: var(--font-number);
-  font-size: 10.5px;
-  font-weight: 800;
-  letter-spacing: 0.1em;
-  text-transform: uppercase;
-  color: var(--color-accent);
-  background: rgba(238, 33, 48, 0.09);
-  padding: 4px 10px;
-  border-radius: 999px;
-  margin-bottom: 7px;
+  font-family: var(--font-heading);
+  font-size: 26px;
+  font-weight: 900;
+  color: #0f172a;
+  letter-spacing: -0.02em;
+  margin-bottom: 4px;
 }
 
-.roadmap-serp-copy h4 {
+.roadmap-phase-head h4 {
   font-family: var(--font-heading);
   font-size: 18px;
   font-weight: 800;
-  color: #0f172a;
+  color: var(--color-accent);
   margin: 0 0 6px;
-  letter-spacing: -0.01em;
 }
 
-.roadmap-serp-copy p {
-  font-size: 13.8px;
-  line-height: 1.64;
+.roadmap-phase-sub {
+  font-size: 14px;
+  line-height: 1.55;
+  color: #334155;
+  margin: 0;
+  max-width: 520px;
+}
+
+.roadmap-touchpoints {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 24px;
+  max-width: 600px;
+}
+
+.roadmap-tp h5 {
+  font-family: var(--font-heading);
+  font-size: 15px;
+  font-weight: 800;
+  color: #0f172a;
+  margin: 0 0 5px;
+}
+
+.roadmap-tp p {
+  font-size: 13.4px;
+  line-height: 1.58;
   color: #475569;
   margin: 0;
+}
+
+.roadmap-phase-vector {
+  width: 250px;
+  height: 200px;
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.roadmap-phase-vector svg {
+  width: 100%;
+  height: 100%;
+  display: block;
+  transition: transform 0.45s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+.roadmap-phase-row:hover .roadmap-phase-vector svg {
+  transform: scale(1.05);
 }
 
 /* 7. WHY CHOOSE US (Matching 2nd Reference Image + Light Sweep on Image Hover) */
@@ -1781,22 +1740,25 @@
 
 /* Responsive Breakpoints */
 @media screen and (max-width: 1024px) {
-  .roadmap-serpentine-svg,
-  .roadmap-deco-marks {
+  .roadmap-ribbon-svg {
     display: none;
   }
-  .roadmap-serpentine-list {
-    gap: 20px;
-    border-left: 2.5px dashed rgba(238, 33, 48, 0.28);
-    padding-left: 20px;
+  .roadmap-ribbon-list {
+    gap: 36px;
+    border-left: 4px solid #38bdf8;
+    padding-left: 24px;
   }
-  .roadmap-serp-row,
-  .roadmap-serp-row.is-left,
-  .roadmap-serp-row.is-right {
-    margin: 0;
-    max-width: 100%;
-    flex-direction: row;
-    text-align: left;
+  .roadmap-phase-row,
+  .roadmap-phase-row.is-phase-right,
+  .roadmap-phase-row.is-phase-left {
+    flex-direction: column-reverse;
+    align-items: flex-start;
+    padding: 0;
+    gap: 18px;
+  }
+  .roadmap-phase-vector {
+    width: 210px;
+    height: 168px;
   }
 }
 
@@ -1860,20 +1822,16 @@
 }
 
 @media screen and (max-width: 640px) {
-  .roadmap-serpentine-list {
-    padding-left: 14px;
+  .roadmap-ribbon-list {
+    padding-left: 16px;
   }
-  .roadmap-serp-row,
-  .roadmap-serp-row.is-left,
-  .roadmap-serp-row.is-right {
-    flex-direction: column;
-    align-items: flex-start;
-    padding: 16px;
-    gap: 12px;
+  .roadmap-touchpoints {
+    grid-template-columns: 1fr;
+    gap: 14px;
   }
-  .roadmap-serp-vector {
-    width: 84px;
-    height: 70px;
+  .roadmap-phase-vector {
+    width: 180px;
+    height: 144px;
   }
   .about-hero-banner {
     padding: 36px 0 34px;

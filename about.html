@@ -21,7 +21,7 @@
 
   <!-- Shared & About Stylesheets -->
   <link rel="stylesheet" href="assest/css/style.css?v=163.0">
-  <link rel="stylesheet" href="assest/css/about.css?v=55.0">
+  <link rel="stylesheet" href="assest/css/about.css?v=56.0">
 </head>
 <body class="tm-body">
 
@@ -474,7 +474,7 @@
     </div>
   </section>
 
-  <!-- 8. OUR CORE PRIORITY - SERPENTINE VECTOR ROADMAP -->
+  <!-- 8. OUR CORE PRIORITY - SERPENTINE RIBBON INFOGRAPHIC ROADMAP -->
   <section class="about-roadmap-section" id="corePriorityRoadmap">
     <div class="tm-container">
       <div class="section-title-wrap center-align">
@@ -483,186 +483,237 @@
           Operational Custody <span class="text-accent">Roadmap</span>
         </h2>
         <p class="section-lead-text roadmap-lead-animate">
-          A five-step execution methodology governing capital equipment from site readiness through steady-state commercial handover.
+          A five-phase supply chain and material management execution framework from break-ground readiness to steady-state commercial handover.
         </p>
       </div>
 
-      <div class="roadmap-serpentine-stage">
-        <!-- Decorative floating vector symbols (+, o, -, chevron) -->
-        <div class="roadmap-deco-marks" aria-hidden="true">
-          <span class="rm-mark rm-plus" style="top: 4%; left: 16%;">+</span>
-          <span class="rm-mark rm-circle" style="top: 14%; right: 8%;"></span>
-          <span class="rm-mark rm-dash" style="top: 26%; left: 6%;"></span>
-          <span class="rm-mark rm-plus" style="top: 41%; left: 48%;">+</span>
-          <span class="rm-mark rm-circle" style="top: 56%; right: 12%;"></span>
-          <span class="rm-mark rm-dash" style="top: 72%; left: 10%;"></span>
-          <span class="rm-mark rm-plus" style="top: 86%; right: 20%;">+</span>
-        </div>
-
-        <!-- Winding Serpentine S-Curve SVG Path (Desktop) -->
-        <svg class="roadmap-serpentine-svg" viewBox="0 0 1080 1060" preserveAspectRatio="none" aria-hidden="true">
-          <!-- Continuous muted track -->
-          <path class="rm-path-base"
-                d="M 160,115 L 920,115 A 105,105 0 0 1 920,325 L 160,325 A 105,105 0 0 0 160,535 L 920,535 A 105,105 0 0 1 920,745 L 160,745 A 105,105 0 0 0 160,955 L 860,955"
+      <div class="roadmap-ribbon-stage">
+        <!-- Bold Smooth Serpentine Ribbon SVG Path -->
+        <svg class="roadmap-ribbon-svg" viewBox="0 0 1100 1320" preserveAspectRatio="none" aria-hidden="true">
+          <defs>
+            <linearGradient id="roadmapRibbonGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+              <stop offset="0%" stop-color="#38bdf8" />
+              <stop offset="45%" stop-color="#0ea5e9" />
+              <stop offset="78%" stop-color="#6366f1" />
+              <stop offset="100%" stop-color="#ee2130" />
+            </linearGradient>
+          </defs>
+          <path class="rm-ribbon-track"
+                d="M 40,68 L 760,68 A 120,120 0 0 1 760,308 L 320,308 A 120,120 0 0 0 320,548 L 780,548 A 120,120 0 0 1 780,788 L 320,788 A 120,120 0 0 0 320,1028 L 780,1028 A 120,120 0 0 1 780,1268 L 140,1268"
                 fill="none" />
-          <!-- Scroll-drawn animated crisp dark line -->
-          <path class="rm-path-active" id="roadmapWaveActive"
-                d="M 160,115 L 920,115 A 105,105 0 0 1 920,325 L 160,325 A 105,105 0 0 0 160,535 L 920,535 A 105,105 0 0 1 920,745 L 160,745 A 105,105 0 0 0 160,955 L 860,955"
+          <path class="rm-ribbon-active" id="roadmapWaveActive"
+                d="M 40,68 L 760,68 A 120,120 0 0 1 760,308 L 320,308 A 120,120 0 0 0 320,548 L 780,548 A 120,120 0 0 1 780,788 L 320,788 A 120,120 0 0 0 320,1028 L 780,1028 A 120,120 0 0 1 780,1268 L 140,1268"
+                fill="none" stroke="url(#roadmapRibbonGrad)" />
+          <path class="rm-ribbon-pulse"
+                d="M 40,68 L 760,68 A 120,120 0 0 1 760,308 L 320,308 A 120,120 0 0 0 320,548 L 780,548 A 120,120 0 0 1 780,788 L 320,788 A 120,120 0 0 0 320,1028 L 780,1028 A 120,120 0 0 1 780,1268 L 140,1268"
                 fill="none" />
-          <!-- Subtle continuous traveling highlight -->
-          <path class="rm-path-pulse"
-                d="M 160,115 L 920,115 A 105,105 0 0 1 920,325 L 160,325 A 105,105 0 0 0 160,535 L 920,535 A 105,105 0 0 1 920,745 L 160,745 A 105,105 0 0 0 160,955 L 860,955"
-                fill="none" />
-          <!-- Colored U-turn accent arcs matching brand & infographic style -->
-          <path class="rm-turn-arc rm-turn-red" d="M 920,115 A 105,105 0 0 1 920,325" fill="none" />
-          <path class="rm-turn-arc rm-turn-blue" d="M 160,325 A 105,105 0 0 0 160,535" fill="none" />
-          <path class="rm-turn-arc rm-turn-amber" d="M 920,535 A 105,105 0 0 1 920,745" fill="none" />
-          <path class="rm-turn-arc rm-turn-teal" d="M 160,745 A 105,105 0 0 0 160,955" fill="none" />
         </svg>
 
-        <!-- 5 Open Serpentine Steps (No Boxes - Vectors Seated Directly on Path) -->
-        <div class="roadmap-serpentine-list">
-          <!-- Step 1 -->
-          <article class="roadmap-serp-row is-left gsap-stagger-card">
-            <div class="roadmap-serp-vector">
-              <svg viewBox="0 0 160 124" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
-                <!-- Warehouse architectural trusses & bays -->
-                <path d="M18 110V46L78 16L138 46V110" stroke="#0f172a" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
-                <path d="M26 48L78 23L130 48" stroke="#94a3b8" stroke-width="1.6" stroke-dasharray="4 3"/>
-                <path d="M10 110H150" stroke="#0f172a" stroke-width="2.6" stroke-linecap="round"/>
-                <!-- Gate bay & roll-up shutter -->
-                <rect x="34" y="58" width="42" height="52" rx="2" fill="#f8fafc" stroke="#0f172a" stroke-width="2.1"/>
-                <path d="M34 68H76M34 77H76M34 86H76" stroke="#cbd5e1" stroke-width="1.6"/>
-                <!-- MHE Forklift silhouette inside bay -->
-                <path d="M44 104V92H58L62 98V104H44Z" fill="#fee2e2" stroke="#ee2130" stroke-width="1.8" stroke-linejoin="round"/>
-                <path d="M66 78V104M66 100H73" stroke="#0f172a" stroke-width="2" stroke-linecap="round"/>
-                <circle cx="48" cy="106" r="3.5" fill="#0f172a"/>
-                <circle cx="60" cy="106" r="3.5" fill="#0f172a"/>
-                <!-- Storage norm grid & EHS shield -->
-                <rect x="86" y="64" width="38" height="46" rx="2" fill="#ffffff" stroke="#0f172a" stroke-width="2"/>
-                <path d="M86 79H124M86 94H124M105 64V110" stroke="#94a3b8" stroke-width="1.5"/>
-                <circle cx="132" cy="30" r="14" fill="#fee2e2" stroke="#ee2130" stroke-width="2"/>
-                <path d="M132 22L139 26V32C139 36.2 136 39.6 132 40.8C128 39.6 125 36.2 125 32V26L132 22Z" stroke="#ee2130" stroke-width="2" stroke-linejoin="round"/>
-                <path d="M129 31L131.5 33.5L136 28.5" stroke="#ee2130" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
-              </svg>
+        <div class="roadmap-ribbon-list">
+          <!-- PHASE 01 (Right Vector + Phase Header + Touch Points inside loop) -->
+          <article class="roadmap-phase-row is-phase-right">
+            <div class="roadmap-phase-content">
+              <div class="roadmap-phase-head">
+                <span class="roadmap-phase-num">Phase 01</span>
+                <h4>Site &amp; Process Readiness</h4>
+                <p class="roadmap-phase-sub">Pre-arrival yard engineering, manpower planning, and compliance setup before bulk arrivals begin.</p>
+              </div>
+              <div class="roadmap-touchpoints">
+                <div class="roadmap-tp">
+                  <h5>Touch Point 1</h5>
+                  <p>Design warehouse layouts and storage norms, plan manpower and material handling equipment (MHE).</p>
+                </div>
+                <div class="roadmap-tp">
+                  <h5>Touch Point 2</h5>
+                  <p>Set up gate entry/exit, safety, and compliance controls before bulk arrivals begin.</p>
+                </div>
+              </div>
             </div>
-            <div class="roadmap-serp-copy">
-              <span class="roadmap-step-badge">Step 01</span>
-              <h4>Site &amp; Process Readiness</h4>
-              <p>Design warehouse layouts and storage norms, plan manpower and material handling equipment (MHE), and set up gate entry/exit, safety, and compliance controls before bulk arrivals begin.</p>
+            <div class="roadmap-phase-vector">
+              <svg viewBox="0 0 260 210" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                <ellipse cx="136" cy="182" rx="92" ry="12" fill="#e0f2fe"/>
+                <!-- Blueprint Board -->
+                <rect x="116" y="34" width="112" height="84" rx="8" fill="#ffffff" stroke="#0f172a" stroke-width="2.4"/>
+                <path d="M130 56H214M130 76H188M130 96H168" stroke="#38bdf8" stroke-width="2.4" stroke-linecap="round"/>
+                <rect x="178" y="70" width="34" height="30" rx="3" fill="#fee2e2" stroke="#ee2130" stroke-width="2"/>
+                <path d="M138 118L128 164M206 118L216 164" stroke="#0f172a" stroke-width="2.4" stroke-linecap="round"/>
+                <!-- Engineer 1 reviewing blueprint -->
+                <circle cx="72" cy="64" r="14" fill="#ffffff" stroke="#0f172a" stroke-width="2.4"/>
+                <path d="M56 60C56 50 63 44 72 44C81 44 88 50 88 60H56Z" fill="#38bdf8" stroke="#0f172a" stroke-width="2.2"/>
+                <path d="M54 114C54 94 61 84 72 84C83 84 90 94 90 114V136H54V114Z" fill="#38bdf8" stroke="#0f172a" stroke-width="2.4" stroke-linejoin="round"/>
+                <path d="M88 94L118 82" stroke="#0f172a" stroke-width="2.4" stroke-linecap="round"/>
+                <path d="M62 136V176M82 136V176" stroke="#0f172a" stroke-width="5.5" stroke-linecap="round"/>
+                <!-- Forklift / MHE silhouette -->
+                <rect x="150" y="144" width="38" height="24" rx="4" fill="#fee2e2" stroke="#0f172a" stroke-width="2.2"/>
+                <path d="M196 122V172M196 164H214" stroke="#0f172a" stroke-width="2.4" stroke-linecap="round"/>
+                <circle cx="158" cy="172" r="7" fill="#0f172a"/>
+                <circle cx="182" cy="172" r="7" fill="#0f172a"/>
+              </svg>
             </div>
           </article>
 
-          <!-- Step 2 -->
-          <article class="roadmap-serp-row is-right gsap-stagger-card">
-            <div class="roadmap-serp-vector">
-              <svg viewBox="0 0 160 124" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
-                <!-- Port gantry & ODC container trailer -->
-                <path d="M14 110H148" stroke="#0f172a" stroke-width="2.6" stroke-linecap="round"/>
-                <rect x="18" y="48" width="76" height="44" rx="3" fill="#e0f2fe" stroke="#0f172a" stroke-width="2.2"/>
-                <path d="M30 56V84M42 56V84M54 56V84M66 56V84M78 56V84" stroke="#0284c7" stroke-width="1.8" stroke-linecap="round"/>
-                <!-- Heavy cab -->
-                <path d="M94 60H122L136 74V92H94V60Z" fill="#ffffff" stroke="#0f172a" stroke-width="2.2" stroke-linejoin="round"/>
-                <path d="M104 66H118L126 74H104V66Z" fill="#f1f5f9" stroke="#0f172a" stroke-width="1.6"/>
-                <!-- Multi-axle ODC wheels -->
-                <circle cx="34" cy="100" r="8.5" fill="#ffffff" stroke="#0f172a" stroke-width="2.2"/>
-                <circle cx="34" cy="100" r="3" fill="#0f172a"/>
-                <circle cx="56" cy="100" r="8.5" fill="#ffffff" stroke="#0f172a" stroke-width="2.2"/>
-                <circle cx="56" cy="100" r="3" fill="#0f172a"/>
-                <circle cx="116" cy="100" r="8.5" fill="#ffffff" stroke="#0f172a" stroke-width="2.2"/>
-                <circle cx="116" cy="100" r="3" fill="#0f172a"/>
-                <!-- MDCC & SAP ERP verification terminal -->
-                <rect x="104" y="16" width="42" height="34" rx="5" fill="#ffffff" stroke="#0f172a" stroke-width="2"/>
-                <path d="M111 26H139M111 33H128" stroke="#94a3b8" stroke-width="1.8" stroke-linecap="round"/>
-                <circle cx="136" cy="39" r="7" fill="#fee2e2" stroke="#ee2130" stroke-width="1.8"/>
-                <path d="M132.5 39L135 41.5L139.5 36.5" stroke="#ee2130" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+          <!-- PHASE 02 (Left Vector + Phase Header + Touch Points) -->
+          <article class="roadmap-phase-row is-phase-left">
+            <div class="roadmap-phase-vector">
+              <svg viewBox="0 0 260 210" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                <ellipse cx="128" cy="182" rx="96" ry="12" fill="#e0f2fe"/>
+                <!-- Container & ODC Trailer -->
+                <rect x="26" y="76" width="114" height="64" rx="5" fill="#e0f2fe" stroke="#0f172a" stroke-width="2.4"/>
+                <path d="M44 90V126M64 90V126M84 90V126M104 90V126M124 90V126" stroke="#0284c7" stroke-width="2.2" stroke-linecap="round"/>
+                <path d="M140 94H178L194 112V140H140V94Z" fill="#ffffff" stroke="#0f172a" stroke-width="2.4" stroke-linejoin="round"/>
+                <path d="M150 102H172L182 112H150V102Z" fill="#f1f5f9" stroke="#0f172a" stroke-width="1.8"/>
+                <circle cx="52" cy="150" r="11" fill="#ffffff" stroke="#0f172a" stroke-width="2.4"/>
+                <circle cx="110" cy="150" r="11" fill="#ffffff" stroke="#0f172a" stroke-width="2.4"/>
+                <circle cx="170" cy="150" r="11" fill="#ffffff" stroke="#0f172a" stroke-width="2.4"/>
+                <!-- Specialist with SAP/MDCC Scanner -->
+                <circle cx="216" cy="70" r="13" fill="#ffffff" stroke="#0f172a" stroke-width="2.4"/>
+                <path d="M202 66C202 56 208 51 216 51C224 51 230 56 230 66H202Z" fill="#ee2130" stroke="#0f172a" stroke-width="2"/>
+                <path d="M198 118C198 98 205 88 216 88C227 88 234 98 234 118V138H198V118Z" fill="#38bdf8" stroke="#0f172a" stroke-width="2.4"/>
+                <path d="M206 138V176M226 138V176" stroke="#0f172a" stroke-width="5.5" stroke-linecap="round"/>
+                <!-- Verification Check Badge -->
+                <circle cx="164" cy="48" r="18" fill="#ffffff" stroke="#0f172a" stroke-width="2.2"/>
+                <path d="M155 48L161 54L174 41" stroke="#ee2130" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
               </svg>
             </div>
-            <div class="roadmap-serp-copy">
-              <span class="roadmap-step-badge">Step 02</span>
-              <h4>Controlled Receiving &amp; Verification</h4>
-              <p>Manage inbound domestic and import shipments (including ODCs and containers), verify quantities and quality/MDCC documentation, and book timely SAP/ERP transactions to prevent detention or demurrage.</p>
+            <div class="roadmap-phase-content">
+              <div class="roadmap-phase-head">
+                <span class="roadmap-phase-num">Phase 02</span>
+                <h4>Controlled Receiving &amp; Verification</h4>
+                <p class="roadmap-phase-sub">Zero-detention inbound execution for domestic and import project cargo.</p>
+              </div>
+              <div class="roadmap-touchpoints">
+                <div class="roadmap-tp">
+                  <h5>Touch Point 1</h5>
+                  <p>Manage inbound domestic and import shipments (including ODCs and containers).</p>
+                </div>
+                <div class="roadmap-tp">
+                  <h5>Touch Point 2</h5>
+                  <p>Verify quantities and quality/MDCC documentation, and book timely SAP/ERP transactions to prevent detention or demurrage.</p>
+                </div>
+              </div>
             </div>
           </article>
 
-          <!-- Step 3 -->
-          <article class="roadmap-serp-row is-left gsap-stagger-card">
-            <div class="roadmap-serp-vector">
-              <svg viewBox="0 0 160 124" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
-                <!-- Multi-zone industrial racking -->
-                <path d="M10 110H150" stroke="#0f172a" stroke-width="2.6" stroke-linecap="round"/>
-                <path d="M22 110V28H102V110" stroke="#0f172a" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"/>
-                <path d="M22 54H102M22 82H102M62 28V110" stroke="#0f172a" stroke-width="2"/>
-                <!-- Segregated zone crates -->
-                <rect x="29" y="36" width="26" height="14" rx="2" fill="#fef3c7" stroke="#d97706" stroke-width="1.8"/>
-                <rect x="69" y="36" width="26" height="14" rx="2" fill="#e0f2fe" stroke="#0284c7" stroke-width="1.8"/>
-                <rect x="29" y="64" width="26" height="14" rx="2" fill="#fee2e2" stroke="#ee2130" stroke-width="1.8"/>
-                <rect x="69" y="64" width="26" height="14" rx="2" fill="#fef3c7" stroke="#d97706" stroke-width="1.8"/>
-                <rect x="29" y="90" width="26" height="16" rx="2" fill="#f1f5f9" stroke="#0f172a" stroke-width="1.8"/>
-                <rect x="69" y="90" width="26" height="16" rx="2" fill="#d1fae5" stroke="#059669" stroke-width="1.8"/>
-                <!-- Climate & FIFO preservation dial -->
-                <circle cx="128" cy="54" r="20" fill="#fffbeb" stroke="#0f172a" stroke-width="2.1"/>
-                <path d="M128 40V55M122 55C122 58.3 124.7 61 128 61C131.3 61 134 58.3 134 55" stroke="#ee2130" stroke-width="2.2" stroke-linecap="round"/>
-                <path d="M118 82H138M123 88H133" stroke="#f59e0b" stroke-width="2" stroke-linecap="round"/>
-              </svg>
+          <!-- PHASE 03 (Right Vector + Phase Header + Touch Points) -->
+          <article class="roadmap-phase-row is-phase-right">
+            <div class="roadmap-phase-content">
+              <div class="roadmap-phase-head">
+                <span class="roadmap-phase-num">Phase 03</span>
+                <h4>Safe Storage &amp; Preservation</h4>
+                <p class="roadmap-phase-sub">Protected multi-zone material stewardship across the project lifecycle.</p>
+              </div>
+              <div class="roadmap-touchpoints">
+                <div class="roadmap-tp">
+                  <h5>Touch Point 1</h5>
+                  <p>Segregate open, covered, and climate-controlled zones across bonded storage yards.</p>
+                </div>
+                <div class="roadmap-tp">
+                  <h5>Touch Point 2</h5>
+                  <p>Apply OEM preservation rules, shelf-life/FIFO tracking, and weather-proofing measures.</p>
+                </div>
+              </div>
             </div>
-            <div class="roadmap-serp-copy">
-              <span class="roadmap-step-badge">Step 03</span>
-              <h4>Safe Storage &amp; Preservation</h4>
-              <p>Segregate open, covered, and climate-controlled zones; apply OEM preservation rules, shelf-life/FIFO tracking, and weather-proofing measures across the project lifecycle.</p>
+            <div class="roadmap-phase-vector">
+              <svg viewBox="0 0 260 210" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                <ellipse cx="132" cy="182" rx="94" ry="12" fill="#e0f2fe"/>
+                <!-- Industrial Racking System -->
+                <path d="M98 174V44H224V174" stroke="#0f172a" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+                <path d="M98 86H224M98 130H224M161 44V174" stroke="#0f172a" stroke-width="2.2"/>
+                <rect x="108" y="54" width="42" height="24" rx="3" fill="#fef3c7" stroke="#0f172a" stroke-width="2"/>
+                <rect x="171" y="54" width="42" height="24" rx="3" fill="#e0f2fe" stroke="#0f172a" stroke-width="2"/>
+                <rect x="108" y="98" width="42" height="24" rx="3" fill="#fee2e2" stroke="#0f172a" stroke-width="2"/>
+                <rect x="171" y="98" width="42" height="24" rx="3" fill="#d1fae5" stroke="#0f172a" stroke-width="2"/>
+                <rect x="108" y="142" width="42" height="24" rx="3" fill="#f1f5f9" stroke="#0f172a" stroke-width="2"/>
+                <!-- Preservation Inspector -->
+                <circle cx="58" cy="68" r="13" fill="#ffffff" stroke="#0f172a" stroke-width="2.4"/>
+                <path d="M44 64C44 54 50 49 58 49C66 49 72 54 72 64H44Z" fill="#38bdf8" stroke="#0f172a" stroke-width="2"/>
+                <path d="M40 116C40 96 47 86 58 86C69 86 76 96 76 116V138H40V116Z" fill="#38bdf8" stroke="#0f172a" stroke-width="2.4"/>
+                <path d="M48 138V176M68 138V176" stroke="#0f172a" stroke-width="5.5" stroke-linecap="round"/>
+                <!-- Climate & Protection Shield -->
+                <circle cx="204" cy="34" r="16" fill="#fee2e2" stroke="#ee2130" stroke-width="2"/>
+                <path d="M204 24V37M199 37C199 39.8 201.2 42 204 42C206.8 42 209 39.8 209 37" stroke="#ee2130" stroke-width="2.4" stroke-linecap="round"/>
+              </svg>
             </div>
           </article>
 
-          <!-- Step 4 -->
-          <article class="roadmap-serp-row is-right gsap-stagger-card">
-            <div class="roadmap-serp-vector">
-              <svg viewBox="0 0 160 124" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
-                <path d="M10 110H150" stroke="#0f172a" stroke-width="2.6" stroke-linecap="round"/>
-                <!-- Heavy crane boom & counterweight -->
-                <path d="M28 110V22H128" stroke="#0f172a" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
-                <path d="M28 46L54 22M20 110H36M28 22L18 32H28" stroke="#0f172a" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
-                <!-- Lifting cable & capital equipment -->
-                <path d="M108 22V50" stroke="#0f172a" stroke-width="2"/>
-                <path d="M103 50L108 56L113 50" stroke="#ee2130" stroke-width="2" stroke-linecap="round"/>
-                <rect x="92" y="56" width="32" height="22" rx="3" fill="#d1fae5" stroke="#0f172a" stroke-width="2"/>
-                <path d="M98 67H118" stroke="#059669" stroke-width="2" stroke-linecap="round"/>
-                <!-- ABC/XYZ, FSN, VED telemetry bars -->
-                <rect x="44" y="76" width="10" height="34" rx="2" fill="#10b981"/>
-                <rect x="60" y="60" width="10" height="50" rx="2" fill="#0ea5e9"/>
-                <rect x="76" y="84" width="10" height="26" rx="2" fill="#ee2130"/>
-                <path d="M44 54L65 40L86 48" stroke="#0f172a" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
-                <circle cx="65" cy="40" r="3.5" fill="#ee2130"/>
+          <!-- PHASE 04 (Left Vector + Phase Header + Touch Points) -->
+          <article class="roadmap-phase-row is-phase-left">
+            <div class="roadmap-phase-vector">
+              <svg viewBox="0 0 260 210" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                <ellipse cx="130" cy="182" rx="94" ry="12" fill="#e0f2fe"/>
+                <!-- Crane & Telemetry Screen -->
+                <path d="M42 174V36H172" stroke="#0f172a" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
+                <path d="M42 66L74 36" stroke="#0f172a" stroke-width="2.4" stroke-linecap="round"/>
+                <path d="M150 36V78" stroke="#0f172a" stroke-width="2.2"/>
+                <rect x="130" y="78" width="40" height="28" rx="4" fill="#d1fae5" stroke="#0f172a" stroke-width="2.2"/>
+                <!-- Analytics Card -->
+                <rect x="74" y="106" width="88" height="62" rx="8" fill="#ffffff" stroke="#0f172a" stroke-width="2.3"/>
+                <rect x="90" y="138" width="12" height="20" rx="2" fill="#38bdf8"/>
+                <rect x="110" y="124" width="12" height="34" rx="2" fill="#0ea5e9"/>
+                <rect x="130" y="116" width="12" height="42" rx="2" fill="#ee2130"/>
+                <!-- Optimization Coordinator -->
+                <circle cx="204" cy="70" r="13" fill="#ffffff" stroke="#0f172a" stroke-width="2.4"/>
+                <path d="M190 66C190 56 196 51 204 51C212 51 218 56 218 66H190Z" fill="#0ea5e9" stroke="#0f172a" stroke-width="2"/>
+                <path d="M186 118C186 98 193 88 204 88C215 88 222 98 222 118V138H186V118Z" fill="#38bdf8" stroke="#0f172a" stroke-width="2.4"/>
+                <path d="M194 138V176M214 138V176" stroke="#0f172a" stroke-width="5.5" stroke-linecap="round"/>
               </svg>
             </div>
-            <div class="roadmap-serp-copy">
-              <span class="roadmap-step-badge">Step 04</span>
-              <h4>Active Custody &amp; Optimization</h4>
-              <p>Track inventory (ABC/XYZ, FSN, VED), monitor equipment and fleet movement, handle heavy lifts and scrap/waste, and run cost- and cycle-time improvements during peak execution.</p>
+            <div class="roadmap-phase-content">
+              <div class="roadmap-phase-head">
+                <span class="roadmap-phase-num">Phase 04</span>
+                <h4>Active Custody &amp; Optimization</h4>
+                <p class="roadmap-phase-sub">Peak-execution asset tracking, heavy lifts, and cycle-time efficiency.</p>
+              </div>
+              <div class="roadmap-touchpoints">
+                <div class="roadmap-tp">
+                  <h5>Touch Point 1</h5>
+                  <p>Track inventory (ABC/XYZ, FSN, VED) and monitor equipment and fleet movement.</p>
+                </div>
+                <div class="roadmap-tp">
+                  <h5>Touch Point 2</h5>
+                  <p>Handle heavy lifts and scrap/waste, and run cost- and cycle-time improvements during peak execution.</p>
+                </div>
+              </div>
             </div>
           </article>
 
-          <!-- Step 5 -->
-          <article class="roadmap-serp-row is-left gsap-stagger-card">
-            <div class="roadmap-serp-vector">
-              <svg viewBox="0 0 160 124" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
-                <path d="M12 110H148" stroke="#0f172a" stroke-width="2.6" stroke-linecap="round"/>
-                <!-- Audit & RCA/CAPA compliance ledger -->
-                <rect x="26" y="22" width="68" height="88" rx="6" fill="#ffffff" stroke="#0f172a" stroke-width="2.3"/>
-                <rect x="46" y="15" width="28" height="12" rx="4" fill="#0f172a"/>
-                <path d="M40 46H80M40 62H80M40 78H66M40 94H58" stroke="#475569" stroke-width="2.2" stroke-linecap="round"/>
-                <!-- Handover verified seal -->
-                <circle cx="112" cy="72" r="24" fill="#fee2e2" stroke="#ee2130" stroke-width="2.4"/>
-                <circle cx="112" cy="72" r="17" fill="#ffffff" stroke="#ee2130" stroke-width="1.6" stroke-dasharray="3 3"/>
-                <path d="M103 72L109 78L122 65" stroke="#ee2130" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/>
+          <!-- PHASE 05 (Right Vector + Phase Header + Touch Points) -->
+          <article class="roadmap-phase-row is-phase-right">
+            <div class="roadmap-phase-content">
+              <div class="roadmap-phase-head">
+                <span class="roadmap-phase-num">Phase 05</span>
+                <h4>Audit, Handover &amp; Steady State</h4>
+                <p class="roadmap-phase-sub">Audit-ready reconciliation and smooth transition to steady-state operations.</p>
+              </div>
+              <div class="roadmap-touchpoints">
+                <div class="roadmap-tp">
+                  <h5>Touch Point 1</h5>
+                  <p>Conduct periodic stock and compliance audits and resolve discrepancies via RCA/CAPA.</p>
+                </div>
+                <div class="roadmap-tp">
+                  <h5>Touch Point 2</h5>
+                  <p>Scale down resources smoothly as the project moves into steady-state operations.</p>
+                </div>
+              </div>
+            </div>
+            <div class="roadmap-phase-vector">
+              <svg viewBox="0 0 260 210" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                <ellipse cx="132" cy="182" rx="94" ry="12" fill="#fee2e2"/>
+                <!-- Audit Clipboard -->
+                <rect x="98" y="34" width="84" height="114" rx="10" fill="#ffffff" stroke="#0f172a" stroke-width="2.4"/>
+                <rect x="124" y="24" width="32" height="16" rx="5" fill="#0f172a"/>
+                <path d="M116 64H164M116 84H164M116 104H148" stroke="#475569" stroke-width="2.4" stroke-linecap="round"/>
+                <circle cx="164" cy="128" r="22" fill="#fee2e2" stroke="#ee2130" stroke-width="2.4"/>
+                <path d="M154 128L161 135L175 121" stroke="#ee2130" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+                <!-- Audit Engineer -->
+                <circle cx="58" cy="68" r="13" fill="#ffffff" stroke="#0f172a" stroke-width="2.4"/>
+                <path d="M44 64C44 54 50 49 58 49C66 49 72 54 72 64H44Z" fill="#ee2130" stroke="#0f172a" stroke-width="2"/>
+                <path d="M40 116C40 96 47 86 58 86C69 86 76 96 76 116V138H40V116Z" fill="#38bdf8" stroke="#0f172a" stroke-width="2.4"/>
+                <path d="M48 138V176M68 138V176" stroke="#0f172a" stroke-width="5.5" stroke-linecap="round"/>
                 <!-- Steady-state gear -->
-                <circle cx="122" cy="30" r="10" fill="#f1f5f9" stroke="#0f172a" stroke-width="2"/>
-                <circle cx="122" cy="30" r="3.5" fill="#0f172a"/>
+                <circle cx="212" cy="78" r="18" fill="#e0f2fe" stroke="#0f172a" stroke-width="2.2"/>
+                <circle cx="212" cy="78" r="6" fill="#ffffff" stroke="#0f172a" stroke-width="2"/>
               </svg>
-            </div>
-            <div class="roadmap-serp-copy">
-              <span class="roadmap-step-badge">Step 05</span>
-              <h4>Audit, Handover &amp; Steady State</h4>
-              <p>Conduct periodic stock and compliance audits, resolve discrepancies via RCA/CAPA, and scale down resources smoothly as the project moves into steady-state operations.</p>
             </div>
           </article>
         </div>
@@ -1296,22 +1347,21 @@
             );
           }
 
-          roadmapSecEl.querySelectorAll('.roadmap-serp-row').forEach((rowEl, rIdx) => {
-            const vec = rowEl.querySelector('.roadmap-serp-vector');
-            const badge = rowEl.querySelector('.roadmap-step-badge');
-            const title = rowEl.querySelector('h4');
-            const desc = rowEl.querySelector('p');
+          roadmapSecEl.querySelectorAll('.roadmap-phase-row').forEach((rowEl, rIdx) => {
+            const vec = rowEl.querySelector('.roadmap-phase-vector');
+            const headEls = rowEl.querySelectorAll('.roadmap-phase-num, .roadmap-phase-head h4, .roadmap-phase-sub');
+            const tpEls = rowEl.querySelectorAll('.roadmap-tp h5, .roadmap-tp p');
 
             if (vec) {
               gsap.fromTo(
                 vec,
-                { scale: 0.84, y: 20, opacity: 0 },
+                { scale: 0.85, y: 22, opacity: 0 },
                 {
                   scale: 1,
                   y: 0,
                   opacity: 1,
-                  duration: 0.72,
-                  delay: 0.06 + rIdx * 0.08,
+                  duration: 0.78,
+                  delay: 0.06,
                   ease: 'back.out(1.4)',
                   scrollTrigger: {
                     trigger: rowEl,
@@ -1323,14 +1373,14 @@
               );
             }
 
-            if (badge || title) {
+            if (headEls.length) {
               gsap.fromTo(
-                [badge, title].filter(Boolean),
-                { y: 14, opacity: 0 },
+                headEls,
+                { y: 16, opacity: 0 },
                 {
                   y: 0,
                   opacity: 1,
-                  duration: 0.55,
+                  duration: 0.58,
                   stagger: 0.08,
                   ease: 'expo.out',
                   scrollTrigger: {
@@ -1343,11 +1393,13 @@
               );
             }
 
-            if (desc) {
-              const dWords = desc.textContent.trim().split(/\s+/);
-              desc.innerHTML = dWords.map((w) => `<span class="word-reveal">${w}</span>`).join(' ');
+            if (tpEls.length) {
+              rowEl.querySelectorAll('.roadmap-tp p').forEach((tpDesc) => {
+                const words = tpDesc.textContent.trim().split(/\s+/);
+                tpDesc.innerHTML = words.map((w) => `<span class="word-reveal">${w}</span>`).join(' ');
+              });
               gsap.fromTo(
-                desc.querySelectorAll('.word-reveal'),
+                rowEl.querySelectorAll('.roadmap-tp .word-reveal'),
                 { y: 10, opacity: 0, filter: 'blur(3px)' },
                 {
                   y: 0,
