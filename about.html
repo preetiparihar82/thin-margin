@@ -21,7 +21,7 @@
 
   <!-- Shared & About Stylesheets -->
   <link rel="stylesheet" href="assest/css/style.css?v=163.0">
-  <link rel="stylesheet" href="assest/css/about.css?v=56.0">
+  <link rel="stylesheet" href="assest/css/about.css?v=57.0">
 </head>
 <body class="tm-body">
 
@@ -488,30 +488,10 @@
       </div>
 
       <div class="roadmap-ribbon-stage">
-        <!-- Bold Smooth Serpentine Ribbon SVG Path -->
-        <svg class="roadmap-ribbon-svg" viewBox="0 0 1100 1320" preserveAspectRatio="none" aria-hidden="true">
-          <defs>
-            <linearGradient id="roadmapRibbonGrad" x1="0%" y1="0%" x2="0%" y2="100%">
-              <stop offset="0%" stop-color="#38bdf8" />
-              <stop offset="45%" stop-color="#0ea5e9" />
-              <stop offset="78%" stop-color="#6366f1" />
-              <stop offset="100%" stop-color="#ee2130" />
-            </linearGradient>
-          </defs>
-          <path class="rm-ribbon-track"
-                d="M 40,68 L 760,68 A 120,120 0 0 1 760,308 L 320,308 A 120,120 0 0 0 320,548 L 780,548 A 120,120 0 0 1 780,788 L 320,788 A 120,120 0 0 0 320,1028 L 780,1028 A 120,120 0 0 1 780,1268 L 140,1268"
-                fill="none" />
-          <path class="rm-ribbon-active" id="roadmapWaveActive"
-                d="M 40,68 L 760,68 A 120,120 0 0 1 760,308 L 320,308 A 120,120 0 0 0 320,548 L 780,548 A 120,120 0 0 1 780,788 L 320,788 A 120,120 0 0 0 320,1028 L 780,1028 A 120,120 0 0 1 780,1268 L 140,1268"
-                fill="none" stroke="url(#roadmapRibbonGrad)" />
-          <path class="rm-ribbon-pulse"
-                d="M 40,68 L 760,68 A 120,120 0 0 1 760,308 L 320,308 A 120,120 0 0 0 320,548 L 780,548 A 120,120 0 0 1 780,788 L 320,788 A 120,120 0 0 0 320,1028 L 780,1028 A 120,120 0 0 1 780,1268 L 140,1268"
-                fill="none" />
-        </svg>
-
         <div class="roadmap-ribbon-list">
-          <!-- PHASE 01 (Right Vector + Phase Header + Touch Points inside loop) -->
-          <article class="roadmap-phase-row is-phase-right">
+          <!-- PHASE 01 -->
+          <article class="roadmap-phase-row is-turn-right">
+            <span class="roadmap-turn-node" aria-hidden="true">01</span>
             <div class="roadmap-phase-content">
               <div class="roadmap-phase-head">
                 <span class="roadmap-phase-num">Phase 01</span>
@@ -530,56 +510,21 @@
               </div>
             </div>
             <div class="roadmap-phase-vector">
-              <svg viewBox="0 0 260 210" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
-                <ellipse cx="136" cy="182" rx="92" ry="12" fill="#e0f2fe"/>
-                <!-- Blueprint Board -->
-                <rect x="116" y="34" width="112" height="84" rx="8" fill="#ffffff" stroke="#0f172a" stroke-width="2.4"/>
-                <path d="M130 56H214M130 76H188M130 96H168" stroke="#38bdf8" stroke-width="2.4" stroke-linecap="round"/>
-                <rect x="178" y="70" width="34" height="30" rx="3" fill="#fee2e2" stroke="#ee2130" stroke-width="2"/>
-                <path d="M138 118L128 164M206 118L216 164" stroke="#0f172a" stroke-width="2.4" stroke-linecap="round"/>
-                <!-- Engineer 1 reviewing blueprint -->
-                <circle cx="72" cy="64" r="14" fill="#ffffff" stroke="#0f172a" stroke-width="2.4"/>
-                <path d="M56 60C56 50 63 44 72 44C81 44 88 50 88 60H56Z" fill="#38bdf8" stroke="#0f172a" stroke-width="2.2"/>
-                <path d="M54 114C54 94 61 84 72 84C83 84 90 94 90 114V136H54V114Z" fill="#38bdf8" stroke="#0f172a" stroke-width="2.4" stroke-linejoin="round"/>
-                <path d="M88 94L118 82" stroke="#0f172a" stroke-width="2.4" stroke-linecap="round"/>
-                <path d="M62 136V176M82 136V176" stroke="#0f172a" stroke-width="5.5" stroke-linecap="round"/>
-                <!-- Forklift / MHE silhouette -->
-                <rect x="150" y="144" width="38" height="24" rx="4" fill="#fee2e2" stroke="#0f172a" stroke-width="2.2"/>
-                <path d="M196 122V172M196 164H214" stroke="#0f172a" stroke-width="2.4" stroke-linecap="round"/>
-                <circle cx="158" cy="172" r="7" fill="#0f172a"/>
-                <circle cx="182" cy="172" r="7" fill="#0f172a"/>
-              </svg>
+              <img src="assest/images/Integration_vector image.jpg" alt="Site and Process Readiness Engineering" loading="lazy">
             </div>
           </article>
 
-          <!-- PHASE 02 (Left Vector + Phase Header + Touch Points) -->
-          <article class="roadmap-phase-row is-phase-left">
+          <!-- PHASE 02 -->
+          <article class="roadmap-phase-row is-turn-left">
+            <span class="roadmap-turn-node" aria-hidden="true">02</span>
             <div class="roadmap-phase-vector">
-              <svg viewBox="0 0 260 210" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
-                <ellipse cx="128" cy="182" rx="96" ry="12" fill="#e0f2fe"/>
-                <!-- Container & ODC Trailer -->
-                <rect x="26" y="76" width="114" height="64" rx="5" fill="#e0f2fe" stroke="#0f172a" stroke-width="2.4"/>
-                <path d="M44 90V126M64 90V126M84 90V126M104 90V126M124 90V126" stroke="#0284c7" stroke-width="2.2" stroke-linecap="round"/>
-                <path d="M140 94H178L194 112V140H140V94Z" fill="#ffffff" stroke="#0f172a" stroke-width="2.4" stroke-linejoin="round"/>
-                <path d="M150 102H172L182 112H150V102Z" fill="#f1f5f9" stroke="#0f172a" stroke-width="1.8"/>
-                <circle cx="52" cy="150" r="11" fill="#ffffff" stroke="#0f172a" stroke-width="2.4"/>
-                <circle cx="110" cy="150" r="11" fill="#ffffff" stroke="#0f172a" stroke-width="2.4"/>
-                <circle cx="170" cy="150" r="11" fill="#ffffff" stroke="#0f172a" stroke-width="2.4"/>
-                <!-- Specialist with SAP/MDCC Scanner -->
-                <circle cx="216" cy="70" r="13" fill="#ffffff" stroke="#0f172a" stroke-width="2.4"/>
-                <path d="M202 66C202 56 208 51 216 51C224 51 230 56 230 66H202Z" fill="#ee2130" stroke="#0f172a" stroke-width="2"/>
-                <path d="M198 118C198 98 205 88 216 88C227 88 234 98 234 118V138H198V118Z" fill="#38bdf8" stroke="#0f172a" stroke-width="2.4"/>
-                <path d="M206 138V176M226 138V176" stroke="#0f172a" stroke-width="5.5" stroke-linecap="round"/>
-                <!-- Verification Check Badge -->
-                <circle cx="164" cy="48" r="18" fill="#ffffff" stroke="#0f172a" stroke-width="2.2"/>
-                <path d="M155 48L161 54L174 41" stroke="#ee2130" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
-              </svg>
+              <img src="assest/images/who-we-are-supply-chain-vector.jpg" alt="Controlled Receiving and Verification Architecture" loading="lazy">
             </div>
             <div class="roadmap-phase-content">
               <div class="roadmap-phase-head">
                 <span class="roadmap-phase-num">Phase 02</span>
                 <h4>Controlled Receiving &amp; Verification</h4>
-                <p class="roadmap-phase-sub">Zero-detention inbound execution for domestic and import project cargo.</p>
+                <p class="roadmap-phase-sub">Zero-detention inbound execution for domestic and import capital shipments.</p>
               </div>
               <div class="roadmap-touchpoints">
                 <div class="roadmap-tp">
@@ -594,8 +539,9 @@
             </div>
           </article>
 
-          <!-- PHASE 03 (Right Vector + Phase Header + Touch Points) -->
-          <article class="roadmap-phase-row is-phase-right">
+          <!-- PHASE 03 -->
+          <article class="roadmap-phase-row is-turn-right">
+            <span class="roadmap-turn-node" aria-hidden="true">03</span>
             <div class="roadmap-phase-content">
               <div class="roadmap-phase-head">
                 <span class="roadmap-phase-num">Phase 03</span>
@@ -614,48 +560,44 @@
               </div>
             </div>
             <div class="roadmap-phase-vector">
-              <svg viewBox="0 0 260 210" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
-                <ellipse cx="132" cy="182" rx="94" ry="12" fill="#e0f2fe"/>
-                <!-- Industrial Racking System -->
-                <path d="M98 174V44H224V174" stroke="#0f172a" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
-                <path d="M98 86H224M98 130H224M161 44V174" stroke="#0f172a" stroke-width="2.2"/>
-                <rect x="108" y="54" width="42" height="24" rx="3" fill="#fef3c7" stroke="#0f172a" stroke-width="2"/>
-                <rect x="171" y="54" width="42" height="24" rx="3" fill="#e0f2fe" stroke="#0f172a" stroke-width="2"/>
-                <rect x="108" y="98" width="42" height="24" rx="3" fill="#fee2e2" stroke="#0f172a" stroke-width="2"/>
-                <rect x="171" y="98" width="42" height="24" rx="3" fill="#d1fae5" stroke="#0f172a" stroke-width="2"/>
-                <rect x="108" y="142" width="42" height="24" rx="3" fill="#f1f5f9" stroke="#0f172a" stroke-width="2"/>
-                <!-- Preservation Inspector -->
-                <circle cx="58" cy="68" r="13" fill="#ffffff" stroke="#0f172a" stroke-width="2.4"/>
-                <path d="M44 64C44 54 50 49 58 49C66 49 72 54 72 64H44Z" fill="#38bdf8" stroke="#0f172a" stroke-width="2"/>
-                <path d="M40 116C40 96 47 86 58 86C69 86 76 96 76 116V138H40V116Z" fill="#38bdf8" stroke="#0f172a" stroke-width="2.4"/>
-                <path d="M48 138V176M68 138V176" stroke="#0f172a" stroke-width="5.5" stroke-linecap="round"/>
-                <!-- Climate & Protection Shield -->
-                <circle cx="204" cy="34" r="16" fill="#fee2e2" stroke="#ee2130" stroke-width="2"/>
-                <path d="M204 24V37M199 37C199 39.8 201.2 42 204 42C206.8 42 209 39.8 209 37" stroke="#ee2130" stroke-width="2.4" stroke-linecap="round"/>
-              </svg>
+              <img src="assest/images/ehs_vector image.jpg" alt="Safe Storage and OEM Preservation Compliance" loading="lazy">
             </div>
           </article>
 
-          <!-- PHASE 04 (Left Vector + Phase Header + Touch Points) -->
-          <article class="roadmap-phase-row is-phase-left">
+          <!-- PHASE 04 (Storyset-Style Flat Editorial Vector) -->
+          <article class="roadmap-phase-row is-turn-left">
+            <span class="roadmap-turn-node" aria-hidden="true">04</span>
             <div class="roadmap-phase-vector">
-              <svg viewBox="0 0 260 210" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
-                <ellipse cx="130" cy="182" rx="94" ry="12" fill="#e0f2fe"/>
-                <!-- Crane & Telemetry Screen -->
-                <path d="M42 174V36H172" stroke="#0f172a" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
-                <path d="M42 66L74 36" stroke="#0f172a" stroke-width="2.4" stroke-linecap="round"/>
-                <path d="M150 36V78" stroke="#0f172a" stroke-width="2.2"/>
-                <rect x="130" y="78" width="40" height="28" rx="4" fill="#d1fae5" stroke="#0f172a" stroke-width="2.2"/>
-                <!-- Analytics Card -->
-                <rect x="74" y="106" width="88" height="62" rx="8" fill="#ffffff" stroke="#0f172a" stroke-width="2.3"/>
-                <rect x="90" y="138" width="12" height="20" rx="2" fill="#38bdf8"/>
-                <rect x="110" y="124" width="12" height="34" rx="2" fill="#0ea5e9"/>
-                <rect x="130" y="116" width="12" height="42" rx="2" fill="#ee2130"/>
-                <!-- Optimization Coordinator -->
-                <circle cx="204" cy="70" r="13" fill="#ffffff" stroke="#0f172a" stroke-width="2.4"/>
-                <path d="M190 66C190 56 196 51 204 51C212 51 218 56 218 66H190Z" fill="#0ea5e9" stroke="#0f172a" stroke-width="2"/>
-                <path d="M186 118C186 98 193 88 204 88C215 88 222 98 222 118V138H186V118Z" fill="#38bdf8" stroke="#0f172a" stroke-width="2.4"/>
-                <path d="M194 138V176M214 138V176" stroke="#0f172a" stroke-width="5.5" stroke-linecap="round"/>
+              <svg viewBox="0 0 360 240" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                <!-- Soft editorial backdrop blob & window -->
+                <path d="M52 178C36 122 68 54 148 44C228 34 316 68 312 138C308 198 228 214 146 212C88 210 62 204 52 178Z" fill="#f1f5f9"/>
+                <rect x="194" y="40" width="96" height="72" rx="8" fill="#ffffff" stroke="#e2e8f0" stroke-width="2"/>
+                <rect x="208" y="84" width="12" height="18" rx="2" fill="#cbd5e1"/>
+                <rect x="226" y="72" width="12" height="30" rx="2" fill="#ee2130"/>
+                <rect x="244" y="60" width="12" height="42" rx="2" fill="#0f172a"/>
+                <rect x="262" y="68" width="12" height="34" rx="2" fill="#ee2130" opacity="0.75"/>
+                <path d="M208 68L232 54L250 60L274 48" stroke="#0f172a" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+                <!-- Table & laptops -->
+                <rect x="70" y="148" width="218" height="8" rx="4" fill="#0f172a"/>
+                <rect x="172" y="156" width="14" height="54" fill="#0f172a"/>
+                <!-- Left Specialist (Storyset style solid fills) -->
+                <path d="M98 112C98 96 108 88 122 88C136 88 144 98 146 114L150 148H94L98 112Z" fill="#ee2130"/>
+                <circle cx="120" cy="70" r="14" fill="#e5987e"/>
+                <path d="M106 68C106 58 113 52 122 52C130 52 136 58 134 66C126 62 114 62 106 68Z" fill="#0f172a"/>
+                <path d="M102 148L98 206H114L122 162L134 206H148L140 148H102Z" fill="#1e293b"/>
+                <!-- Laptop 1 -->
+                <path d="M126 148L138 120H168L158 148H126Z" fill="#e2e8f0"/>
+                <!-- Right Specialist -->
+                <path d="M214 114C214 98 224 88 238 88C252 88 262 98 264 116L268 148H210L214 114Z" fill="#0f172a"/>
+                <circle cx="238" cy="70" r="14" fill="#f3b69f"/>
+                <path d="M224 68C224 57 232 52 240 52C249 52 254 59 252 74C246 66 234 62 224 68Z" fill="#0f172a"/>
+                <path d="M216 148L208 206H224L236 164L248 206H264L256 148H216Z" fill="#334155"/>
+                <!-- Laptop 2 -->
+                <path d="M188 148L178 122H212L220 148H188Z" fill="#cbd5e1"/>
+                <!-- Floating Telemetry Pills -->
+                <rect x="74" y="64" width="38" height="12" rx="6" fill="#0f172a"/>
+                <rect x="282" y="118" width="42" height="12" rx="6" fill="#ee2130"/>
+                <path d="M20" y="210" d="M36 210H324" stroke="#cbd5e1" stroke-width="2" stroke-linecap="round"/>
               </svg>
             </div>
             <div class="roadmap-phase-content">
@@ -677,8 +619,9 @@
             </div>
           </article>
 
-          <!-- PHASE 05 (Right Vector + Phase Header + Touch Points) -->
-          <article class="roadmap-phase-row is-phase-right">
+          <!-- PHASE 05 (Storyset-Style Flat Editorial Vector) -->
+          <article class="roadmap-phase-row is-turn-right">
+            <span class="roadmap-turn-node" aria-hidden="true">05</span>
             <div class="roadmap-phase-content">
               <div class="roadmap-phase-head">
                 <span class="roadmap-phase-num">Phase 05</span>
@@ -697,22 +640,31 @@
               </div>
             </div>
             <div class="roadmap-phase-vector">
-              <svg viewBox="0 0 260 210" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
-                <ellipse cx="132" cy="182" rx="94" ry="12" fill="#fee2e2"/>
-                <!-- Audit Clipboard -->
-                <rect x="98" y="34" width="84" height="114" rx="10" fill="#ffffff" stroke="#0f172a" stroke-width="2.4"/>
-                <rect x="124" y="24" width="32" height="16" rx="5" fill="#0f172a"/>
-                <path d="M116 64H164M116 84H164M116 104H148" stroke="#475569" stroke-width="2.4" stroke-linecap="round"/>
-                <circle cx="164" cy="128" r="22" fill="#fee2e2" stroke="#ee2130" stroke-width="2.4"/>
-                <path d="M154 128L161 135L175 121" stroke="#ee2130" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
-                <!-- Audit Engineer -->
-                <circle cx="58" cy="68" r="13" fill="#ffffff" stroke="#0f172a" stroke-width="2.4"/>
-                <path d="M44 64C44 54 50 49 58 49C66 49 72 54 72 64H44Z" fill="#ee2130" stroke="#0f172a" stroke-width="2"/>
-                <path d="M40 116C40 96 47 86 58 86C69 86 76 96 76 116V138H40V116Z" fill="#38bdf8" stroke="#0f172a" stroke-width="2.4"/>
-                <path d="M48 138V176M68 138V176" stroke="#0f172a" stroke-width="5.5" stroke-linecap="round"/>
-                <!-- Steady-state gear -->
-                <circle cx="212" cy="78" r="18" fill="#e0f2fe" stroke="#0f172a" stroke-width="2.2"/>
-                <circle cx="212" cy="78" r="6" fill="#ffffff" stroke="#0f172a" stroke-width="2"/>
+              <svg viewBox="0 0 360 240" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                <path d="M44 176C34 114 78 44 166 40C254 36 322 86 314 148C306 206 218 214 134 210C76 208 50 198 44 176Z" fill="#fef2f2"/>
+                <!-- Audit Clipboard Centerpiece -->
+                <rect x="132" y="44" width="96" height="134" rx="12" fill="#ffffff" stroke="#0f172a" stroke-width="2.4"/>
+                <rect x="160" y="34" width="40" height="18" rx="6" fill="#0f172a"/>
+                <rect x="148" y="72" width="16" height="16" rx="4" fill="#ee2130"/>
+                <path d="M152 80L155 83L161 77" stroke="#ffffff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                <rect x="172" y="76" width="42" height="6" rx="3" fill="#cbd5e1"/>
+                <rect x="148" y="102" width="16" height="16" rx="4" fill="#ee2130"/>
+                <path d="M152 110L155 113L161 107" stroke="#ffffff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                <rect x="172" y="106" width="42" height="6" rx="3" fill="#cbd5e1"/>
+                <rect x="148" y="132" width="16" height="16" rx="4" fill="#0f172a"/>
+                <path d="M152 140L155 143L161 137" stroke="#ffffff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                <rect x="172" y="136" width="34" height="6" rx="3" fill="#cbd5e1"/>
+                <!-- Left Lead Handover Specialist -->
+                <path d="M74 118C74 100 84 90 98 90C112 90 120 100 122 118L124 152H72L74 118Z" fill="#0f172a"/>
+                <circle cx="96" cy="72" r="14" fill="#f3b69f"/>
+                <path d="M82 70C82 60 88 54 98 54C106 54 112 60 110 68C102 64 90 64 82 70Z" fill="#0f172a"/>
+                <path d="M82 152L78 210H94L100 168L108 210H122L116 152H82Z" fill="#334155"/>
+                <!-- Right Steady-State Specialist -->
+                <path d="M244 118C244 100 254 90 268 90C282 90 290 100 292 118L294 152H242L244 118Z" fill="#ee2130"/>
+                <circle cx="268" cy="72" r="14" fill="#e5987e"/>
+                <path d="M254 70C254 60 260 54 270 54C278 54 284 60 282 68C274 64 262 64 254 70Z" fill="#0f172a"/>
+                <path d="M250 152L246 210H262L268 168L276 210H290L284 152H250Z" fill="#1e293b"/>
+                <path d="M40 210H320" stroke="#cbd5e1" stroke-width="2" stroke-linecap="round"/>
               </svg>
             </div>
           </article>
