@@ -21,7 +21,7 @@
 
   <!-- Shared & About Stylesheets -->
   <link rel="stylesheet" href="assest/css/style.css?v=163.0">
-  <link rel="stylesheet" href="assest/css/about.css?v=53.0">
+  <link rel="stylesheet" href="assest/css/about.css?v=54.0">
 </head>
 <body class="tm-body">
 
@@ -474,130 +474,153 @@
     </div>
   </section>
 
-  <!-- 8. OUR CORE PRIORITY - DYNAMIC ANIMATED ROADMAP -->
+  <!-- 8. OUR CORE PRIORITY - SERPENTINE VECTOR ROADMAP -->
   <section class="about-roadmap-section" id="corePriorityRoadmap">
-    <canvas id="roadmapThreeBg" class="roadmap-three-bg" aria-hidden="true"></canvas>
-    <div class="tm-container roadmap-content-layer">
+    <div class="tm-container">
       <div class="section-title-wrap center-align">
-        <span class="section-kicker-pill" style="background: rgba(56,189,248,0.14); color: #7dd3fc; border-color: rgba(56,189,248,0.38);">OUR CORE PRIORITY</span>
+        <span class="section-kicker-pill">OUR CORE PRIORITY <span class="heading-waveform" aria-hidden="true"><span></span><span></span><span></span><span></span><span></span></span></span>
         <h2 class="section-heading-large">
           Operational Custody <span class="text-accent">Roadmap</span>
         </h2>
         <p class="section-lead-text roadmap-lead-animate">
-          A four-stage execution priority protecting high-value capital equipment from seaport arrival to final ledger sign-off.
+          A five-step execution methodology governing capital equipment from site readiness through steady-state commercial handover.
         </p>
       </div>
 
-      <div class="roadmap-stage">
-        <!-- Animated SVG Wave Path connecting the 4 custody stages -->
-        <svg class="roadmap-wave-svg" viewBox="0 0 1200 180" preserveAspectRatio="none" aria-hidden="true">
-          <defs>
-            <linearGradient id="roadmapWaveGrad" x1="0%" y1="0%" x2="100%" y2="0%">
-              <stop offset="0%" stop-color="#38bdf8" />
-              <stop offset="35%" stop-color="#818cf8" />
-              <stop offset="70%" stop-color="#2dd4bf" />
-              <stop offset="100%" stop-color="#f43f5e" />
-            </linearGradient>
-            <filter id="roadmapWaveGlow" x="-10%" y="-40%" width="120%" height="180%">
-              <feGaussianBlur stdDeviation="4.5" result="blur" />
-              <feMerge>
-                <feMergeNode in="blur" />
-                <feMergeNode in="SourceGraphic" />
-              </feMerge>
-            </filter>
-          </defs>
-          <!-- Muted dashed base wave -->
-          <path class="roadmap-wave-base"
-                d="M 110,64 C 240,64 290,128 430,128 C 570,128 630,64 770,64 C 910,64 960,128 1090,128"
+      <div class="roadmap-serpentine-stage">
+        <!-- Decorative floating vector symbols (+, o, -, chevron) -->
+        <div class="roadmap-deco-marks" aria-hidden="true">
+          <span class="rm-mark rm-plus" style="top: 4%; left: 16%;">+</span>
+          <span class="rm-mark rm-circle" style="top: 14%; right: 8%;"></span>
+          <span class="rm-mark rm-dash" style="top: 26%; left: 6%;"></span>
+          <span class="rm-mark rm-plus" style="top: 41%; left: 48%;">+</span>
+          <span class="rm-mark rm-circle" style="top: 56%; right: 12%;"></span>
+          <span class="rm-mark rm-dash" style="top: 72%; left: 10%;"></span>
+          <span class="rm-mark rm-plus" style="top: 86%; right: 20%;">+</span>
+        </div>
+
+        <!-- Winding Serpentine S-Curve SVG Path (Desktop) -->
+        <svg class="roadmap-serpentine-svg" viewBox="0 0 1080 1060" preserveAspectRatio="none" aria-hidden="true">
+          <!-- Continuous muted track -->
+          <path class="rm-path-base"
+                d="M 160,115 L 920,115 A 105,105 0 0 1 920,325 L 160,325 A 105,105 0 0 0 160,535 L 920,535 A 105,105 0 0 1 920,745 L 160,745 A 105,105 0 0 0 160,955 L 860,955"
                 fill="none" />
-          <!-- Scroll-drawn glowing wave -->
-          <path class="roadmap-wave-active" id="roadmapWaveActive"
-                d="M 110,64 C 240,64 290,128 430,128 C 570,128 630,64 770,64 C 910,64 960,128 1090,128"
-                fill="none" stroke="url(#roadmapWaveGrad)" filter="url(#roadmapWaveGlow)" />
-          <!-- Continuous flowing energy pulse -->
-          <path class="roadmap-wave-pulse"
-                d="M 110,64 C 240,64 290,128 430,128 C 570,128 630,64 770,64 C 910,64 960,128 1090,128"
+          <!-- Scroll-drawn animated crisp dark line -->
+          <path class="rm-path-active" id="roadmapWaveActive"
+                d="M 160,115 L 920,115 A 105,105 0 0 1 920,325 L 160,325 A 105,105 0 0 0 160,535 L 920,535 A 105,105 0 0 1 920,745 L 160,745 A 105,105 0 0 0 160,955 L 860,955"
                 fill="none" />
+          <!-- Subtle continuous traveling highlight -->
+          <path class="rm-path-pulse"
+                d="M 160,115 L 920,115 A 105,105 0 0 1 920,325 L 160,325 A 105,105 0 0 0 160,535 L 920,535 A 105,105 0 0 1 920,745 L 160,745 A 105,105 0 0 0 160,955 L 860,955"
+                fill="none" />
+          <!-- Colored U-turn accent arcs matching brand & infographic style -->
+          <path class="rm-turn-arc rm-turn-red" d="M 920,115 A 105,105 0 0 1 920,325" fill="none" />
+          <path class="rm-turn-arc rm-turn-blue" d="M 160,325 A 105,105 0 0 0 160,535" fill="none" />
+          <path class="rm-turn-arc rm-turn-amber" d="M 920,535 A 105,105 0 0 1 920,745" fill="none" />
+          <path class="rm-turn-arc rm-turn-teal" d="M 160,745 A 105,105 0 0 0 160,955" fill="none" />
         </svg>
 
-        <div class="roadmap-grid-4">
-          <article class="roadmap-step-card roadmap-crest gsap-stagger-card">
-            <div class="roadmap-node-circle">
-              <i class="fa-solid fa-anchor"></i>
-              <span class="roadmap-node-num">01</span>
+        <!-- 5 Serpentine Steps -->
+        <div class="roadmap-serpentine-list">
+          <!-- Step 1 -->
+          <article class="roadmap-serp-row is-left gsap-stagger-card">
+            <div class="roadmap-serp-vector">
+              <svg viewBox="0 0 110 92" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                <path d="M14 78V34L54 14L94 34V78" stroke="#0f172a" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+                <path d="M8 78H102" stroke="#0f172a" stroke-width="2.4" stroke-linecap="round"/>
+                <rect x="28" y="46" width="22" height="32" rx="2" fill="#fee2e2" stroke="#0f172a" stroke-width="2"/>
+                <rect x="58" y="54" width="22" height="24" rx="2" fill="#ffffff" stroke="#0f172a" stroke-width="2"/>
+                <circle cx="84" cy="24" r="10" fill="#ee2130" opacity="0.16"/>
+                <path d="M84 18L90 22V27C90 30.5 87.3 33.4 84 34.4C80.7 33.4 78 30.5 78 27V22L84 18Z" stroke="#ee2130" stroke-width="2" stroke-linejoin="round"/>
+                <path d="M34 56H44M34 64H44" stroke="#ee2130" stroke-width="2" stroke-linecap="round"/>
+              </svg>
             </div>
-            <div class="roadmap-card-body">
-              <div class="roadmap-card-media">
-                <img src="assest/images/port_container_decantation.jpg" alt="24-Hr Port Decantation at Mundra, Kandla and Nhava Sheva" loading="lazy">
-                <span class="roadmap-phase-pill">Stage 01</span>
-              </div>
-              <div class="roadmap-card-content">
-                <h4>24-Hr Port Decantation</h4>
-                <p>Zero container detention at Mundra, Kandla &amp; Nhava Sheva within port free windows via 24/7 customs clearance and direct dispatch.</p>
-                <div class="roadmap-card-meta">
-                  <span><i class="fa-solid fa-clock"></i> Free-Window Ops</span>
-                </div>
-              </div>
-            </div>
-          </article>
-
-          <article class="roadmap-step-card roadmap-trough gsap-stagger-card">
-            <div class="roadmap-node-circle">
-              <i class="fa-solid fa-location-crosshairs"></i>
-              <span class="roadmap-node-num">02</span>
-            </div>
-            <div class="roadmap-card-body">
-              <div class="roadmap-card-media">
-                <img src="assest/images/inventory_management.webp" alt="GPS Yard Indexing and Bonded Laydown Control" loading="lazy">
-                <span class="roadmap-phase-pill">Stage 02</span>
-              </div>
-              <div class="roadmap-card-content">
-                <h4>GPS Yard Indexing</h4>
-                <p>Sub-meter spatial grid mapping, RFID asset tagging, and weatherproof bonded yard staging across 100+ acre laydowns.</p>
-                <div class="roadmap-card-meta">
-                  <span><i class="fa-solid fa-satellite-dish"></i> Sub-Meter RFID</span>
-                </div>
-              </div>
+            <div class="roadmap-serp-copy">
+              <span class="roadmap-step-badge">Step 01</span>
+              <h4>Site &amp; Process Readiness</h4>
+              <p>Design warehouse layouts and storage norms, plan manpower and material handling equipment (MHE), and set up gate entry/exit, safety, and compliance controls before bulk arrivals begin.</p>
             </div>
           </article>
 
-          <article class="roadmap-step-card roadmap-crest gsap-stagger-card">
-            <div class="roadmap-node-circle">
-              <i class="fa-solid fa-network-wired"></i>
-              <span class="roadmap-node-num">03</span>
+          <!-- Step 2 -->
+          <article class="roadmap-serp-row is-right gsap-stagger-card">
+            <div class="roadmap-serp-vector">
+              <svg viewBox="0 0 110 92" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                <rect x="12" y="34" width="52" height="30" rx="3" fill="#e0f2fe" stroke="#0f172a" stroke-width="2.2"/>
+                <path d="M64 44H84L94 54V64H64V44Z" fill="#ffffff" stroke="#0f172a" stroke-width="2.2" stroke-linejoin="round"/>
+                <circle cx="28" cy="70" r="7" fill="#ffffff" stroke="#0f172a" stroke-width="2.2"/>
+                <circle cx="78" cy="70" r="7" fill="#ffffff" stroke="#0f172a" stroke-width="2.2"/>
+                <path d="M24 44V54M34 44V54M44 44V54M54 44V54" stroke="#0ea5e9" stroke-width="2" stroke-linecap="round"/>
+                <rect x="70" y="14" width="24" height="24" rx="5" fill="#ffffff" stroke="#0f172a" stroke-width="2"/>
+                <path d="M77 26L81 30L89 22" stroke="#ee2130" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+                <path d="M8 77H102" stroke="#0f172a" stroke-width="2.2" stroke-linecap="round"/>
+              </svg>
             </div>
-            <div class="roadmap-card-body">
-              <div class="roadmap-card-media">
-                <img src="assest/images/sap_erp_solutions.jpg" alt="Live SAP S/4HANA Sync and MIGO GRN Reconciliation" loading="lazy">
-                <span class="roadmap-phase-pill">Stage 03</span>
-              </div>
-              <div class="roadmap-card-content">
-                <h4>Live SAP S/4HANA Sync</h4>
-                <p>Real-time MIGO/GRN ledger synchronization, automated batch verification, and cycle audits eliminating physical-to-ERP variance.</p>
-                <div class="roadmap-card-meta">
-                  <span><i class="fa-solid fa-database"></i> Zero-Variance ERP</span>
-                </div>
-              </div>
+            <div class="roadmap-serp-copy">
+              <span class="roadmap-step-badge">Step 02</span>
+              <h4>Controlled Receiving &amp; Verification</h4>
+              <p>Manage inbound domestic and import shipments (including ODCs and containers), verify quantities and quality/MDCC documentation, and book timely SAP/ERP transactions to prevent detention or demurrage.</p>
             </div>
           </article>
 
-          <article class="roadmap-step-card roadmap-trough gsap-stagger-card">
-            <div class="roadmap-node-circle">
-              <i class="fa-solid fa-shield-halved"></i>
-              <span class="roadmap-node-num">04</span>
+          <!-- Step 3 -->
+          <article class="roadmap-serp-row is-left gsap-stagger-card">
+            <div class="roadmap-serp-vector">
+              <svg viewBox="0 0 110 92" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                <path d="M18 76V26H74V76" stroke="#0f172a" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"/>
+                <path d="M18 44H74M18 60H74M46 26V76" stroke="#0f172a" stroke-width="2"/>
+                <rect x="24" y="31" width="16" height="9" rx="1.5" fill="#fef3c7" stroke="#f59e0b" stroke-width="1.6"/>
+                <rect x="52" y="47" width="16" height="9" rx="1.5" fill="#fee2e2" stroke="#ee2130" stroke-width="1.6"/>
+                <rect x="24" y="63" width="16" height="9" rx="1.5" fill="#e0f2fe" stroke="#0ea5e9" stroke-width="1.6"/>
+                <circle cx="88" cy="40" r="14" fill="#fef3c7" stroke="#0f172a" stroke-width="2"/>
+                <path d="M88 32V42M84 42C84 44.2 85.8 46 88 46C90.2 46 92 44.2 92 42" stroke="#ee2130" stroke-width="2.2" stroke-linecap="round"/>
+                <path d="M10 76H100" stroke="#0f172a" stroke-width="2.3" stroke-linecap="round"/>
+              </svg>
             </div>
-            <div class="roadmap-card-body">
-              <div class="roadmap-card-media">
-                <img src="assest/images/EHS Commitment.jpg" alt="100% EHS Compliance and Asset Preservation" loading="lazy">
-                <span class="roadmap-phase-pill">Stage 04</span>
-              </div>
-              <div class="roadmap-card-content">
-                <h4>100% EHS &amp; Preservation</h4>
-                <p>ISO-aligned safety protocols, certified heavy rigging, statutory compliance, and asset preservation through commissioning.</p>
-                <div class="roadmap-card-meta">
-                  <span><i class="fa-solid fa-helmet-safety"></i> ISO EHS Custody</span>
-                </div>
-              </div>
+            <div class="roadmap-serp-copy">
+              <span class="roadmap-step-badge">Step 03</span>
+              <h4>Safe Storage &amp; Preservation</h4>
+              <p>Segregate open, covered, and climate-controlled zones; apply OEM preservation rules, shelf-life/FIFO tracking, and weather-proofing measures across the project lifecycle.</p>
+            </div>
+          </article>
+
+          <!-- Step 4 -->
+          <article class="roadmap-serp-row is-right gsap-stagger-card">
+            <div class="roadmap-serp-vector">
+              <svg viewBox="0 0 110 92" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                <path d="M22 76V20H88" stroke="#0f172a" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+                <path d="M22 36L40 20M14 76H30" stroke="#0f172a" stroke-width="2.4" stroke-linecap="round"/>
+                <path d="M74 20V38" stroke="#0f172a" stroke-width="2.2"/>
+                <rect x="64" y="38" width="20" height="16" rx="2" fill="#d1fae5" stroke="#0f172a" stroke-width="2"/>
+                <rect x="34" y="54" width="8" height="22" rx="1.5" fill="#10b981"/>
+                <rect x="46" y="44" width="8" height="32" rx="1.5" fill="#0ea5e9"/>
+                <rect x="58" y="60" width="8" height="16" rx="1.5" fill="#ee2130"/>
+                <path d="M10 76H100" stroke="#0f172a" stroke-width="2.3" stroke-linecap="round"/>
+              </svg>
+            </div>
+            <div class="roadmap-serp-copy">
+              <span class="roadmap-step-badge">Step 04</span>
+              <h4>Active Custody &amp; Optimization</h4>
+              <p>Track inventory (ABC/XYZ, FSN, VED), monitor equipment and fleet movement, handle heavy lifts and scrap/waste, and run cost- and cycle-time improvements during peak execution.</p>
+            </div>
+          </article>
+
+          <!-- Step 5 -->
+          <article class="roadmap-serp-row is-left gsap-stagger-card">
+            <div class="roadmap-serp-vector">
+              <svg viewBox="0 0 110 92" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                <rect x="20" y="18" width="48" height="58" rx="6" fill="#ffffff" stroke="#0f172a" stroke-width="2.3"/>
+                <path d="M32 34H56M32 46H56M32 58H46" stroke="#0f172a" stroke-width="2.2" stroke-linecap="round"/>
+                <circle cx="78" cy="54" r="16" fill="#fee2e2" stroke="#ee2130" stroke-width="2.2"/>
+                <path d="M71 54L76 59L86 49" stroke="#ee2130" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+                <circle cx="44" cy="18" r="5" fill="#0f172a"/>
+                <path d="M12 76H98" stroke="#0f172a" stroke-width="2.3" stroke-linecap="round"/>
+              </svg>
+            </div>
+            <div class="roadmap-serp-copy">
+              <span class="roadmap-step-badge">Step 05</span>
+              <h4>Audit, Handover &amp; Steady State</h4>
+              <p>Conduct periodic stock and compliance audits, resolve discrepancies via RCA/CAPA, and scale down resources smoothly as the project moves into steady-state operations.</p>
             </div>
           </article>
         </div>
@@ -1232,14 +1255,14 @@
           }
 
           gsap.fromTo(
-            roadmapSecEl.querySelectorAll('.roadmap-card-content h4, .roadmap-card-content p'),
+            roadmapSecEl.querySelectorAll('.roadmap-serp-copy h4, .roadmap-serp-copy p'),
             { y: 14, opacity: 0 },
             {
               y: 0,
               opacity: 1,
               duration: 0.6,
-              stagger: 0.07,
-              delay: 0.2,
+              stagger: 0.06,
+              delay: 0.16,
               ease: 'power3.out',
               scrollTrigger: {
                 trigger: roadmapSecEl,
@@ -1808,131 +1831,6 @@
             }
           });
         });
-      }
-
-      // 5. THREE.JS 3D TELEMETRY WAVE MESH & NETWORK CONSTELLATION FOR ROADMAP BG
-      const roadmapCanvas = document.getElementById('roadmapThreeBg');
-      const roadmapSection = document.getElementById('corePriorityRoadmap');
-      if (roadmapCanvas && roadmapSection && typeof THREE !== 'undefined') {
-        const renderer = new THREE.WebGLRenderer({ canvas: roadmapCanvas, alpha: true, antialias: true });
-        renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
-
-        const scene = new THREE.Scene();
-        const camera = new THREE.PerspectiveCamera(48, 1, 0.1, 100);
-        camera.position.set(0, 4.2, 13.5);
-        camera.lookAt(0, 0, 0);
-
-        const resizeRoadmapThree = () => {
-          const w = roadmapSection.clientWidth || window.innerWidth;
-          const h = roadmapSection.clientHeight || 620;
-          renderer.setSize(w, h, false);
-          camera.aspect = w / h;
-          camera.updateProjectionMatrix();
-        };
-        resizeRoadmapThree();
-        window.addEventListener('resize', resizeRoadmapThree);
-
-        // Undulating 3D Supply Chain Wave Particle Grid
-        const cols = 48;
-        const rows = 24;
-        const totalPts = cols * rows;
-        const positions = new Float32Array(totalPts * 3);
-        const colors = new Float32Array(totalPts * 3);
-        const cStart = new THREE.Color(0x38bdf8);
-        const cMid = new THREE.Color(0x818cf8);
-        const cEnd = new THREE.Color(0xee2130);
-
-        let ptr = 0;
-        for (let i = 0; i < cols; i++) {
-          for (let j = 0; j < rows; j++) {
-            const x = (i - cols / 2) * 0.56;
-            const z = (j - rows / 2) * 0.56;
-            positions[ptr * 3] = x;
-            positions[ptr * 3 + 1] = 0;
-            positions[ptr * 3 + 2] = z;
-
-            const t = i / (cols - 1);
-            const col = t < 0.5
-              ? cStart.clone().lerp(cMid, t * 2)
-              : cMid.clone().lerp(cEnd, (t - 0.5) * 2);
-            colors[ptr * 3] = col.r;
-            colors[ptr * 3 + 1] = col.g;
-            colors[ptr * 3 + 2] = col.b;
-            ptr++;
-          }
-        }
-
-        const waveGeo = new THREE.BufferGeometry();
-        waveGeo.setAttribute('position', new THREE.BufferAttribute(positions, 3));
-        waveGeo.setAttribute('color', new THREE.BufferAttribute(colors, 3));
-
-        const waveMat = new THREE.PointsMaterial({
-          size: 0.085,
-          vertexColors: true,
-          transparent: true,
-          opacity: 0.72,
-          blending: THREE.AdditiveBlending
-        });
-        const wavePoints = new THREE.Points(waveGeo, waveMat);
-        wavePoints.position.y = -1.6;
-        scene.add(wavePoints);
-
-        // Subtle 3D Wireframe Logistics Network Globe / Polyhedron
-        const netGeo = new THREE.IcosahedronGeometry(3.2, 1);
-        const netWire = new THREE.WireframeGeometry(netGeo);
-        const netMat = new THREE.LineBasicMaterial({
-          color: 0x38bdf8,
-          transparent: true,
-          opacity: 0.14
-        });
-        const netMesh = new THREE.LineSegments(netWire, netMat);
-        netMesh.position.set(0, 0.5, -2.5);
-        scene.add(netMesh);
-
-        let targetMouseX = 0;
-        let targetMouseY = 0;
-        roadmapSection.addEventListener('mousemove', (e) => {
-          const rect = roadmapSection.getBoundingClientRect();
-          targetMouseX = ((e.clientX - rect.left) / rect.width - 0.5) * 1.4;
-          targetMouseY = ((e.clientY - rect.top) / rect.height - 0.5) * 0.7;
-        });
-
-        let isRoadmapVisible = true;
-        if ('IntersectionObserver' in window) {
-          const io = new IntersectionObserver((entries) => {
-            isRoadmapVisible = entries[0] ? entries[0].isIntersecting : true;
-          }, { threshold: 0.05 });
-          io.observe(roadmapSection);
-        }
-
-        let clockTime = 0;
-        const animateRoadmapThree = () => {
-          requestAnimationFrame(animateRoadmapThree);
-          if (!isRoadmapVisible) return;
-
-          clockTime += 0.022;
-          const posAttr = waveGeo.attributes.position;
-          let idx = 0;
-          for (let i = 0; i < cols; i++) {
-            for (let j = 0; j < rows; j++) {
-              const y =
-                Math.sin(i * 0.24 + clockTime) * 0.65 +
-                Math.cos(j * 0.30 + clockTime * 0.85) * 0.42;
-              posAttr.setY(idx, y);
-              idx++;
-            }
-          }
-          posAttr.needsUpdate = true;
-
-          netMesh.rotation.y += 0.0022;
-          netMesh.rotation.x += 0.0011;
-          camera.position.x += (targetMouseX - camera.position.x) * 0.04;
-          camera.position.y += (4.2 - targetMouseY - camera.position.y) * 0.04;
-          camera.lookAt(0, -0.4, 0);
-
-          renderer.render(scene, camera);
-        };
-        animateRoadmapThree();
       }
 
     })();
