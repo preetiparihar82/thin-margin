@@ -21,7 +21,7 @@
 
   <!-- Shared & About Stylesheets -->
   <link rel="stylesheet" href="assest/css/style.css?v=163.0">
-  <link rel="stylesheet" href="assest/css/about.css?v=57.0">
+  <link rel="stylesheet" href="assest/css/about.css?v=58.0">
 </head>
 <body class="tm-body">
 
@@ -487,184 +487,143 @@
         </p>
       </div>
 
-      <div class="roadmap-ribbon-stage">
+      <div class="roadmap-ribbon-stage" id="roadmapRibbonStage">
+        <!-- Dynamic Scroll-Scrubbed Serpentine SVG Path (computed from exact row positions) -->
+        <svg class="roadmap-dynamic-svg" id="roadmapDynamicSvg" aria-hidden="true">
+          <defs>
+            <linearGradient id="roadmapScrollGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+              <stop offset="0%" stop-color="#ee2130" />
+              <stop offset="50%" stop-color="#0f172a" />
+              <stop offset="100%" stop-color="#ee2130" />
+            </linearGradient>
+          </defs>
+          <path id="roadmapTrackBase" class="rm-dyn-base" fill="none" />
+          <path id="roadmapScrollPath" class="rm-dyn-active" fill="none" stroke="url(#roadmapScrollGrad)" />
+          <circle id="roadmapScrollDot" class="rm-dyn-dot" r="7" cx="0" cy="0" />
+        </svg>
+
         <div class="roadmap-ribbon-list">
-          <!-- PHASE 01 -->
+          <!-- STEP 01 -->
           <article class="roadmap-phase-row is-turn-right">
-            <span class="roadmap-turn-node" aria-hidden="true">01</span>
             <div class="roadmap-phase-content">
-              <div class="roadmap-phase-head">
-                <span class="roadmap-phase-num">Phase 01</span>
-                <h4>Site &amp; Process Readiness</h4>
-                <p class="roadmap-phase-sub">Pre-arrival yard engineering, manpower planning, and compliance setup before bulk arrivals begin.</p>
-              </div>
-              <div class="roadmap-touchpoints">
-                <div class="roadmap-tp">
-                  <h5>Touch Point 1</h5>
-                  <p>Design warehouse layouts and storage norms, plan manpower and material handling equipment (MHE).</p>
-                </div>
-                <div class="roadmap-tp">
-                  <h5>Touch Point 2</h5>
-                  <p>Set up gate entry/exit, safety, and compliance controls before bulk arrivals begin.</p>
+              <div class="roadmap-step-head">
+                <span class="roadmap-watermark-num" aria-hidden="true">01</span>
+                <div class="roadmap-step-title-wrap">
+                  <span class="roadmap-phase-num">Step 01</span>
+                  <h4>Site &amp; Process Readiness</h4>
                 </div>
               </div>
+              <p class="roadmap-step-desc">Design warehouse layouts and storage norms, plan manpower and material handling equipment (MHE), and set up gate entry/exit, safety, and compliance controls before bulk arrivals begin.</p>
             </div>
             <div class="roadmap-phase-vector">
               <img src="assest/images/Integration_vector image.jpg" alt="Site and Process Readiness Engineering" loading="lazy">
             </div>
           </article>
 
-          <!-- PHASE 02 -->
+          <!-- STEP 02 -->
           <article class="roadmap-phase-row is-turn-left">
-            <span class="roadmap-turn-node" aria-hidden="true">02</span>
             <div class="roadmap-phase-vector">
               <img src="assest/images/who-we-are-supply-chain-vector.jpg" alt="Controlled Receiving and Verification Architecture" loading="lazy">
             </div>
             <div class="roadmap-phase-content">
-              <div class="roadmap-phase-head">
-                <span class="roadmap-phase-num">Phase 02</span>
-                <h4>Controlled Receiving &amp; Verification</h4>
-                <p class="roadmap-phase-sub">Zero-detention inbound execution for domestic and import capital shipments.</p>
-              </div>
-              <div class="roadmap-touchpoints">
-                <div class="roadmap-tp">
-                  <h5>Touch Point 1</h5>
-                  <p>Manage inbound domestic and import shipments (including ODCs and containers).</p>
-                </div>
-                <div class="roadmap-tp">
-                  <h5>Touch Point 2</h5>
-                  <p>Verify quantities and quality/MDCC documentation, and book timely SAP/ERP transactions to prevent detention or demurrage.</p>
+              <div class="roadmap-step-head">
+                <span class="roadmap-watermark-num" aria-hidden="true">02</span>
+                <div class="roadmap-step-title-wrap">
+                  <span class="roadmap-phase-num">Step 02</span>
+                  <h4>Controlled Receiving &amp; Verification</h4>
                 </div>
               </div>
+              <p class="roadmap-step-desc">Manage inbound domestic and import shipments (including ODCs and containers), verify quantities and quality/MDCC documentation, and book timely SAP/ERP transactions to prevent detention or demurrage.</p>
             </div>
           </article>
 
-          <!-- PHASE 03 -->
+          <!-- STEP 03 -->
           <article class="roadmap-phase-row is-turn-right">
-            <span class="roadmap-turn-node" aria-hidden="true">03</span>
             <div class="roadmap-phase-content">
-              <div class="roadmap-phase-head">
-                <span class="roadmap-phase-num">Phase 03</span>
-                <h4>Safe Storage &amp; Preservation</h4>
-                <p class="roadmap-phase-sub">Protected multi-zone material stewardship across the project lifecycle.</p>
-              </div>
-              <div class="roadmap-touchpoints">
-                <div class="roadmap-tp">
-                  <h5>Touch Point 1</h5>
-                  <p>Segregate open, covered, and climate-controlled zones across bonded storage yards.</p>
-                </div>
-                <div class="roadmap-tp">
-                  <h5>Touch Point 2</h5>
-                  <p>Apply OEM preservation rules, shelf-life/FIFO tracking, and weather-proofing measures.</p>
+              <div class="roadmap-step-head">
+                <span class="roadmap-watermark-num" aria-hidden="true">03</span>
+                <div class="roadmap-step-title-wrap">
+                  <span class="roadmap-phase-num">Step 03</span>
+                  <h4>Safe Storage &amp; Preservation</h4>
                 </div>
               </div>
+              <p class="roadmap-step-desc">Segregate open, covered, and climate-controlled zones; apply OEM preservation rules, shelf-life/FIFO tracking, and weather-proofing measures across the project lifecycle.</p>
             </div>
             <div class="roadmap-phase-vector">
               <img src="assest/images/ehs_vector image.jpg" alt="Safe Storage and OEM Preservation Compliance" loading="lazy">
             </div>
           </article>
 
-          <!-- PHASE 04 (Storyset-Style Flat Editorial Vector) -->
+          <!-- STEP 04 (Architectural Telemetry & Heavy-Lift Control Vector - Non-Cartoon) -->
           <article class="roadmap-phase-row is-turn-left">
-            <span class="roadmap-turn-node" aria-hidden="true">04</span>
             <div class="roadmap-phase-vector">
-              <svg viewBox="0 0 360 240" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
-                <!-- Soft editorial backdrop blob & window -->
-                <path d="M52 178C36 122 68 54 148 44C228 34 316 68 312 138C308 198 228 214 146 212C88 210 62 204 52 178Z" fill="#f1f5f9"/>
-                <rect x="194" y="40" width="96" height="72" rx="8" fill="#ffffff" stroke="#e2e8f0" stroke-width="2"/>
-                <rect x="208" y="84" width="12" height="18" rx="2" fill="#cbd5e1"/>
-                <rect x="226" y="72" width="12" height="30" rx="2" fill="#ee2130"/>
-                <rect x="244" y="60" width="12" height="42" rx="2" fill="#0f172a"/>
-                <rect x="262" y="68" width="12" height="34" rx="2" fill="#ee2130" opacity="0.75"/>
-                <path d="M208 68L232 54L250 60L274 48" stroke="#0f172a" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
-                <!-- Table & laptops -->
-                <rect x="70" y="148" width="218" height="8" rx="4" fill="#0f172a"/>
-                <rect x="172" y="156" width="14" height="54" fill="#0f172a"/>
-                <!-- Left Specialist (Storyset style solid fills) -->
-                <path d="M98 112C98 96 108 88 122 88C136 88 144 98 146 114L150 148H94L98 112Z" fill="#ee2130"/>
-                <circle cx="120" cy="70" r="14" fill="#e5987e"/>
-                <path d="M106 68C106 58 113 52 122 52C130 52 136 58 134 66C126 62 114 62 106 68Z" fill="#0f172a"/>
-                <path d="M102 148L98 206H114L122 162L134 206H148L140 148H102Z" fill="#1e293b"/>
-                <!-- Laptop 1 -->
-                <path d="M126 148L138 120H168L158 148H126Z" fill="#e2e8f0"/>
-                <!-- Right Specialist -->
-                <path d="M214 114C214 98 224 88 238 88C252 88 262 98 264 116L268 148H210L214 114Z" fill="#0f172a"/>
-                <circle cx="238" cy="70" r="14" fill="#f3b69f"/>
-                <path d="M224 68C224 57 232 52 240 52C249 52 254 59 252 74C246 66 234 62 224 68Z" fill="#0f172a"/>
-                <path d="M216 148L208 206H224L236 164L248 206H264L256 148H216Z" fill="#334155"/>
-                <!-- Laptop 2 -->
-                <path d="M188 148L178 122H212L220 148H188Z" fill="#cbd5e1"/>
-                <!-- Floating Telemetry Pills -->
-                <rect x="74" y="64" width="38" height="12" rx="6" fill="#0f172a"/>
-                <rect x="282" y="118" width="42" height="12" rx="6" fill="#ee2130"/>
-                <path d="M20" y="210" d="M36 210H324" stroke="#cbd5e1" stroke-width="2" stroke-linecap="round"/>
+              <svg viewBox="0 0 380 240" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                <rect x="24" y="24" width="332" height="192" rx="18" fill="#f8fafc" stroke="#e2e8f0" stroke-width="1.5"/>
+                <path d="M24 72H356M24 120H356M24 168H356M108 24V216M190 24V216M272 24V216" stroke="#e2e8f0" stroke-width="1" stroke-dasharray="4 4"/>
+                <path d="M56 188V52H196" stroke="#0f172a" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+                <path d="M56 84L90 52" stroke="#0f172a" stroke-width="2.4" stroke-linecap="round"/>
+                <path d="M168 52V94" stroke="#ee2130" stroke-width="2.2" stroke-dasharray="4 3"/>
+                <rect x="142" y="94" width="52" height="32" rx="5" fill="#ffffff" stroke="#0f172a" stroke-width="2.2"/>
+                <path d="M152 110H184" stroke="#ee2130" stroke-width="2.4" stroke-linecap="round"/>
+                <rect x="210" y="44" width="128" height="96" rx="10" fill="#ffffff" stroke="#0f172a" stroke-width="2"/>
+                <rect x="226" y="102" width="16" height="24" rx="3" fill="#cbd5e1"/>
+                <rect x="250" y="86" width="16" height="40" rx="3" fill="#0f172a"/>
+                <rect x="274" y="70" width="16" height="56" rx="3" fill="#ee2130"/>
+                <rect x="298" y="80" width="16" height="46" rx="3" fill="#64748b"/>
+                <path d="M226 76L258 60L282 66L314 54" stroke="#ee2130" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+                <rect x="56" y="148" width="282" height="44" rx="10" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.8"/>
+                <path d="M84 170H310" stroke="#e2e8f0" stroke-width="3" stroke-linecap="round"/>
+                <path d="M84 170H236" stroke="#ee2130" stroke-width="3" stroke-linecap="round"/>
+                <circle cx="84" cy="170" r="6" fill="#0f172a"/>
+                <circle cx="162" cy="170" r="6" fill="#0f172a"/>
+                <circle cx="236" cy="170" r="8" fill="#ee2130" stroke="#fee2e2" stroke-width="4"/>
+                <circle cx="310" cy="170" r="6" fill="#cbd5e1"/>
               </svg>
             </div>
             <div class="roadmap-phase-content">
-              <div class="roadmap-phase-head">
-                <span class="roadmap-phase-num">Phase 04</span>
-                <h4>Active Custody &amp; Optimization</h4>
-                <p class="roadmap-phase-sub">Peak-execution asset tracking, heavy lifts, and cycle-time efficiency.</p>
-              </div>
-              <div class="roadmap-touchpoints">
-                <div class="roadmap-tp">
-                  <h5>Touch Point 1</h5>
-                  <p>Track inventory (ABC/XYZ, FSN, VED) and monitor equipment and fleet movement.</p>
-                </div>
-                <div class="roadmap-tp">
-                  <h5>Touch Point 2</h5>
-                  <p>Handle heavy lifts and scrap/waste, and run cost- and cycle-time improvements during peak execution.</p>
+              <div class="roadmap-step-head">
+                <span class="roadmap-watermark-num" aria-hidden="true">04</span>
+                <div class="roadmap-step-title-wrap">
+                  <span class="roadmap-phase-num">Step 04</span>
+                  <h4>Active Custody &amp; Optimization</h4>
                 </div>
               </div>
+              <p class="roadmap-step-desc">Track inventory (ABC/XYZ, FSN, VED), monitor equipment and fleet movement, handle heavy lifts and scrap/waste, and run cost- and cycle-time improvements during peak execution.</p>
             </div>
           </article>
 
-          <!-- PHASE 05 (Storyset-Style Flat Editorial Vector) -->
+          <!-- STEP 05 (Architectural Audit, RCA/CAPA & Steady-State Vector - Non-Cartoon) -->
           <article class="roadmap-phase-row is-turn-right">
-            <span class="roadmap-turn-node" aria-hidden="true">05</span>
             <div class="roadmap-phase-content">
-              <div class="roadmap-phase-head">
-                <span class="roadmap-phase-num">Phase 05</span>
-                <h4>Audit, Handover &amp; Steady State</h4>
-                <p class="roadmap-phase-sub">Audit-ready reconciliation and smooth transition to steady-state operations.</p>
-              </div>
-              <div class="roadmap-touchpoints">
-                <div class="roadmap-tp">
-                  <h5>Touch Point 1</h5>
-                  <p>Conduct periodic stock and compliance audits and resolve discrepancies via RCA/CAPA.</p>
-                </div>
-                <div class="roadmap-tp">
-                  <h5>Touch Point 2</h5>
-                  <p>Scale down resources smoothly as the project moves into steady-state operations.</p>
+              <div class="roadmap-step-head">
+                <span class="roadmap-watermark-num" aria-hidden="true">05</span>
+                <div class="roadmap-step-title-wrap">
+                  <span class="roadmap-phase-num">Step 05</span>
+                  <h4>Audit, Handover &amp; Steady State</h4>
                 </div>
               </div>
+              <p class="roadmap-step-desc">Conduct periodic stock and compliance audits, resolve discrepancies via RCA/CAPA, and scale down resources smoothly as the project moves into steady-state operations.</p>
             </div>
             <div class="roadmap-phase-vector">
-              <svg viewBox="0 0 360 240" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
-                <path d="M44 176C34 114 78 44 166 40C254 36 322 86 314 148C306 206 218 214 134 210C76 208 50 198 44 176Z" fill="#fef2f2"/>
-                <!-- Audit Clipboard Centerpiece -->
-                <rect x="132" y="44" width="96" height="134" rx="12" fill="#ffffff" stroke="#0f172a" stroke-width="2.4"/>
-                <rect x="160" y="34" width="40" height="18" rx="6" fill="#0f172a"/>
-                <rect x="148" y="72" width="16" height="16" rx="4" fill="#ee2130"/>
-                <path d="M152 80L155 83L161 77" stroke="#ffffff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
-                <rect x="172" y="76" width="42" height="6" rx="3" fill="#cbd5e1"/>
-                <rect x="148" y="102" width="16" height="16" rx="4" fill="#ee2130"/>
-                <path d="M152 110L155 113L161 107" stroke="#ffffff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
-                <rect x="172" y="106" width="42" height="6" rx="3" fill="#cbd5e1"/>
-                <rect x="148" y="132" width="16" height="16" rx="4" fill="#0f172a"/>
-                <path d="M152 140L155 143L161 137" stroke="#ffffff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
-                <rect x="172" y="136" width="34" height="6" rx="3" fill="#cbd5e1"/>
-                <!-- Left Lead Handover Specialist -->
-                <path d="M74 118C74 100 84 90 98 90C112 90 120 100 122 118L124 152H72L74 118Z" fill="#0f172a"/>
-                <circle cx="96" cy="72" r="14" fill="#f3b69f"/>
-                <path d="M82 70C82 60 88 54 98 54C106 54 112 60 110 68C102 64 90 64 82 70Z" fill="#0f172a"/>
-                <path d="M82 152L78 210H94L100 168L108 210H122L116 152H82Z" fill="#334155"/>
-                <!-- Right Steady-State Specialist -->
-                <path d="M244 118C244 100 254 90 268 90C282 90 290 100 292 118L294 152H242L244 118Z" fill="#ee2130"/>
-                <circle cx="268" cy="72" r="14" fill="#e5987e"/>
-                <path d="M254 70C254 60 260 54 270 54C278 54 284 60 282 68C274 64 262 64 254 70Z" fill="#0f172a"/>
-                <path d="M250 152L246 210H262L268 168L276 210H290L284 152H250Z" fill="#1e293b"/>
-                <path d="M40 210H320" stroke="#cbd5e1" stroke-width="2" stroke-linecap="round"/>
+              <svg viewBox="0 0 380 240" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                <rect x="24" y="24" width="332" height="192" rx="18" fill="#f8fafc" stroke="#e2e8f0" stroke-width="1.5"/>
+                <rect x="54" y="42" width="144" height="156" rx="12" fill="#ffffff" stroke="#0f172a" stroke-width="2.2"/>
+                <rect x="96" y="34" width="60" height="16" rx="5" fill="#0f172a"/>
+                <rect x="74" y="72" width="18" height="18" rx="4" fill="#ee2130"/>
+                <path d="M78 81L82 85L88 78" stroke="#ffffff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                <rect x="102" y="78" width="76" height="6" rx="3" fill="#cbd5e1"/>
+                <rect x="74" y="106" width="18" height="18" rx="4" fill="#ee2130"/>
+                <path d="M78 115L82 119L88 112" stroke="#ffffff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                <rect x="102" y="112" width="76" height="6" rx="3" fill="#cbd5e1"/>
+                <rect x="74" y="140" width="18" height="18" rx="4" fill="#0f172a"/>
+                <path d="M78 149L82 153L88 146" stroke="#ffffff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                <rect x="102" y="146" width="62" height="6" rx="3" fill="#cbd5e1"/>
+                <circle cx="272" cy="96" r="40" fill="#ffffff" stroke="#0f172a" stroke-width="2.2"/>
+                <circle cx="272" cy="96" r="28" fill="#fee2e2" stroke="#ee2130" stroke-width="2" stroke-dasharray="5 4"/>
+                <path d="M259 96L268 105L286 87" stroke="#ee2130" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/>
+                <rect x="218" y="152" width="110" height="46" rx="10" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.8"/>
+                <path d="M232 164C252 164 264 184 312 184" stroke="#0f172a" stroke-width="2.6" stroke-linecap="round"/>
+                <circle cx="312" cy="184" r="5" fill="#ee2130"/>
               </svg>
             </div>
           </article>
@@ -1250,28 +1209,98 @@
           );
         });
 
-        // Roadmap curved SVG wave path draw-in on scroll
-        const roadmapWave = document.getElementById('roadmapWaveActive');
-        if (roadmapWave && typeof roadmapWave.getTotalLength === 'function') {
-          const waveLen = roadmapWave.getTotalLength();
-          gsap.set(roadmapWave, {
-            strokeDasharray: waveLen,
-            strokeDashoffset: waveLen
-          });
-          gsap.to(roadmapWave, {
-            strokeDashoffset: 0,
-            duration: 1.75,
-            ease: 'power2.out',
-            scrollTrigger: {
-              trigger: '#corePriorityRoadmap',
-              start: 'top 76%',
-              end: 'bottom 10%',
-              toggleActions: 'restart none restart reset'
+        // Dynamic Scroll-Scrubbed Serpentine SVG Path (draws forward on scroll down, retracts on scroll up)
+        const roadmapStage = document.getElementById('roadmapRibbonStage');
+        const dynSvg = document.getElementById('roadmapDynamicSvg');
+        const dynBase = document.getElementById('roadmapTrackBase');
+        const dynPath = document.getElementById('roadmapScrollPath');
+        const dynDot = document.getElementById('roadmapScrollDot');
+
+        const buildAndBindRoadmapPath = () => {
+          if (!roadmapStage || !dynSvg || !dynBase || !dynPath) return;
+          if (window.innerWidth <= 1024) {
+            dynSvg.style.display = 'none';
+            return;
+          }
+          dynSvg.style.display = 'block';
+
+          const w = roadmapStage.clientWidth;
+          const h = roadmapStage.clientHeight;
+          dynSvg.setAttribute('viewBox', `0 0 ${w} ${h}`);
+
+          const rows = Array.from(roadmapStage.querySelectorAll('.roadmap-phase-row'));
+          if (!rows.length) return;
+
+          const padX = 10;
+          const rightX = w - padX;
+          const leftX = padX;
+          let d = '';
+
+          rows.forEach((row, idx) => {
+            const topY = row.offsetTop;
+            const botY = topY + row.offsetHeight;
+            const r = Math.min(72, Math.round(row.offsetHeight / 2));
+            const isRight = row.classList.contains('is-turn-right');
+
+            if (idx === 0) {
+              d += `M ${leftX + 24},${topY} L ${rightX - r},${topY}`;
+            }
+
+            if (isRight) {
+              d += ` A ${r},${r} 0 0 1 ${rightX},${topY + r}`;
+              d += ` L ${rightX},${botY - r}`;
+              d += ` A ${r},${r} 0 0 1 ${rightX - r},${botY}`;
+              if (idx < rows.length - 1) {
+                d += ` L ${leftX + r},${botY}`;
+              } else {
+                d += ` L ${leftX + 24},${botY}`;
+              }
+            } else {
+              d += ` A ${r},${r} 0 0 0 ${leftX},${topY + r}`;
+              d += ` L ${leftX},${botY - r}`;
+              d += ` A ${r},${r} 0 0 0 ${leftX + r},${botY}`;
+              if (idx < rows.length - 1) {
+                d += ` L ${rightX - r},${botY}`;
+              } else {
+                d += ` L ${rightX - 24},${botY}`;
+              }
             }
           });
-        }
 
-        // Roadmap lead description & stage card descriptions word/fade reveal
+          dynBase.setAttribute('d', d);
+          dynPath.setAttribute('d', d);
+
+          const totalLen = dynPath.getTotalLength();
+          gsap.set(dynPath, { strokeDasharray: totalLen, strokeDashoffset: totalLen });
+
+          ScrollTrigger.getAll().forEach((st) => {
+            if (st.vars && st.vars.id === 'roadmapScrub') st.kill();
+          });
+
+          gsap.to(dynPath, {
+            strokeDashoffset: 0,
+            ease: 'none',
+            scrollTrigger: {
+              id: 'roadmapScrub',
+              trigger: roadmapStage,
+              start: 'top 72%',
+              end: 'bottom 58%',
+              scrub: 0.55,
+              onUpdate: (self) => {
+                if (dynDot && totalLen > 0) {
+                  const pt = dynPath.getPointAtLength(self.progress * totalLen);
+                  dynDot.setAttribute('cx', pt.x);
+                  dynDot.setAttribute('cy', pt.y);
+                }
+              }
+            }
+          });
+        };
+
+        buildAndBindRoadmapPath();
+        window.addEventListener('resize', buildAndBindRoadmapPath);
+
+        // Roadmap lead description & Step descriptions word/image reveal
         const roadmapSecEl = document.getElementById('corePriorityRoadmap');
         if (roadmapSecEl) {
           const leadEl = roadmapSecEl.querySelector('.roadmap-lead-animate');
@@ -1299,22 +1328,41 @@
             );
           }
 
-          roadmapSecEl.querySelectorAll('.roadmap-phase-row').forEach((rowEl, rIdx) => {
+          roadmapSecEl.querySelectorAll('.roadmap-phase-row').forEach((rowEl) => {
             const vec = rowEl.querySelector('.roadmap-phase-vector');
-            const headEls = rowEl.querySelectorAll('.roadmap-phase-num, .roadmap-phase-head h4, .roadmap-phase-sub');
-            const tpEls = rowEl.querySelectorAll('.roadmap-tp h5, .roadmap-tp p');
+            const num = rowEl.querySelector('.roadmap-watermark-num');
+            const headEls = rowEl.querySelectorAll('.roadmap-phase-num, .roadmap-step-title-wrap h4');
+            const descEl = rowEl.querySelector('.roadmap-step-desc');
 
             if (vec) {
               gsap.fromTo(
                 vec,
-                { scale: 0.85, y: 22, opacity: 0 },
+                { scale: 0.88, y: 26, opacity: 0 },
                 {
                   scale: 1,
                   y: 0,
                   opacity: 1,
-                  duration: 0.78,
-                  delay: 0.06,
-                  ease: 'back.out(1.4)',
+                  duration: 0.85,
+                  ease: 'expo.out',
+                  scrollTrigger: {
+                    trigger: rowEl,
+                    start: 'top 86%',
+                    end: 'bottom 8%',
+                    toggleActions: 'restart none restart reset'
+                  }
+                }
+              );
+            }
+
+            if (num) {
+              gsap.fromTo(
+                num,
+                { x: -18, opacity: 0 },
+                {
+                  x: 0,
+                  opacity: 1,
+                  duration: 0.7,
+                  ease: 'power3.out',
                   scrollTrigger: {
                     trigger: rowEl,
                     start: 'top 86%',
@@ -1345,19 +1393,17 @@
               );
             }
 
-            if (tpEls.length) {
-              rowEl.querySelectorAll('.roadmap-tp p').forEach((tpDesc) => {
-                const words = tpDesc.textContent.trim().split(/\s+/);
-                tpDesc.innerHTML = words.map((w) => `<span class="word-reveal">${w}</span>`).join(' ');
-              });
+            if (descEl) {
+              const words = descEl.textContent.trim().split(/\s+/);
+              descEl.innerHTML = words.map((w) => `<span class="word-reveal">${w}</span>`).join(' ');
               gsap.fromTo(
-                rowEl.querySelectorAll('.roadmap-tp .word-reveal'),
-                { y: 10, opacity: 0, filter: 'blur(3px)' },
+                descEl.querySelectorAll('.word-reveal'),
+                { y: 12, opacity: 0, filter: 'blur(4px)' },
                 {
                   y: 0,
                   opacity: 1,
                   filter: 'blur(0px)',
-                  duration: 0.42,
+                  duration: 0.46,
                   delay: 0.14,
                   stagger: 0.015,
                   ease: 'expo.out',
