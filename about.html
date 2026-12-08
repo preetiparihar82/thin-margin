@@ -21,7 +21,7 @@
 
   <!-- Shared & About Stylesheets -->
   <link rel="stylesheet" href="assest/css/style.css?v=163.0">
-  <link rel="stylesheet" href="assest/css/about.css?v=73.0">
+  <link rel="stylesheet" href="assest/css/about.css?v=74.0">
 </head>
 <body class="tm-body">
 
@@ -1282,26 +1282,31 @@
             roadmapRows = Array.from(roadmapStage.querySelectorAll('.roadmap-phase-row'));
             if (!roadmapRows.length) return;
 
-            const padX = isCompact ? 8 : 14;
+            const padX = isCompact ? 6 : 14;
             const rightX = w - padX;
             const leftX = padX;
             const midX = w / 2;
-            const dropR = isCompact ? 30 : 50;
+            const dropR = isCompact ? 28 : 50;
             let d = '';
             let dropD = '';
 
             roadmapRows.forEach((row, idx) => {
               const topY = row.offsetTop;
               const botY = topY + row.offsetHeight;
-              const r = (botY - topY) / 2;
+              const halfH = (botY - topY) / 2;
+              const r = isCompact ? Math.min(34, halfH) : Math.min(halfH, Math.floor(w * 0.24));
               const isRight = row.classList.contains('is-turn-right');
 
               if (idx === 0) {
-                d += `M ${leftX + (isCompact ? 28 : 80)},${topY} L ${rightX - r},${topY}`;
+                d += `M ${leftX + (isCompact ? 24 : 80)},${topY} L ${rightX - r},${topY}`;
               }
 
               if (isRight) {
-                d += ` A ${r},${r} 0 0 1 ${rightX - r},${botY}`;
+                if (r < halfH - 1) {
+                  d += ` A ${r},${r} 0 0 1 ${rightX},${topY + r} L ${rightX},${botY - r} A ${r},${r} 0 0 1 ${rightX - r},${botY}`;
+                } else {
+                  d += ` A ${r},${r} 0 0 1 ${rightX - r},${botY}`;
+                }
                 if (idx < roadmapRows.length - 1) {
                   d += ` L ${leftX + r},${botY}`;
                 } else {
@@ -1314,7 +1319,11 @@
                   }
                 }
               } else {
-                d += ` A ${r},${r} 0 0 0 ${leftX + r},${botY}`;
+                if (r < halfH - 1) {
+                  d += ` A ${r},${r} 0 0 0 ${leftX},${topY + r} L ${leftX},${botY - r} A ${r},${r} 0 0 0 ${leftX + r},${botY}`;
+                } else {
+                  d += ` A ${r},${r} 0 0 0 ${leftX + r},${botY}`;
+                }
                 if (idx < roadmapRows.length - 1) {
                   d += ` L ${rightX - r},${botY}`;
                 } else {

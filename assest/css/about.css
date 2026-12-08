@@ -1165,7 +1165,7 @@
 }
 
 .rm-dyn-drop {
-  stroke: var(--color-accent);
+  stroke: #334155;
   stroke-width: 2.4;
   stroke-dasharray: 6 6;
   stroke-linecap: round;
@@ -1174,14 +1174,14 @@
 }
 
 .rm-dyn-junction {
-  fill: var(--color-accent);
+  fill: #0f172a;
   opacity: 0;
   transition: opacity 0.3s ease;
 }
 
 .rm-dyn-halo {
-  fill: rgba(238, 33, 48, 0.14);
-  stroke: rgba(15, 23, 42, 0.35);
+  fill: rgba(15, 23, 42, 0.08);
+  stroke: rgba(71, 85, 105, 0.50);
   stroke-width: 1.5;
 }
 
@@ -1985,7 +1985,7 @@
   .roadmap-phase-row.is-turn-left {
     flex-direction: column-reverse;
     align-items: flex-start;
-    padding: 34px 28px;
+    padding: 36px 42px;
     gap: 18px;
   }
   .roadmap-phase-row.is-turn-left {
