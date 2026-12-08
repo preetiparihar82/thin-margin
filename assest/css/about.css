@@ -1129,7 +1129,7 @@
 /* 6. OUR CORE PRIORITY - SCROLL-SCRUBBED SERPENTINE ROADMAP */
 .about-roadmap-section {
   padding: 84px 0 92px;
-  background: #ffffff;
+  background: radial-gradient(ellipse at 74% 88%, rgba(224, 242, 254, 0.62) 0%, rgba(238, 242, 255, 0.34) 36%, #ffffff 70%);
   color: #0f172a;
   overflow: hidden;
   position: relative;
@@ -1312,14 +1312,14 @@
 .roadmap-custody-triad {
   position: relative;
   width: 100%;
-  max-width: 960px;
+  max-width: 920px;
   height: 610px;
-  margin: 72px auto 12px;
+  margin: 122px auto 12px;
   display: flex;
   align-items: center;
   justify-content: center;
-  background: radial-gradient(ellipse at 72% 48%, rgba(224, 242, 254, 0.55) 0%, rgba(254, 226, 226, 0.24) 40%, rgba(255, 255, 255, 0) 72%);
-  border-radius: 40px;
+  background: transparent;
+  border: none;
 }
 
 .triad-center-orb {
@@ -1337,7 +1337,7 @@
   text-align: center;
   opacity: 0;
   transform: scale(0.45);
-  transition: opacity 0.65s ease, transform 0.85s cubic-bezier(0.34, 1.56, 0.64, 1);
+  transition: opacity 0.65s ease 0s, transform 0.8s cubic-bezier(0.34, 1.56, 0.64, 1) 0s;
 }
 
 .triad-center-orb::before {
@@ -1347,7 +1347,7 @@
   border-radius: 50%;
   background: radial-gradient(
     circle at 46% 44%,
-    rgba(238, 33, 48, 0.56) 0%,
+    rgba(238, 33, 48, 0.54) 0%,
     rgba(99, 102, 241, 0.42) 44%,
     rgba(14, 165, 233, 0.28) 68%,
     rgba(255, 255, 255, 0) 78%
@@ -1386,12 +1386,11 @@
   justify-content: center;
   text-align: center;
   padding: 20px;
-  backdrop-filter: blur(12px);
-  -webkit-backdrop-filter: blur(12px);
-  border: 1px solid rgba(255, 255, 255, 0.88);
-  box-shadow: 0 16px 38px rgba(15, 23, 42, 0.06);
+  border: none;
+  box-shadow: none;
+  background: radial-gradient(circle at 50% 72%, rgba(99, 102, 241, 0.16) 0%, rgba(14, 165, 233, 0.10) 48%, rgba(255, 255, 255, 0.85) 100%);
   opacity: 0;
-  transition: opacity 0.6s ease, transform 0.9s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.35s ease;
+  transition: opacity 0.6s ease, transform 0.9s cubic-bezier(0.16, 1, 0.3, 1);
 }
 
 .triad-node svg.triad-svg-icon {
@@ -1399,6 +1398,7 @@
   height: 28px;
   margin-bottom: 10px;
   flex-shrink: 0;
+  color: #4f46e5;
 }
 
 .triad-node strong {
@@ -1421,32 +1421,23 @@
   top: 0;
   left: 50%;
   margin-left: -105px;
-  background: radial-gradient(circle at 50% 85%, rgba(238, 33, 48, 0.18) 0%, rgba(255, 241, 242, 0.84) 58%, rgba(255, 255, 255, 0.94) 100%);
-  transform: translate3d(0, 140px, 0) scale(0.35);
-  transition-delay: 0.08s;
+  transform: translate3d(0, 150px, 0) scale(0.35);
+  transition-delay: 0.42s;
 }
-
-.triad-top svg.triad-svg-icon { color: #9333ea; }
 
 .triad-left {
   bottom: 0;
   left: 36px;
-  background: radial-gradient(circle at 80% 25%, rgba(99, 102, 241, 0.18) 0%, rgba(238, 242, 255, 0.86) 58%, rgba(255, 255, 255, 0.94) 100%);
-  transform: translate3d(170px, -100px, 0) scale(0.35);
-  transition-delay: 0.16s;
+  transform: translate3d(180px, -110px, 0) scale(0.35);
+  transition-delay: 0.54s;
 }
-
-.triad-left svg.triad-svg-icon { color: var(--color-accent); }
 
 .triad-right {
   bottom: 0;
   right: 36px;
-  background: radial-gradient(circle at 20% 25%, rgba(14, 165, 233, 0.20) 0%, rgba(224, 242, 254, 0.86) 58%, rgba(255, 255, 255, 0.94) 100%);
-  transform: translate3d(-170px, -100px, 0) scale(0.35);
-  transition-delay: 0.24s;
+  transform: translate3d(-180px, -110px, 0) scale(0.35);
+  transition-delay: 0.66s;
 }
-
-.triad-right svg.triad-svg-icon { color: #0284c7; }
 
 .roadmap-custody-triad.is-triad-active .triad-top,
 .roadmap-custody-triad.is-triad-active .triad-left,
