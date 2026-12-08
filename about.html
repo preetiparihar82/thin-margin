@@ -1166,7 +1166,7 @@
           );
         });
 
-        // Dynamic Scroll-Scrubbed Serpentine SVG Path (draws forward on scroll down, retracts on scroll up — all screen sizes)
+        // Dynamic Scroll-Synced Serpentine SVG Path (draws forward on scroll down, retracts on scroll up — all screen sizes)
         const roadmapStage = document.getElementById('roadmapRibbonStage');
         const dynSvg = document.getElementById('roadmapDynamicSvg');
         const dynBase = document.getElementById('roadmapTrackBase');
@@ -1174,94 +1174,103 @@
         const dynHalo = document.getElementById('roadmapScrollHalo');
         const dynDot = document.getElementById('roadmapScrollDot');
 
-        const buildAndBindRoadmapPath = () => {
-          if (!roadmapStage || !dynSvg || !dynBase || !dynPath) return;
-          dynSvg.style.display = 'block';
+        if (roadmapStage && dynSvg && dynBase && dynPath) {
+          let totalLen = 0;
+          let roadmapRows = [];
 
-          const isCompact = window.innerWidth <= 768;
-          const w = roadmapStage.clientWidth;
-          const h = roadmapStage.clientHeight;
-          dynSvg.setAttribute('viewBox', `0 0 ${w} ${h}`);
+          const syncRoadmapDraw = () => {
+            if (!totalLen || !roadmapRows.length) return;
+            const rect = roadmapStage.getBoundingClientRect();
+            const vh = window.innerHeight || document.documentElement.clientHeight;
+            const anchorY = vh * 0.58;
+            const rawProg = (anchorY - rect.top) / Math.max(1, rect.height);
+            const prog = Math.max(0, Math.min(1, rawProg));
 
-          const rows = Array.from(roadmapStage.querySelectorAll('.roadmap-phase-row'));
-          if (!rows.length) return;
+            dynPath.style.strokeDasharray = `${totalLen}`;
+            dynPath.style.strokeDashoffset = `${totalLen * (1 - prog)}`;
 
-          const padX = isCompact ? 8 : 14;
-          const rightX = w - padX;
-          const leftX = padX;
-          let d = '';
-
-          rows.forEach((row, idx) => {
-            const topY = row.offsetTop;
-            const botY = topY + row.offsetHeight;
-            const r = (botY - topY) / 2;
-            const isRight = row.classList.contains('is-turn-right');
-
-            if (idx === 0) {
-              d += `M ${leftX + (isCompact ? 28 : 80)},${topY} L ${rightX - r},${topY}`;
-            }
-
-            if (isRight) {
-              d += ` A ${r},${r} 0 0 1 ${rightX - r},${botY}`;
-              if (idx < rows.length - 1) {
-                d += ` L ${leftX + r},${botY}`;
-              } else {
-                d += ` L ${leftX + (isCompact ? 28 : 80)},${botY}`;
-              }
-            } else {
-              d += ` A ${r},${r} 0 0 0 ${leftX + r},${botY}`;
-              if (idx < rows.length - 1) {
-                d += ` L ${rightX - r},${botY}`;
-              } else {
-                d += ` L ${rightX - (isCompact ? 28 : 80)},${botY}`;
-              }
-            }
-          });
-
-          dynBase.setAttribute('d', d);
-          dynPath.setAttribute('d', d);
-
-          const totalLen = dynPath.getTotalLength();
-          gsap.set(dynPath, { strokeDasharray: totalLen, strokeDashoffset: totalLen });
-
-          ScrollTrigger.getAll().forEach((st) => {
-            if (st.vars && st.vars.id === 'roadmapScrub') st.kill();
-          });
-
-          const syncStepStates = (prog) => {
-            if (dynDot && totalLen > 0) {
-              const pt = dynPath.getPointAtLength(prog * totalLen);
+            const pt = dynPath.getPointAtLength(prog * totalLen);
+            if (dynDot) {
               dynDot.setAttribute('cx', pt.x);
               dynDot.setAttribute('cy', pt.y);
-              if (dynHalo) {
-                dynHalo.setAttribute('cx', pt.x);
-                dynHalo.setAttribute('cy', pt.y);
-              }
             }
+            if (dynHalo) {
+              dynHalo.setAttribute('cx', pt.x);
+              dynHalo.setAttribute('cy', pt.y);
+            }
+
             const thresholds = [0.0, 0.22, 0.45, 0.68, 0.88];
-            rows.forEach((row, idx) => {
+            roadmapRows.forEach((row, idx) => {
               row.classList.toggle('is-step-reached', prog >= (thresholds[idx] || 0));
             });
           };
 
-          syncStepStates(0);
+          const buildRoadmapPath = () => {
+            dynSvg.style.display = 'block';
+            const isCompact = window.innerWidth <= 768;
+            const w = roadmapStage.clientWidth;
+            const h = roadmapStage.clientHeight;
+            dynSvg.setAttribute('viewBox', `0 0 ${w} ${h}`);
 
-          gsap.to(dynPath, {
-            strokeDashoffset: 0,
-            ease: 'none',
-            scrollTrigger: {
-              id: 'roadmapScrub',
-              trigger: roadmapStage,
-              start: 'top 64%',
-              end: 'bottom 58%',
-              scrub: true,
-              onUpdate: (self) => syncStepStates(self.progress)
-            }
+            roadmapRows = Array.from(roadmapStage.querySelectorAll('.roadmap-phase-row'));
+            if (!roadmapRows.length) return;
+
+            const padX = isCompact ? 8 : 14;
+            const rightX = w - padX;
+            const leftX = padX;
+            let d = '';
+
+            roadmapRows.forEach((row, idx) => {
+              const topY = row.offsetTop;
+              const botY = topY + row.offsetHeight;
+              const r = (botY - topY) / 2;
+              const isRight = row.classList.contains('is-turn-right');
+
+              if (idx === 0) {
+                d += `M ${leftX + (isCompact ? 28 : 80)},${topY} L ${rightX - r},${topY}`;
+              }
+
+              if (isRight) {
+                d += ` A ${r},${r} 0 0 1 ${rightX - r},${botY}`;
+                if (idx < roadmapRows.length - 1) {
+                  d += ` L ${leftX + r},${botY}`;
+                } else {
+                  d += ` L ${leftX + (isCompact ? 28 : 80)},${botY}`;
+                }
+              } else {
+                d += ` A ${r},${r} 0 0 0 ${leftX + r},${botY}`;
+                if (idx < roadmapRows.length - 1) {
+                  d += ` L ${rightX - r},${botY}`;
+                } else {
+                  d += ` L ${rightX - (isCompact ? 28 : 80)},${botY}`;
+                }
+              }
+            });
+
+            dynBase.setAttribute('d', d);
+            dynPath.setAttribute('d', d);
+            totalLen = dynPath.getTotalLength();
+            syncRoadmapDraw();
+          };
+
+          let rafPending = false;
+          const onRoadmapScroll = () => {
+            if (rafPending) return;
+            rafPending = true;
+            requestAnimationFrame(() => {
+              rafPending = false;
+              syncRoadmapDraw();
+            });
+          };
+
+          buildRoadmapPath();
+          window.addEventListener('scroll', onRoadmapScroll, { passive: true });
+          window.addEventListener('resize', buildRoadmapPath);
+          window.addEventListener('load', buildRoadmapPath);
+          roadmapStage.querySelectorAll('img').forEach((img) => {
+            if (!img.complete) img.addEventListener('load', buildRoadmapPath);
           });
-        };
-
-        buildAndBindRoadmapPath();
-        window.addEventListener('resize', buildAndBindRoadmapPath);
+        }
 
         // Roadmap lead description & Step descriptions word/image reveal
         const roadmapSecEl = document.getElementById('corePriorityRoadmap');
