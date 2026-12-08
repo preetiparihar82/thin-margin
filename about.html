@@ -21,7 +21,7 @@
 
   <!-- Shared & About Stylesheets -->
   <link rel="stylesheet" href="assest/css/style.css?v=163.0">
-  <link rel="stylesheet" href="assest/css/about.css?v=64.0">
+  <link rel="stylesheet" href="assest/css/about.css?v=65.0">
 </head>
 <body class="tm-body">
 
@@ -585,6 +585,31 @@
               <img src="assest/images/ehs_vector image.jpg" alt="Audit, Handover and Steady State Reconciliation" loading="lazy">
             </div>
           </article>
+        </div>
+      </div>
+
+      <!-- Luminous Center Hub + 3-Direction Triad (connected directly from dashed drop tail) -->
+      <div class="roadmap-custody-triad" id="roadmapCustodyTriad">
+        <div class="triad-center-orb">
+          <span>Zero-Variance<br><strong>Custody</strong></span>
+        </div>
+
+        <div class="triad-node triad-top">
+          <i class="fa-solid fa-helmet-safety"></i>
+          <strong>ISO-Aligned EHS</strong>
+          <span>Zero-Harm Preservation</span>
+        </div>
+
+        <div class="triad-node triad-left">
+          <i class="fa-solid fa-anchor"></i>
+          <strong>Zero-Demurrage Ports</strong>
+          <span>Mundra &bull; Kandla &bull; Nhava Sheva</span>
+        </div>
+
+        <div class="triad-node triad-right">
+          <i class="fa-solid fa-microchip"></i>
+          <strong>Live SAP S/4HANA</strong>
+          <span>MIGO / GRN Sync</span>
         </div>
       </div>
     </div>
@@ -1959,6 +1984,99 @@
             card.addEventListener('mouseenter', () => activateWhyCard(card));
             card.addEventListener('click', () => activateWhyCard(card));
           });
+        }
+
+        // Luminous Center Hub -> 3-Direction Triad Outward Burst Animation on Scroll
+        const custodyTriad = document.getElementById('roadmapCustodyTriad');
+        if (custodyTriad) {
+          const centerOrb = custodyTriad.querySelector('.triad-center-orb');
+          const topNode = custodyTriad.querySelector('.triad-top');
+          const leftNode = custodyTriad.querySelector('.triad-left');
+          const rightNode = custodyTriad.querySelector('.triad-right');
+
+          if (centerOrb) {
+            gsap.fromTo(
+              centerOrb,
+              { scale: 0.55, opacity: 0 },
+              {
+                scale: 1,
+                opacity: 1,
+                duration: 0.85,
+                ease: 'back.out(1.4)',
+                scrollTrigger: {
+                  trigger: custodyTriad,
+                  start: 'top 82%',
+                  end: 'bottom 10%',
+                  toggleActions: 'restart none restart reset'
+                }
+              }
+            );
+          }
+
+          if (topNode) {
+            gsap.fromTo(
+              topNode,
+              { y: 110, scale: 0.45, opacity: 0 },
+              {
+                y: 0,
+                scale: 1,
+                opacity: 1,
+                duration: 0.9,
+                delay: 0.12,
+                ease: 'expo.out',
+                scrollTrigger: {
+                  trigger: custodyTriad,
+                  start: 'top 82%',
+                  end: 'bottom 10%',
+                  toggleActions: 'restart none restart reset'
+                }
+              }
+            );
+          }
+
+          if (leftNode) {
+            gsap.fromTo(
+              leftNode,
+              { x: 120, y: -70, scale: 0.45, opacity: 0 },
+              {
+                x: 0,
+                y: 0,
+                scale: 1,
+                opacity: 1,
+                duration: 0.9,
+                delay: 0.20,
+                ease: 'expo.out',
+                scrollTrigger: {
+                  trigger: custodyTriad,
+                  start: 'top 82%',
+                  end: 'bottom 10%',
+                  toggleActions: 'restart none restart reset'
+                }
+              }
+            );
+          }
+
+          if (rightNode) {
+            gsap.fromTo(
+              rightNode,
+              { x: -120, y: -70, scale: 0.45, opacity: 0 },
+              {
+                x: 0,
+                y: 0,
+                scale: 1,
+                opacity: 1,
+                duration: 0.9,
+                delay: 0.28,
+                ease: 'expo.out',
+                scrollTrigger: {
+                  trigger: custodyTriad,
+                  start: 'top 82%',
+                  end: 'bottom 10%',
+                  toggleActions: 'restart none restart reset'
+                }
+              }
+            );
+          }
         }
 
         // Live Count-Up Numbers (counts visibly from 0 -> 15 right as badge appears)
