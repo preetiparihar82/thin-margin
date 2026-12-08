@@ -1152,14 +1152,14 @@
 }
 
 .rm-dyn-base {
-  stroke: rgba(15, 23, 42, 0.10);
-  stroke-width: 4;
+  stroke: rgba(15, 23, 42, 0.08);
+  stroke-width: 2.4;
   stroke-linecap: round;
   stroke-linejoin: round;
 }
 
 .rm-dyn-active {
-  stroke-width: 4.5;
+  stroke-width: 2.6;
   stroke-linecap: round;
   stroke-linejoin: round;
 }
@@ -1189,8 +1189,8 @@
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 44px;
-  padding: 44px 68px;
+  gap: 36px;
+  padding: 44px 108px;
   opacity: 0.36;
   transform: translateY(16px);
   transition: opacity 0.55s ease, transform 0.65s cubic-bezier(0.16, 1, 0.3, 1);

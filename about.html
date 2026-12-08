@@ -21,7 +21,7 @@
 
   <!-- Shared & About Stylesheets -->
   <link rel="stylesheet" href="assest/css/style.css?v=163.0">
-  <link rel="stylesheet" href="assest/css/about.css?v=62.0">
+  <link rel="stylesheet" href="assest/css/about.css?v=63.0">
 </head>
 <body class="tm-body">
 
@@ -1186,40 +1186,34 @@
           const rows = Array.from(roadmapStage.querySelectorAll('.roadmap-phase-row'));
           if (!rows.length) return;
 
-          const padX = isCompact ? 6 : 10;
+          const padX = isCompact ? 8 : 14;
           const rightX = w - padX;
           const leftX = padX;
-          const tailR = isCompact ? 22 : 42;
           let d = '';
 
           rows.forEach((row, idx) => {
             const topY = row.offsetTop;
             const botY = topY + row.offsetHeight;
-            const maxR = isCompact ? 34 : 72;
-            const r = Math.min(maxR, Math.round(row.offsetHeight / 2));
+            const r = (botY - topY) / 2;
             const isRight = row.classList.contains('is-turn-right');
 
             if (idx === 0) {
-              d += `M ${leftX + tailR},${topY - tailR} Q ${leftX + tailR},${topY} ${leftX + tailR * 2},${topY} L ${rightX - r},${topY}`;
+              d += `M ${leftX + (isCompact ? 28 : 80)},${topY} L ${rightX - r},${topY}`;
             }
 
             if (isRight) {
-              d += ` A ${r},${r} 0 0 1 ${rightX},${topY + r}`;
-              d += ` L ${rightX},${botY - r}`;
               d += ` A ${r},${r} 0 0 1 ${rightX - r},${botY}`;
               if (idx < rows.length - 1) {
                 d += ` L ${leftX + r},${botY}`;
               } else {
-                d += ` L ${leftX + tailR * 2},${botY} Q ${leftX + tailR},${botY} ${leftX + tailR},${botY + tailR}`;
+                d += ` L ${leftX + (isCompact ? 28 : 80)},${botY}`;
               }
             } else {
-              d += ` A ${r},${r} 0 0 0 ${leftX},${topY + r}`;
-              d += ` L ${leftX},${botY - r}`;
               d += ` A ${r},${r} 0 0 0 ${leftX + r},${botY}`;
               if (idx < rows.length - 1) {
                 d += ` L ${rightX - r},${botY}`;
               } else {
-                d += ` L ${rightX - tailR * 2},${botY} Q ${rightX - tailR},${botY} ${rightX - tailR},${botY + tailR}`;
+                d += ` L ${rightX - (isCompact ? 28 : 80)},${botY}`;
               }
             }
           });
