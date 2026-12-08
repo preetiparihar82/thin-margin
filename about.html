@@ -21,7 +21,7 @@
 
   <!-- Shared & About Stylesheets -->
   <link rel="stylesheet" href="assest/css/style.css?v=163.0">
-  <link rel="stylesheet" href="assest/css/about.css?v=67.0">
+  <link rel="stylesheet" href="assest/css/about.css?v=68.0">
 </head>
 <body class="tm-body">
 
@@ -591,7 +591,6 @@
 
       <!-- Luminous Center Hub + 3-Direction Triad (connected directly from dashed drop tail) -->
       <div class="roadmap-custody-triad" id="roadmapCustodyTriad">
-        <canvas id="roadmapTriadThreeBg" class="triad-three-bg" aria-hidden="true"></canvas>
         <div class="triad-center-orb">
           <span>Zero-Variance<br><strong>Custody</strong></span>
         </div>
@@ -1229,7 +1228,7 @@
             const rawProg = (anchorY - rect.top) / Math.max(1, totalZoneH);
             const prog = Math.max(0, Math.min(1, rawProg));
 
-            const mainRatio = Math.min(1, prog / 0.86);
+            const mainRatio = Math.min(1, prog / 0.84);
             dynPath.style.strokeDasharray = `${totalLen}`;
             dynPath.style.strokeDashoffset = `${totalLen * (1 - mainRatio)}`;
 
@@ -1238,11 +1237,11 @@
             }
 
             let pt;
-            if (prog <= 0.86 || !dynDrop || !dropLen) {
-              pt = dynPath.getPointAtLength(mainRatio * totalLen);
+            if (prog <= 0.84 || !dynDrop || !dropLen) {
+              pt = dynPath.getPointAtLength(Math.min(1, prog / 0.84) * totalLen);
               if (dynDrop) dynDrop.style.opacity = '0';
             } else {
-              const dropRatio = Math.min(1, (prog - 0.86) / 0.14);
+              const dropRatio = Math.min(1, (prog - 0.84) / 0.13);
               dynDrop.style.opacity = '1';
               dynDrop.style.strokeDasharray = '6 6';
               pt = dynDrop.getPointAtLength(dropRatio * dropLen);
@@ -1259,7 +1258,7 @@
 
             const triadEl = document.getElementById('roadmapCustodyTriad');
             if (triadEl) {
-              triadEl.classList.toggle('is-triad-active', prog >= 0.90);
+              triadEl.classList.toggle('is-triad-active', prog >= 0.96);
             }
 
             const thresholds = [0.0, 0.20, 0.42, 0.64, 0.80];
@@ -2029,76 +2028,6 @@
             card.addEventListener('mouseenter', () => activateWhyCard(card));
             card.addEventListener('click', () => activateWhyCard(card));
           });
-        }
-
-        // Subtle Light-Theme Three.js Floating Aura Particles behind Custody Triad (no harsh shapes)
-        const triadCanvas = document.getElementById('roadmapTriadThreeBg');
-        const triadWrap = document.getElementById('roadmapCustodyTriad');
-        if (triadCanvas && triadWrap && typeof THREE !== 'undefined') {
-          const renderer = new THREE.WebGLRenderer({ canvas: triadCanvas, alpha: true, antialias: true });
-          renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
-          const scene = new THREE.Scene();
-          const camera = new THREE.PerspectiveCamera(45, 1, 0.1, 50);
-          camera.position.z = 8;
-
-          const resizeTriadThree = () => {
-            const w = triadWrap.clientWidth || 720;
-            const h = triadWrap.clientHeight || 580;
-            renderer.setSize(w, h, false);
-            camera.aspect = w / h;
-            camera.updateProjectionMatrix();
-          };
-          resizeTriadThree();
-          window.addEventListener('resize', resizeTriadThree);
-
-          const count = 44;
-          const pos = new Float32Array(count * 3);
-          const col = new Float32Array(count * 3);
-          const palette = [
-            new THREE.Color(0xee2130),
-            new THREE.Color(0x818cf8),
-            new THREE.Color(0x38bdf8)
-          ];
-          for (let i = 0; i < count; i++) {
-            pos[i * 3] = (Math.random() - 0.5) * 9.5;
-            pos[i * 3 + 1] = (Math.random() - 0.5) * 6.5;
-            pos[i * 3 + 2] = (Math.random() - 0.5) * 3.0;
-            const c = palette[i % palette.length];
-            col[i * 3] = c.r;
-            col[i * 3 + 1] = c.g;
-            col[i * 3 + 2] = c.b;
-          }
-          const geo = new THREE.BufferGeometry();
-          geo.setAttribute('position', new THREE.BufferAttribute(pos, 3));
-          geo.setAttribute('color', new THREE.BufferAttribute(col, 3));
-
-          const mat = new THREE.PointsMaterial({
-            size: 0.14,
-            vertexColors: true,
-            transparent: true,
-            opacity: 0.32
-          });
-          const pts = new THREE.Points(geo, mat);
-          scene.add(pts);
-
-          let isTriadVis = true;
-          if ('IntersectionObserver' in window) {
-            const io = new IntersectionObserver((entries) => {
-              isTriadVis = entries[0] ? entries[0].isIntersecting : true;
-            }, { threshold: 0.05 });
-            io.observe(triadWrap);
-          }
-
-          let t = 0;
-          const animTriadThree = () => {
-            requestAnimationFrame(animTriadThree);
-            if (!isTriadVis) return;
-            t += 0.008;
-            pts.rotation.y = Math.sin(t) * 0.16;
-            pts.rotation.x = Math.cos(t * 0.8) * 0.08;
-            renderer.render(scene, camera);
-          };
-          animTriadThree();
         }
 
         // Live Count-Up Numbers (counts visibly from 0 -> 15 right as badge appears)

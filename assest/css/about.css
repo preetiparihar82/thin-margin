@@ -1312,22 +1312,14 @@
 .roadmap-custody-triad {
   position: relative;
   width: 100%;
-  max-width: 880px;
+  max-width: 960px;
   height: 610px;
-  margin: 84px auto 12px;
+  margin: 72px auto 12px;
   display: flex;
   align-items: center;
   justify-content: center;
-}
-
-.triad-three-bg {
-  position: absolute;
-  inset: -24px;
-  width: calc(100% + 48px);
-  height: calc(100% + 48px);
-  pointer-events: none;
-  z-index: 0;
-  opacity: 0.75;
+  background: radial-gradient(ellipse at 72% 48%, rgba(224, 242, 254, 0.55) 0%, rgba(254, 226, 226, 0.24) 40%, rgba(255, 255, 255, 0) 72%);
+  border-radius: 40px;
 }
 
 .triad-center-orb {
