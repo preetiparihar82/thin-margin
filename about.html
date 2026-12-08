@@ -21,7 +21,7 @@
 
   <!-- Shared & About Stylesheets -->
   <link rel="stylesheet" href="assest/css/style.css?v=163.0">
-  <link rel="stylesheet" href="assest/css/about.css?v=80.0">
+  <link rel="stylesheet" href="assest/css/about.css?v=81.0">
 </head>
 <body class="tm-body">
 
@@ -2029,17 +2029,25 @@
         const triadForOverlap = document.getElementById('roadmapCustodyTriad');
         if (whySecEl) {
           if (triadForOverlap) {
+            ScrollTrigger.create({
+              trigger: triadForOverlap,
+              start: 'center center',
+              endTrigger: whySecEl,
+              end: 'top top',
+              pin: true,
+              pinSpacing: false
+            });
+
             gsap.fromTo(
               triadForOverlap,
-              { y: 0, scale: 1 },
+              { scale: 1 },
               {
-                y: 90,
-                scale: 0.96,
+                scale: 0.94,
                 ease: 'none',
                 scrollTrigger: {
                   trigger: whySecEl,
-                  start: 'top 68%',
-                  end: 'top 12%',
+                  start: 'top bottom',
+                  end: 'top top',
                   scrub: true
                 }
               }

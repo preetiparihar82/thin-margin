@@ -1133,8 +1133,9 @@
     radial-gradient(ellipse at 22% 88%, rgba(254, 226, 226, 0.22) 0%, rgba(241, 245, 249, 0.42) 34%, transparent 64%),
     radial-gradient(ellipse at 78% 88%, rgba(254, 226, 226, 0.20) 0%, rgba(241, 245, 249, 0.42) 34%, #ffffff 68%);
   color: #0f172a;
-  overflow: hidden;
+  overflow-x: clip;
   position: relative;
+  z-index: 1;
 }
 
 .roadmap-ribbon-stage {
