@@ -21,7 +21,7 @@
 
   <!-- Shared & About Stylesheets -->
   <link rel="stylesheet" href="assest/css/style.css?v=163.0">
-  <link rel="stylesheet" href="assest/css/about.css?v=61.0">
+  <link rel="stylesheet" href="assest/css/about.css?v=62.0">
 </head>
 <body class="tm-body">
 
@@ -1189,6 +1189,7 @@
           const padX = isCompact ? 6 : 10;
           const rightX = w - padX;
           const leftX = padX;
+          const tailR = isCompact ? 22 : 42;
           let d = '';
 
           rows.forEach((row, idx) => {
@@ -1199,7 +1200,7 @@
             const isRight = row.classList.contains('is-turn-right');
 
             if (idx === 0) {
-              d += `M ${leftX + (isCompact ? 14 : 24)},${topY} L ${rightX - r},${topY}`;
+              d += `M ${leftX + tailR},${topY - tailR} Q ${leftX + tailR},${topY} ${leftX + tailR * 2},${topY} L ${rightX - r},${topY}`;
             }
 
             if (isRight) {
@@ -1209,7 +1210,7 @@
               if (idx < rows.length - 1) {
                 d += ` L ${leftX + r},${botY}`;
               } else {
-                d += ` L ${leftX + (isCompact ? 14 : 24)},${botY}`;
+                d += ` L ${leftX + tailR * 2},${botY} Q ${leftX + tailR},${botY} ${leftX + tailR},${botY + tailR}`;
               }
             } else {
               d += ` A ${r},${r} 0 0 0 ${leftX},${topY + r}`;
@@ -1218,7 +1219,7 @@
               if (idx < rows.length - 1) {
                 d += ` L ${rightX - r},${botY}`;
               } else {
-                d += ` L ${rightX - (isCompact ? 14 : 24)},${botY}`;
+                d += ` L ${rightX - tailR * 2},${botY} Q ${rightX - tailR},${botY} ${rightX - tailR},${botY + tailR}`;
               }
             }
           });
@@ -1243,7 +1244,7 @@
                 dynHalo.setAttribute('cy', pt.y);
               }
             }
-            const thresholds = [0.0, 0.22, 0.46, 0.70, 0.88];
+            const thresholds = [0.0, 0.22, 0.45, 0.68, 0.88];
             rows.forEach((row, idx) => {
               row.classList.toggle('is-step-reached', prog >= (thresholds[idx] || 0));
             });
@@ -1257,9 +1258,9 @@
             scrollTrigger: {
               id: 'roadmapScrub',
               trigger: roadmapStage,
-              start: 'top 60%',
-              end: 'bottom 76%',
-              scrub: 0.25,
+              start: 'top 64%',
+              end: 'bottom 58%',
+              scrub: true,
               onUpdate: (self) => syncStepStates(self.progress)
             }
           });

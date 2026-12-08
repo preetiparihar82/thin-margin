@@ -1192,12 +1192,14 @@
   gap: 44px;
   padding: 44px 68px;
   opacity: 0.36;
-  transition: opacity 0.45s ease, transform 0.45s ease;
+  transform: translateY(16px);
+  transition: opacity 0.55s ease, transform 0.65s cubic-bezier(0.16, 1, 0.3, 1);
 }
 
 .roadmap-phase-row.is-step-reached,
 .roadmap-phase-row:hover {
   opacity: 1;
+  transform: translateY(0);
 }
 
 .roadmap-phase-content {
@@ -1267,6 +1269,12 @@
   display: flex;
   align-items: center;
   justify-content: center;
+  transform: scale(0.92);
+  transition: transform 0.65s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.roadmap-phase-row.is-step-reached .roadmap-phase-vector {
+  transform: scale(1);
 }
 
 .roadmap-phase-vector img,
