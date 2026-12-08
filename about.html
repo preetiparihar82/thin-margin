@@ -21,7 +21,7 @@
 
   <!-- Shared & About Stylesheets -->
   <link rel="stylesheet" href="assest/css/style.css?v=163.0">
-  <link rel="stylesheet" href="assest/css/about.css?v=77.0">
+  <link rel="stylesheet" href="assest/css/about.css?v=78.0">
 </head>
 <body class="tm-body">
 
@@ -628,9 +628,11 @@
     </div>
   </section>
 
-  <!-- 9. WHY CHOOSE US (MATCHING 2ND IMAGE ARCH LAYOUT + LIGHT HOVER ON IMAGE) -->
-  <section class="about-why-arch-section">
-    <div class="tm-container">
+  <!-- 9. WHY CHOOSE US (SHEET OVERLAP + DIFFERENT-SHAPE BG TINTS + CARD HOVER BG) -->
+  <section class="about-why-arch-section" id="whyChooseUsSection">
+    <div class="why-bg-shape why-bg-shape-one" aria-hidden="true"></div>
+    <div class="why-bg-shape why-bg-shape-two" aria-hidden="true"></div>
+    <div class="tm-container why-content-layer">
       <div class="section-title-wrap center-align reveal-fade-up">
         <span class="section-kicker-pill">WHY CHOOSE US <span class="heading-waveform" aria-hidden="true"><span></span><span></span><span></span><span></span><span></span></span></span>
         <h2 class="section-heading-large">
@@ -2017,40 +2019,87 @@
           });
         }
 
-        // WHY CHOOSE US: Section Slide-Up Reveal & Staggered Card Entrance
-        const whySecEl = document.querySelector('.about-why-arch-section');
+        // WHY CHOOSE US: Sheet-Overlap Parallax Over Custody Triad + Strict Animations
+        const whySecEl = document.getElementById('whyChooseUsSection');
+        const triadForOverlap = document.getElementById('roadmapCustodyTriad');
         if (whySecEl) {
+          if (triadForOverlap) {
+            gsap.fromTo(
+              triadForOverlap,
+              { y: 0, scale: 1, opacity: 1 },
+              {
+                y: 120,
+                scale: 0.94,
+                opacity: 0.25,
+                ease: 'none',
+                scrollTrigger: {
+                  trigger: whySecEl,
+                  start: 'top bottom',
+                  end: 'top 25%',
+                  scrub: true
+                }
+              }
+            );
+          }
+
+          const whyLead = whySecEl.querySelector('.section-lead-text');
+          if (whyLead) {
+            const wWords = whyLead.textContent.trim().split(/\s+/);
+            whyLead.innerHTML = wWords.map((w) => `<span class="word-reveal">${w}</span>`).join(' ');
+            gsap.fromTo(
+              whyLead.querySelectorAll('.word-reveal'),
+              { y: 12, opacity: 0, filter: 'blur(3px)' },
+              {
+                y: 0,
+                opacity: 1,
+                filter: 'blur(0px)',
+                duration: 0.48,
+                stagger: 0.02,
+                ease: 'expo.out',
+                scrollTrigger: {
+                  trigger: whySecEl,
+                  start: 'top 84%',
+                  end: 'bottom 8%',
+                  toggleActions: 'restart none restart reset'
+                }
+              }
+            );
+          }
+
           gsap.fromTo(
-            whySecEl,
-            { y: 48, opacity: 0.4 },
+            whySecEl.querySelectorAll('.why-stack-card'),
+            { x: -32, y: 18, opacity: 0 },
             {
+              x: 0,
               y: 0,
               opacity: 1,
-              duration: 0.85,
+              duration: 0.68,
+              stagger: 0.13,
               ease: 'expo.out',
               clearProps: 'transform',
               scrollTrigger: {
-                trigger: whySecEl,
-                start: 'top 88%',
-                end: 'bottom 10%',
+                trigger: '#whyCardsStack',
+                start: 'top 86%',
+                end: 'bottom 8%',
                 toggleActions: 'restart none restart reset'
               }
             }
           );
 
           gsap.fromTo(
-            whySecEl.querySelectorAll('.why-stack-card'),
-            { y: 26, opacity: 0 },
+            whySecEl.querySelectorAll('.why-arch-frame, .why-circle-inset'),
+            { scale: 0.9, y: 28, opacity: 0 },
             {
+              scale: 1,
               y: 0,
               opacity: 1,
-              duration: 0.65,
-              stagger: 0.12,
+              duration: 0.85,
+              stagger: 0.16,
               ease: 'expo.out',
               clearProps: 'transform',
               scrollTrigger: {
-                trigger: '#whyCardsStack',
-                start: 'top 86%',
+                trigger: '.why-arch-visual',
+                start: 'top 85%',
                 end: 'bottom 8%',
                 toggleActions: 'restart none restart reset'
               }
