@@ -21,7 +21,7 @@
 
   <!-- Shared & About Stylesheets -->
   <link rel="stylesheet" href="assest/css/style.css?v=163.0">
-  <link rel="stylesheet" href="assest/css/about.css?v=60.0">
+  <link rel="stylesheet" href="assest/css/about.css?v=61.0">
 </head>
 <body class="tm-body">
 
@@ -488,18 +488,20 @@
       </div>
 
       <div class="roadmap-ribbon-stage" id="roadmapRibbonStage">
-        <!-- Dynamic Scroll-Scrubbed Serpentine SVG Path (computed from exact row positions) -->
+        <!-- Dynamic Scroll-Scrubbed Serpentine SVG Path (works on Desktop, Tablet & Mobile) -->
         <svg class="roadmap-dynamic-svg" id="roadmapDynamicSvg" aria-hidden="true">
           <defs>
             <linearGradient id="roadmapScrollGrad" x1="0%" y1="0%" x2="0%" y2="100%">
               <stop offset="0%" stop-color="#ee2130" />
-              <stop offset="50%" stop-color="#0f172a" />
-              <stop offset="100%" stop-color="#ee2130" />
+              <stop offset="32%" stop-color="#ec4899" />
+              <stop offset="68%" stop-color="#6366f1" />
+              <stop offset="100%" stop-color="#0ea5e9" />
             </linearGradient>
           </defs>
           <path id="roadmapTrackBase" class="rm-dyn-base" fill="none" />
           <path id="roadmapScrollPath" class="rm-dyn-active" fill="none" stroke="url(#roadmapScrollGrad)" />
-          <circle id="roadmapScrollDot" class="rm-dyn-dot" r="7" cx="0" cy="0" />
+          <circle id="roadmapScrollHalo" class="rm-dyn-halo" r="14" cx="0" cy="0" />
+          <circle id="roadmapScrollDot" class="rm-dyn-dot" r="5.5" cx="0" cy="0" />
         </svg>
 
         <div class="roadmap-ribbon-list">
@@ -1164,21 +1166,19 @@
           );
         });
 
-        // Dynamic Scroll-Scrubbed Serpentine SVG Path (draws forward on scroll down, retracts on scroll up)
+        // Dynamic Scroll-Scrubbed Serpentine SVG Path (draws forward on scroll down, retracts on scroll up — all screen sizes)
         const roadmapStage = document.getElementById('roadmapRibbonStage');
         const dynSvg = document.getElementById('roadmapDynamicSvg');
         const dynBase = document.getElementById('roadmapTrackBase');
         const dynPath = document.getElementById('roadmapScrollPath');
+        const dynHalo = document.getElementById('roadmapScrollHalo');
         const dynDot = document.getElementById('roadmapScrollDot');
 
         const buildAndBindRoadmapPath = () => {
           if (!roadmapStage || !dynSvg || !dynBase || !dynPath) return;
-          if (window.innerWidth <= 1024) {
-            dynSvg.style.display = 'none';
-            return;
-          }
           dynSvg.style.display = 'block';
 
+          const isCompact = window.innerWidth <= 768;
           const w = roadmapStage.clientWidth;
           const h = roadmapStage.clientHeight;
           dynSvg.setAttribute('viewBox', `0 0 ${w} ${h}`);
@@ -1186,7 +1186,7 @@
           const rows = Array.from(roadmapStage.querySelectorAll('.roadmap-phase-row'));
           if (!rows.length) return;
 
-          const padX = 10;
+          const padX = isCompact ? 6 : 10;
           const rightX = w - padX;
           const leftX = padX;
           let d = '';
@@ -1194,11 +1194,12 @@
           rows.forEach((row, idx) => {
             const topY = row.offsetTop;
             const botY = topY + row.offsetHeight;
-            const r = Math.min(72, Math.round(row.offsetHeight / 2));
+            const maxR = isCompact ? 34 : 72;
+            const r = Math.min(maxR, Math.round(row.offsetHeight / 2));
             const isRight = row.classList.contains('is-turn-right');
 
             if (idx === 0) {
-              d += `M ${leftX + 24},${topY} L ${rightX - r},${topY}`;
+              d += `M ${leftX + (isCompact ? 14 : 24)},${topY} L ${rightX - r},${topY}`;
             }
 
             if (isRight) {
@@ -1208,7 +1209,7 @@
               if (idx < rows.length - 1) {
                 d += ` L ${leftX + r},${botY}`;
               } else {
-                d += ` L ${leftX + 24},${botY}`;
+                d += ` L ${leftX + (isCompact ? 14 : 24)},${botY}`;
               }
             } else {
               d += ` A ${r},${r} 0 0 0 ${leftX},${topY + r}`;
@@ -1217,7 +1218,7 @@
               if (idx < rows.length - 1) {
                 d += ` L ${rightX - r},${botY}`;
               } else {
-                d += ` L ${rightX - 24},${botY}`;
+                d += ` L ${rightX - (isCompact ? 14 : 24)},${botY}`;
               }
             }
           });
@@ -1232,26 +1233,34 @@
             if (st.vars && st.vars.id === 'roadmapScrub') st.kill();
           });
 
+          const syncStepStates = (prog) => {
+            if (dynDot && totalLen > 0) {
+              const pt = dynPath.getPointAtLength(prog * totalLen);
+              dynDot.setAttribute('cx', pt.x);
+              dynDot.setAttribute('cy', pt.y);
+              if (dynHalo) {
+                dynHalo.setAttribute('cx', pt.x);
+                dynHalo.setAttribute('cy', pt.y);
+              }
+            }
+            const thresholds = [0.0, 0.22, 0.46, 0.70, 0.88];
+            rows.forEach((row, idx) => {
+              row.classList.toggle('is-step-reached', prog >= (thresholds[idx] || 0));
+            });
+          };
+
+          syncStepStates(0);
+
           gsap.to(dynPath, {
             strokeDashoffset: 0,
             ease: 'none',
             scrollTrigger: {
               id: 'roadmapScrub',
               trigger: roadmapStage,
-              start: 'top 56%',
+              start: 'top 60%',
               end: 'bottom 76%',
               scrub: 0.25,
-              onUpdate: (self) => {
-                if (dynDot && totalLen > 0) {
-                  const pt = dynPath.getPointAtLength(self.progress * totalLen);
-                  dynDot.setAttribute('cx', pt.x);
-                  dynDot.setAttribute('cy', pt.y);
-                }
-                const thresholds = [0.02, 0.24, 0.48, 0.72, 0.90];
-                rows.forEach((row, idx) => {
-                  row.classList.toggle('is-step-reached', self.progress >= (thresholds[idx] || 0));
-                });
-              }
+              onUpdate: (self) => syncStepStates(self.progress)
             }
           });
         };
