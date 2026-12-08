@@ -21,7 +21,7 @@
 
   <!-- Shared & About Stylesheets -->
   <link rel="stylesheet" href="assest/css/style.css?v=163.0">
-  <link rel="stylesheet" href="assest/css/about.css?v=66.0">
+  <link rel="stylesheet" href="assest/css/about.css?v=67.0">
 </head>
 <body class="tm-body">
 
@@ -501,6 +501,7 @@
           <path id="roadmapTrackBase" class="rm-dyn-base" fill="none" />
           <path id="roadmapScrollPath" class="rm-dyn-active" fill="none" stroke="url(#roadmapScrollGrad)" />
           <path id="roadmapDropTail" class="rm-dyn-drop" fill="none" />
+          <circle id="roadmapJunctionDot" class="rm-dyn-junction" r="4.5" cx="0" cy="0" />
           <circle id="roadmapScrollHalo" class="rm-dyn-halo" r="14" cx="0" cy="0" />
           <circle id="roadmapScrollDot" class="rm-dyn-dot" r="5.5" cx="0" cy="0" />
         </svg>
@@ -590,24 +591,36 @@
 
       <!-- Luminous Center Hub + 3-Direction Triad (connected directly from dashed drop tail) -->
       <div class="roadmap-custody-triad" id="roadmapCustodyTriad">
+        <canvas id="roadmapTriadThreeBg" class="triad-three-bg" aria-hidden="true"></canvas>
         <div class="triad-center-orb">
           <span>Zero-Variance<br><strong>Custody</strong></span>
         </div>
 
         <div class="triad-node triad-top">
-          <i class="fa-solid fa-helmet-safety"></i>
+          <svg class="triad-svg-icon" viewBox="0 0 28 28" fill="none" aria-hidden="true">
+            <path d="M14 4L22 7.5V13.5C22 18.6 18.6 22.8 14 24.2C9.4 22.8 6 18.6 6 13.5V7.5L14 4Z" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/>
+            <path d="M10.5 14L13 16.5L18 11.5" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
           <strong>ISO-Aligned EHS</strong>
           <span>Zero-Harm Preservation</span>
         </div>
 
         <div class="triad-node triad-left">
-          <i class="fa-solid fa-anchor"></i>
+          <svg class="triad-svg-icon" viewBox="0 0 28 28" fill="none" aria-hidden="true">
+            <circle cx="14" cy="7" r="2.2" stroke="currentColor" stroke-width="1.7"/>
+            <path d="M14 9.2V23M9 13H19M7 17.5C7 20.8 10.1 23 14 23C17.9 23 21 20.8 21 17.5" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
           <strong>Zero-Demurrage Ports</strong>
           <span>Mundra &bull; Kandla &bull; Nhava Sheva</span>
         </div>
 
         <div class="triad-node triad-right">
-          <i class="fa-solid fa-microchip"></i>
+          <svg class="triad-svg-icon" viewBox="0 0 28 28" fill="none" aria-hidden="true">
+            <circle cx="14" cy="14" r="9.5" stroke="currentColor" stroke-width="1.7"/>
+            <circle cx="14" cy="14" r="5" stroke="currentColor" stroke-width="1.7"/>
+            <circle cx="14" cy="14" r="1.5" fill="currentColor"/>
+            <path d="M19.5 8.5L23.5 4.5" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/>
+          </svg>
           <strong>Live SAP S/4HANA</strong>
           <span>MIGO / GRN Sync</span>
         </div>
@@ -1198,30 +1211,50 @@
         const dynBase = document.getElementById('roadmapTrackBase');
         const dynPath = document.getElementById('roadmapScrollPath');
         const dynDrop = document.getElementById('roadmapDropTail');
+        const dynJunction = document.getElementById('roadmapJunctionDot');
         const dynHalo = document.getElementById('roadmapScrollHalo');
         const dynDot = document.getElementById('roadmapScrollDot');
 
         if (roadmapStage && dynSvg && dynBase && dynPath) {
           let totalLen = 0;
+          let dropLen = 0;
           let roadmapRows = [];
 
           const syncRoadmapDraw = () => {
             if (!totalLen || !roadmapRows.length) return;
             const rect = roadmapStage.getBoundingClientRect();
             const vh = window.innerHeight || document.documentElement.clientHeight;
-            const anchorY = vh * 0.58;
-            const rawProg = (anchorY - rect.top) / Math.max(1, rect.height);
+            const anchorY = vh * 0.56;
+            const totalZoneH = rect.height + 130;
+            const rawProg = (anchorY - rect.top) / Math.max(1, totalZoneH);
             const prog = Math.max(0, Math.min(1, rawProg));
 
+            const mainRatio = Math.min(1, prog / 0.86);
             dynPath.style.strokeDasharray = `${totalLen}`;
-            dynPath.style.strokeDashoffset = `${totalLen * (1 - prog)}`;
+            dynPath.style.strokeDashoffset = `${totalLen * (1 - mainRatio)}`;
 
-            if (dynDrop) {
-              const dropProg = prog > 0.86 ? Math.min(1, (prog - 0.86) / 0.12) : 0;
-              const dropLen = dynDrop.getTotalLength ? dynDrop.getTotalLength() : 140;
+            if (dynJunction) {
+              dynJunction.style.opacity = mainRatio >= 0.99 ? '1' : '0';
+            }
+
+            let pt;
+            if (prog <= 0.86 || !dynDrop || !dropLen) {
+              pt = dynPath.getPointAtLength(mainRatio * totalLen);
+              if (dynDrop) dynDrop.style.opacity = '0';
+            } else {
+              const dropRatio = Math.min(1, (prog - 0.86) / 0.14);
+              dynDrop.style.opacity = '1';
               dynDrop.style.strokeDasharray = '6 6';
-              dynDrop.style.opacity = dropProg > 0 ? '1' : '0';
-              dynDrop.style.strokeDashoffset = `${(1 - dropProg) * 40}`;
+              pt = dynDrop.getPointAtLength(dropRatio * dropLen);
+            }
+
+            if (dynDot && pt) {
+              dynDot.setAttribute('cx', pt.x);
+              dynDot.setAttribute('cy', pt.y);
+            }
+            if (dynHalo && pt) {
+              dynHalo.setAttribute('cx', pt.x);
+              dynHalo.setAttribute('cy', pt.y);
             }
 
             const triadEl = document.getElementById('roadmapCustodyTriad');
@@ -1229,17 +1262,7 @@
               triadEl.classList.toggle('is-triad-active', prog >= 0.90);
             }
 
-            const pt = dynPath.getPointAtLength(prog * totalLen);
-            if (dynDot) {
-              dynDot.setAttribute('cx', pt.x);
-              dynDot.setAttribute('cy', pt.y);
-            }
-            if (dynHalo) {
-              dynHalo.setAttribute('cx', pt.x);
-              dynHalo.setAttribute('cy', pt.y);
-            }
-
-            const thresholds = [0.0, 0.22, 0.45, 0.68, 0.88];
+            const thresholds = [0.0, 0.20, 0.42, 0.64, 0.80];
             roadmapRows.forEach((row, idx) => {
               row.classList.toggle('is-step-reached', prog >= (thresholds[idx] || 0));
             });
@@ -1259,7 +1282,7 @@
             const rightX = w - padX;
             const leftX = padX;
             const midX = w / 2;
-            const dropR = isCompact ? 32 : 52;
+            const dropR = isCompact ? 34 : 58;
             let d = '';
             let dropD = '';
 
@@ -1278,24 +1301,37 @@
                 if (idx < roadmapRows.length - 1) {
                   d += ` L ${leftX + r},${botY}`;
                 } else {
-                  d += ` L ${midX + dropR},${botY}`;
-                  dropD = `M ${midX + dropR},${botY} Q ${midX},${botY} ${midX},${botY + dropR} L ${midX},${botY + dropR + 48}`;
+                  const jx = midX + dropR;
+                  d += ` L ${jx},${botY}`;
+                  dropD = `M ${jx},${botY} Q ${midX},${botY} ${midX},${botY + dropR} L ${midX},${botY + dropR + 68}`;
+                  if (dynJunction) {
+                    dynJunction.setAttribute('cx', jx);
+                    dynJunction.setAttribute('cy', botY);
+                  }
                 }
               } else {
                 d += ` A ${r},${r} 0 0 0 ${leftX + r},${botY}`;
                 if (idx < roadmapRows.length - 1) {
                   d += ` L ${rightX - r},${botY}`;
                 } else {
-                  d += ` L ${midX - dropR},${botY}`;
-                  dropD = `M ${midX - dropR},${botY} Q ${midX},${botY} ${midX},${botY + dropR} L ${midX},${botY + dropR + 48}`;
+                  const jx = midX - dropR;
+                  d += ` L ${jx},${botY}`;
+                  dropD = `M ${jx},${botY} Q ${midX},${botY} ${midX},${botY + dropR} L ${midX},${botY + dropR + 68}`;
+                  if (dynJunction) {
+                    dynJunction.setAttribute('cx', jx);
+                    dynJunction.setAttribute('cy', botY);
+                  }
                 }
               }
             });
 
             dynBase.setAttribute('d', d);
             dynPath.setAttribute('d', d);
-            if (dynDrop) dynDrop.setAttribute('d', dropD);
             totalLen = dynPath.getTotalLength();
+            if (dynDrop) {
+              dynDrop.setAttribute('d', dropD);
+              dropLen = dynDrop.getTotalLength ? dynDrop.getTotalLength() : 0;
+            }
             syncRoadmapDraw();
           };
 
@@ -1993,6 +2029,76 @@
             card.addEventListener('mouseenter', () => activateWhyCard(card));
             card.addEventListener('click', () => activateWhyCard(card));
           });
+        }
+
+        // Subtle Light-Theme Three.js Floating Aura Particles behind Custody Triad (no harsh shapes)
+        const triadCanvas = document.getElementById('roadmapTriadThreeBg');
+        const triadWrap = document.getElementById('roadmapCustodyTriad');
+        if (triadCanvas && triadWrap && typeof THREE !== 'undefined') {
+          const renderer = new THREE.WebGLRenderer({ canvas: triadCanvas, alpha: true, antialias: true });
+          renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
+          const scene = new THREE.Scene();
+          const camera = new THREE.PerspectiveCamera(45, 1, 0.1, 50);
+          camera.position.z = 8;
+
+          const resizeTriadThree = () => {
+            const w = triadWrap.clientWidth || 720;
+            const h = triadWrap.clientHeight || 580;
+            renderer.setSize(w, h, false);
+            camera.aspect = w / h;
+            camera.updateProjectionMatrix();
+          };
+          resizeTriadThree();
+          window.addEventListener('resize', resizeTriadThree);
+
+          const count = 44;
+          const pos = new Float32Array(count * 3);
+          const col = new Float32Array(count * 3);
+          const palette = [
+            new THREE.Color(0xee2130),
+            new THREE.Color(0x818cf8),
+            new THREE.Color(0x38bdf8)
+          ];
+          for (let i = 0; i < count; i++) {
+            pos[i * 3] = (Math.random() - 0.5) * 9.5;
+            pos[i * 3 + 1] = (Math.random() - 0.5) * 6.5;
+            pos[i * 3 + 2] = (Math.random() - 0.5) * 3.0;
+            const c = palette[i % palette.length];
+            col[i * 3] = c.r;
+            col[i * 3 + 1] = c.g;
+            col[i * 3 + 2] = c.b;
+          }
+          const geo = new THREE.BufferGeometry();
+          geo.setAttribute('position', new THREE.BufferAttribute(pos, 3));
+          geo.setAttribute('color', new THREE.BufferAttribute(col, 3));
+
+          const mat = new THREE.PointsMaterial({
+            size: 0.14,
+            vertexColors: true,
+            transparent: true,
+            opacity: 0.32
+          });
+          const pts = new THREE.Points(geo, mat);
+          scene.add(pts);
+
+          let isTriadVis = true;
+          if ('IntersectionObserver' in window) {
+            const io = new IntersectionObserver((entries) => {
+              isTriadVis = entries[0] ? entries[0].isIntersecting : true;
+            }, { threshold: 0.05 });
+            io.observe(triadWrap);
+          }
+
+          let t = 0;
+          const animTriadThree = () => {
+            requestAnimationFrame(animTriadThree);
+            if (!isTriadVis) return;
+            t += 0.008;
+            pts.rotation.y = Math.sin(t) * 0.16;
+            pts.rotation.x = Math.cos(t * 0.8) * 0.08;
+            renderer.render(scene, camera);
+          };
+          animTriadThree();
         }
 
         // Live Count-Up Numbers (counts visibly from 0 -> 15 right as badge appears)

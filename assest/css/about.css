@@ -1165,12 +1165,18 @@
 }
 
 .rm-dyn-drop {
-  stroke: var(--color-accent);
+  stroke: #0ea5e9;
   stroke-width: 2.4;
   stroke-dasharray: 6 6;
   stroke-linecap: round;
   opacity: 0;
-  transition: opacity 0.45s ease;
+  transition: opacity 0.35s ease;
+}
+
+.rm-dyn-junction {
+  fill: #0ea5e9;
+  opacity: 0;
+  transition: opacity 0.3s ease;
 }
 
 .rm-dyn-halo {
@@ -1314,30 +1320,48 @@
   justify-content: center;
 }
 
+.triad-three-bg {
+  position: absolute;
+  inset: -24px;
+  width: calc(100% + 48px);
+  height: calc(100% + 48px);
+  pointer-events: none;
+  z-index: 0;
+  opacity: 0.75;
+}
+
 .triad-center-orb {
   position: absolute;
-  top: 236px;
+  top: 226px;
   left: 50%;
-  margin-left: -130px;
+  margin-left: -140px;
   z-index: 2;
-  width: 260px;
-  height: 260px;
+  width: 280px;
+  height: 280px;
   border-radius: 50%;
   display: flex;
   align-items: center;
   justify-content: center;
   text-align: center;
-  background: radial-gradient(
-    circle at 46% 44%,
-    rgba(238, 33, 48, 0.56) 0%,
-    rgba(99, 102, 241, 0.38) 44%,
-    rgba(14, 165, 233, 0.22) 66%,
-    rgba(255, 255, 255, 0) 76%
-  );
-  filter: drop-shadow(0 20px 42px rgba(238, 33, 48, 0.16));
   opacity: 0;
   transform: scale(0.45);
   transition: opacity 0.65s ease, transform 0.85s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+.triad-center-orb::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  background: radial-gradient(
+    circle at 46% 44%,
+    rgba(238, 33, 48, 0.56) 0%,
+    rgba(99, 102, 241, 0.42) 44%,
+    rgba(14, 165, 233, 0.28) 68%,
+    rgba(255, 255, 255, 0) 78%
+  );
+  filter: blur(22px);
+  z-index: -1;
 }
 
 .roadmap-custody-triad.is-triad-active .triad-center-orb {
@@ -1378,9 +1402,11 @@
   transition: opacity 0.6s ease, transform 0.9s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.35s ease;
 }
 
-.triad-node i {
-  font-size: 22px;
-  margin-bottom: 9px;
+.triad-node svg.triad-svg-icon {
+  width: 28px;
+  height: 28px;
+  margin-bottom: 10px;
+  flex-shrink: 0;
 }
 
 .triad-node strong {
@@ -1408,7 +1434,7 @@
   transition-delay: 0.08s;
 }
 
-.triad-top i { color: var(--color-accent); }
+.triad-top svg.triad-svg-icon { color: #9333ea; }
 
 .triad-left {
   bottom: 0;
@@ -1418,7 +1444,7 @@
   transition-delay: 0.16s;
 }
 
-.triad-left i { color: #6366f1; }
+.triad-left svg.triad-svg-icon { color: var(--color-accent); }
 
 .triad-right {
   bottom: 0;
@@ -1428,7 +1454,7 @@
   transition-delay: 0.24s;
 }
 
-.triad-right i { color: #0284c7; }
+.triad-right svg.triad-svg-icon { color: #0284c7; }
 
 .roadmap-custody-triad.is-triad-active .triad-top,
 .roadmap-custody-triad.is-triad-active .triad-left,
