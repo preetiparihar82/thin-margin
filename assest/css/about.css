@@ -1313,13 +1313,30 @@
   position: relative;
   width: 100%;
   max-width: 920px;
-  height: 610px;
-  margin: 122px auto 12px;
+  height: 620px;
+  margin: 156px auto 12px;
   display: flex;
   align-items: center;
   justify-content: center;
   background: transparent;
   border: none;
+}
+
+.triad-bg-rings {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 1;
+  opacity: 0;
+  transform: scale(0.82);
+  transition: opacity 0.8s ease 0.25s, transform 1s cubic-bezier(0.16, 1, 0.3, 1) 0.25s;
+}
+
+.roadmap-custody-triad.is-triad-active .triad-bg-rings {
+  opacity: 1;
+  transform: scale(1);
 }
 
 .triad-center-orb {
@@ -1336,8 +1353,8 @@
   justify-content: center;
   text-align: center;
   opacity: 0;
-  transform: scale(0.45);
-  transition: opacity 0.65s ease 0s, transform 0.8s cubic-bezier(0.34, 1.56, 0.64, 1) 0s;
+  transform: translate3d(0, -48px, 0) scale(0.45);
+  transition: opacity 0.65s ease 0s, transform 0.85s cubic-bezier(0.34, 1.56, 0.64, 1) 0s;
 }
 
 .triad-center-orb::before {
@@ -1347,18 +1364,18 @@
   border-radius: 50%;
   background: radial-gradient(
     circle at 46% 44%,
-    rgba(238, 33, 48, 0.54) 0%,
-    rgba(99, 102, 241, 0.42) 44%,
-    rgba(14, 165, 233, 0.28) 68%,
-    rgba(255, 255, 255, 0) 78%
+    rgba(238, 33, 48, 0.72) 0%,
+    rgba(15, 23, 42, 0.56) 46%,
+    rgba(238, 33, 48, 0.24) 70%,
+    rgba(255, 255, 255, 0) 80%
   );
-  filter: blur(22px);
+  filter: blur(20px);
   z-index: -1;
 }
 
 .roadmap-custody-triad.is-triad-active .triad-center-orb {
   opacity: 1;
-  transform: scale(1);
+  transform: translate3d(0, 0, 0) scale(1);
 }
 
 .triad-center-orb span {
@@ -1367,7 +1384,7 @@
   line-height: 1.22;
   color: #ffffff;
   font-weight: 500;
-  text-shadow: 0 2px 12px rgba(15, 23, 42, 0.24);
+  text-shadow: 0 2px 14px rgba(15, 23, 42, 0.34);
 }
 
 .triad-center-orb strong {
@@ -1377,8 +1394,8 @@
 .triad-node {
   position: absolute;
   z-index: 3;
-  width: 210px;
-  height: 210px;
+  width: 214px;
+  height: 214px;
   border-radius: 50%;
   display: flex;
   flex-direction: column;
@@ -1386,19 +1403,37 @@
   justify-content: center;
   text-align: center;
   padding: 20px;
-  border: none;
-  box-shadow: none;
-  background: radial-gradient(circle at 50% 72%, rgba(99, 102, 241, 0.16) 0%, rgba(14, 165, 233, 0.10) 48%, rgba(255, 255, 255, 0.85) 100%);
+  border: 1px solid rgba(15, 23, 42, 0.08);
+  box-shadow: 0 18px 40px rgba(15, 23, 42, 0.08);
+  background: radial-gradient(circle at 50% 76%, rgba(238, 33, 48, 0.22) 0%, rgba(15, 23, 42, 0.12) 52%, rgba(255, 255, 255, 0.94) 100%);
   opacity: 0;
-  transition: opacity 0.6s ease, transform 0.9s cubic-bezier(0.16, 1, 0.3, 1);
+  transition: opacity 0.6s ease, transform 0.9s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.35s ease;
+}
+
+.triad-icon-ring {
+  width: 46px;
+  height: 46px;
+  border-radius: 50%;
+  background: rgba(238, 33, 48, 0.10);
+  border: 1px solid rgba(238, 33, 48, 0.22);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 11px;
+  color: var(--color-accent);
+  transition: transform 0.35s ease, background 0.35s ease, color 0.35s ease;
+}
+
+.triad-node:hover .triad-icon-ring {
+  background: var(--color-accent);
+  color: #ffffff;
+  transform: scale(1.08);
 }
 
 .triad-node svg.triad-svg-icon {
-  width: 28px;
-  height: 28px;
-  margin-bottom: 10px;
+  width: 22px;
+  height: 22px;
   flex-shrink: 0;
-  color: #4f46e5;
 }
 
 .triad-node strong {

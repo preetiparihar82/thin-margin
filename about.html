@@ -21,7 +21,7 @@
 
   <!-- Shared & About Stylesheets -->
   <link rel="stylesheet" href="assest/css/style.css?v=163.0">
-  <link rel="stylesheet" href="assest/css/about.css?v=69.0">
+  <link rel="stylesheet" href="assest/css/about.css?v=70.0">
 </head>
 <body class="tm-body">
 
@@ -591,35 +591,51 @@
 
       <!-- Luminous Center Hub + 3-Direction Triad (connected directly from dashed drop tail) -->
       <div class="roadmap-custody-triad" id="roadmapCustodyTriad">
+        <!-- Subtle Architectural Concentric Orbital Background -->
+        <svg class="triad-bg-rings" viewBox="0 0 700 620" fill="none" aria-hidden="true">
+          <circle cx="350" cy="366" r="148" stroke="rgba(15,23,42,0.08)" stroke-width="1.2" stroke-dasharray="5 6"/>
+          <circle cx="350" cy="366" r="224" stroke="rgba(238,33,48,0.10)" stroke-width="1.2" stroke-dasharray="8 8"/>
+          <circle cx="350" cy="366" r="298" stroke="rgba(15,23,42,0.06)" stroke-width="1"/>
+          <line x1="350" y1="110" x2="350" y2="366" stroke="rgba(238,33,48,0.12)" stroke-width="1.2" stroke-dasharray="4 5"/>
+          <line x1="350" y1="366" x2="145" y2="495" stroke="rgba(15,23,42,0.10)" stroke-width="1.2" stroke-dasharray="4 5"/>
+          <line x1="350" y1="366" x2="555" y2="495" stroke="rgba(15,23,42,0.10)" stroke-width="1.2" stroke-dasharray="4 5"/>
+        </svg>
+
         <div class="triad-center-orb">
           <span>Zero-Variance<br><strong>Custody</strong></span>
         </div>
 
         <div class="triad-node triad-top">
-          <svg class="triad-svg-icon" viewBox="0 0 28 28" fill="none" aria-hidden="true">
-            <path d="M14 4L22 7.5V13.5C22 18.6 18.6 22.8 14 24.2C9.4 22.8 6 18.6 6 13.5V7.5L14 4Z" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/>
-            <path d="M10.5 14L13 16.5L18 11.5" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>
-          </svg>
+          <span class="triad-icon-ring">
+            <svg class="triad-svg-icon" viewBox="0 0 28 28" fill="none" aria-hidden="true">
+              <path d="M14 4L22 7.5V13.5C22 18.6 18.6 22.8 14 24.2C9.4 22.8 6 18.6 6 13.5V7.5L14 4Z" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/>
+              <path d="M10.5 14L13 16.5L18 11.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+          </span>
           <strong>ISO-Aligned EHS</strong>
           <span>Zero-Harm Preservation</span>
         </div>
 
         <div class="triad-node triad-left">
-          <svg class="triad-svg-icon" viewBox="0 0 28 28" fill="none" aria-hidden="true">
-            <circle cx="14" cy="7" r="2.2" stroke="currentColor" stroke-width="1.7"/>
-            <path d="M14 9.2V23M9 13H19M7 17.5C7 20.8 10.1 23 14 23C17.9 23 21 20.8 21 17.5" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>
-          </svg>
+          <span class="triad-icon-ring">
+            <svg class="triad-svg-icon" viewBox="0 0 28 28" fill="none" aria-hidden="true">
+              <circle cx="14" cy="7" r="2.2" stroke="currentColor" stroke-width="1.8"/>
+              <path d="M14 9.2V23M9 13H19M7 17.5C7 20.8 10.1 23 14 23C17.9 23 21 20.8 21 17.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+          </span>
           <strong>Zero-Demurrage Ports</strong>
           <span>Mundra &bull; Kandla &bull; Nhava Sheva</span>
         </div>
 
         <div class="triad-node triad-right">
-          <svg class="triad-svg-icon" viewBox="0 0 28 28" fill="none" aria-hidden="true">
-            <circle cx="14" cy="14" r="9.5" stroke="currentColor" stroke-width="1.7"/>
-            <circle cx="14" cy="14" r="5" stroke="currentColor" stroke-width="1.7"/>
-            <circle cx="14" cy="14" r="1.5" fill="currentColor"/>
-            <path d="M19.5 8.5L23.5 4.5" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/>
-          </svg>
+          <span class="triad-icon-ring">
+            <svg class="triad-svg-icon" viewBox="0 0 28 28" fill="none" aria-hidden="true">
+              <circle cx="14" cy="14" r="9.5" stroke="currentColor" stroke-width="1.8"/>
+              <circle cx="14" cy="14" r="5" stroke="currentColor" stroke-width="1.8"/>
+              <circle cx="14" cy="14" r="1.6" fill="currentColor"/>
+              <path d="M19.5 8.5L23.5 4.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
+            </svg>
+          </span>
           <strong>Live SAP S/4HANA</strong>
           <span>MIGO / GRN Sync</span>
         </div>
@@ -1281,7 +1297,7 @@
             const rightX = w - padX;
             const leftX = padX;
             const midX = w / 2;
-            const dropR = isCompact ? 34 : 58;
+            const dropR = isCompact ? 30 : 50;
             let d = '';
             let dropD = '';
 
@@ -1302,7 +1318,7 @@
                 } else {
                   const jx = midX + dropR;
                   d += ` L ${jx},${botY}`;
-                  dropD = `M ${jx},${botY} Q ${midX},${botY} ${midX},${botY + dropR} L ${midX},${botY + dropR + 68}`;
+                  dropD = `M ${jx},${botY} Q ${midX},${botY} ${midX},${botY + dropR} L ${midX},${botY + dropR + 46}`;
                   if (dynJunction) {
                     dynJunction.setAttribute('cx', jx);
                     dynJunction.setAttribute('cy', botY);
@@ -1315,7 +1331,7 @@
                 } else {
                   const jx = midX - dropR;
                   d += ` L ${jx},${botY}`;
-                  dropD = `M ${jx},${botY} Q ${midX},${botY} ${midX},${botY + dropR} L ${midX},${botY + dropR + 68}`;
+                  dropD = `M ${jx},${botY} Q ${midX},${botY} ${midX},${botY + dropR} L ${midX},${botY + dropR + 46}`;
                   if (dynJunction) {
                     dynJunction.setAttribute('cx', jx);
                     dynJunction.setAttribute('cy', botY);
