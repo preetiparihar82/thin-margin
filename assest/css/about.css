@@ -1167,7 +1167,6 @@
 }
 
 .rm-dyn-drop {
-  stroke: #334155;
   stroke-width: 2.4;
   stroke-dasharray: 6 6;
   stroke-linecap: round;
@@ -1176,7 +1175,7 @@
 }
 
 .rm-dyn-junction {
-  fill: #0f172a;
+  fill: #334155;
   opacity: 0;
   transition: opacity 0.3s ease;
 }
@@ -1316,7 +1315,7 @@
   width: 100%;
   max-width: 980px;
   height: 740px;
-  margin: 156px auto 12px;
+  margin: 122px auto 12px;
   display: flex;
   align-items: center;
   justify-content: center;

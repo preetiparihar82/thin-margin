@@ -21,7 +21,7 @@
 
   <!-- Shared & About Stylesheets -->
   <link rel="stylesheet" href="assest/css/style.css?v=163.0">
-  <link rel="stylesheet" href="assest/css/about.css?v=79.0">
+  <link rel="stylesheet" href="assest/css/about.css?v=80.0">
 </head>
 <body class="tm-body">
 
@@ -498,10 +498,15 @@
               <stop offset="80%" stop-color="#9f1239" />
               <stop offset="100%" stop-color="#ee2130" />
             </linearGradient>
+            <linearGradient id="roadmapDropGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+              <stop offset="0%" stop-color="#334155" />
+              <stop offset="48%" stop-color="#64748b" />
+              <stop offset="100%" stop-color="#b91c1c" />
+            </linearGradient>
           </defs>
           <path id="roadmapTrackBase" class="rm-dyn-base" fill="none" />
           <path id="roadmapScrollPath" class="rm-dyn-active" fill="none" stroke="url(#roadmapScrollGrad)" />
-          <path id="roadmapDropTail" class="rm-dyn-drop" fill="none" />
+          <path id="roadmapDropTail" class="rm-dyn-drop" fill="none" stroke="url(#roadmapDropGrad)" />
           <circle id="roadmapJunctionDot" class="rm-dyn-junction" r="4.5" cx="0" cy="0" />
           <circle id="roadmapScrollHalo" class="rm-dyn-halo" r="14" cx="0" cy="0" />
           <circle id="roadmapScrollDot" class="rm-dyn-dot" r="5.5" cx="0" cy="0" />
