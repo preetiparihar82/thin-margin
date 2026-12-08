@@ -21,7 +21,7 @@
 
   <!-- Shared & About Stylesheets -->
   <link rel="stylesheet" href="assest/css/style.css?v=163.0">
-  <link rel="stylesheet" href="assest/css/about.css?v=76.0">
+  <link rel="stylesheet" href="assest/css/about.css?v=77.0">
 </head>
 <body class="tm-body">
 
@@ -642,8 +642,8 @@
       </div>
 
       <div class="why-arch-grid">
-        <div class="why-cards-stack gsap-reveal-left" id="whyCardsStack">
-          <div class="why-stack-card is-highlighted" data-why-img="assest/images/EHS Commitment.jpg" data-why-inset="assest/images/mechanized_crane_rigging.jpg" data-why-alt="Thin Margin ISO-Aligned EHS and Crane Rigging Safety">
+        <div class="why-cards-stack" id="whyCardsStack">
+          <div class="why-stack-card" style="--why-bg: url('../images/EHS Commitment.jpg');">
             <div class="why-stack-icon"><i class="fa-solid fa-helmet-safety"></i></div>
             <div>
               <h4>Safety First Approach</h4>
@@ -651,7 +651,7 @@
             </div>
           </div>
 
-          <div class="why-stack-card" data-why-img="assest/images/port_container_decantation.jpg" data-why-inset="assest/images/heavy_transport_logistics.jpg" data-why-alt="Thin Margin 24-Hr Port Container Decantation Operations">
+          <div class="why-stack-card" style="--why-bg: url('../images/port_container_decantation.jpg');">
             <div class="why-stack-icon"><i class="fa-solid fa-clock-rotate-left"></i></div>
             <div>
               <h4>24-Hr Rapid Response</h4>
@@ -659,7 +659,7 @@
             </div>
           </div>
 
-          <div class="why-stack-card" data-why-img="assest/images/Warehouse-management-team.jpg" data-why-inset="assest/images/career_team_pro.jpg" data-why-alt="Thin Margin Certified EPC Professionals">
+          <div class="why-stack-card" style="--why-bg: url('../images/Warehouse-management-team.jpg');">
             <div class="why-stack-icon"><i class="fa-solid fa-user-tie"></i></div>
             <div>
               <h4>Certified EPC Professionals</h4>
@@ -667,7 +667,7 @@
             </div>
           </div>
 
-          <div class="why-stack-card" data-why-img="assest/images/sap_erp_solutions.jpg" data-why-inset="assest/images/inventory_management.webp" data-why-alt="SAP S/4HANA Digital Custody Integration">
+          <div class="why-stack-card" style="--why-bg: url('../images/sap_erp_solutions.jpg');">
             <div class="why-stack-icon"><i class="fa-solid fa-microchip"></i></div>
             <div>
               <h4>Modern SAP &amp; GPS Solutions</h4>
@@ -679,10 +679,10 @@
         <div class="why-arch-visual gsap-reveal-right">
           <div class="why-dot-matrix" aria-hidden="true"></div>
           <div class="why-arch-frame">
-            <img id="whyMainImg" src="assest/images/EHS Commitment.jpg" alt="Thin Margin ISO-Aligned EHS and Crane Rigging Safety">
+            <img src="assest/images/port_container_decantation.jpg" alt="Thin Margin Port Container Decantation Operations">
           </div>
           <div class="why-circle-inset">
-            <img id="whyInsetImg" src="assest/images/mechanized_crane_rigging.jpg" alt="SAP S/4HANA Digital Custody Integration">
+            <img src="assest/images/sap_erp_solutions.jpg" alt="SAP S/4HANA Digital Custody Integration">
           </div>
         </div>
       </div>
@@ -2017,32 +2017,45 @@
           });
         }
 
-        // Interactive WHY CHOOSE US hover-to-switch image showcase
-        const whyCards = Array.from(document.querySelectorAll('#whyCardsStack .why-stack-card'));
-        const whyMainImg = document.getElementById('whyMainImg');
-        const whyInsetImg = document.getElementById('whyInsetImg');
-        if (whyCards.length && whyMainImg && whyInsetImg) {
-          const activateWhyCard = (card) => {
-            whyCards.forEach((c) => c.classList.toggle('is-highlighted', c === card));
-            const nextMain = card.getAttribute('data-why-img');
-            const nextInset = card.getAttribute('data-why-inset');
-            const nextAlt = card.getAttribute('data-why-alt') || '';
-            if (nextMain && whyMainImg.getAttribute('src') !== nextMain) {
-              whyMainImg.classList.add('is-swapping');
-              whyInsetImg.classList.add('is-swapping');
-              setTimeout(() => {
-                whyMainImg.src = nextMain;
-                if (nextAlt) whyMainImg.alt = nextAlt;
-                if (nextInset) whyInsetImg.src = nextInset;
-                whyMainImg.classList.remove('is-swapping');
-                whyInsetImg.classList.remove('is-swapping');
-              }, 160);
+        // WHY CHOOSE US: Section Slide-Up Reveal & Staggered Card Entrance
+        const whySecEl = document.querySelector('.about-why-arch-section');
+        if (whySecEl) {
+          gsap.fromTo(
+            whySecEl,
+            { y: 48, opacity: 0.4 },
+            {
+              y: 0,
+              opacity: 1,
+              duration: 0.85,
+              ease: 'expo.out',
+              clearProps: 'transform',
+              scrollTrigger: {
+                trigger: whySecEl,
+                start: 'top 88%',
+                end: 'bottom 10%',
+                toggleActions: 'restart none restart reset'
+              }
             }
-          };
-          whyCards.forEach((card) => {
-            card.addEventListener('mouseenter', () => activateWhyCard(card));
-            card.addEventListener('click', () => activateWhyCard(card));
-          });
+          );
+
+          gsap.fromTo(
+            whySecEl.querySelectorAll('.why-stack-card'),
+            { y: 26, opacity: 0 },
+            {
+              y: 0,
+              opacity: 1,
+              duration: 0.65,
+              stagger: 0.12,
+              ease: 'expo.out',
+              clearProps: 'transform',
+              scrollTrigger: {
+                trigger: '#whyCardsStack',
+                start: 'top 86%',
+                end: 'bottom 8%',
+                toggleActions: 'restart none restart reset'
+              }
+            }
+          );
         }
 
         // Live Count-Up Numbers (counts visibly from 0 -> 15 right as badge appears)

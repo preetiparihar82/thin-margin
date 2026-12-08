@@ -1499,10 +1499,12 @@
 
 /* 7. WHY CHOOSE US (Matching 2nd Reference Image + Light Sweep on Image Hover) */
 .about-why-arch-section {
-  padding: 72px 0;
-  background: radial-gradient(circle at 75% 42%, rgba(238, 33, 48, 0.05) 0%, rgba(14, 165, 233, 0.04) 36%, #ffffff 74%);
+  padding: 78px 0 82px;
+  background: #ffffff;
   overflow: hidden;
   position: relative;
+  z-index: 4;
+  border-top: 1px solid rgba(15, 23, 42, 0.06);
 }
 
 .why-arch-grid {
@@ -1520,6 +1522,8 @@
 }
 
 .why-stack-card {
+  position: relative;
+  overflow: hidden;
   display: flex;
   align-items: flex-start;
   gap: 16px;
@@ -1527,9 +1531,37 @@
   border-radius: 14px;
   background: #ffffff;
   border: 1.5px solid #e2e8f0;
-  box-shadow: 0 6px 18px rgba(15, 23, 42, 0.03);
+  box-shadow: none;
   cursor: pointer;
-  transition: all 0.32s cubic-bezier(0.16, 1, 0.3, 1);
+  transition: transform 0.32s cubic-bezier(0.16, 1, 0.3, 1), border-color 0.32s ease;
+}
+
+.why-stack-card::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background-image: var(--why-bg);
+  background-size: cover;
+  background-position: center;
+  opacity: 0;
+  transform: scale(1.04);
+  transition: opacity 0.38s ease, transform 0.55s cubic-bezier(0.16, 1, 0.3, 1);
+  z-index: 0;
+}
+
+.why-stack-card::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(90deg, rgba(255, 255, 255, 0.94) 0%, rgba(255, 255, 255, 0.84) 55%, rgba(255, 255, 255, 0.72) 100%);
+  opacity: 0;
+  transition: opacity 0.35s ease;
+  z-index: 1;
+}
+
+.why-stack-card > * {
+  position: relative;
+  z-index: 2;
 }
 
 .why-stack-icon {
@@ -1563,40 +1595,32 @@
   transition: color 0.3s ease;
 }
 
-.why-stack-card.is-highlighted,
 .why-stack-card:hover {
-  background: linear-gradient(135deg, #fff5f6 0%, #ffe8eb 100%);
-  border-color: rgba(238, 33, 48, 0.42);
+  border-color: rgba(238, 33, 48, 0.35);
   transform: translateX(8px);
-  box-shadow: 0 14px 32px rgba(238, 33, 48, 0.10);
+  box-shadow: none;
 }
 
-.why-stack-card.is-highlighted .why-stack-icon,
+.why-stack-card:hover::before {
+  opacity: 1;
+  transform: scale(1);
+}
+
+.why-stack-card:hover::after {
+  opacity: 1;
+}
+
 .why-stack-card:hover .why-stack-icon {
   background: var(--color-accent);
   color: #ffffff;
-  box-shadow: 0 6px 14px rgba(238, 33, 48, 0.25);
 }
 
-.why-stack-card.is-highlighted h4,
 .why-stack-card:hover h4 {
   color: #0f172a;
 }
 
-.why-stack-card.is-highlighted p,
 .why-stack-card:hover p {
-  color: #334155;
-}
-
-.why-arch-frame img,
-.why-circle-inset img {
-  transition: opacity 0.24s ease, transform 0.5s cubic-bezier(0.16, 1, 0.3, 1);
-}
-
-.why-arch-frame img.is-swapping,
-.why-circle-inset img.is-swapping {
-  opacity: 0.25;
-  transform: scale(0.97);
+  color: #1e293b;
 }
 
 /* Right Arch Image Showcase + Light Sweep Hover Effect */
