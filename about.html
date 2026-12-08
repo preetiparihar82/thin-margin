@@ -21,7 +21,7 @@
 
   <!-- Shared & About Stylesheets -->
   <link rel="stylesheet" href="assest/css/style.css?v=163.0">
-  <link rel="stylesheet" href="assest/css/about.css?v=78.0">
+  <link rel="stylesheet" href="assest/css/about.css?v=79.0">
 </head>
 <body class="tm-body">
 
@@ -2026,16 +2026,15 @@
           if (triadForOverlap) {
             gsap.fromTo(
               triadForOverlap,
-              { y: 0, scale: 1, opacity: 1 },
+              { y: 0, scale: 1 },
               {
-                y: 120,
-                scale: 0.94,
-                opacity: 0.25,
+                y: 90,
+                scale: 0.96,
                 ease: 'none',
                 scrollTrigger: {
                   trigger: whySecEl,
-                  start: 'top bottom',
-                  end: 'top 25%',
+                  start: 'top 68%',
+                  end: 'top 12%',
                   scrub: true
                 }
               }
