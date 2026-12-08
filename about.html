@@ -21,7 +21,7 @@
 
   <!-- Shared & About Stylesheets -->
   <link rel="stylesheet" href="assest/css/style.css?v=163.0">
-  <link rel="stylesheet" href="assest/css/about.css?v=63.0">
+  <link rel="stylesheet" href="assest/css/about.css?v=64.0">
 </head>
 <body class="tm-body">
 
@@ -500,6 +500,7 @@
           </defs>
           <path id="roadmapTrackBase" class="rm-dyn-base" fill="none" />
           <path id="roadmapScrollPath" class="rm-dyn-active" fill="none" stroke="url(#roadmapScrollGrad)" />
+          <path id="roadmapDropTail" class="rm-dyn-drop" fill="none" />
           <circle id="roadmapScrollHalo" class="rm-dyn-halo" r="14" cx="0" cy="0" />
           <circle id="roadmapScrollDot" class="rm-dyn-dot" r="5.5" cx="0" cy="0" />
         </svg>
@@ -603,8 +604,8 @@
       </div>
 
       <div class="why-arch-grid">
-        <div class="why-cards-stack gsap-reveal-left">
-          <div class="why-stack-card">
+        <div class="why-cards-stack gsap-reveal-left" id="whyCardsStack">
+          <div class="why-stack-card is-highlighted" data-why-img="assest/images/EHS Commitment.jpg" data-why-inset="assest/images/mechanized_crane_rigging.jpg" data-why-alt="Thin Margin ISO-Aligned EHS and Crane Rigging Safety">
             <div class="why-stack-icon"><i class="fa-solid fa-helmet-safety"></i></div>
             <div>
               <h4>Safety First Approach</h4>
@@ -612,7 +613,7 @@
             </div>
           </div>
 
-          <div class="why-stack-card">
+          <div class="why-stack-card" data-why-img="assest/images/port_container_decantation.jpg" data-why-inset="assest/images/heavy_transport_logistics.jpg" data-why-alt="Thin Margin 24-Hr Port Container Decantation Operations">
             <div class="why-stack-icon"><i class="fa-solid fa-clock-rotate-left"></i></div>
             <div>
               <h4>24-Hr Rapid Response</h4>
@@ -620,7 +621,7 @@
             </div>
           </div>
 
-          <div class="why-stack-card is-highlighted">
+          <div class="why-stack-card" data-why-img="assest/images/Warehouse-management-team.jpg" data-why-inset="assest/images/career_team_pro.jpg" data-why-alt="Thin Margin Certified EPC Professionals">
             <div class="why-stack-icon"><i class="fa-solid fa-user-tie"></i></div>
             <div>
               <h4>Certified EPC Professionals</h4>
@@ -628,7 +629,7 @@
             </div>
           </div>
 
-          <div class="why-stack-card">
+          <div class="why-stack-card" data-why-img="assest/images/sap_erp_solutions.jpg" data-why-inset="assest/images/inventory_management.webp" data-why-alt="SAP S/4HANA Digital Custody Integration">
             <div class="why-stack-icon"><i class="fa-solid fa-microchip"></i></div>
             <div>
               <h4>Modern SAP &amp; GPS Solutions</h4>
@@ -640,10 +641,10 @@
         <div class="why-arch-visual gsap-reveal-right">
           <div class="why-dot-matrix" aria-hidden="true"></div>
           <div class="why-arch-frame">
-            <img src="assest/images/port_container_decantation.jpg" alt="Thin Margin Port Container Decantation Operations">
+            <img id="whyMainImg" src="assest/images/EHS Commitment.jpg" alt="Thin Margin ISO-Aligned EHS and Crane Rigging Safety">
           </div>
           <div class="why-circle-inset">
-            <img src="assest/images/sap_erp_solutions.jpg" alt="SAP S/4HANA Digital Custody Integration">
+            <img id="whyInsetImg" src="assest/images/mechanized_crane_rigging.jpg" alt="SAP S/4HANA Digital Custody Integration">
           </div>
         </div>
       </div>
@@ -1171,6 +1172,7 @@
         const dynSvg = document.getElementById('roadmapDynamicSvg');
         const dynBase = document.getElementById('roadmapTrackBase');
         const dynPath = document.getElementById('roadmapScrollPath');
+        const dynDrop = document.getElementById('roadmapDropTail');
         const dynHalo = document.getElementById('roadmapScrollHalo');
         const dynDot = document.getElementById('roadmapScrollDot');
 
@@ -1188,6 +1190,10 @@
 
             dynPath.style.strokeDasharray = `${totalLen}`;
             dynPath.style.strokeDashoffset = `${totalLen * (1 - prog)}`;
+
+            if (dynDrop) {
+              dynDrop.style.opacity = prog > 0.88 ? Math.min(1, (prog - 0.88) / 0.10).toFixed(2) : '0';
+            }
 
             const pt = dynPath.getPointAtLength(prog * totalLen);
             if (dynDot) {
@@ -1218,7 +1224,10 @@
             const padX = isCompact ? 8 : 14;
             const rightX = w - padX;
             const leftX = padX;
+            const midX = w / 2;
+            const dropR = isCompact ? 32 : 52;
             let d = '';
+            let dropD = '';
 
             roadmapRows.forEach((row, idx) => {
               const topY = row.offsetTop;
@@ -1235,20 +1244,23 @@
                 if (idx < roadmapRows.length - 1) {
                   d += ` L ${leftX + r},${botY}`;
                 } else {
-                  d += ` L ${leftX + (isCompact ? 28 : 80)},${botY}`;
+                  d += ` L ${midX + dropR},${botY}`;
+                  dropD = `M ${midX + dropR},${botY} Q ${midX},${botY} ${midX},${botY + dropR} L ${midX},${botY + dropR + 68}`;
                 }
               } else {
                 d += ` A ${r},${r} 0 0 0 ${leftX + r},${botY}`;
                 if (idx < roadmapRows.length - 1) {
                   d += ` L ${rightX - r},${botY}`;
                 } else {
-                  d += ` L ${rightX - (isCompact ? 28 : 80)},${botY}`;
+                  d += ` L ${midX - dropR},${botY}`;
+                  dropD = `M ${midX - dropR},${botY} Q ${midX},${botY} ${midX},${botY + dropR} L ${midX},${botY + dropR + 68}`;
                 }
               }
             });
 
             dynBase.setAttribute('d', d);
             dynPath.setAttribute('d', d);
+            if (dynDrop) dynDrop.setAttribute('d', dropD);
             totalLen = dynPath.getTotalLength();
             syncRoadmapDraw();
           };
@@ -1918,6 +1930,34 @@
               end: 'bottom 8%',
               toggleActions: 'restart none restart reset'
             }
+          });
+        }
+
+        // Interactive WHY CHOOSE US hover-to-switch image showcase
+        const whyCards = Array.from(document.querySelectorAll('#whyCardsStack .why-stack-card'));
+        const whyMainImg = document.getElementById('whyMainImg');
+        const whyInsetImg = document.getElementById('whyInsetImg');
+        if (whyCards.length && whyMainImg && whyInsetImg) {
+          const activateWhyCard = (card) => {
+            whyCards.forEach((c) => c.classList.toggle('is-highlighted', c === card));
+            const nextMain = card.getAttribute('data-why-img');
+            const nextInset = card.getAttribute('data-why-inset');
+            const nextAlt = card.getAttribute('data-why-alt') || '';
+            if (nextMain && whyMainImg.getAttribute('src') !== nextMain) {
+              whyMainImg.classList.add('is-swapping');
+              whyInsetImg.classList.add('is-swapping');
+              setTimeout(() => {
+                whyMainImg.src = nextMain;
+                if (nextAlt) whyMainImg.alt = nextAlt;
+                if (nextInset) whyInsetImg.src = nextInset;
+                whyMainImg.classList.remove('is-swapping');
+                whyInsetImg.classList.remove('is-swapping');
+              }, 160);
+            }
+          };
+          whyCards.forEach((card) => {
+            card.addEventListener('mouseenter', () => activateWhyCard(card));
+            card.addEventListener('click', () => activateWhyCard(card));
           });
         }
 

@@ -1164,6 +1164,15 @@
   stroke-linejoin: round;
 }
 
+.rm-dyn-drop {
+  stroke: var(--color-accent);
+  stroke-width: 2.4;
+  stroke-dasharray: 6 6;
+  stroke-linecap: round;
+  opacity: 0;
+  transition: opacity 0.45s ease;
+}
+
 .rm-dyn-halo {
   fill: rgba(14, 165, 233, 0.16);
   stroke: rgba(14, 165, 233, 0.55);
@@ -1296,8 +1305,9 @@
 /* 7. WHY CHOOSE US (Matching 2nd Reference Image + Light Sweep on Image Hover) */
 .about-why-arch-section {
   padding: 72px 0;
-  background: #ffffff;
+  background: radial-gradient(circle at 75% 42%, rgba(238, 33, 48, 0.05) 0%, rgba(14, 165, 233, 0.04) 36%, #ffffff 74%);
   overflow: hidden;
+  position: relative;
 }
 
 .why-arch-grid {
@@ -1360,26 +1370,38 @@
 
 .why-stack-card.is-highlighted,
 .why-stack-card:hover {
-  background: linear-gradient(135deg, #0c0e12 0%, #1d1216 65%, #8f1622 100%);
-  border-color: var(--color-accent);
+  background: linear-gradient(135deg, #fff5f6 0%, #ffe8eb 100%);
+  border-color: rgba(238, 33, 48, 0.42);
   transform: translateX(8px);
-  box-shadow: 0 16px 34px rgba(12, 14, 18, 0.18);
+  box-shadow: 0 14px 32px rgba(238, 33, 48, 0.10);
 }
 
 .why-stack-card.is-highlighted .why-stack-icon,
 .why-stack-card:hover .why-stack-icon {
   background: var(--color-accent);
   color: #ffffff;
+  box-shadow: 0 6px 14px rgba(238, 33, 48, 0.25);
 }
 
 .why-stack-card.is-highlighted h4,
 .why-stack-card:hover h4 {
-  color: #ffffff;
+  color: #0f172a;
 }
 
 .why-stack-card.is-highlighted p,
 .why-stack-card:hover p {
-  color: rgba(255, 255, 255, 0.86);
+  color: #334155;
+}
+
+.why-arch-frame img,
+.why-circle-inset img {
+  transition: opacity 0.24s ease, transform 0.5s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.why-arch-frame img.is-swapping,
+.why-circle-inset img.is-swapping {
+  opacity: 0.25;
+  transform: scale(0.97);
 }
 
 /* Right Arch Image Showcase + Light Sweep Hover Effect */
