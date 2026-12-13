@@ -1130,12 +1130,25 @@
 .about-roadmap-section {
   padding: 84px 0 92px;
   background:
-    radial-gradient(ellipse at 22% 88%, rgba(254, 226, 226, 0.22) 0%, rgba(241, 245, 249, 0.42) 34%, transparent 64%),
-    radial-gradient(ellipse at 78% 88%, rgba(254, 226, 226, 0.20) 0%, rgba(241, 245, 249, 0.42) 34%, #ffffff 68%);
+    radial-gradient(ellipse at 18% 86%, rgba(254, 226, 226, 0.36) 0%, rgba(241, 245, 249, 0.46) 36%, transparent 66%),
+    radial-gradient(ellipse at 82% 86%, rgba(226, 232, 240, 0.48) 0%, rgba(254, 226, 226, 0.30) 36%, #ffffff 70%);
   color: #0f172a;
   overflow-x: clip;
   position: relative;
   z-index: 1;
+}
+
+.about-roadmap-section::before {
+  content: '';
+  position: absolute;
+  inset: auto 0 0 0;
+  height: 780px;
+  background-image: radial-gradient(rgba(15, 23, 42, 0.085) 1.15px, transparent 1.15px);
+  background-size: 24px 24px;
+  mask-image: radial-gradient(ellipse at 50% 62%, black 22%, transparent 72%);
+  -webkit-mask-image: radial-gradient(ellipse at 50% 62%, black 22%, transparent 72%);
+  pointer-events: none;
+  z-index: 0;
 }
 
 .roadmap-ribbon-stage {
