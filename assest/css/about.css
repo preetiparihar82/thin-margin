@@ -28,9 +28,11 @@
   0% {
     transform: scale(1);
   }
+
   50% {
     transform: scale(1.13);
   }
+
   100% {
     transform: scale(1);
   }
@@ -178,10 +180,10 @@
   align-items: center;
 }
 
-.about-company-grid > *,
-.about-who-grid > *,
-.why-arch-grid > *,
-.team-interactive-grid > * {
+.about-company-grid>*,
+.about-who-grid>*,
+.why-arch-grid>*,
+.team-interactive-grid>* {
   min-width: 0;
 }
 
@@ -280,12 +282,16 @@
 }
 
 @keyframes aboutVideoFrameMorph {
-  0%, 100% {
+
+  0%,
+  100% {
     border-radius: 26px 16px 28px 16px;
   }
+
   33% {
     border-radius: 16px 32px 18px 30px;
   }
+
   66% {
     border-radius: 30px 18px 26px 16px;
   }
@@ -393,9 +399,17 @@
 }
 
 @keyframes livePulseRing {
-  0% { box-shadow: 0 0 0 0 rgba(34, 197, 94, 0.6); }
-  70% { box-shadow: 0 0 0 8px rgba(34, 197, 94, 0); }
-  100% { box-shadow: 0 0 0 0 rgba(34, 197, 94, 0); }
+  0% {
+    box-shadow: 0 0 0 0 rgba(34, 197, 94, 0.6);
+  }
+
+  70% {
+    box-shadow: 0 0 0 8px rgba(34, 197, 94, 0);
+  }
+
+  100% {
+    box-shadow: 0 0 0 0 rgba(34, 197, 94, 0);
+  }
 }
 
 /* 3. OUR APPROACH (Interactive Strategic Stage: Vision & Mission) */
@@ -403,8 +417,8 @@
   position: relative;
   padding: 64px 0;
   background: radial-gradient(circle at 12% 18%, rgba(238, 33, 48, 0.05) 0%, transparent 44%),
-              radial-gradient(circle at 88% 82%, rgba(15, 23, 42, 0.05) 0%, transparent 46%),
-              #f8fafc;
+    radial-gradient(circle at 88% 82%, rgba(15, 23, 42, 0.05) 0%, transparent 46%),
+    #f8fafc;
   border-top: 1px solid #eef2f7;
   border-bottom: 1px solid #eef2f7;
   overflow: hidden;
@@ -482,8 +496,17 @@
 }
 
 @keyframes approachOrbPulse {
-  0%, 100% { transform: scale(0.94); opacity: 0.7; }
-  50% { transform: scale(1.08); opacity: 1; }
+
+  0%,
+  100% {
+    transform: scale(0.94);
+    opacity: 0.7;
+  }
+
+  50% {
+    transform: scale(1.08);
+    opacity: 1;
+  }
 }
 
 .approach-orb-ring {
@@ -547,8 +570,13 @@
 }
 
 @keyframes approachOrbitSpin {
-  from { transform: rotate(0deg); }
-  to { transform: rotate(360deg); }
+  from {
+    transform: rotate(0deg);
+  }
+
+  to {
+    transform: rotate(360deg);
+  }
 }
 
 /* Open Editorial Typography */
@@ -755,28 +783,55 @@
 }
 
 @keyframes dnaSpinCW {
-  from { transform: rotate(0deg); }
-  to { transform: rotate(360deg); }
+  from {
+    transform: rotate(0deg);
+  }
+
+  to {
+    transform: rotate(360deg);
+  }
 }
 
 @keyframes dnaSpinCCW {
-  from { transform: rotate(360deg); }
-  to { transform: rotate(0deg); }
+  from {
+    transform: rotate(360deg);
+  }
+
+  to {
+    transform: rotate(0deg);
+  }
 }
 
 @keyframes dnaDashFlow {
-  from { stroke-dashoffset: 22; }
-  to { stroke-dashoffset: 0; }
+  from {
+    stroke-dashoffset: 22;
+  }
+
+  to {
+    stroke-dashoffset: 0;
+  }
 }
 
 @keyframes dnaDotPulse {
-  0%, 100% { opacity: 0.55; }
-  50% { opacity: 1; }
+
+  0%,
+  100% {
+    opacity: 0.55;
+  }
+
+  50% {
+    opacity: 1;
+  }
 }
 
 @keyframes dnaErpFloat {
-  0% { transform: translateY(0px); }
-  100% { transform: translateY(-14px); }
+  0% {
+    transform: translateY(0px);
+  }
+
+  100% {
+    transform: translateY(-14px);
+  }
 }
 
 .dna-heading-anim .word-anim,
@@ -816,14 +871,19 @@
   position: absolute;
   inset: -25%;
   background: radial-gradient(circle at 30% 40%, rgba(238, 33, 48, 0.11) 0%, transparent 42%),
-              radial-gradient(circle at 72% 65%, rgba(15, 23, 42, 0.07) 0%, transparent 46%);
+    radial-gradient(circle at 72% 65%, rgba(15, 23, 42, 0.07) 0%, transparent 46%);
   animation: dnaAuroraDrift 14s ease-in-out infinite alternate;
   pointer-events: none;
 }
 
 @keyframes dnaAuroraDrift {
-  0% { transform: translate3d(-3%, -2%, 0) scale(1); }
-  100% { transform: translate3d(3%, 2%, 0) scale(1.06); }
+  0% {
+    transform: translate3d(-3%, -2%, 0) scale(1);
+  }
+
+  100% {
+    transform: translate3d(3%, 2%, 0) scale(1.06);
+  }
 }
 
 .dna-content-layer {
@@ -855,8 +915,8 @@
   transform-style: preserve-3d;
   overflow: hidden;
   transition: transform 0.35s cubic-bezier(0.16, 1, 0.3, 1),
-              box-shadow 0.35s ease,
-              background 0.35s ease;
+    box-shadow 0.35s ease,
+    background 0.35s ease;
 }
 
 .dna-node-featured {
@@ -905,8 +965,8 @@
   justify-content: center;
   border: 2px solid rgba(255, 255, 255, 0.85);
   box-shadow: 0 0 0 1px rgba(15, 23, 42, 0.08),
-              0 10px 22px rgba(15, 23, 42, 0.18),
-              inset 0 1px 1px rgba(255, 255, 255, 0.25);
+    0 10px 22px rgba(15, 23, 42, 0.18),
+    inset 0 1px 1px rgba(255, 255, 255, 0.25);
   transition: transform 0.38s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.3s ease, background 0.3s ease;
 }
 
@@ -919,8 +979,8 @@
   transform: scale(1.06);
   background: linear-gradient(145deg, #0f172a 0%, #450a14 55%, #b91c2b 100%);
   box-shadow: 0 0 0 1px rgba(238, 33, 48, 0.22),
-              0 12px 26px rgba(185, 28, 43, 0.22),
-              inset 0 1px 1px rgba(255, 255, 255, 0.3);
+    0 12px 26px rgba(185, 28, 43, 0.22),
+    inset 0 1px 1px rgba(255, 255, 255, 0.3);
 }
 
 .dna-node-pill {
@@ -992,7 +1052,7 @@
   align-items: center;
 }
 
-.who-modern-grid > * {
+.who-modern-grid>* {
   min-width: 0;
 }
 
@@ -1054,9 +1114,12 @@
 }
 
 @keyframes whoVectorFloat {
-  0%, 100% {
+
+  0%,
+  100% {
     transform: translateY(0);
   }
+
   50% {
     transform: translateY(-8px);
   }
@@ -1381,14 +1444,12 @@
   position: absolute;
   inset: -60px;
   border-radius: 50%;
-  background: radial-gradient(
-    closest-side at 50% 50%,
-    rgba(244, 63, 94, 0.76) 0%,
-    rgba(238, 33, 48, 0.50) 36%,
-    rgba(30, 41, 59, 0.28) 62%,
-    rgba(15, 23, 42, 0.08) 80%,
-    rgba(255, 255, 255, 0) 96%
-  );
+  background: radial-gradient(closest-side at 50% 50%,
+      rgba(244, 63, 94, 0.76) 0%,
+      rgba(238, 33, 48, 0.50) 36%,
+      rgba(30, 41, 59, 0.28) 62%,
+      rgba(15, 23, 42, 0.08) 80%,
+      rgba(255, 255, 255, 0) 96%);
   z-index: -1;
 }
 
@@ -1498,9 +1559,11 @@
   .roadmap-custody-triad {
     max-width: 740px;
   }
+
   .triad-left {
     left: 36px;
   }
+
   .triad-right {
     right: 36px;
   }
@@ -1510,10 +1573,12 @@
   .about-roadmap-section {
     padding-bottom: 64px;
   }
+
   .about-why-arch-section {
     margin-top: 0;
     border-radius: 28px 28px 0 0;
   }
+
   .roadmap-custody-triad {
     position: static;
     height: auto;
@@ -1522,6 +1587,7 @@
     margin-top: 72px;
     padding: 8px 16px 28px;
   }
+
   .triad-center-orb {
     position: static;
     margin: 0;
@@ -1529,6 +1595,7 @@
     height: 196px;
     transform: translate3d(0, -24px, 0) scale(0.8);
   }
+
   .triad-node {
     position: static;
     margin: 0 !important;
@@ -1631,7 +1698,7 @@
   z-index: 1;
 }
 
-.why-stack-card > * {
+.why-stack-card>* {
   position: relative;
   z-index: 2;
 }
@@ -1706,8 +1773,8 @@
 
 .why-dot-matrix {
   position: absolute;
-  top: 10px;
-  right: 12px;
+  top: 14px;
+  right: 46px;
   width: 112px;
   height: 112px;
   background-image: radial-gradient(rgba(238, 33, 48, 0.42) 2.2px, transparent 2.2px);
@@ -1718,8 +1785,15 @@
 }
 
 @keyframes whyDotPulse {
-  0%, 100% { opacity: 0.72; }
-  50% { opacity: 1; }
+
+  0%,
+  100% {
+    opacity: 0.72;
+  }
+
+  50% {
+    opacity: 1;
+  }
 }
 
 .why-arch-frame {
@@ -1843,8 +1917,15 @@
 }
 
 @keyframes teamSpotlightIn {
-  from { opacity: 0; transform: translateY(12px); }
-  to { opacity: 1; transform: translateY(0); }
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
 }
 
 .team-spotlight-avatar-wrap {
@@ -1864,8 +1945,13 @@
 }
 
 @keyframes teamOrbitSpin {
-  from { transform: rotate(0deg); }
-  to { transform: rotate(360deg); }
+  from {
+    transform: rotate(0deg);
+  }
+
+  to {
+    transform: rotate(360deg);
+  }
 }
 
 .team-spotlight-avatar {
@@ -2082,9 +2168,11 @@
   .roadmap-ribbon-stage {
     margin-top: 34px;
   }
+
   .roadmap-ribbon-list {
     gap: 0;
   }
+
   .roadmap-phase-row,
   .roadmap-phase-row.is-turn-right,
   .roadmap-phase-row.is-turn-left {
@@ -2093,18 +2181,22 @@
     padding: 36px 42px;
     gap: 18px;
   }
+
   .roadmap-phase-row.is-turn-left {
     flex-direction: column;
   }
+
   .roadmap-phase-vector {
     width: 100%;
     max-width: 250px;
     height: 175px;
     margin: 0 auto;
   }
+
   .roadmap-watermark-num {
     font-size: 42px;
   }
+
   .roadmap-step-title-wrap h4 {
     font-size: 20px;
   }
@@ -2114,23 +2206,28 @@
   .approach-flow-wrap {
     gap: 32px;
   }
+
   .approach-flow-row,
   .approach-flow-mission {
     flex-direction: column;
     text-align: center;
     gap: 20px;
   }
+
   .approach-flow-pills,
   .approach-flow-mission .approach-flow-pills {
     justify-content: center;
   }
+
   .approach-title-bar,
   .approach-flow-mission .approach-title-bar {
     margin: 0 auto 14px;
   }
+
   .approach-wave-connector {
     display: none;
   }
+
   .about-company-grid,
   .dna-constellation-grid,
   .who-modern-grid,
@@ -2139,30 +2236,38 @@
     grid-template-columns: 1fr;
     gap: 28px;
   }
+
   .dna-node-featured {
     transform: none;
   }
+
   .about-video-showcase {
     padding: 0;
   }
+
   .about-video-showcase::before {
     display: none;
   }
+
   .about-exp-card {
     position: static;
     max-width: 100%;
     margin-top: 14px;
   }
+
   .about-video-frame,
   .who-video-frame {
     height: 300px;
   }
+
   .why-arch-visual {
     padding: 12px 0 20px;
   }
+
   .why-arch-frame {
     height: 400px;
   }
+
   .why-circle-inset {
     width: 135px;
     height: 135px;
@@ -2173,21 +2278,26 @@
   .roadmap-ribbon-list {
     padding-left: 16px;
   }
+
   .roadmap-touchpoints {
     grid-template-columns: 1fr;
     gap: 14px;
   }
+
   .roadmap-phase-vector {
     width: 180px;
     height: 144px;
   }
+
   .about-hero-banner {
     padding: 36px 0 34px;
   }
+
   .about-breadcrumb-pill {
     font-size: 10px;
     padding: 5px 13px;
   }
+
   .about-company-section,
   .about-approach-section,
   .about-who-section,
@@ -2197,80 +2307,101 @@
     padding: 48px 0;
     overflow-x: hidden;
   }
+
   .about-dna-section {
     padding: 48px 0;
     overflow-x: clip;
     background-attachment: scroll;
   }
+
   .dna-content-layer {
     padding: 0;
   }
+
   .dna-erp-schematic {
     width: 135px;
     opacity: 0.10;
   }
+
   .about-support-item {
     padding: 14px 15px;
     gap: 12px;
   }
+
   .about-support-item:hover {
     transform: none;
   }
+
   .about-video-frame,
   .who-video-frame {
     height: 240px;
   }
+
   .approach-orb-wrap {
     width: 108px;
     height: 108px;
   }
+
   .approach-orb-core {
     width: 76px;
     height: 76px;
     font-size: 26px;
   }
+
   .approach-flow-title {
     font-size: clamp(24px, 5.5vw, 30px);
   }
+
   .approach-flow-desc {
     font-size: 14.5px;
     line-height: 1.68;
   }
+
   .approach-flow-pills span {
     font-size: 12.5px;
     padding: 7px 13px;
   }
+
   .who-vector-showcase {
     padding: 0;
   }
+
   .who-vector-showcase img {
     max-width: 100%;
   }
+
   .why-arch-frame {
     height: 340px;
   }
+
   .why-circle-inset {
     width: 112px;
     height: 112px;
   }
+
   .team-spotlight-stage {
     padding: 24px 18px;
   }
+
   .team-spotlight-top {
     flex-direction: column;
     align-items: flex-start;
     gap: 14px;
   }
+
   .team-spotlight-avatar {
     width: 78px;
     height: 78px;
   }
+
   .team-spotlight-quote {
     font-size: 15px;
   }
+
   .dna-glass-quote {
     padding: 22px 18px;
   }
+
   .dna-glass-quote p {
     font-size: 14.5px;
   }
