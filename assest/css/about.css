@@ -1583,25 +1583,27 @@
     position: static;
     height: auto;
     flex-direction: column;
-    gap: 18px;
-    margin-top: 72px;
-    padding: 8px 16px 28px;
+    gap: 16px;
+    margin-top: 28px;
+    padding: 12px 12px 16px;
   }
 
   .triad-center-orb {
     position: static;
     margin: 0;
-    width: 196px;
-    height: 196px;
-    transform: translate3d(0, -24px, 0) scale(0.8);
+    width: 180px;
+    height: 180px;
+    padding: 18px;
+    transform: translate3d(0, -16px, 0) scale(0.86);
   }
 
   .triad-node {
     position: static;
     margin: 0 !important;
-    width: 186px;
-    height: 186px;
-    transform: translate3d(0, 22px, 0) scale(0.92);
+    width: 176px;
+    height: 176px;
+    padding: 16px;
+    transform: translate3d(0, 16px, 0) scale(0.94);
   }
 }
 
@@ -2175,8 +2177,38 @@
 }
 
 @media screen and (max-width: 640px) {
+  .about-hero-title {
+    white-space: normal;
+  }
+
   .roadmap-ribbon-list {
-    padding-left: 16px;
+    padding-left: 14px;
+  }
+
+  .roadmap-phase-row,
+  .roadmap-phase-row.is-turn-right,
+  .roadmap-phase-row.is-turn-left {
+    padding: 24px 12px 24px 28px;
+    gap: 16px;
+  }
+
+  .roadmap-step-head {
+    gap: 12px;
+    margin-bottom: 10px;
+  }
+
+  .roadmap-watermark-num {
+    font-size: 32px;
+  }
+
+  .roadmap-step-title-wrap h4 {
+    font-size: 18px;
+    line-height: 1.3;
+  }
+
+  .roadmap-step-desc {
+    font-size: 14px;
+    line-height: 1.65;
   }
 
   .roadmap-touchpoints {
@@ -2185,8 +2217,9 @@
   }
 
   .roadmap-phase-vector {
-    width: 180px;
-    height: 144px;
+    width: 100%;
+    max-width: 210px;
+    height: 150px;
   }
 
   .about-hero-banner {
@@ -2270,30 +2303,64 @@
     max-width: 100%;
   }
 
+  .why-stack-card {
+    padding: 15px 16px;
+    gap: 14px;
+  }
+
+  .why-stack-card:hover {
+    transform: none;
+  }
+
+  .why-dot-matrix {
+    top: 4px;
+    right: 10px;
+    width: 88px;
+    height: 88px;
+    background-size: 12px 12px;
+  }
+
   .why-arch-frame {
-    height: 340px;
+    max-width: 100%;
+    height: 320px;
+    border-radius: 170px 170px 22px 22px;
   }
 
   .why-circle-inset {
-    width: 112px;
-    height: 112px;
+    width: 104px;
+    height: 104px;
+    border-width: 4px;
   }
 
   .team-cards-grid {
-    gap: 78px 18px;
-    margin-top: 84px;
+    gap: 74px 16px;
+    margin-top: 76px;
   }
 
   .team-member-card {
     flex: 1 1 100%;
-    max-width: 420px;
-    padding: 76px 20px 24px;
+    min-width: 0;
+    max-width: 100%;
+    padding: 72px 18px 22px;
+  }
+
+  .team-member-card:hover {
+    transform: none;
   }
 
   .team-card-avatar {
-    width: 116px;
-    height: 116px;
-    top: -58px;
+    width: 112px;
+    height: 112px;
+    top: -56px;
+  }
+
+  .team-card-name {
+    font-size: 18px;
+  }
+
+  .team-card-role {
+    font-size: 10.5px;
+    letter-spacing: 0.06em;
   }
 
   .dna-glass-quote {
