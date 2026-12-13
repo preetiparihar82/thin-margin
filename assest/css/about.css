@@ -1366,14 +1366,15 @@
 .triad-center-orb::before {
   content: '';
   position: absolute;
-  inset: -44px;
-  border-radius: 0;
+  inset: -60px;
+  border-radius: 50%;
   background: radial-gradient(
-    circle at 46% 44%,
-    rgba(244, 63, 94, 0.72) 0%,
-    rgba(238, 33, 48, 0.48) 26%,
-    rgba(30, 41, 59, 0.28) 46%,
-    rgba(255, 255, 255, 0) 68%
+    closest-side at 50% 50%,
+    rgba(244, 63, 94, 0.76) 0%,
+    rgba(238, 33, 48, 0.50) 36%,
+    rgba(30, 41, 59, 0.28) 62%,
+    rgba(15, 23, 42, 0.08) 80%,
+    rgba(255, 255, 255, 0) 96%
   );
   z-index: -1;
 }
