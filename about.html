@@ -21,7 +21,7 @@
 
   <!-- Shared & About Stylesheets -->
   <link rel="stylesheet" href="assest/css/style.css?v=163.0">
-  <link rel="stylesheet" href="assest/css/about.css?v=90.0">
+  <link rel="stylesheet" href="assest/css/about.css?v=91.0">
 </head>
 <body class="tm-body">
 
@@ -699,7 +699,7 @@
     </div>
   </section>
 
-  <!-- 10. OUR TEAM (MODERN EXECUTIVE SPOTLIGHT + 5-MEMBER INTERACTIVE ROSTER) -->
+  <!-- 10. OUR TEAM (5-MEMBER OVERLAPPING CIRCLE CARDS GRID) -->
   <section class="about-team-section" id="ourTeamSection">
     <div class="team-bg-orb team-bg-orb-left" aria-hidden="true"></div>
     <div class="team-bg-orb team-bg-orb-right" aria-hidden="true"></div>
@@ -714,116 +714,87 @@
         </p>
       </div>
 
-      <div class="team-interactive-grid">
-        <!-- Left: Modern Editorial Executive Spotlight Card -->
-        <div class="team-spotlight-stage">
-          <div class="team-spotlight-content" id="teamSpotlightContent">
-            <div class="team-spotlight-header">
-              <div class="team-spotlight-portrait-wrap">
-                <div class="team-spotlight-ring" aria-hidden="true"></div>
-                <div class="team-spotlight-avatar" id="teamSpotAvatar">
-                  <img src="assest/images/rajesh_kulshreshtha.jpeg" alt="Rajesh Kulshreshtha">
-                </div>
-                <span class="team-spotlight-index" id="teamSpotIndex">01 / 05</span>
-              </div>
-
-              <div class="team-spotlight-identity">
-                <span class="team-spotlight-role-pill" id="teamSpotRole">CEO &amp; Founder</span>
-                <h3 class="team-spotlight-name" id="teamSpotName">Rajesh Kulshreshtha</h3>
-                <span class="team-spotlight-corridor" id="teamSpotRegion">
-                  <i class="fa-solid fa-compass"></i> Executive Leadership
-                </span>
-              </div>
-            </div>
-
-            <blockquote class="team-spotlight-bio" id="teamSpotBio">
-              A visionary leader with vast experience in material management, logistics, and project execution for large-scale industrial and infrastructure projects.
-            </blockquote>
-
-            <div class="team-spotlight-tags" id="teamSpotTags">
-              <span>Material Stewardship</span>
-              <span>EPC Strategy</span>
-              <span>Zero-Variance Governance</span>
-            </div>
+      <div class="team-cards-grid" id="teamCardsGrid">
+        <article class="team-member-card">
+          <div class="team-card-avatar">
+            <img src="assest/images/rajesh_kulshreshtha.jpeg" alt="Rajesh Kulshreshtha">
           </div>
-
-          <div class="team-spotlight-footer">
-            <span class="team-spotlight-badge-note">
-              <span class="team-live-dot" aria-hidden="true"></span> Thin Margin Leadership
-            </span>
-            <div class="team-socials">
-              <a href="https://linkedin.com" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn"><i class="fa-brands fa-linkedin-in"></i></a>
-              <a href="https://facebook.com" target="_blank" rel="noopener noreferrer" aria-label="Facebook"><i class="fa-brands fa-facebook-f"></i></a>
-              <a href="https://instagram.com" target="_blank" rel="noopener noreferrer" aria-label="Instagram"><i class="fa-brands fa-instagram"></i></a>
-            </div>
+          <h3 class="team-card-name">Rajesh Kulshreshtha</h3>
+          <span class="team-card-role">CEO &amp; Founder</span>
+          <p class="team-card-bio">
+            A visionary leader with vast experience in material management, logistics, and project execution for large-scale industrial and infrastructure projects.
+          </p>
+          <div class="team-card-socials">
+            <a href="https://linkedin.com" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn"><i class="fa-brands fa-linkedin-in"></i></a>
+            <a href="https://facebook.com" target="_blank" rel="noopener noreferrer" aria-label="Facebook"><i class="fa-brands fa-facebook-f"></i></a>
+            <a href="https://instagram.com" target="_blank" rel="noopener noreferrer" aria-label="Instagram"><i class="fa-brands fa-instagram"></i></a>
           </div>
-          <div class="team-spotlight-progress" id="teamSpotProgress" aria-hidden="true"><span></span></div>
-        </div>
+        </article>
 
-        <!-- Right: 5-Member Interactive Roster Selector -->
-        <div class="team-roster-list" id="teamRosterList">
-          <button type="button" class="team-roster-item active" data-team-idx="0">
-            <span class="team-roster-num">01</span>
-            <div class="team-roster-mini-avatar">
-              <img src="assest/images/rajesh_kulshreshtha.jpeg" alt="Rajesh Kulshreshtha">
-            </div>
-            <div class="team-roster-meta">
-              <strong>Rajesh Kulshreshtha</strong>
-              <span>CEO &amp; Founder</span>
-            </div>
-            <span class="team-roster-arrow"><i class="fa-solid fa-arrow-right"></i></span>
-          </button>
+        <article class="team-member-card">
+          <div class="team-card-avatar">
+            <img src="assest/images/Sumit Srivastava_team.png" alt="Sumit Srivastava">
+          </div>
+          <h3 class="team-card-name">Sumit Srivastava</h3>
+          <span class="team-card-role">State Execution Head &ndash; UP &amp; UK</span>
+          <p class="team-card-bio">
+            Expert in project coordination and field execution with a strong focus on operational excellence and on-site efficiency.
+          </p>
+          <div class="team-card-socials">
+            <a href="https://linkedin.com" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn"><i class="fa-brands fa-linkedin-in"></i></a>
+            <a href="https://facebook.com" target="_blank" rel="noopener noreferrer" aria-label="Facebook"><i class="fa-brands fa-facebook-f"></i></a>
+            <a href="https://instagram.com" target="_blank" rel="noopener noreferrer" aria-label="Instagram"><i class="fa-brands fa-instagram"></i></a>
+          </div>
+        </article>
 
-          <button type="button" class="team-roster-item" data-team-idx="1">
-            <span class="team-roster-num">02</span>
-            <div class="team-roster-mini-avatar">
-              <img src="assest/images/Sumit Srivastava_team.png" alt="Sumit Srivastava">
-            </div>
-            <div class="team-roster-meta">
-              <strong>Sumit Srivastava</strong>
-              <span>State Execution Head &ndash; UP &amp; UK</span>
-            </div>
-            <span class="team-roster-arrow"><i class="fa-solid fa-arrow-right"></i></span>
-          </button>
+        <article class="team-member-card">
+          <div class="team-card-avatar">
+            <img src="assest/images/Sanjay Mishra_team.png" alt="Sanjay Mishra">
+          </div>
+          <h3 class="team-card-name">Sanjay Mishra</h3>
+          <span class="team-card-role">State Execution Head &ndash; Gujarat, Rajasthan &amp; MP</span>
+          <p class="team-card-bio">
+            Specializes in logistics planning and resource management for high-value construction and solar projects.
+          </p>
+          <div class="team-card-socials">
+            <a href="https://linkedin.com" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn"><i class="fa-brands fa-linkedin-in"></i></a>
+            <a href="https://facebook.com" target="_blank" rel="noopener noreferrer" aria-label="Facebook"><i class="fa-brands fa-facebook-f"></i></a>
+            <a href="https://instagram.com" target="_blank" rel="noopener noreferrer" aria-label="Instagram"><i class="fa-brands fa-instagram"></i></a>
+          </div>
+        </article>
 
-          <button type="button" class="team-roster-item" data-team-idx="2">
-            <span class="team-roster-num">03</span>
-            <div class="team-roster-mini-avatar">
-              <img src="assest/images/Sanjay Mishra_team.png" alt="Sanjay Mishra">
-            </div>
-            <div class="team-roster-meta">
-              <strong>Sanjay Mishra</strong>
-              <span>State Execution Head &ndash; Gujarat, Rajasthan &amp; MP</span>
-            </div>
-            <span class="team-roster-arrow"><i class="fa-solid fa-arrow-right"></i></span>
-          </button>
+        <article class="team-member-card">
+          <div class="team-card-avatar">
+            <img src="assest/images/sajazad_team.png" alt="Saj Azad">
+          </div>
+          <h3 class="team-card-name">Saj Azad</h3>
+          <span class="team-card-role">Business Development Team</span>
+          <p class="team-card-bio">
+            Focused on expanding partnerships, driving client relationships, and exploring new growth opportunities across industries.
+          </p>
+          <div class="team-card-socials">
+            <a href="https://linkedin.com" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn"><i class="fa-brands fa-linkedin-in"></i></a>
+            <a href="https://facebook.com" target="_blank" rel="noopener noreferrer" aria-label="Facebook"><i class="fa-brands fa-facebook-f"></i></a>
+            <a href="https://instagram.com" target="_blank" rel="noopener noreferrer" aria-label="Instagram"><i class="fa-brands fa-instagram"></i></a>
+          </div>
+        </article>
 
-          <button type="button" class="team-roster-item" data-team-idx="3">
-            <span class="team-roster-num">04</span>
-            <div class="team-roster-mini-avatar">
-              <img src="assest/images/sajazad_team.png" alt="Saj Azad">
-            </div>
-            <div class="team-roster-meta">
-              <strong>Saj Azad</strong>
-              <span>Business Development Team</span>
-            </div>
-            <span class="team-roster-arrow"><i class="fa-solid fa-arrow-right"></i></span>
-          </button>
-
-          <button type="button" class="team-roster-item" data-team-idx="4">
-            <span class="team-roster-num">05</span>
-            <div class="team-roster-mini-avatar">
-              <img src="assest/images/Neelam Kulshreshtha_team.png" alt="Neelam Kulshreshtha">
-            </div>
-            <div class="team-roster-meta">
-              <strong>Neelam Kulshreshtha</strong>
-              <span>Finance Controller</span>
-            </div>
-            <span class="team-roster-arrow"><i class="fa-solid fa-arrow-right"></i></span>
-          </button>
-        </div>
+        <article class="team-member-card">
+          <div class="team-card-avatar">
+            <img src="assest/images/Neelam Kulshreshtha_team.png" alt="Neelam Kulshreshtha">
+          </div>
+          <h3 class="team-card-name">Neelam Kulshreshtha</h3>
+          <span class="team-card-role">Finance Controller</span>
+          <p class="team-card-bio">
+            Oversees financial operations, compliance, and cost optimization with precision and transparency.
+          </p>
+          <div class="team-card-socials">
+            <a href="https://linkedin.com" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn"><i class="fa-brands fa-linkedin-in"></i></a>
+            <a href="https://facebook.com" target="_blank" rel="noopener noreferrer" aria-label="Facebook"><i class="fa-brands fa-facebook-f"></i></a>
+            <a href="https://instagram.com" target="_blank" rel="noopener noreferrer" aria-label="Instagram"><i class="fa-brands fa-instagram"></i></a>
+          </div>
+        </article>
       </div>
-
     </div>
   </section>
 
@@ -1061,132 +1032,6 @@
           card.classList.add('is-highlighted');
         });
       });
-
-      // 3b. Interactive OUR TEAM Spotlight & Roster Switcher
-      const teamData = [
-        {
-          name: 'Rajesh Kulshreshtha',
-          role: 'CEO & Founder',
-          region: 'Executive Leadership',
-          bio: 'A visionary leader with vast experience in material management, logistics, and project execution for large-scale industrial and infrastructure projects.',
-          img: 'assest/images/rajesh_kulshreshtha.jpeg',
-          initials: 'RK',
-          tags: ['Material Stewardship', 'EPC Strategy', 'Zero-Variance Governance']
-        },
-        {
-          name: 'Sumit Srivastava',
-          role: 'State Execution Head – UP & UK',
-          region: 'North Corridor',
-          bio: 'Expert in project coordination and field execution with a strong focus on operational excellence and on-site efficiency.',
-          img: 'assest/images/Sumit Srivastava_team.png',
-          initials: 'SS',
-          tags: ['Field Execution', 'Site Coordination', 'EHS Compliance']
-        },
-        {
-          name: 'Sanjay Mishra',
-          role: 'State Execution Head – Gujarat, Rajasthan & MP',
-          region: 'West & Central Corridor',
-          bio: 'Specializes in logistics planning and resource management for high-value construction and solar projects.',
-          img: 'assest/images/Sanjay Mishra_team.png',
-          initials: 'SM',
-          tags: ['Solar & Power Sites', 'Port-to-Site Flow', 'Resource Planning']
-        },
-        {
-          name: 'Saj Azad',
-          role: 'Business Development Team',
-          region: 'Client Partnerships',
-          bio: 'Focused on expanding partnerships, driving client relationships, and exploring new growth opportunities across industries.',
-          img: 'assest/images/sajazad_team.png',
-          initials: 'SA',
-          tags: ['Enterprise Accounts', 'Client Relations', 'Growth Strategy']
-        },
-        {
-          name: 'Neelam Kulshreshtha',
-          role: 'Finance Controller',
-          region: 'Finance & Governance',
-          bio: 'Oversees financial operations, compliance, and cost optimization with precision and transparency.',
-          img: 'assest/images/Neelam Kulshreshtha_team.png',
-          initials: 'NK',
-          tags: ['Cost Governance', 'Audit & Compliance', 'Financial Controls']
-        }
-      ];
-
-      const rosterItems = document.querySelectorAll('.team-roster-item');
-      const spotContent = document.getElementById('teamSpotlightContent');
-      const spotAvatar = document.getElementById('teamSpotAvatar');
-      const spotIndex = document.getElementById('teamSpotIndex');
-      const spotRole = document.getElementById('teamSpotRole');
-      const spotName = document.getElementById('teamSpotName');
-      const spotBio = document.getElementById('teamSpotBio');
-      const spotRegion = document.getElementById('teamSpotRegion');
-      const spotTags = document.getElementById('teamSpotTags');
-      const spotProgressBar = document.querySelector('#teamSpotProgress span');
-      let currentTeamIdx = 0;
-      let teamAutoTimer = null;
-
-      function restartProgressAnimation() {
-        if (!spotProgressBar) return;
-        spotProgressBar.style.animation = 'none';
-        void spotProgressBar.offsetWidth;
-        spotProgressBar.style.animation = 'teamProgressFill 4.2s linear forwards';
-      }
-
-      function activateTeamMember(idx) {
-        const m = teamData[idx];
-        if (!m || !spotContent) return;
-        currentTeamIdx = idx;
-        rosterItems.forEach((btn, i) => btn.classList.toggle('active', i === idx));
-
-        spotContent.style.animation = 'none';
-        void spotContent.offsetWidth;
-        spotContent.style.animation = 'teamSpotlightIn 0.48s cubic-bezier(0.16, 1, 0.3, 1)';
-
-        if (m.img) {
-          spotAvatar.innerHTML = `<img src="${m.img}" alt="${m.name}">`;
-        } else {
-          spotAvatar.textContent = m.initials;
-        }
-        if (spotIndex) {
-          spotIndex.textContent = `${String(idx + 1).padStart(2, '0')} / ${String(teamData.length).padStart(2, '0')}`;
-        }
-        spotRole.textContent = m.role;
-        spotName.textContent = m.name;
-        spotBio.textContent = m.bio;
-        if (spotRegion) {
-          spotRegion.innerHTML = `<i class="fa-solid fa-compass"></i> ${m.region}`;
-        }
-        if (spotTags && Array.isArray(m.tags)) {
-          spotTags.innerHTML = m.tags.map((t) => `<span>${t}</span>`).join('');
-        }
-        restartProgressAnimation();
-      }
-
-      rosterItems.forEach((btn) => {
-        const idx = parseInt(btn.getAttribute('data-team-idx'), 10) || 0;
-        btn.addEventListener('click', () => {
-          clearInterval(teamAutoTimer);
-          activateTeamMember(idx);
-        });
-        btn.addEventListener('mouseenter', () => {
-          clearInterval(teamAutoTimer);
-          activateTeamMember(idx);
-        });
-      });
-
-      const teamSec = document.getElementById('ourTeamSection');
-      if (teamSec && rosterItems.length) {
-        restartProgressAnimation();
-        teamAutoTimer = setInterval(() => {
-          activateTeamMember((currentTeamIdx + 1) % teamData.length);
-        }, 4200);
-        teamSec.addEventListener('mouseleave', () => {
-          clearInterval(teamAutoTimer);
-          restartProgressAnimation();
-          teamAutoTimer = setInterval(() => {
-            activateTeamMember((currentTeamIdx + 1) % teamData.length);
-          }, 4200);
-        });
-      }
 
       // 4. GSAP + ScrollTrigger Choreography + Scroll-Interactive Videos & Word Animations
       if (typeof gsap !== 'undefined' && typeof ScrollTrigger !== 'undefined') {
@@ -2216,36 +2061,18 @@
           }
 
           gsap.fromTo(
-            teamSectionEl.querySelector('.team-spotlight-stage'),
-            { y: 34, scale: 0.96, opacity: 0 },
+            teamSectionEl.querySelectorAll('.team-member-card'),
+            { y: 38, scale: 0.96, opacity: 0 },
             {
               y: 0,
               scale: 1,
               opacity: 1,
-              duration: 0.8,
+              duration: 0.72,
+              stagger: 0.11,
               ease: 'expo.out',
               clearProps: 'transform',
               scrollTrigger: {
-                trigger: '.team-interactive-grid',
-                start: 'top 85%',
-                end: 'bottom 8%',
-                toggleActions: 'restart none restart reset'
-              }
-            }
-          );
-
-          gsap.fromTo(
-            teamSectionEl.querySelectorAll('.team-roster-item'),
-            { x: 28, opacity: 0 },
-            {
-              x: 0,
-              opacity: 1,
-              duration: 0.62,
-              stagger: 0.1,
-              ease: 'expo.out',
-              clearProps: 'transform',
-              scrollTrigger: {
-                trigger: '#teamRosterList',
+                trigger: '#teamCardsGrid',
                 start: 'top 86%',
                 end: 'bottom 8%',
                 toggleActions: 'restart none restart reset'
