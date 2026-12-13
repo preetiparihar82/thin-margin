@@ -1868,58 +1868,94 @@
   filter: brightness(1.1);
 }
 
-/* 8. OUR TEAM (Interactive Executive Spotlight Stage + 5-Member Roster Stack) */
+/* 8. OUR TEAM (Modern Executive Spotlight + 5-Member Interactive Roster) */
 .about-team-section {
-  padding: 72px 0;
-  background: #f8fafc;
+  position: relative;
+  padding: 84px 0 92px;
+  background: linear-gradient(180deg, #f8fafc 0%, #ffffff 55%, #fff5f6 100%);
   border-top: 1px solid #eef2f7;
   overflow: hidden;
 }
 
+.team-bg-orb {
+  position: absolute;
+  border-radius: 50%;
+  pointer-events: none;
+  z-index: 0;
+  filter: blur(18px);
+}
+
+.team-bg-orb-left {
+  width: 380px;
+  height: 380px;
+  top: -110px;
+  left: -130px;
+  background: radial-gradient(circle, rgba(238, 33, 48, 0.08) 0%, transparent 72%);
+}
+
+.team-bg-orb-right {
+  width: 420px;
+  height: 420px;
+  bottom: -140px;
+  right: -130px;
+  background: radial-gradient(circle, rgba(15, 23, 42, 0.05) 0%, transparent 72%);
+}
+
+.team-content-layer {
+  position: relative;
+  z-index: 2;
+}
+
 .team-interactive-grid {
   display: grid;
-  grid-template-columns: 0.96fr 1.04fr;
-  gap: 36px;
+  grid-template-columns: 1.02fr 0.98fr;
+  gap: 32px;
   align-items: stretch;
-  margin-top: 42px;
+  margin-top: 44px;
 }
 
 .team-spotlight-stage {
   position: relative;
-  border-radius: 22px;
-  background: linear-gradient(155deg, #0c0e12 0%, #171217 65%, #3c0c13 100%);
-  padding: 40px 34px;
-  color: #ffffff;
-  border: 1px solid rgba(238, 33, 48, 0.35);
-  box-shadow: 0 26px 56px rgba(12, 14, 18, 0.24);
+  border-radius: 26px;
+  background: linear-gradient(160deg, #ffffff 0%, #fffafb 62%, #fff1f3 100%);
+  padding: 36px 34px 28px;
+  color: #0f172a;
+  border: 1px solid rgba(15, 23, 42, 0.08);
+  box-shadow: 0 24px 60px rgba(15, 23, 42, 0.07), 0 4px 16px rgba(238, 33, 48, 0.04);
   display: flex;
   flex-direction: column;
   justify-content: space-between;
   overflow: hidden;
+  transition: box-shadow 0.35s ease, border-color 0.35s ease;
+}
+
+.team-spotlight-stage:hover {
+  border-color: rgba(238, 33, 48, 0.22);
+  box-shadow: 0 28px 66px rgba(15, 23, 42, 0.09), 0 6px 20px rgba(238, 33, 48, 0.07);
 }
 
 .team-spotlight-stage::after {
   content: '';
   position: absolute;
-  width: 260px;
-  height: 260px;
+  width: 240px;
+  height: 240px;
   border-radius: 50%;
-  background: radial-gradient(circle, rgba(238, 33, 48, 0.22) 0%, transparent 70%);
-  top: -90px;
-  right: -90px;
+  background: radial-gradient(circle, rgba(238, 33, 48, 0.09) 0%, transparent 70%);
+  top: -85px;
+  right: -75px;
   pointer-events: none;
 }
 
 .team-spotlight-content {
   position: relative;
   z-index: 2;
-  animation: teamSpotlightIn 0.42s cubic-bezier(0.16, 1, 0.3, 1);
+  animation: teamSpotlightIn 0.48s cubic-bezier(0.16, 1, 0.3, 1);
 }
 
 @keyframes teamSpotlightIn {
   from {
     opacity: 0;
-    transform: translateY(12px);
+    transform: translateY(14px);
   }
 
   to {
@@ -1928,84 +1964,156 @@
   }
 }
 
-.team-spotlight-avatar-wrap {
+.team-spotlight-header {
+  display: flex;
+  align-items: center;
+  gap: 24px;
+  margin-bottom: 26px;
+}
+
+.team-spotlight-portrait-wrap {
   position: relative;
-  width: 108px;
-  height: 108px;
-  margin-bottom: 24px;
+  width: 124px;
+  height: 138px;
+  flex-shrink: 0;
 }
 
-.team-spotlight-orbit {
+.team-spotlight-ring {
   position: absolute;
-  inset: -7px;
-  border-radius: 50%;
-  border: 1.5px dashed rgba(238, 33, 48, 0.65);
-  animation: teamOrbitSpin 16s linear infinite;
+  inset: -6px;
+  border-radius: 26px;
+  border: 1.5px dashed rgba(238, 33, 48, 0.42);
   pointer-events: none;
+  animation: teamRingFloat 5s ease-in-out infinite;
 }
 
-@keyframes teamOrbitSpin {
-  from {
-    transform: rotate(0deg);
+@keyframes teamRingFloat {
+  0%, 100% {
+    transform: scale(1);
+    opacity: 0.65;
   }
-
-  to {
-    transform: rotate(360deg);
+  50% {
+    transform: scale(1.025);
+    opacity: 1;
   }
 }
 
 .team-spotlight-avatar {
   width: 100%;
   height: 100%;
-  border-radius: 50%;
+  border-radius: 22px;
   border: 3px solid #ffffff;
   overflow: hidden;
-  background: #1a1d24;
+  background: #f1f5f9;
   display: flex;
   align-items: center;
   justify-content: center;
   font-family: var(--font-heading);
   font-size: 30px;
   font-weight: 800;
-  color: #ffffff;
-  box-shadow: 0 12px 26px rgba(0, 0, 0, 0.35);
+  color: #0f172a;
+  box-shadow: 0 14px 30px rgba(15, 23, 42, 0.12);
 }
 
 .team-spotlight-avatar img {
   width: 100%;
   height: 100%;
   object-fit: cover;
+  object-position: top center;
   display: block;
+}
+
+.team-spotlight-index {
+  position: absolute;
+  bottom: -10px;
+  right: -8px;
+  padding: 4px 10px;
+  border-radius: 999px;
+  background: #0f172a;
+  color: #ffffff;
+  font-family: var(--font-number);
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  border: 2px solid #ffffff;
+  box-shadow: 0 6px 14px rgba(15, 23, 42, 0.18);
+}
+
+.team-spotlight-identity {
+  min-width: 0;
 }
 
 .team-spotlight-role-pill {
   display: inline-block;
-  padding: 5px 14px;
+  padding: 5px 13px;
   border-radius: 999px;
-  background: rgba(238, 33, 48, 0.18);
-  border: 1px solid rgba(238, 33, 48, 0.45);
-  color: #ff6b76;
+  background: rgba(238, 33, 48, 0.09);
+  border: 1px solid rgba(238, 33, 48, 0.24);
+  color: var(--color-accent);
   font-family: var(--font-heading);
-  font-size: 11.5px;
+  font-size: 11px;
   font-weight: 700;
   letter-spacing: 0.06em;
   text-transform: uppercase;
-  margin-bottom: 12px;
+  margin-bottom: 10px;
 }
 
 .team-spotlight-name {
   font-family: var(--font-heading);
-  font-size: clamp(1.5rem, 2.2vw, 1.95rem);
+  font-size: clamp(1.45rem, 2.1vw, 1.9rem);
   font-weight: 800;
-  color: #ffffff;
-  margin: 0 0 12px;
+  color: #0f172a;
+  margin: 0 0 8px;
+  line-height: 1.2;
+}
+
+.team-spotlight-corridor {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  font-size: 12.5px;
+  font-weight: 600;
+  color: #64748b;
+}
+
+.team-spotlight-corridor i {
+  color: var(--color-accent);
+  font-size: 12px;
 }
 
 .team-spotlight-bio {
+  position: relative;
   font-size: 15.2px;
   line-height: 1.72;
-  color: rgba(255, 255, 255, 0.84);
-  margin: 0 0 26px;
+  color: #334155;
+  margin: 0 0 22px;
+  padding: 14px 18px;
+  border-left: 3px solid var(--color-accent);
+  background: rgba(248, 250, 252, 0.85);
+  border-radius: 0 14px 14px 0;
+}
+
+.team-spotlight-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 24px;
+}
+
+.team-spotlight-tags span {
+  padding: 6px 12px;
+  border-radius: 999px;
+  background: #ffffff;
+  border: 1px solid #e2e8f0;
+  color: #475569;
+  font-size: 12px;
+  font-weight: 600;
+  transition: border-color 0.25s ease, color 0.25s ease;
+}
+
+.team-spotlight-stage:hover .team-spotlight-tags span {
+  border-color: rgba(238, 33, 48, 0.24);
+  color: #1e293b;
 }
 
 .team-spotlight-footer {
@@ -2015,15 +2123,26 @@
   align-items: center;
   justify-content: space-between;
   padding-top: 18px;
-  border-top: 1px solid rgba(255, 255, 255, 0.12);
+  border-top: 1px solid rgba(15, 23, 42, 0.08);
 }
 
-.team-spotlight-region {
+.team-spotlight-badge-note {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
   font-size: 11.5px;
   font-weight: 700;
-  letter-spacing: 0.1em;
+  letter-spacing: 0.08em;
   text-transform: uppercase;
-  color: rgba(255, 255, 255, 0.68);
+  color: #64748b;
+}
+
+.team-live-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--color-accent);
+  box-shadow: 0 0 0 4px rgba(238, 33, 48, 0.16);
 }
 
 .team-socials {
@@ -2035,19 +2154,50 @@
   width: 34px;
   height: 34px;
   border-radius: 50%;
-  background: rgba(255, 255, 255, 0.10);
-  color: #ffffff;
+  background: #f1f5f9;
+  color: #334155;
+  border: 1px solid #e2e8f0;
   display: inline-flex;
   align-items: center;
   justify-content: center;
   font-size: 13px;
   text-decoration: none;
-  transition: background 0.25s ease, transform 0.25s ease;
+  transition: background 0.25s ease, color 0.25s ease, border-color 0.25s ease, transform 0.25s ease;
 }
 
 .team-socials a:hover {
   background: var(--color-accent);
+  border-color: var(--color-accent);
+  color: #ffffff;
   transform: translateY(-2px);
+}
+
+.team-spotlight-progress {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 3px;
+  background: rgba(238, 33, 48, 0.08);
+  overflow: hidden;
+}
+
+.team-spotlight-progress span {
+  display: block;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(90deg, #ee2130 0%, #fb7185 100%);
+  transform-origin: left center;
+  transform: scaleX(0);
+}
+
+@keyframes teamProgressFill {
+  from {
+    transform: scaleX(0);
+  }
+  to {
+    transform: scaleX(1);
+  }
 }
 
 /* Right Interactive Roster Stack */
@@ -2055,26 +2205,42 @@
   display: flex;
   flex-direction: column;
   gap: 12px;
+  justify-content: space-between;
 }
 
 .team-roster-item {
+  position: relative;
   width: 100%;
   text-align: left;
   border: 1.5px solid #e2e8f0;
   background: #ffffff;
-  border-radius: 14px;
-  padding: 14px 18px;
+  border-radius: 16px;
+  padding: 13px 18px;
   display: flex;
   align-items: center;
-  gap: 16px;
+  gap: 15px;
   cursor: pointer;
   box-shadow: 0 6px 18px rgba(15, 23, 42, 0.03);
-  transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+  transition: transform 0.3s cubic-bezier(0.16, 1, 0.3, 1), border-color 0.3s ease, background 0.3s ease, box-shadow 0.3s ease;
+  overflow: hidden;
+}
+
+.team-roster-item::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 16%;
+  bottom: 16%;
+  width: 3.5px;
+  border-radius: 0 4px 4px 0;
+  background: var(--color-accent);
+  transform: scaleY(0);
+  transition: transform 0.3s cubic-bezier(0.16, 1, 0.3, 1);
 }
 
 .team-roster-num {
   font-family: var(--font-number);
-  font-size: 16px;
+  font-size: 15px;
   font-weight: 800;
   color: #94a3b8;
   width: 24px;
@@ -2083,12 +2249,12 @@
 }
 
 .team-roster-mini-avatar {
-  width: 48px;
-  height: 48px;
-  border-radius: 50%;
+  width: 52px;
+  height: 52px;
+  border-radius: 14px;
   overflow: hidden;
-  background: #0c0e12;
-  color: #ffffff;
+  background: #f1f5f9;
+  color: #0f172a;
   display: flex;
   align-items: center;
   justify-content: center;
@@ -2097,18 +2263,20 @@
   font-weight: 800;
   flex-shrink: 0;
   border: 2px solid #e2e8f0;
-  transition: border-color 0.3s ease, background 0.3s ease;
+  transition: border-color 0.3s ease, transform 0.3s ease;
 }
 
 .team-roster-mini-avatar img {
   width: 100%;
   height: 100%;
   object-fit: cover;
+  object-position: top center;
   display: block;
 }
 
 .team-roster-meta {
   flex: 1;
+  min-width: 0;
 }
 
 .team-roster-meta strong {
@@ -2121,14 +2289,18 @@
 }
 
 .team-roster-meta span {
+  display: block;
   font-size: 12.5px;
   font-weight: 600;
   color: #64748b;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
 }
 
 .team-roster-arrow {
-  width: 32px;
-  height: 32px;
+  width: 34px;
+  height: 34px;
   border-radius: 50%;
   background: #f1f5f9;
   color: #475569;
@@ -2136,14 +2308,21 @@
   align-items: center;
   justify-content: center;
   font-size: 12px;
-  transition: all 0.3s ease;
+  flex-shrink: 0;
+  transition: background 0.3s ease, color 0.3s ease, transform 0.3s ease;
 }
 
 .team-roster-item:hover,
 .team-roster-item.active {
-  border-color: var(--color-accent);
+  border-color: rgba(238, 33, 48, 0.38);
+  background: linear-gradient(135deg, #fff5f6 0%, #ffffff 100%);
   transform: translateX(6px);
-  box-shadow: 0 12px 28px rgba(238, 33, 48, 0.10);
+  box-shadow: 0 12px 28px rgba(238, 33, 48, 0.08);
+}
+
+.team-roster-item:hover::before,
+.team-roster-item.active::before {
+  transform: scaleY(1);
 }
 
 .team-roster-item.active .team-roster-num,
@@ -2154,13 +2333,14 @@
 .team-roster-item.active .team-roster-mini-avatar,
 .team-roster-item:hover .team-roster-mini-avatar {
   border-color: var(--color-accent);
-  background: var(--color-accent);
+  transform: scale(1.04);
 }
 
 .team-roster-item.active .team-roster-arrow,
 .team-roster-item:hover .team-roster-arrow {
   background: var(--color-accent);
   color: #ffffff;
+  transform: translateX(2px);
 }
 
 /* Responsive Breakpoints */
@@ -2380,18 +2560,24 @@
   }
 
   .team-spotlight-stage {
-    padding: 24px 18px;
+    padding: 24px 18px 22px;
   }
 
-  .team-spotlight-top {
+  .team-spotlight-header {
     flex-direction: column;
     align-items: flex-start;
-    gap: 14px;
+    gap: 16px;
+    margin-bottom: 18px;
   }
 
-  .team-spotlight-avatar {
-    width: 78px;
-    height: 78px;
+  .team-spotlight-portrait-wrap {
+    width: 100px;
+    height: 112px;
+  }
+
+  .team-roster-item:hover,
+  .team-roster-item.active {
+    transform: none;
   }
 
   .team-spotlight-quote {
