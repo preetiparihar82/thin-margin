@@ -1128,7 +1128,7 @@
 
 /* 6. OUR CORE PRIORITY - SCROLL-SCRUBBED SERPENTINE ROADMAP */
 .about-roadmap-section {
-  padding: 84px 0 92px;
+  padding: 84px 0 240px;
   background:
     radial-gradient(ellipse at 18% 86%, rgba(254, 226, 226, 0.36) 0%, rgba(241, 245, 249, 0.46) 36%, transparent 66%),
     radial-gradient(ellipse at 82% 86%, rgba(226, 232, 240, 0.48) 0%, rgba(254, 226, 226, 0.30) 36%, #ffffff 70%);
@@ -1538,9 +1538,9 @@
   overflow: hidden;
   position: relative;
   z-index: 6;
-  margin-top: -32px;
+  margin-top: -190px;
   border-radius: 38px 38px 0 0;
-  box-shadow: 0 -22px 60px rgba(15, 23, 42, 0.06);
+  box-shadow: 0 -24px 64px rgba(15, 23, 42, 0.08);
 }
 
 .why-bg-shape {
@@ -1700,12 +1700,18 @@
   position: absolute;
   top: 6px;
   right: 8px;
-  width: 96px;
-  height: 96px;
-  background-image: radial-gradient(rgba(238, 33, 48, 0.35) 2px, transparent 2px);
+  width: 112px;
+  height: 112px;
+  background-image: radial-gradient(rgba(238, 33, 48, 0.42) 2.2px, transparent 2.2px);
   background-size: 14px 14px;
   z-index: 1;
   pointer-events: none;
+  animation: whyDotPulse 4.5s ease-in-out infinite;
+}
+
+@keyframes whyDotPulse {
+  0%, 100% { opacity: 0.72; }
+  50% { opacity: 1; }
 }
 
 .why-arch-frame {

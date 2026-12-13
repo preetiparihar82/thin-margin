@@ -21,7 +21,7 @@
 
   <!-- Shared & About Stylesheets -->
   <link rel="stylesheet" href="assest/css/style.css?v=163.0">
-  <link rel="stylesheet" href="assest/css/about.css?v=85.0">
+  <link rel="stylesheet" href="assest/css/about.css?v=86.0">
 </head>
 <body class="tm-body">
 
@@ -2111,6 +2111,26 @@
               }
             }
           );
+
+          const whyDots = whySecEl.querySelector('.why-dot-matrix');
+          if (whyDots) {
+            gsap.fromTo(
+              whyDots,
+              { y: -22, scale: 0.85, opacity: 0.35 },
+              {
+                y: 26,
+                scale: 1.06,
+                opacity: 1,
+                ease: 'none',
+                scrollTrigger: {
+                  trigger: '.why-arch-visual',
+                  start: 'top bottom',
+                  end: 'bottom top',
+                  scrub: 0.5
+                }
+              }
+            );
+          }
         }
 
         // Live Count-Up Numbers (counts visibly from 0 -> 15 right as badge appears)
