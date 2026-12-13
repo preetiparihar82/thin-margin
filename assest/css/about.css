@@ -1128,7 +1128,7 @@
 
 /* 6. OUR CORE PRIORITY - SCROLL-SCRUBBED SERPENTINE ROADMAP */
 .about-roadmap-section {
-  padding: 84px 0 240px;
+  padding: 84px 0 560px;
   background:
     radial-gradient(ellipse at 18% 86%, rgba(254, 226, 226, 0.36) 0%, rgba(241, 245, 249, 0.46) 36%, transparent 66%),
     radial-gradient(ellipse at 82% 86%, rgba(226, 232, 240, 0.48) 0%, rgba(254, 226, 226, 0.30) 36%, #ffffff 70%);
@@ -1507,6 +1507,13 @@
 }
 
 @media screen and (max-width: 768px) {
+  .about-roadmap-section {
+    padding-bottom: 64px;
+  }
+  .about-why-arch-section {
+    margin-top: 0;
+    border-radius: 28px 28px 0 0;
+  }
   .roadmap-custody-triad {
     position: static;
     height: auto;
@@ -1538,7 +1545,7 @@
   overflow: hidden;
   position: relative;
   z-index: 6;
-  margin-top: -190px;
+  margin-top: -500px;
   border-radius: 38px 38px 0 0;
   box-shadow: 0 -24px 64px rgba(15, 23, 42, 0.08);
 }
