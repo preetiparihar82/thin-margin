@@ -346,7 +346,7 @@
   padding: 11px 16px;
   border-radius: 12px;
   border: 1px solid rgba(255, 255, 255, 0.22);
-  box-shadow: 0 20px 44px rgba(185, 28, 43, 0.28), 0 8px 22px rgba(15, 23, 42, 0.22);
+  box-shadow: 0 10px 22px rgba(185, 28, 43, 0.14), 0 6px 14px rgba(15, 23, 42, 0.14);
   max-width: 230px;
 }
 
