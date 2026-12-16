@@ -21,7 +21,7 @@
 
   <!-- Shared & About Stylesheets -->
   <link rel="stylesheet" href="assest/css/style.css?v=163.0">
-  <link rel="stylesheet" href="assest/css/about.css?v=105.0">
+  <link rel="stylesheet" href="assest/css/about.css?v=106.0">
 </head>
 <body class="tm-body">
 
@@ -244,6 +244,102 @@
           </div>
         </div>
 
+      </div>
+    </div>
+  </section>
+
+  <!-- 4b. TOP MANAGEMENT COMMITMENTS (ARCHITECTURAL EDITORIAL LEDGER) -->
+  <section class="about-commitments-section" id="managementCommitmentsSection">
+    <div class="tm-container">
+      <div class="commitments-layout">
+        <div class="commitments-intro-col">
+          <span class="section-kicker-pill">LEADERSHIP CHARTER <span class="heading-waveform" aria-hidden="true"><span></span><span></span><span></span><span></span><span></span></span></span>
+          <h2 class="section-heading-large">
+            Top Management <span class="text-accent">Commitments</span>
+          </h2>
+          <p class="commitments-intro-lead">
+            Seven operating principles upheld by our executive leadership across every warehouse, laydown yard, and port corridor.
+          </p>
+
+          <div class="commitments-charter-note">
+            <div class="charter-stat">
+              <strong>07</strong>
+              <span>Non-Negotiable<br>Standards</span>
+            </div>
+            <div class="charter-divider" aria-hidden="true"></div>
+            <div class="charter-stat">
+              <strong>100%</strong>
+              <span>Site &amp; Yard<br>Accountability</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="commitments-grid" id="commitmentsGrid">
+          <article class="commitment-item">
+            <div class="commitment-top">
+              <span class="commitment-num">01</span>
+              <span class="commitment-icon"><i class="fa-solid fa-handshake-angle"></i></span>
+            </div>
+            <h3>Customer-Centric Approach</h3>
+            <p>Ensure client satisfaction through innovative, reliable, and high-quality services.</p>
+          </article>
+
+          <article class="commitment-item">
+            <div class="commitment-top">
+              <span class="commitment-num">02</span>
+              <span class="commitment-icon"><i class="fa-solid fa-scale-balanced"></i></span>
+            </div>
+            <h3>Integrity and Transparency</h3>
+            <p>Build trust by maintaining ethical business practices and open communication.</p>
+          </article>
+
+          <article class="commitment-item">
+            <div class="commitment-top">
+              <span class="commitment-num">03</span>
+              <span class="commitment-icon"><i class="fa-solid fa-clock-rotate-left"></i></span>
+            </div>
+            <h3>Timely Delivery</h3>
+            <p>Commit to delivering solutions on schedule without compromising quality.</p>
+          </article>
+
+          <article class="commitment-item">
+            <div class="commitment-top">
+              <span class="commitment-num">04</span>
+              <span class="commitment-icon"><i class="fa-solid fa-sliders"></i></span>
+            </div>
+            <h3>Customized Solutions</h3>
+            <p>Address unique client needs with tailored and effective solutions.</p>
+          </article>
+
+          <article class="commitment-item">
+            <div class="commitment-top">
+              <span class="commitment-num">05</span>
+              <span class="commitment-icon"><i class="fa-solid fa-leaf"></i></span>
+            </div>
+            <h3>Sustainability Focus</h3>
+            <p>Integrate ESG principles into service delivery to support client sustainability goals.</p>
+          </article>
+
+          <article class="commitment-item">
+            <div class="commitment-top">
+              <span class="commitment-num">06</span>
+              <span class="commitment-icon"><i class="fa-solid fa-arrow-trend-up"></i></span>
+            </div>
+            <h3>Continuous Improvement</h3>
+            <p>Strive for excellence through regular feedback and process enhancement.</p>
+          </article>
+
+          <article class="commitment-item commitment-item-featured">
+            <div class="commitment-top">
+              <span class="commitment-num">07</span>
+              <span class="commitment-icon"><i class="fa-solid fa-people-group"></i></span>
+            </div>
+            <div class="commitment-featured-body">
+              <h3>Partnership Approach</h3>
+              <p>Foster long-term relationships by being a dependable and proactive partner.</p>
+            </div>
+          </article>
+        </div>
       </div>
     </div>
   </section>
@@ -2042,6 +2138,53 @@
               toggleActions: 'restart none restart reset'
             }
           });
+        }
+
+        // TOP MANAGEMENT COMMITMENTS ScrollTrigger Reveal
+        const commitSecEl = document.getElementById('managementCommitmentsSection');
+        if (commitSecEl) {
+          const commitLead = commitSecEl.querySelector('.commitments-intro-lead');
+          if (commitLead) {
+            const cWords = commitLead.textContent.trim().split(/\s+/);
+            commitLead.innerHTML = cWords.map((w) => `<span class="word-reveal">${w}</span>`).join(' ');
+            gsap.fromTo(
+              commitLead.querySelectorAll('.word-reveal'),
+              { y: 12, opacity: 0, filter: 'blur(3px)' },
+              {
+                y: 0,
+                opacity: 1,
+                filter: 'blur(0px)',
+                duration: 0.48,
+                stagger: 0.02,
+                ease: 'expo.out',
+                scrollTrigger: {
+                  trigger: commitSecEl,
+                  start: 'top 84%',
+                  end: 'bottom 8%',
+                  toggleActions: 'restart none restart reset'
+                }
+              }
+            );
+          }
+
+          gsap.fromTo(
+            commitSecEl.querySelectorAll('.commitment-item'),
+            { y: 26, opacity: 0 },
+            {
+              y: 0,
+              opacity: 1,
+              duration: 0.62,
+              stagger: 0.08,
+              ease: 'power3.out',
+              clearProps: 'transform',
+              scrollTrigger: {
+                trigger: '#commitmentsGrid',
+                start: 'top 86%',
+                end: 'bottom 8%',
+                toggleActions: 'restart none restart reset'
+              }
+            }
+          );
         }
 
         // WHY CHOOSE US: Sheet-Overlap Parallax Over Custody Triad + Strict Animations
