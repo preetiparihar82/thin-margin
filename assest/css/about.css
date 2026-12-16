@@ -1559,13 +1559,19 @@
   margin-bottom: 8px;
   flex-shrink: 0;
   color: var(--color-accent);
-  transition: transform 0.35s ease, color 0.35s ease;
+  transition: transform 0.42s cubic-bezier(0.34, 1.56, 0.64, 1);
 }
 
 .triad-node:hover svg.triad-svg-icon,
 .triad-node.is-node-selected svg.triad-svg-icon {
-  color: #0f172a;
-  transform: scale(1.12);
+  color: var(--color-accent);
+  transform: scale(1.18) translateY(-2px);
+  animation: triadIconFloat 1.8s ease-in-out infinite;
+}
+
+@keyframes triadIconFloat {
+  0%, 100% { transform: scale(1.18) translateY(-2px); }
+  50% { transform: scale(1.22) translateY(-5px); }
 }
 
 .triad-node strong {
