@@ -2312,134 +2312,90 @@
           }
 
           const teamCards = Array.from(teamSectionEl.querySelectorAll('.team-member-card'));
-          if (window.innerWidth <= 768) {
-            teamCards.forEach((card) => {
-              const avatar = card.querySelector('.team-card-avatar');
-              const socials = card.querySelectorAll('.team-card-socials a');
-              gsap.fromTo(
-                card,
-                { y: 34, scale: 0.96, opacity: 0 },
-                {
-                  y: 0,
-                  scale: 1,
-                  opacity: 1,
-                  duration: 0.62,
-                  ease: 'expo.out',
-                  clearProps: 'transform',
-                  scrollTrigger: {
-                    trigger: card,
-                    start: 'top 90%',
-                    toggleActions: 'play none none none'
-                  }
-                }
-              );
-              if (avatar) {
-                gsap.fromTo(
-                  avatar,
-                  { xPercent: -50, x: 0, y: 14, scale: 0.78, opacity: 0 },
-                  {
-                    xPercent: -50,
-                    x: 0,
-                    y: 0,
-                    scale: 1,
-                    opacity: 1,
-                    duration: 0.65,
-                    delay: 0.08,
-                    ease: 'back.out(1.5)',
-                    clearProps: 'transform',
-                    scrollTrigger: {
-                      trigger: card,
-                      start: 'top 90%',
-                      toggleActions: 'play none none none'
-                    }
-                  }
-                );
-              }
-              if (socials.length) {
-                gsap.fromTo(
-                  socials,
-                  { y: 8, opacity: 0 },
-                  {
-                    y: 0,
-                    opacity: 1,
-                    duration: 0.38,
-                    stagger: 0.05,
-                    delay: 0.18,
-                    ease: 'power2.out',
-                    clearProps: 'transform',
-                    scrollTrigger: {
-                      trigger: card,
-                      start: 'top 90%',
-                      toggleActions: 'play none none none'
-                    }
-                  }
-                );
+          teamCards.forEach((card, idx) => {
+            const avatar = card.querySelector('.team-card-avatar');
+            const nameEl = card.querySelector('.team-card-name');
+            const roleEl = card.querySelector('.team-card-role');
+            const bioEl = card.querySelector('.team-card-bio');
+            const socials = card.querySelectorAll('.team-card-socials a');
+            const colDelay = window.innerWidth <= 768 ? 0 : (idx % 3) * 0.12;
+            const triggerStart = window.innerWidth <= 768 ? 'top 86%' : 'top 78%';
+
+            const cardTl = gsap.timeline({
+              scrollTrigger: {
+                trigger: card,
+                start: triggerStart,
+                end: 'bottom 8%',
+                toggleActions: 'restart none restart reset'
               }
             });
-          } else {
-            gsap.fromTo(
-              teamCards,
-              { y: 42, scale: 0.95, opacity: 0 },
+
+            cardTl.fromTo(
+              card,
+              { y: 52, scale: 0.93, opacity: 0 },
               {
                 y: 0,
                 scale: 1,
                 opacity: 1,
                 duration: 0.72,
-                stagger: 0.11,
+                delay: colDelay,
                 ease: 'expo.out',
-                clearProps: 'transform',
-                scrollTrigger: {
-                  trigger: '#teamCardsGrid',
-                  start: 'top 86%',
-                  end: 'bottom 8%',
-                  toggleActions: 'restart none restart reset'
-                }
+                clearProps: 'transform'
               }
             );
 
-            gsap.fromTo(
-              teamSectionEl.querySelectorAll('.team-card-avatar'),
-              { xPercent: -50, x: 0, y: 18, scale: 0.72, opacity: 0 },
-              {
-                xPercent: -50,
-                x: 0,
-                y: 0,
-                scale: 1,
-                opacity: 1,
-                duration: 0.75,
-                stagger: 0.11,
-                delay: 0.08,
-                ease: 'back.out(1.55)',
-                clearProps: 'transform',
-                scrollTrigger: {
-                  trigger: '#teamCardsGrid',
-                  start: 'top 86%',
-                  end: 'bottom 8%',
-                  toggleActions: 'restart none restart reset'
-                }
-              }
-            );
+            if (avatar) {
+              cardTl.fromTo(
+                avatar,
+                { xPercent: -50, x: 0, y: 20, scale: 0.7, opacity: 0 },
+                {
+                  xPercent: -50,
+                  x: 0,
+                  y: 0,
+                  scale: 1,
+                  opacity: 1,
+                  duration: 0.68,
+                  ease: 'back.out(1.6)',
+                  clearProps: 'transform'
+                },
+                '<0.1'
+              );
+            }
 
-            gsap.fromTo(
-              teamSectionEl.querySelectorAll('.team-card-socials a'),
-              { y: 10, opacity: 0 },
-              {
-                y: 0,
-                opacity: 1,
-                duration: 0.42,
-                stagger: 0.04,
-                delay: 0.25,
-                ease: 'power2.out',
-                clearProps: 'transform',
-                scrollTrigger: {
-                  trigger: '#teamCardsGrid',
-                  start: 'top 86%',
-                  end: 'bottom 8%',
-                  toggleActions: 'restart none restart reset'
-                }
-              }
-            );
-          }
+            const textEls = [nameEl, roleEl, bioEl].filter(Boolean);
+            if (textEls.length) {
+              cardTl.fromTo(
+                textEls,
+                { y: 16, opacity: 0 },
+                {
+                  y: 0,
+                  opacity: 1,
+                  duration: 0.5,
+                  stagger: 0.07,
+                  ease: 'power3.out',
+                  clearProps: 'transform'
+                },
+                '<0.12'
+              );
+            }
+
+            if (socials.length) {
+              cardTl.fromTo(
+                socials,
+                { y: 12, scale: 0.85, opacity: 0 },
+                {
+                  y: 0,
+                  scale: 1,
+                  opacity: 1,
+                  duration: 0.4,
+                  stagger: 0.06,
+                  ease: 'back.out(1.4)',
+                  clearProps: 'transform'
+                },
+                '<0.15'
+              );
+            }
+          });
         }
 
         // Live Count-Up Numbers (counts visibly from 0 -> 15 right as badge appears)
