@@ -1191,7 +1191,7 @@
 
 /* 6. OUR CORE PRIORITY - SCROLL-SCRUBBED SERPENTINE ROADMAP */
 .about-roadmap-section {
-  padding: 84px 0 860px;
+  padding: 84px 0 980px;
   background:
     radial-gradient(ellipse at 18% 86%, rgba(254, 226, 226, 0.36) 0%, rgba(241, 245, 249, 0.46) 36%, transparent 66%),
     radial-gradient(ellipse at 82% 86%, rgba(226, 232, 240, 0.48) 0%, rgba(254, 226, 226, 0.30) 36%, #ffffff 70%);
@@ -1389,11 +1389,11 @@
 /* Luminous Center Hub + 3-Direction Triad Constellation */
 .roadmap-custody-triad {
   position: sticky;
-  top: 84px;
+  top: 68px;
   width: 100%;
-  max-width: 1060px;
-  height: 820px;
-  margin: 122px auto 12px;
+  max-width: 1020px;
+  height: 680px;
+  margin: 108px auto 0;
   display: flex;
   align-items: center;
   justify-content: center;
@@ -1401,7 +1401,7 @@
   border: none;
   z-index: 2;
   will-change: transform;
-  --orbit-radius: 315px;
+  --orbit-radius: 256px;
 }
 
 .triad-orbit-halos {
@@ -1444,11 +1444,11 @@
   position: absolute;
   top: 50%;
   left: 50%;
-  margin: -120px 0 0 -120px;
+  margin: -112px 0 0 -112px;
   z-index: 4;
-  width: 240px;
-  height: 240px;
-  padding: 22px;
+  width: 224px;
+  height: 224px;
+  padding: 20px;
   border-radius: 50%;
   background: transparent;
   display: flex;
@@ -1515,9 +1515,9 @@
   position: absolute;
   top: 0;
   left: 0;
-  width: 178px;
-  height: 178px;
-  margin: -89px 0 0 -89px;
+  width: 162px;
+  height: 162px;
+  margin: -81px 0 0 -81px;
   padding: 0;
   border: none;
   background: transparent;
@@ -1593,8 +1593,8 @@
 @media screen and (max-width: 992px) {
   .roadmap-custody-triad {
     max-width: 720px;
-    height: 690px;
-    --orbit-radius: 238px;
+    height: 620px;
+    --orbit-radius: 216px;
   }
 
   .triad-center-orb {
