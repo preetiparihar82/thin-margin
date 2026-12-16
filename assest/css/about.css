@@ -420,6 +420,11 @@
   border-top: 1px solid #eef2f7;
 }
 
+.about-commitments-section .commitments-intro-lead {
+  max-width: 100%;
+  white-space: nowrap;
+}
+
 .commitments-grid {
   display: flex;
   flex-wrap: wrap;
@@ -2315,6 +2320,10 @@
 
   .commitment-item {
     flex: 0 1 calc(50% - 12px);
+  }
+
+  .about-commitments-section .commitments-intro-lead {
+    white-space: normal;
   }
 
   .team-member-card {
