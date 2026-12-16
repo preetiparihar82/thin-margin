@@ -21,7 +21,7 @@
 
   <!-- Shared & About Stylesheets -->
   <link rel="stylesheet" href="assest/css/style.css?v=163.0">
-  <link rel="stylesheet" href="assest/css/about.css?v=99.0">
+  <link rel="stylesheet" href="assest/css/about.css?v=100.0">
 </head>
 <body class="tm-body">
 
@@ -602,14 +602,12 @@
           <div class="triad-halo-ring triad-halo-inner"></div>
         </div>
 
-        <button type="button" class="triad-center-orb" id="triadCenterOrb" aria-label="Reset custody hub view">
-          <span class="triad-center-kicker" id="triadCenterKicker">CORE STEWARDSHIP</span>
-          <span class="triad-center-title" id="triadCenterTitle">Zero-Variance<br><strong>Custody</strong></span>
-          <span class="triad-center-sub" id="triadCenterSub">Hover or tap any orbit node</span>
-        </button>
+        <div class="triad-center-orb" id="triadCenterOrb">
+          <span class="triad-center-title">Zero-Variance<br><strong>Custody</strong></span>
+        </div>
 
         <div class="triad-orbit-ring" id="triadOrbitRing">
-          <button type="button" class="triad-node" style="--orbit-angle: 0deg;" data-kicker="SAFETY & COMPLIANCE" data-title="ISO-Aligned EHS" data-sub="Zero-harm yard norms, PPE audits &amp; safe crane rigging.">
+          <button type="button" class="triad-node" data-orbit-idx="0">
             <span class="triad-node-inner">
               <svg class="triad-svg-icon" viewBox="0 0 36 36" fill="none" aria-hidden="true">
                 <path d="M18 4L28.5 8.5V16.8C28.5 23.6 23.9 29.3 18 31.4C12.1 29.3 7.5 23.6 7.5 16.8V8.5L18 4Z" fill="currentColor" fill-opacity="0.14" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/>
@@ -620,7 +618,7 @@
             </span>
           </button>
 
-          <button type="button" class="triad-node" style="--orbit-angle: 60deg;" data-kicker="ERP ACCOUNTABILITY" data-title="Live SAP S/4HANA" data-sub="Instant MIGO/GRN posting &amp; real-time stock visibility.">
+          <button type="button" class="triad-node" data-orbit-idx="1">
             <span class="triad-node-inner">
               <svg class="triad-svg-icon" viewBox="0 0 36 36" fill="none" aria-hidden="true">
                 <rect x="6" y="7" width="24" height="7" rx="3.5" fill="currentColor" fill-opacity="0.14" stroke="currentColor" stroke-width="1.8"/>
@@ -635,7 +633,7 @@
             </span>
           </button>
 
-          <button type="button" class="triad-node" style="--orbit-angle: 120deg;" data-kicker="HEAVY LOGISTICS" data-title="ODC &amp; Heavy Lift" data-sub="Multi-axle fleet staging, crane rigging &amp; route permits.">
+          <button type="button" class="triad-node" data-orbit-idx="2">
             <span class="triad-node-inner">
               <svg class="triad-svg-icon" viewBox="0 0 36 36" fill="none" aria-hidden="true">
                 <path d="M5 24H23V12H11L8 16H5V24Z" fill="currentColor" fill-opacity="0.12" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/>
@@ -648,7 +646,7 @@
             </span>
           </button>
 
-          <button type="button" class="triad-node" style="--orbit-angle: 180deg;" data-kicker="STEADY-STATE HANDOVER" data-title="RCA / CAPA Audits" data-sub="Periodic reconciliation &amp; zero-variance site handover.">
+          <button type="button" class="triad-node" data-orbit-idx="3">
             <span class="triad-node-inner">
               <svg class="triad-svg-icon" viewBox="0 0 36 36" fill="none" aria-hidden="true">
                 <rect x="8" y="6" width="20" height="24" rx="3" fill="currentColor" fill-opacity="0.12" stroke="currentColor" stroke-width="1.8"/>
@@ -661,7 +659,7 @@
             </span>
           </button>
 
-          <button type="button" class="triad-node" style="--orbit-angle: 240deg;" data-kicker="MARITIME CLEARANCE" data-title="Zero-Demurrage Ports" data-sub="24-hr container decantation across Mundra, Kandla &amp; JNPT.">
+          <button type="button" class="triad-node" data-orbit-idx="4">
             <span class="triad-node-inner">
               <svg class="triad-svg-icon" viewBox="0 0 36 36" fill="none" aria-hidden="true">
                 <circle cx="18" cy="8.5" r="3" fill="currentColor" fill-opacity="0.14" stroke="currentColor" stroke-width="1.8"/>
@@ -673,7 +671,7 @@
             </span>
           </button>
 
-          <button type="button" class="triad-node" style="--orbit-angle: 300deg;" data-kicker="INVENTORY CONTROL" data-title="ABC / XYZ Custody" data-sub="FIFO preservation, weather-proofing &amp; barcode tracking.">
+          <button type="button" class="triad-node" data-orbit-idx="5">
             <span class="triad-node-inner">
               <svg class="triad-svg-icon" viewBox="0 0 36 36" fill="none" aria-hidden="true">
                 <path d="M18 5L29 11V25L18 31L7 25V11L18 5Z" fill="currentColor" fill-opacity="0.12" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/>
@@ -1330,59 +1328,75 @@
           });
         }
 
-        // Interactive 6-Node Rotating Orbit Hub
+        // Interactive 6-Node Smooth Upright Rotating Orbit (rAF translate3d only - text stays 100% straight)
         const orbitTriad = document.getElementById('roadmapCustodyTriad');
-        const orbitCenterOrb = document.getElementById('triadCenterOrb');
-        const orbitKicker = document.getElementById('triadCenterKicker');
-        const orbitTitle = document.getElementById('triadCenterTitle');
-        const orbitSub = document.getElementById('triadCenterSub');
-        if (orbitTriad && orbitCenterOrb && orbitTitle && orbitSub) {
+        if (orbitTriad) {
           const orbitNodes = Array.from(orbitTriad.querySelectorAll('.triad-node'));
-          let lockedOrbitNode = null;
+          const nodeCount = orbitNodes.length;
+          let orbitAngle = -Math.PI / 2; // Start node 0 cleanly at 12 o'clock
+          let targetSpeed = 0.0042;
+          let currentSpeed = 0.0042;
+          let isHovered = false;
+          let lockedNode = null;
 
-          const setOrbitReadout = (node) => {
-            if (!node) {
-              if (orbitKicker) orbitKicker.textContent = 'CORE STEWARDSHIP';
-              orbitTitle.innerHTML = 'Zero-Variance<br><strong>Custody</strong>';
-              orbitSub.textContent = 'Hover or tap any orbit node';
-              orbitTriad.classList.remove('is-node-focused');
+          const getOrbitRadius = () => {
+            if (window.innerWidth <= 768) return 0;
+            if (window.innerWidth <= 992) return 238;
+            return 315;
+          };
+
+          const positionOrbitNodes = () => {
+            const radius = getOrbitRadius();
+            if (radius === 0) {
+              orbitNodes.forEach((node) => {
+                node.style.transform = '';
+              });
               return;
             }
-            if (orbitKicker) orbitKicker.textContent = node.getAttribute('data-kicker') || 'CORE CAPABILITY';
-            orbitTitle.innerHTML = `<strong>${node.getAttribute('data-title') || ''}</strong>`;
-            orbitSub.textContent = node.getAttribute('data-sub') || '';
-            orbitTriad.classList.add('is-node-focused');
+            for (let i = 0; i < nodeCount; i += 1) {
+              const theta = orbitAngle + (i * Math.PI * 2) / nodeCount;
+              const x = Math.cos(theta) * radius;
+              const y = Math.sin(theta) * radius;
+              orbitNodes[i].style.transform = `translate3d(${x.toFixed(2)}px, ${y.toFixed(2)}px, 0)`;
+            }
+          };
+
+          const tickOrbit = () => {
+            const radius = getOrbitRadius();
+            if (radius > 0) {
+              targetSpeed = isHovered || lockedNode ? 0 : 0.0042;
+              currentSpeed += (targetSpeed - currentSpeed) * 0.08;
+              if (orbitTriad.classList.contains('is-triad-active') && Math.abs(currentSpeed) > 0.00001) {
+                orbitAngle += currentSpeed;
+              }
+              positionOrbitNodes();
+            } else {
+              positionOrbitNodes();
+            }
+            requestAnimationFrame(tickOrbit);
           };
 
           orbitNodes.forEach((node) => {
             node.addEventListener('mouseenter', () => {
-              orbitTriad.classList.add('is-orbit-paused');
-              setOrbitReadout(node);
+              isHovered = true;
             });
             node.addEventListener('mouseleave', () => {
-              orbitTriad.classList.remove('is-orbit-paused');
-              setOrbitReadout(lockedOrbitNode);
+              isHovered = false;
             });
             node.addEventListener('click', () => {
-              if (lockedOrbitNode === node) {
-                lockedOrbitNode = null;
+              if (lockedNode === node) {
+                lockedNode = null;
                 node.classList.remove('is-node-selected');
-                setOrbitReadout(null);
               } else {
                 orbitNodes.forEach((n) => n.classList.remove('is-node-selected'));
-                lockedOrbitNode = node;
+                lockedNode = node;
                 node.classList.add('is-node-selected');
-                setOrbitReadout(node);
               }
             });
           });
 
-          orbitCenterOrb.addEventListener('click', () => {
-            lockedOrbitNode = null;
-            orbitNodes.forEach((n) => n.classList.remove('is-node-selected'));
-            orbitTriad.classList.remove('is-orbit-paused');
-            setOrbitReadout(null);
-          });
+          positionOrbitNodes();
+          requestAnimationFrame(tickOrbit);
         }
 
         // Roadmap lead description & Step descriptions word/image reveal
