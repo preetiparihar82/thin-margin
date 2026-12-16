@@ -1621,7 +1621,9 @@
 
 @media screen and (max-width: 768px) {
   .roadmap-custody-triad {
-    position: static;
+    position: sticky;
+    top: 76px;
+    z-index: 2;
     height: auto;
     flex-direction: column;
     gap: 26px;
@@ -2266,11 +2268,12 @@
 
 @media screen and (max-width: 768px) {
   .about-roadmap-section {
-    padding-bottom: 56px;
+    padding-bottom: 620px;
+    overflow-x: clip;
   }
 
   .about-why-arch-section {
-    margin-top: 0;
+    margin-top: -540px;
     border-radius: 28px 28px 0 0;
     padding: 56px 0 64px;
   }
@@ -2334,8 +2337,6 @@
   .about-company-section,
   .about-approach-section,
   .about-who-section,
-  .about-roadmap-section,
-  .about-why-arch-section,
   .about-team-section {
     padding: 48px 0;
     overflow-x: hidden;
