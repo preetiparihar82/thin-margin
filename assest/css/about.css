@@ -1401,35 +1401,72 @@
   border: none;
   z-index: 2;
   will-change: transform;
+  --orbit-radius: 266px;
 }
 
-.triad-bg-rings {
+.triad-orbit-halos {
   position: absolute;
-  inset: 0;
-  width: 100%;
-  height: 100%;
+  top: 50%;
+  left: 50%;
+  width: 0;
+  height: 0;
   pointer-events: none;
   z-index: 1;
   opacity: 0;
-  transform: scale(0.84);
-  transition: opacity 0.8s ease 0.25s, transform 1s cubic-bezier(0.16, 1, 0.3, 1) 0.25s;
+  transition: opacity 0.75s ease 0.2s;
 }
 
-.roadmap-custody-triad.is-triad-active .triad-bg-rings {
+.roadmap-custody-triad.is-triad-active .triad-orbit-halos {
   opacity: 1;
-  transform: scale(1);
+}
+
+.triad-halo-ring {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  border-radius: 50%;
+  transform: translate(-50%, -50%);
+}
+
+.triad-halo-outer {
+  width: calc(var(--orbit-radius) * 2);
+  height: calc(var(--orbit-radius) * 2);
+  border: 1.5px dashed rgba(238, 33, 48, 0.24);
+  animation: triadHaloSpin 64s linear infinite;
+}
+
+.triad-halo-inner {
+  width: 350px;
+  height: 350px;
+  border: 1px dashed rgba(15, 23, 42, 0.14);
+  animation: triadHaloSpinRev 44s linear infinite;
+}
+
+@keyframes triadHaloSpin {
+  from { transform: translate(-50%, -50%) rotate(0deg); }
+  to { transform: translate(-50%, -50%) rotate(360deg); }
+}
+
+@keyframes triadHaloSpinRev {
+  from { transform: translate(-50%, -50%) rotate(360deg); }
+  to { transform: translate(-50%, -50%) rotate(0deg); }
 }
 
 .triad-center-orb {
   position: absolute;
-  top: 280px;
+  top: 50%;
   left: 50%;
-  margin-left: -135px;
-  z-index: 2;
-  width: 270px;
-  height: 270px;
+  margin: -120px 0 0 -120px;
+  z-index: 4;
+  width: 240px;
+  height: 240px;
+  padding: 22px;
+  border: none;
   border-radius: 50%;
+  background: transparent;
+  cursor: pointer;
   display: flex;
+  flex-direction: column;
   align-items: center;
   justify-content: center;
   text-align: center;
@@ -1445,12 +1482,13 @@
   inset: -24px;
   border-radius: 50%;
   background: radial-gradient(closest-side at 50% 50%,
-      rgba(244, 63, 94, 0.85) 0%,
-      rgba(238, 33, 48, 0.56) 44%,
+      rgba(244, 63, 94, 0.88) 0%,
+      rgba(238, 33, 48, 0.58) 44%,
       rgba(15, 23, 42, 0.16) 68%,
       rgba(15, 23, 42, 0.04) 84%,
       rgba(255, 255, 255, 0) 98%);
   z-index: -1;
+  transition: transform 0.35s ease;
 }
 
 .roadmap-custody-triad.is-triad-active .triad-center-orb {
@@ -1458,114 +1496,183 @@
   transform: translate3d(0, 0, 0) scale(1);
 }
 
-.triad-center-orb span {
+.triad-center-orb:hover::before {
+  transform: scale(1.04);
+}
+
+.triad-center-kicker {
   font-family: var(--font-heading);
-  font-size: 24px;
-  line-height: 1.22;
+  font-size: 9.5px;
+  font-weight: 800;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: rgba(255, 255, 255, 0.85);
+  margin-bottom: 5px;
+}
+
+.triad-center-title {
+  font-family: var(--font-heading);
+  font-size: 22px;
+  line-height: 1.2;
   color: #ffffff;
   font-weight: 500;
   text-shadow: 0 2px 14px rgba(15, 23, 42, 0.24);
 }
 
-.triad-center-orb strong {
+.triad-center-title strong {
   font-weight: 900;
+}
+
+.triad-center-sub {
+  margin-top: 7px;
+  font-size: 11px;
+  line-height: 1.38;
+  font-weight: 500;
+  color: rgba(255, 255, 255, 0.92);
+  max-width: 175px;
+}
+
+.triad-orbit-ring {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 0;
+  height: 0;
+  z-index: 3;
+  opacity: 0;
+  transform: scale(0.45);
+  transition: opacity 0.65s ease 0.3s, transform 0.9s cubic-bezier(0.16, 1, 0.3, 1) 0.3s;
+}
+
+.roadmap-custody-triad.is-triad-active .triad-orbit-ring {
+  opacity: 1;
+  transform: scale(1);
+  animation: triadOrbitSpin 40s linear infinite;
+}
+
+.roadmap-custody-triad.is-orbit-paused .triad-orbit-ring,
+.roadmap-custody-triad.is-orbit-paused .triad-node-inner {
+  animation-play-state: paused;
+}
+
+@keyframes triadOrbitSpin {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+
+@keyframes triadOrbitCounterSpin {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(-360deg); }
 }
 
 .triad-node {
   position: absolute;
-  z-index: 3;
-  width: 210px;
-  height: 210px;
+  top: 0;
+  left: 0;
+  width: 176px;
+  height: 176px;
+  margin: -88px 0 0 -88px;
+  padding: 0;
+  border: none;
+  background: transparent;
+  cursor: pointer;
+  transform: rotate(var(--orbit-angle, 0deg)) translateY(calc(-1 * var(--orbit-radius))) rotate(calc(-1 * var(--orbit-angle, 0deg)));
+  transition: z-index 0.1s;
+}
+
+.triad-node:hover,
+.triad-node.is-node-selected {
+  z-index: 6;
+}
+
+.triad-node-inner {
+  width: 100%;
+  height: 100%;
   border-radius: 50%;
   display: flex;
   flex-direction: column;
   align-items: center;
   justify-content: center;
   text-align: center;
-  padding: 20px;
-  border: none;
-  box-shadow: none;
-  background: radial-gradient(circle at 50% 78%, rgba(238, 33, 48, 0.20) 0%, rgba(254, 205, 211, 0.32) 38%, rgba(241, 245, 249, 0.72) 74%, rgba(255, 255, 255, 0.94) 100%);
-  opacity: 0;
-  will-change: transform, opacity;
-  transition: opacity 0.55s ease, transform 0.82s cubic-bezier(0.16, 1, 0.3, 1);
+  padding: 16px;
+  border: 1.5px solid rgba(238, 33, 48, 0.16);
+  background: radial-gradient(circle at 50% 78%, rgba(238, 33, 48, 0.18) 0%, rgba(254, 205, 211, 0.32) 38%, rgba(241, 245, 249, 0.78) 74%, rgba(255, 255, 255, 0.96) 100%);
+  box-shadow: 0 12px 28px rgba(15, 23, 42, 0.06);
+  transition: transform 0.35s cubic-bezier(0.16, 1, 0.3, 1), border-color 0.3s ease, box-shadow 0.35s ease;
+}
+
+.roadmap-custody-triad.is-triad-active .triad-node-inner {
+  animation: triadOrbitCounterSpin 40s linear infinite;
+}
+
+.triad-node:hover .triad-node-inner,
+.triad-node.is-node-selected .triad-node-inner {
+  border-color: var(--color-accent);
+  box-shadow: 0 18px 36px rgba(238, 33, 48, 0.18);
 }
 
 .triad-node svg.triad-svg-icon {
-  width: 34px;
-  height: 34px;
-  margin-bottom: 10px;
+  width: 30px;
+  height: 30px;
+  margin-bottom: 8px;
   flex-shrink: 0;
   color: var(--color-accent);
   transition: transform 0.35s ease, color 0.35s ease;
 }
 
-.triad-node:hover svg.triad-svg-icon {
+.triad-node:hover svg.triad-svg-icon,
+.triad-node.is-node-selected svg.triad-svg-icon {
   color: #0f172a;
-  transform: scale(1.1);
+  transform: scale(1.12);
 }
 
 .triad-node strong {
   font-family: var(--font-heading);
-  font-size: 14.5px;
+  font-size: 13.5px;
   font-weight: 800;
   color: #0f172a;
-  line-height: 1.28;
-  margin-bottom: 4px;
+  line-height: 1.24;
+  margin-bottom: 3px;
 }
 
-.triad-node span {
-  font-size: 11.5px;
+.triad-node span:not(.triad-node-inner) {
+  font-size: 10.5px;
   font-weight: 600;
   color: #475569;
-  line-height: 1.35;
-}
-
-.triad-top {
-  top: 0;
-  left: 50%;
-  margin-left: -105px;
-  transform: translate3d(0, 260px, 0) scale(0.35);
-  transition-delay: 0.42s;
-}
-
-.triad-left {
-  top: 465px;
-  left: 117px;
-  transform: translate3d(240px, -135px, 0) scale(0.35);
-  transition-delay: 0.54s;
-}
-
-.triad-right {
-  top: 465px;
-  right: 117px;
-  transform: translate3d(-240px, -135px, 0) scale(0.35);
-  transition-delay: 0.66s;
-}
-
-.roadmap-custody-triad.is-triad-active .triad-top,
-.roadmap-custody-triad.is-triad-active .triad-left,
-.roadmap-custody-triad.is-triad-active .triad-right {
-  opacity: 1;
-  transform: translate3d(0, 0, 0) scale(1);
-}
-
-.roadmap-custody-triad.is-triad-active .triad-node:hover {
-  transform: scale(1.06);
-  box-shadow: 0 22px 46px rgba(238, 33, 48, 0.12);
+  line-height: 1.32;
 }
 
 @media screen and (max-width: 992px) {
   .roadmap-custody-triad {
-    max-width: 740px;
+    max-width: 720px;
+    height: 660px;
+    --orbit-radius: 224px;
   }
 
-  .triad-left {
-    left: 36px;
+  .triad-center-orb {
+    width: 210px;
+    height: 210px;
+    margin: -105px 0 0 -105px;
+    padding: 18px;
   }
 
-  .triad-right {
-    right: 36px;
+  .triad-halo-inner {
+    width: 300px;
+    height: 300px;
+  }
+
+  .triad-node {
+    width: 154px;
+    height: 154px;
+    margin: -77px 0 0 -77px;
+  }
+
+  .triad-node-inner {
+    padding: 12px;
+  }
+
+  .triad-node strong {
+    font-size: 12.5px;
   }
 }
 
@@ -1574,27 +1681,83 @@
     position: static;
     height: auto;
     flex-direction: column;
-    gap: 28px;
+    gap: 26px;
     margin-top: 112px;
     padding: 12px 12px 28px;
   }
 
+  .triad-orbit-halos {
+    display: none;
+  }
+
   .triad-center-orb {
-    position: static;
+    position: relative;
+    top: auto;
+    left: auto;
     margin: 0;
-    width: 180px;
-    height: 180px;
+    width: 196px;
+    height: 196px;
     padding: 18px;
     transform: translate3d(0, -10px, 0) scale(0.86);
   }
 
-  .triad-node {
+  .triad-center-title {
+    font-size: 19px;
+  }
+
+  .triad-orbit-ring {
     position: static;
-    margin: 0 !important;
-    width: 176px;
-    height: 176px;
-    padding: 16px;
-    transform: translate3d(0, 16px, 0) scale(0.94);
+    width: 100%;
+    max-width: 380px;
+    height: auto;
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 16px;
+    justify-items: center;
+    transform: none !important;
+    animation: none !important;
+    opacity: 1;
+  }
+
+  .roadmap-custody-triad.is-triad-active .triad-orbit-ring {
+    animation: none;
+  }
+
+  .triad-node {
+    position: relative;
+    top: auto;
+    left: auto;
+    width: 156px;
+    height: 156px;
+    margin: 0;
+    transform: none !important;
+  }
+
+  .roadmap-custody-triad.is-triad-active .triad-node-inner {
+    animation: none;
+  }
+
+  .triad-node-inner {
+    padding: 14px 10px;
+  }
+
+  .triad-node strong {
+    font-size: 12.5px;
+  }
+
+  .triad-node span:not(.triad-node-inner) {
+    font-size: 10px;
+  }
+}
+
+@media screen and (max-width: 390px) {
+  .triad-orbit-ring {
+    gap: 12px;
+  }
+
+  .triad-node {
+    width: 142px;
+    height: 142px;
   }
 }
 

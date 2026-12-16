@@ -21,7 +21,7 @@
 
   <!-- Shared & About Stylesheets -->
   <link rel="stylesheet" href="assest/css/style.css?v=163.0">
-  <link rel="stylesheet" href="assest/css/about.css?v=98.0">
+  <link rel="stylesheet" href="assest/css/about.css?v=99.0">
 </head>
 <body class="tm-body">
 
@@ -595,42 +595,94 @@
         </div>
       </div>
 
-      <!-- Luminous Center Hub + 3-Direction Triad (connected directly from dashed drop tail) -->
+      <!-- Luminous Center Hub + 6-Circle Dynamically Rotating Interactive Orbit -->
       <div class="roadmap-custody-triad" id="roadmapCustodyTriad">
-        <div class="triad-center-orb">
-          <span>Zero-Variance<br><strong>Custody</strong></span>
+        <div class="triad-orbit-halos" aria-hidden="true">
+          <div class="triad-halo-ring triad-halo-outer"></div>
+          <div class="triad-halo-ring triad-halo-inner"></div>
         </div>
 
-        <div class="triad-node triad-top">
-          <svg class="triad-svg-icon" viewBox="0 0 36 36" fill="none" aria-hidden="true">
-            <path d="M18 4L28.5 8.5V16.8C28.5 23.6 23.9 29.3 18 31.4C12.1 29.3 7.5 23.6 7.5 16.8V8.5L18 4Z" fill="currentColor" fill-opacity="0.14" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/>
-            <path d="M13 18L16.5 21.5L23.5 14.5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
-          </svg>
-          <strong>ISO-Aligned EHS</strong>
-          <span>Zero-Harm Preservation</span>
-        </div>
+        <button type="button" class="triad-center-orb" id="triadCenterOrb" aria-label="Reset custody hub view">
+          <span class="triad-center-kicker" id="triadCenterKicker">CORE STEWARDSHIP</span>
+          <span class="triad-center-title" id="triadCenterTitle">Zero-Variance<br><strong>Custody</strong></span>
+          <span class="triad-center-sub" id="triadCenterSub">Hover or tap any orbit node</span>
+        </button>
 
-        <div class="triad-node triad-left">
-          <svg class="triad-svg-icon" viewBox="0 0 36 36" fill="none" aria-hidden="true">
-            <circle cx="18" cy="8.5" r="3" fill="currentColor" fill-opacity="0.14" stroke="currentColor" stroke-width="1.8"/>
-            <path d="M18 11.5V28.5M11.5 16.5H24.5M8.5 21.5C8.5 26 12.8 29 18 29C23.2 29 27.5 26 27.5 21.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
-            <path d="M7.5 21.5L9.5 19.5M28.5 21.5L26.5 19.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
-          </svg>
-          <strong>Zero-Demurrage Ports</strong>
-          <span>Mundra &bull; Kandla &bull; Nhava Sheva</span>
-        </div>
+        <div class="triad-orbit-ring" id="triadOrbitRing">
+          <button type="button" class="triad-node" style="--orbit-angle: 0deg;" data-kicker="SAFETY & COMPLIANCE" data-title="ISO-Aligned EHS" data-sub="Zero-harm yard norms, PPE audits &amp; safe crane rigging.">
+            <span class="triad-node-inner">
+              <svg class="triad-svg-icon" viewBox="0 0 36 36" fill="none" aria-hidden="true">
+                <path d="M18 4L28.5 8.5V16.8C28.5 23.6 23.9 29.3 18 31.4C12.1 29.3 7.5 23.6 7.5 16.8V8.5L18 4Z" fill="currentColor" fill-opacity="0.14" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/>
+                <path d="M13 18L16.5 21.5L23.5 14.5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+              <strong>ISO-Aligned EHS</strong>
+              <span>Zero-Harm Preservation</span>
+            </span>
+          </button>
 
-        <div class="triad-node triad-right">
-          <svg class="triad-svg-icon" viewBox="0 0 36 36" fill="none" aria-hidden="true">
-            <rect x="6" y="7" width="24" height="7" rx="3.5" fill="currentColor" fill-opacity="0.14" stroke="currentColor" stroke-width="1.8"/>
-            <rect x="6" y="16" width="24" height="7" rx="3.5" fill="currentColor" fill-opacity="0.10" stroke="currentColor" stroke-width="1.8"/>
-            <path d="M11 26.5H25M18 23V29.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
-            <circle cx="11" cy="10.5" r="1.2" fill="currentColor"/>
-            <circle cx="11" cy="19.5" r="1.2" fill="currentColor"/>
-            <path d="M21 10.5H25M21 19.5H25" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
-          </svg>
-          <strong>Live SAP S/4HANA</strong>
-          <span>MIGO / GRN Sync</span>
+          <button type="button" class="triad-node" style="--orbit-angle: 60deg;" data-kicker="ERP ACCOUNTABILITY" data-title="Live SAP S/4HANA" data-sub="Instant MIGO/GRN posting &amp; real-time stock visibility.">
+            <span class="triad-node-inner">
+              <svg class="triad-svg-icon" viewBox="0 0 36 36" fill="none" aria-hidden="true">
+                <rect x="6" y="7" width="24" height="7" rx="3.5" fill="currentColor" fill-opacity="0.14" stroke="currentColor" stroke-width="1.8"/>
+                <rect x="6" y="16" width="24" height="7" rx="3.5" fill="currentColor" fill-opacity="0.10" stroke="currentColor" stroke-width="1.8"/>
+                <path d="M11 26.5H25M18 23V29.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
+                <circle cx="11" cy="10.5" r="1.2" fill="currentColor"/>
+                <circle cx="11" cy="19.5" r="1.2" fill="currentColor"/>
+                <path d="M21 10.5H25M21 19.5H25" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
+              </svg>
+              <strong>Live SAP S/4HANA</strong>
+              <span>MIGO / GRN Sync</span>
+            </span>
+          </button>
+
+          <button type="button" class="triad-node" style="--orbit-angle: 120deg;" data-kicker="HEAVY LOGISTICS" data-title="ODC &amp; Heavy Lift" data-sub="Multi-axle fleet staging, crane rigging &amp; route permits.">
+            <span class="triad-node-inner">
+              <svg class="triad-svg-icon" viewBox="0 0 36 36" fill="none" aria-hidden="true">
+                <path d="M5 24H23V12H11L8 16H5V24Z" fill="currentColor" fill-opacity="0.12" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/>
+                <path d="M23 16H28L31 20V24H23V16Z" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/>
+                <circle cx="10.5" cy="26.5" r="2.5" fill="#ffffff" stroke="currentColor" stroke-width="1.8"/>
+                <circle cx="26.5" cy="26.5" r="2.5" fill="#ffffff" stroke="currentColor" stroke-width="1.8"/>
+              </svg>
+              <strong>ODC &amp; Heavy Lift</strong>
+              <span>Crane &amp; Fleet Staging</span>
+            </span>
+          </button>
+
+          <button type="button" class="triad-node" style="--orbit-angle: 180deg;" data-kicker="STEADY-STATE HANDOVER" data-title="RCA / CAPA Audits" data-sub="Periodic reconciliation &amp; zero-variance site handover.">
+            <span class="triad-node-inner">
+              <svg class="triad-svg-icon" viewBox="0 0 36 36" fill="none" aria-hidden="true">
+                <rect x="8" y="6" width="20" height="24" rx="3" fill="currentColor" fill-opacity="0.12" stroke="currentColor" stroke-width="1.8"/>
+                <path d="M13 13H23M13 18H23M13 23H18.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
+                <circle cx="24" cy="24" r="4.5" fill="#ffffff" stroke="currentColor" stroke-width="1.8"/>
+                <path d="M22.4 24L23.6 25.2L25.8 22.8" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+              <strong>RCA / CAPA Audits</strong>
+              <span>Steady-State Handover</span>
+            </span>
+          </button>
+
+          <button type="button" class="triad-node" style="--orbit-angle: 240deg;" data-kicker="MARITIME CLEARANCE" data-title="Zero-Demurrage Ports" data-sub="24-hr container decantation across Mundra, Kandla &amp; JNPT.">
+            <span class="triad-node-inner">
+              <svg class="triad-svg-icon" viewBox="0 0 36 36" fill="none" aria-hidden="true">
+                <circle cx="18" cy="8.5" r="3" fill="currentColor" fill-opacity="0.14" stroke="currentColor" stroke-width="1.8"/>
+                <path d="M18 11.5V28.5M11.5 16.5H24.5M8.5 21.5C8.5 26 12.8 29 18 29C23.2 29 27.5 26 27.5 21.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+                <path d="M7.5 21.5L9.5 19.5M28.5 21.5L26.5 19.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
+              </svg>
+              <strong>Zero-Demurrage Ports</strong>
+              <span>Mundra &bull; Kandla &bull; Nhava Sheva</span>
+            </span>
+          </button>
+
+          <button type="button" class="triad-node" style="--orbit-angle: 300deg;" data-kicker="INVENTORY CONTROL" data-title="ABC / XYZ Custody" data-sub="FIFO preservation, weather-proofing &amp; barcode tracking.">
+            <span class="triad-node-inner">
+              <svg class="triad-svg-icon" viewBox="0 0 36 36" fill="none" aria-hidden="true">
+                <path d="M18 5L29 11V25L18 31L7 25V11L18 5Z" fill="currentColor" fill-opacity="0.12" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/>
+                <path d="M7 11L18 17L29 11M18 17V31" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/>
+              </svg>
+              <strong>ABC / XYZ Custody</strong>
+              <span>FIFO &amp; Preservation</span>
+            </span>
+          </button>
         </div>
       </div>
     </div>
@@ -1275,6 +1327,61 @@
           window.addEventListener('load', buildRoadmapPath);
           roadmapStage.querySelectorAll('img').forEach((img) => {
             if (!img.complete) img.addEventListener('load', buildRoadmapPath);
+          });
+        }
+
+        // Interactive 6-Node Rotating Orbit Hub
+        const orbitTriad = document.getElementById('roadmapCustodyTriad');
+        const orbitCenterOrb = document.getElementById('triadCenterOrb');
+        const orbitKicker = document.getElementById('triadCenterKicker');
+        const orbitTitle = document.getElementById('triadCenterTitle');
+        const orbitSub = document.getElementById('triadCenterSub');
+        if (orbitTriad && orbitCenterOrb && orbitTitle && orbitSub) {
+          const orbitNodes = Array.from(orbitTriad.querySelectorAll('.triad-node'));
+          let lockedOrbitNode = null;
+
+          const setOrbitReadout = (node) => {
+            if (!node) {
+              if (orbitKicker) orbitKicker.textContent = 'CORE STEWARDSHIP';
+              orbitTitle.innerHTML = 'Zero-Variance<br><strong>Custody</strong>';
+              orbitSub.textContent = 'Hover or tap any orbit node';
+              orbitTriad.classList.remove('is-node-focused');
+              return;
+            }
+            if (orbitKicker) orbitKicker.textContent = node.getAttribute('data-kicker') || 'CORE CAPABILITY';
+            orbitTitle.innerHTML = `<strong>${node.getAttribute('data-title') || ''}</strong>`;
+            orbitSub.textContent = node.getAttribute('data-sub') || '';
+            orbitTriad.classList.add('is-node-focused');
+          };
+
+          orbitNodes.forEach((node) => {
+            node.addEventListener('mouseenter', () => {
+              orbitTriad.classList.add('is-orbit-paused');
+              setOrbitReadout(node);
+            });
+            node.addEventListener('mouseleave', () => {
+              orbitTriad.classList.remove('is-orbit-paused');
+              setOrbitReadout(lockedOrbitNode);
+            });
+            node.addEventListener('click', () => {
+              if (lockedOrbitNode === node) {
+                lockedOrbitNode = null;
+                node.classList.remove('is-node-selected');
+                setOrbitReadout(null);
+              } else {
+                orbitNodes.forEach((n) => n.classList.remove('is-node-selected'));
+                lockedOrbitNode = node;
+                node.classList.add('is-node-selected');
+                setOrbitReadout(node);
+              }
+            });
+          });
+
+          orbitCenterOrb.addEventListener('click', () => {
+            lockedOrbitNode = null;
+            orbitNodes.forEach((n) => n.classList.remove('is-node-selected'));
+            orbitTriad.classList.remove('is-orbit-paused');
+            setOrbitReadout(null);
           });
         }
 
