@@ -230,53 +230,12 @@
         </div>
 
         <div class="about-video-showcase">
-          <div class="about-video-frame" id="aboutProcessFlow">
-            <!-- Stage 0: Port Decantation (Live Video) -->
-            <div class="process-flow-stage is-active" data-flow-stage="0">
-              <video class="about-video-player scroll-scrub-video" autoplay muted loop playsinline disablePictureInPicture controlsList="nodownload nofullscreen noremoteplayback" poster="assest/images/port_container_decantation.jpg">
-                <source src="https://assets.mixkit.co/videos/36318/36318-720.mp4" type="video/mp4">
-                <source src="assest/images/warehousevid.mp4" type="video/mp4">
-              </video>
-            </div>
-
-            <!-- Stage 1: Warehouse & Yard Intake (Indian Operations Team) -->
-            <div class="process-flow-stage" data-flow-stage="1">
-              <img class="process-flow-img" src="assest/images/hero_indian_warehouse.jpg" alt="Indian Warehouse Receiving and Racking Operations">
-            </div>
-
-            <!-- Stage 2: SAP S/4HANA ERP Custody (Indian Inventory Engineer) -->
-            <div class="process-flow-stage" data-flow-stage="2">
-              <img class="process-flow-img" src="assest/images/hero_indian_erp_tablet.jpg" alt="SAP S/4HANA Real-Time Inventory Sync">
-            </div>
-
-            <!-- Stage 3: Fleet & Laydown Yard Dispatch (Indian 100+ Acre Yard) -->
-            <div class="process-flow-stage" data-flow-stage="3">
-              <img class="process-flow-img" src="assest/images/hero_indian_yard_team.jpg" alt="Indian Infrastructure Laydown Yard & Fleet Dispatch">
-            </div>
-
+          <div class="about-video-frame">
+            <video class="about-video-player scroll-scrub-video" autoplay muted loop playsinline disablePictureInPicture controlsList="nodownload nofullscreen noremoteplayback" poster="assest/images/hero_indian_warehouse.jpg">
+              <source src="https://assets.mixkit.co/videos/36318/36318-720.mp4" type="video/mp4">
+              <source src="assest/images/warehousevid.mp4" type="video/mp4">
+            </video>
             <div class="about-video-overlay"></div>
-
-            <!-- Top-Left Live SAP S/4HANA ERP Telemetry Pill -->
-            <div class="process-erp-badge" id="processErpBadge">
-              <span class="process-erp-dot" aria-hidden="true"></span>
-              <span class="process-erp-text">SAP S/4HANA &bull; MIGO 101 Port Gate-In</span>
-            </div>
-
-            <!-- Bottom-Right Interactive 4-Step Process Flow Bar (clear of 15+ Years card) -->
-            <div class="process-flow-bar" id="processFlowBar">
-              <button type="button" class="process-step-btn is-active" data-flow-idx="0" data-erp="SAP S/4HANA &bull; MIGO 101 Port Gate-In">
-                <span>01</span> Port Intake
-              </button>
-              <button type="button" class="process-step-btn" data-flow-idx="1" data-erp="SAP S/4HANA &bull; GRN &amp; Bin Allocation">
-                <span>02</span> Warehouse
-              </button>
-              <button type="button" class="process-step-btn" data-flow-idx="2" data-erp="SAP S/4HANA &bull; Live Barcode / 0% Variance">
-                <span>03</span> ERP Sync
-              </button>
-              <button type="button" class="process-step-btn" data-flow-idx="3" data-erp="SAP S/4HANA &bull; MIGO 261 Site Dispatch">
-                <span>04</span> Dispatch
-              </button>
-            </div>
           </div>
 
           <div class="about-exp-card">
@@ -1180,44 +1139,6 @@
   <!-- About Page GSAP ScrollTrigger Choreography -->
   <script>
     (function () {
-
-      // 1b. Interactive 4-Stage Operations & SAP S/4HANA ERP Process Flow
-      const flowContainer = document.getElementById('aboutProcessFlow');
-      if (flowContainer) {
-        const flowStages = Array.from(flowContainer.querySelectorAll('.process-flow-stage'));
-        const flowBtns = Array.from(flowContainer.querySelectorAll('.process-step-btn'));
-        const erpTextEl = flowContainer.querySelector('.process-erp-text');
-        let activeFlowIdx = 0;
-        let flowTimer = null;
-
-        const setFlowStage = (idx) => {
-          activeFlowIdx = idx;
-          flowStages.forEach((s, i) => s.classList.toggle('is-active', i === idx));
-          flowBtns.forEach((b, i) => b.classList.toggle('is-active', i === idx));
-          if (erpTextEl && flowBtns[idx]) {
-            erpTextEl.innerHTML = flowBtns[idx].getAttribute('data-erp') || '';
-          }
-        };
-
-        const startFlowAuto = () => {
-          clearInterval(flowTimer);
-          flowTimer = setInterval(() => {
-            setFlowStage((activeFlowIdx + 1) % flowStages.length);
-          }, 4500);
-        };
-
-        flowBtns.forEach((btn) => {
-          btn.addEventListener('click', () => {
-            const idx = parseInt(btn.getAttribute('data-flow-idx'), 10) || 0;
-            setFlowStage(idx);
-            startFlowAuto();
-          });
-        });
-
-        flowContainer.addEventListener('mouseenter', () => clearInterval(flowTimer));
-        flowContainer.addEventListener('mouseleave', startFlowAuto);
-        startFlowAuto();
-      }
 
       // 2. 3D Tilt + Radial Spotlight Glow on DNA Cards
       document.querySelectorAll('.tilt-glow-card').forEach((card) => {
