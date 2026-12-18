@@ -170,30 +170,29 @@
     </div>
   </header>
 
-  <!-- 3. ARCHITECTURAL BREADCRUMB BANNER -->
-  <section class="services-hero-banner">
-    <div class="services-hero-photo" style="background-image: url('assest/images/hero_indian_warehouse.jpg');"></div>
-    <div class="services-hero-grid-pattern" aria-hidden="true"></div>
-    <div class="services-hero-overlay"></div>
-    <div class="tm-container services-hero-inner">
-      <nav class="services-breadcrumb" aria-label="Breadcrumb">
+  <!-- 3. ARCHITECTURAL BREADCRUMB BANNER (MATCHING ABOUT US DESIGN SYSTEM) -->
+  <section class="about-hero-banner">
+    <div class="about-hero-photo" style="background-image: url('assest/images/hero_indian_warehouse.jpg');"></div>
+    <div class="about-hero-grid-pattern" aria-hidden="true"></div>
+    <div class="about-hero-overlay"></div>
+
+    <div class="tm-container about-hero-inner">
+      <nav class="about-breadcrumb-pill" aria-label="Breadcrumb">
         <a href="index.html"><i class="fa-solid fa-house"></i> Home</a>
-        <span class="crumb-sep" aria-hidden="true"><i class="fa-solid fa-chevron-right"></i></span>
+        <span class="sep" aria-hidden="true"><i class="fa-solid fa-chevron-right"></i></span>
         <span class="crumb-current" aria-current="page">Services</span>
       </nav>
-      <h1 class="services-hero-title">
-        Supply Chain <span class="text-accent">Services</span>
+
+      <h1 class="about-hero-title">
+        <span class="hero-word">Our</span>
+        <span class="hero-word text-accent">Services</span>
       </h1>
-      <div class="services-hero-accent-line" aria-hidden="true"></div>
-      <p class="services-hero-subtitle">
-        SAP-integrated warehousing, 24-hour port clearance, and turnkey material stewardship across India.
+
+      <div class="about-hero-accent-line"></div>
+
+      <p class="about-hero-subtitle">
+        SAP-integrated warehousing, 24-hour port clearance, and turnkey material stewardship across India and abroad.
       </p>
-      <div class="services-quick-jump" aria-label="Quick section jump">
-        <a href="#servicesDirectory"><i class="fa-solid fa-grid-2"></i> 09 Capabilities</a>
-        <a href="#sapControlTower"><i class="fa-solid fa-microchip"></i> SAP Control Tower</a>
-        <a href="#sectorMatrixSection"><i class="fa-solid fa-industry"></i> Sector Matrix</a>
-        <a href="#deliveryBlueprintSection"><i class="fa-solid fa-route"></i> SLA Blueprint</a>
-      </div>
     </div>
   </section>
 
@@ -1364,7 +1363,7 @@
       if (typeof gsap !== 'undefined' && typeof ScrollTrigger !== 'undefined') {
         gsap.registerPlugin(ScrollTrigger);
 
-        gsap.from('.services-hero-inner > *', {
+        gsap.from('.about-hero-inner > *', {
           y: 22,
           opacity: 0,
           duration: 0.7,
