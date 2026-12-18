@@ -19,22 +19,9 @@
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" crossorigin="anonymous" referrerpolicy="no-referrer" />
 
   <!-- Main Stylesheet -->
-  <link rel="stylesheet" href="assest/css/style.css?v=164.0">
+  <link rel="stylesheet" href="assest/css/style.css?v=165.0">
 </head>
 <body class="tm-body">
-
-  <!-- 0. INITIAL LOGO CURTAIN REVEAL -->
-  <div class="tm-logo-curtain" id="tmLogoCurtain" aria-hidden="true">
-    <div class="curtain-panel curtain-panel-left"></div>
-    <div class="curtain-panel curtain-panel-right"></div>
-    <div class="curtain-brand-stage">
-      <img src="assest/images/thin_margin_logo_white_tight.png" alt="Thin Margin" class="curtain-logo-img" onerror="this.src='assest/images/thin_margin_logo_white.png'">
-      <div class="curtain-progress-track">
-        <span class="curtain-progress-bar"></span>
-      </div>
-      <span class="curtain-tagline">Material Stewardship &bull; Supply Chain Precision</span>
-    </div>
-  </div>
 
   <!-- ==========================================================================
        1. TOPBAR - PAN-INDIA PORTS & CONTACT TELEMETRY
@@ -209,6 +196,43 @@
     <!-- Minimal Vertical Bars Reveal Curtain for Hero Background -->
     <div class="hero-bars-reveal is-covered" id="heroBarsReveal" aria-hidden="true">
       <span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span>
+    </div>
+
+    <!-- Interactive Icon Portal Curtain Reveal (Only M-T Emblem Icon -> Hero Expands From Icon) -->
+    <div class="tm-icon-curtain" id="tmLogoCurtain" aria-hidden="true">
+      <div class="icon-curtain-backdrop" id="iconCurtainBackdrop"></div>
+      <div class="icon-curtain-portal-ring" id="iconCurtainRing"></div>
+      <button type="button" class="icon-curtain-emblem" id="iconCurtainEmblem" tabindex="-1" aria-label="Reveal Hero">
+        <svg viewBox="0 0 120 110" fill="none" xmlns="http://www.w3.org/2000/svg" class="tm-emblem-svg">
+          <defs>
+            <linearGradient id="tmRedFront" x1="12" y1="14" x2="108" y2="96" gradientUnits="userSpaceOnUse">
+              <stop offset="0%" stop-color="#ff3b49"/>
+              <stop offset="55%" stop-color="#ee2130"/>
+              <stop offset="100%" stop-color="#b91220"/>
+            </linearGradient>
+            <linearGradient id="tmRedSide" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0%" stop-color="#9e0e19"/>
+              <stop offset="100%" stop-color="#6e0710"/>
+            </linearGradient>
+            <linearGradient id="tmSteel" x1="40" y1="36" x2="80" y2="96" gradientUnits="userSpaceOnUse">
+              <stop offset="0%" stop-color="#f1f5f9"/>
+              <stop offset="55%" stop-color="#cbd5e1"/>
+              <stop offset="100%" stop-color="#94a3b8"/>
+            </linearGradient>
+          </defs>
+          <!-- Outer 3D Red "M" Frame -->
+          <g class="emblem-m-group">
+            <path d="M16 92V22L60 46L104 22V92H88V48L60 64L32 48V92H16Z" fill="url(#tmRedFront)"/>
+            <path d="M16 22L24 16L60 36L96 16L104 22L60 46L16 22Z" fill="#ff5a67"/>
+            <path d="M104 22L110 27V97L104 92V22Z" fill="url(#tmRedSide)"/>
+          </g>
+          <!-- Inner Interlocking Steel "T" Pillar -->
+          <g class="emblem-t-group">
+            <path d="M40 44H80V56H66V94H54V56H40V44Z" fill="url(#tmSteel)"/>
+            <path d="M40 44L46 39H86L80 44H40Z" fill="#ffffff"/>
+          </g>
+        </svg>
+      </button>
     </div>
 
     <!-- Deep Red & Black Ambient Cinematic Gradient Overlay -->
@@ -1871,7 +1895,7 @@
   <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/MotionPathPlugin.min.js" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
 
   <!-- Main JavaScript File -->
-  <script src="assest/js/main.js?v=128.0"></script>
+  <script src="assest/js/main.js?v=129.0"></script>
 
 </body>
 </html>

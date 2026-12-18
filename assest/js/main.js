@@ -71,7 +71,7 @@ function initThinMargin() {
           if (heroCenterContent) {
             heroTextTimeout = setTimeout(() => {
               heroCenterContent.classList.remove('is-text-hidden');
-            }, 420);
+            }, 340);
           }
         });
       });
@@ -80,15 +80,71 @@ function initThinMargin() {
     }
   };
 
-  // Initial Logo Curtain Reveal -> split panels open -> reveal hero bars & typography
+  // Interactive Icon Portal Curtain Reveal -> hero expands directly out of the M-T emblem
   if (tmLogoCurtain) {
-    setTimeout(() => {
-      tmLogoCurtain.classList.add('is-curtain-open');
-      setTimeout(triggerHeroBarsAndText, 240);
-      setTimeout(() => {
-        tmLogoCurtain.style.display = 'none';
-      }, 1050);
-    }, 760);
+    const backdrop = document.getElementById('iconCurtainBackdrop');
+    const portalRing = document.getElementById('iconCurtainRing');
+    const emblemBtn = document.getElementById('iconCurtainEmblem');
+    const emblemSvg = emblemBtn ? emblemBtn.querySelector('.tm-emblem-svg') : null;
+    const emblemM = tmLogoCurtain.querySelector('.emblem-m-group');
+    const emblemT = tmLogoCurtain.querySelector('.emblem-t-group');
+    let curtainFinished = false;
+
+    // Interactive mouse 3D tilt on the emblem icon
+    tmLogoCurtain.addEventListener('mousemove', (e) => {
+      if (!emblemSvg || curtainFinished) return;
+      const rect = tmLogoCurtain.getBoundingClientRect();
+      const nx = (e.clientX - rect.left) / rect.width - 0.5;
+      const ny = (e.clientY - rect.top) / rect.height - 0.5;
+      emblemSvg.style.transform = `rotateX(${(-ny * 22).toFixed(1)}deg) rotateY(${(nx * 26).toFixed(1)}deg)`;
+    });
+
+    const playPortalOpen = () => {
+      if (curtainFinished) return;
+      curtainFinished = true;
+      tmLogoCurtain.style.pointerEvents = 'none';
+
+      if (typeof gsap !== 'undefined' && backdrop && portalRing && emblemBtn) {
+        const holeProxy = { r: 0 };
+        const openTl = gsap.timeline({
+          onComplete: () => {
+            tmLogoCurtain.classList.add('is-curtain-done');
+          }
+        });
+
+        openTl
+          .to(portalRing, { scale: 1.15, opacity: 1, duration: 0.35, ease: 'power2.out' }, 0)
+          .to(emblemBtn, { scale: 2.35, opacity: 0, duration: 0.65, ease: 'power3.in' }, 0.08)
+          .to(portalRing, { scale: 14, opacity: 0, duration: 0.88, ease: 'expo.inOut' }, 0.1)
+          .to(holeProxy, {
+            r: 120,
+            duration: 0.92,
+            ease: 'expo.inOut',
+            onUpdate: () => {
+              backdrop.style.setProperty('--portal-hole', `${holeProxy.r.toFixed(1)}%`);
+            }
+          }, 0.1)
+          .call(triggerHeroBarsAndText, null, 0.28);
+      } else {
+        tmLogoCurtain.classList.add('is-curtain-done');
+        triggerHeroBarsAndText();
+      }
+    };
+
+    if (typeof gsap !== 'undefined' && emblemM && emblemT && emblemBtn) {
+      const introTl = gsap.timeline();
+      introTl
+        .fromTo(emblemM, { y: -18, scale: 0.72, opacity: 0, transformOrigin: 'center' }, { y: 0, scale: 1, opacity: 1, duration: 0.52, ease: 'back.out(1.7)' })
+        .fromTo(emblemT, { y: 22, scale: 0.75, opacity: 0, transformOrigin: 'center' }, { y: 0, scale: 1, opacity: 1, duration: 0.48, ease: 'back.out(1.8)' }, '-=0.28')
+        .to(emblemBtn, { scale: 1.06, duration: 0.25, yoyo: true, repeat: 1, ease: 'sine.inOut' }, '+=0.05')
+        .call(playPortalOpen);
+    } else {
+      setTimeout(playPortalOpen, 650);
+    }
+
+    if (emblemBtn) {
+      emblemBtn.addEventListener('click', playPortalOpen);
+    }
   } else {
     triggerHeroBarsAndText();
   }

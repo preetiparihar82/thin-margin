@@ -6787,114 +6787,68 @@ div[id] {
 }
 
 /* ==========================================================================
-   INITIAL LOGO CURTAIN REVEAL OVERLAY
+   INTERACTIVE ICON PORTAL CURTAIN REVEAL (ONLY M-T EMBLEM -> HERO EXPANDS)
    ========================================================================== */
-.tm-logo-curtain {
-  position: fixed;
+.tm-icon-curtain {
+  position: absolute;
   inset: 0;
-  z-index: 99999;
+  z-index: 25;
   display: flex;
   align-items: center;
   justify-content: center;
-  pointer-events: auto;
   overflow: hidden;
+  pointer-events: auto;
 }
 
-.curtain-panel {
+.icon-curtain-backdrop {
   position: absolute;
-  top: 0;
-  bottom: 0;
-  width: 50.5%;
-  background: linear-gradient(155deg, #090b10 0%, #141923 68%, #260a10 100%);
-  transition: transform 0.82s cubic-bezier(0.77, 0, 0.175, 1);
-  will-change: transform;
+  inset: 0;
+  background: radial-gradient(circle at 50% 50%, #151a24 0%, #090b10 68%, #050608 100%);
+  -webkit-mask-image: radial-gradient(circle at 50% 50%, transparent var(--portal-hole, 0%), #000 calc(var(--portal-hole, 0%) + 1%));
+  mask-image: radial-gradient(circle at 50% 50%, transparent var(--portal-hole, 0%), #000 calc(var(--portal-hole, 0%) + 1%));
+  will-change: mask-image, opacity;
 }
 
-.curtain-panel-left {
-  left: 0;
-  border-right: 1px solid rgba(238, 33, 48, 0.25);
+.icon-curtain-portal-ring {
+  position: absolute;
+  width: 132px;
+  height: 132px;
+  border-radius: 50%;
+  border: 2px solid rgba(238, 33, 48, 0.72);
+  box-shadow: 0 0 36px rgba(238, 33, 48, 0.42), inset 0 0 24px rgba(238, 33, 48, 0.18);
+  pointer-events: none;
+  z-index: 2;
+  opacity: 0;
+  transform: scale(0.4);
+  will-change: transform, opacity;
 }
 
-.curtain-panel-right {
-  right: 0;
-  border-left: 1px solid rgba(238, 33, 48, 0.25);
-}
-
-.curtain-brand-stage {
+.icon-curtain-emblem {
   position: relative;
   z-index: 3;
+  width: clamp(92px, 12vw, 124px);
+  height: clamp(84px, 11vw, 114px);
+  padding: 0;
+  border: none;
+  background: transparent;
+  cursor: pointer;
   display: flex;
-  flex-direction: column;
   align-items: center;
-  text-align: center;
-  padding: 0 24px;
-  animation: curtainLogoIn 0.55s cubic-bezier(0.16, 1, 0.3, 1) forwards;
-  transition: opacity 0.38s ease, transform 0.45s cubic-bezier(0.16, 1, 0.3, 1);
+  justify-content: center;
+  perspective: 800px;
+  will-change: transform, opacity;
+  filter: drop-shadow(0 18px 34px rgba(0, 0, 0, 0.65));
 }
 
-@keyframes curtainLogoIn {
-  from {
-    opacity: 0;
-    transform: scale(0.86) translateY(12px);
-  }
-  to {
-    opacity: 1;
-    transform: scale(1) translateY(0);
-  }
-}
-
-.curtain-logo-img {
-  height: clamp(54px, 7vw, 76px);
-  width: auto;
-  display: block;
-  margin-bottom: 18px;
-}
-
-.curtain-progress-track {
-  width: clamp(160px, 28vw, 240px);
-  height: 3px;
-  border-radius: 999px;
-  background: rgba(255, 255, 255, 0.14);
-  overflow: hidden;
-  margin-bottom: 14px;
-}
-
-.curtain-progress-bar {
-  display: block;
+.tm-emblem-svg {
   width: 100%;
   height: 100%;
-  background: linear-gradient(90deg, #ee2130 0%, #ff5a67 100%);
-  transform-origin: left center;
-  animation: curtainSweep 0.72s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+  display: block;
+  overflow: visible;
+  transition: transform 0.22s ease-out;
 }
 
-@keyframes curtainSweep {
-  from { transform: scaleX(0); }
-  to { transform: scaleX(1); }
-}
-
-.curtain-tagline {
-  font-family: var(--font-heading);
-  font-size: clamp(10.5px, 2vw, 12px);
-  font-weight: 700;
-  letter-spacing: 0.16em;
-  text-transform: uppercase;
-  color: rgba(255, 255, 255, 0.72);
-}
-
-.tm-logo-curtain.is-curtain-open {
+.tm-icon-curtain.is-curtain-done {
+  display: none;
   pointer-events: none;
-}
-
-.tm-logo-curtain.is-curtain-open .curtain-brand-stage {
-  opacity: 0;
-  transform: scale(1.06);
-}
-
-.tm-logo-curtain.is-curtain-open .curtain-panel-left {
-  transform: translateX(-102%);
-}
-
-.tm-logo-curtain.is-curtain-open .curtain-panel-right {
-  transform: translateX(102%);
 }
