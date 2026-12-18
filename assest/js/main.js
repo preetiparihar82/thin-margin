@@ -61,20 +61,36 @@ function initThinMargin() {
   let heroBarsTimeout = null;
   let heroTextTimeout = null;
 
-  // Initial vertical-bar flip reveal, then animate hero text once BG is visible
-  if (heroBarsReveal) {
-    requestAnimationFrame(() => {
+  const tmLogoCurtain = document.getElementById('tmLogoCurtain');
+
+  const triggerHeroBarsAndText = () => {
+    if (heroBarsReveal) {
       requestAnimationFrame(() => {
-        heroBarsReveal.classList.remove('is-covered');
-        if (heroCenterContent) {
-          heroTextTimeout = setTimeout(() => {
-            heroCenterContent.classList.remove('is-text-hidden');
-          }, 420);
-        }
+        requestAnimationFrame(() => {
+          heroBarsReveal.classList.remove('is-covered');
+          if (heroCenterContent) {
+            heroTextTimeout = setTimeout(() => {
+              heroCenterContent.classList.remove('is-text-hidden');
+            }, 420);
+          }
+        });
       });
-    });
-  } else if (heroCenterContent) {
-    heroCenterContent.classList.remove('is-text-hidden');
+    } else if (heroCenterContent) {
+      heroCenterContent.classList.remove('is-text-hidden');
+    }
+  };
+
+  // Initial Logo Curtain Reveal -> split panels open -> reveal hero bars & typography
+  if (tmLogoCurtain) {
+    setTimeout(() => {
+      tmLogoCurtain.classList.add('is-curtain-open');
+      setTimeout(triggerHeroBarsAndText, 240);
+      setTimeout(() => {
+        tmLogoCurtain.style.display = 'none';
+      }, 1050);
+    }, 760);
+  } else {
+    triggerHeroBarsAndText();
   }
 
   function switchHeroSlide(targetIndex) {
