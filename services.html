@@ -20,9 +20,9 @@
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" crossorigin="anonymous" referrerpolicy="no-referrer" />
 
   <!-- Shared & Services Stylesheets -->
-  <link rel="stylesheet" href="assest/css/style.css?v=163.0">
+  <link rel="stylesheet" href="assest/css/style.css?v=173.0">
   <link rel="stylesheet" href="assest/css/about.css?v=111.0">
-  <link rel="stylesheet" href="assest/css/services.css?v=1.0">
+  <link rel="stylesheet" href="assest/css/services.css?v=2.0">
 </head>
 <body class="tm-body">
 
@@ -170,26 +170,29 @@
     </div>
   </header>
 
-  <!-- 3. SERVICES HERO BANNER -->
+  <!-- 3. ARCHITECTURAL BREADCRUMB BANNER -->
   <section class="services-hero-banner">
     <div class="services-hero-photo" style="background-image: url('assest/images/hero_indian_warehouse.jpg');"></div>
+    <div class="services-hero-grid-pattern" aria-hidden="true"></div>
     <div class="services-hero-overlay"></div>
     <div class="tm-container services-hero-inner">
-      <div class="about-breadcrumb-pill">
+      <nav class="services-breadcrumb" aria-label="Breadcrumb">
         <a href="index.html"><i class="fa-solid fa-house"></i> Home</a>
-        <span class="sep"><i class="fa-solid fa-chevron-right"></i></span>
-        <span class="crumb-current">Services</span>
-      </div>
+        <span class="crumb-sep" aria-hidden="true"><i class="fa-solid fa-chevron-right"></i></span>
+        <span class="crumb-current" aria-current="page">Services</span>
+      </nav>
       <h1 class="services-hero-title">
-        Integrated <span class="text-accent">Supply Chain</span> Services
+        Supply Chain <span class="text-accent">Services</span>
       </h1>
+      <div class="services-hero-accent-line" aria-hidden="true"></div>
       <p class="services-hero-subtitle">
-        Turnkey material stewardship, SAP S/4HANA synchronized warehousing, zero-demurrage port clearance, and digital automation engineered for mega infrastructure across India.
+        SAP-integrated warehousing, 24-hour port clearance, and turnkey material stewardship across India.
       </p>
-      <div class="services-hero-stats">
-        <span><i class="fa-solid fa-layer-group"></i> 9 Core Service Pillars</span>
-        <span><i class="fa-solid fa-clock"></i> 24-Hr Port Decantation SLA</span>
-        <span><i class="fa-solid fa-check-double"></i> 99.98% Inventory Accuracy</span>
+      <div class="services-quick-jump" aria-label="Quick section jump">
+        <a href="#servicesDirectory"><i class="fa-solid fa-grid-2"></i> 09 Capabilities</a>
+        <a href="#sapControlTower"><i class="fa-solid fa-microchip"></i> SAP Control Tower</a>
+        <a href="#sectorMatrixSection"><i class="fa-solid fa-industry"></i> Sector Matrix</a>
+        <a href="#deliveryBlueprintSection"><i class="fa-solid fa-route"></i> SLA Blueprint</a>
       </div>
     </div>
   </section>
@@ -203,15 +206,21 @@
           End-to-End <span class="text-accent">Operational Capabilities</span>
         </h2>
         <p class="section-lead-text">
-          Filter by operational domain or select <strong>Know More</strong> on any capability to inspect full deliverables and SLA benchmarks.
+          Filter by operational domain, search by capability or SAP keyword, and select <strong>Know More</strong> to inspect full deliverables and SLAs.
         </p>
       </div>
 
-      <div class="services-filter-bar" id="servicesFilterBar">
-        <button type="button" class="srv-filter-btn is-active" data-filter="all">All Services (09)</button>
-        <button type="button" class="srv-filter-btn" data-filter="warehousing">Warehousing &amp; Yard</button>
-        <button type="button" class="srv-filter-btn" data-filter="logistics">Logistics &amp; Port</button>
-        <button type="button" class="srv-filter-btn" data-filter="digital">ERP, Digital &amp; Compliance</button>
+      <div class="services-controls-bar">
+        <div class="services-filter-bar" id="servicesFilterBar">
+          <button type="button" class="srv-filter-btn is-active" data-filter="all">All Services (09)</button>
+          <button type="button" class="srv-filter-btn" data-filter="warehousing">Warehousing &amp; Yard</button>
+          <button type="button" class="srv-filter-btn" data-filter="logistics">Logistics &amp; Port</button>
+          <button type="button" class="srv-filter-btn" data-filter="digital">ERP, Digital &amp; Compliance</button>
+        </div>
+        <div class="services-search-wrap">
+          <i class="fa-solid fa-magnifying-glass"></i>
+          <input type="search" id="servicesSearchInput" placeholder="Search SAP, RFID, Port, Crane..." aria-label="Search services">
+        </div>
       </div>
 
       <div class="services-listing-grid" id="servicesListingGrid">
@@ -452,7 +461,103 @@
     </div>
   </section>
 
-  <!-- 5. DYNAMIC SECTOR EXECUTION MATRIX -->
+  <!-- 5. INTERACTIVE SAP S/4HANA & DIGITAL CONTROL TOWER -->
+  <section class="sap-control-tower-section" id="sapControlTower">
+    <div class="sap-ct-ambient" aria-hidden="true"></div>
+    <div class="tm-container sap-ct-container">
+      <div class="section-title-wrap center-align sap-ct-heading">
+        <span class="section-kicker-pill sap-ct-kicker">DIGITAL EXECUTION ARCHITECTURE <span class="heading-waveform" aria-hidden="true"><span></span><span></span><span></span><span></span><span></span></span></span>
+        <h2 class="section-heading-large">
+          Live <span class="text-accent">SAP S/4HANA</span> Control Tower
+        </h2>
+        <p class="section-lead-text">
+          Select an operational node below to inspect how physical yard movements synchronize in real time with enterprise ERP ledgers.
+        </p>
+      </div>
+
+      <div class="sap-ct-grid">
+        <!-- Left Interactive Stage Selector -->
+        <div class="sap-ct-steps" id="sapCtSteps" role="tablist" aria-label="SAP Control Tower Workflow">
+          <button type="button" class="sap-ct-step-btn is-active" data-ct-step="0" role="tab" aria-selected="true">
+            <span class="ct-step-num">01</span>
+            <div class="ct-step-copy">
+              <strong>Port Gate &amp; E-Way Verification</strong>
+              <span>24-hr container decantation at Mundra &amp; Kandla with MDCC &amp; seal checks.</span>
+            </div>
+            <i class="fa-solid fa-chevron-right ct-step-arrow"></i>
+          </button>
+
+          <button type="button" class="sap-ct-step-btn" data-ct-step="1" role="tab" aria-selected="false">
+            <span class="ct-step-num">02</span>
+            <div class="ct-step-copy">
+              <strong>RFID / Barcode Bin Indexing</strong>
+              <span>Zone-indexed open &amp; covered laydown allocation with FIFO/FEFO tagging.</span>
+            </div>
+            <i class="fa-solid fa-chevron-right ct-step-arrow"></i>
+          </button>
+
+          <button type="button" class="sap-ct-step-btn" data-ct-step="2" role="tab" aria-selected="false">
+            <span class="ct-step-num">03</span>
+            <div class="ct-step-copy">
+              <strong>Live SAP MIGO / GRN Sync</strong>
+              <span>Instant goods receipt, quality release, and zero-variance ledger posting.</span>
+            </div>
+            <i class="fa-solid fa-chevron-right ct-step-arrow"></i>
+          </button>
+
+          <button type="button" class="sap-ct-step-btn" data-ct-step="3" role="tab" aria-selected="false">
+            <span class="ct-step-num">04</span>
+            <div class="ct-step-copy">
+              <strong>Contractor Issue &amp; Audit Telemetry</strong>
+              <span>Automated RCA/CAPA reconciliation, gate-pass logs, and executive dashboards.</span>
+            </div>
+            <i class="fa-solid fa-chevron-right ct-step-arrow"></i>
+          </button>
+        </div>
+
+        <!-- Right Live Telemetry Console -->
+        <div class="sap-ct-console" id="sapCtConsole">
+          <div class="ct-console-topbar">
+            <div class="ct-console-status">
+              <span class="ct-live-dot"></span>
+              <span id="ctNodeTag">NODE 01 // PORT GATE TELEMETRY</span>
+            </div>
+            <span class="ct-tcode-badge" id="ctTcodeBadge">SAP: ME2N / MIGO 101</span>
+          </div>
+
+          <h3 class="ct-console-title" id="ctConsoleTitle">Zero-Demurrage Container Clearance &amp; Inbound Gate Sync</h3>
+          <p class="ct-console-desc" id="ctConsoleDesc">
+            Every inbound container is scanned at port gate-out, matched against Purchase Order &amp; Packing List quantities, and routed directly to indexed project yard bays within 24 hours.
+          </p>
+
+          <div class="ct-meters-grid">
+            <div class="ct-meter-card">
+              <div class="ct-meter-head">
+                <span id="ctMeter1Label">Port Turnaround SLA</span>
+                <strong id="ctMeter1Val">24 Hrs</strong>
+              </div>
+              <div class="ct-meter-track"><span id="ctMeter1Bar" style="width: 96%;"></span></div>
+            </div>
+            <div class="ct-meter-card">
+              <div class="ct-meter-head">
+                <span id="ctMeter2Label">Physical-to-ERP Match</span>
+                <strong id="ctMeter2Val">99.98%</strong>
+              </div>
+              <div class="ct-meter-track"><span id="ctMeter2Bar" style="width: 99%;"></span></div>
+            </div>
+          </div>
+
+          <ul class="ct-console-checks" id="ctConsoleChecks">
+            <li><i class="fa-solid fa-circle-check"></i><span>Automated E-Way Bill, LR &amp; CHA dossier validation before unloading</span></li>
+            <li><i class="fa-solid fa-circle-check"></i><span>Photographic seal &amp; ODC condition log synced to project audit trail</span></li>
+            <li><i class="fa-solid fa-circle-check"></i><span>Instant short/excess/damage (OS&amp;D) alert dispatched to procurement</span></li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 6. DYNAMIC SECTOR EXECUTION MATRIX -->
   <section class="services-sector-section" id="sectorMatrixSection">
     <div class="tm-container">
       <div class="section-title-wrap center-align">
@@ -505,7 +610,7 @@
     </div>
   </section>
 
-  <!-- 6. SERVICE DELIVERY BLUEPRINT & SLA BENCHMARKS -->
+  <!-- 7. INTERACTIVE 4-STAGE MOBILIZATION & SLA BLUEPRINT -->
   <section class="services-sla-section" id="deliveryBlueprintSection">
     <div class="tm-container">
       <div class="section-title-wrap center-align">
@@ -514,48 +619,64 @@
           4-Stage <span class="text-accent">Mobilization &amp; SLA</span>
         </h2>
         <p class="section-lead-text">
-          Rapid site mobilization from initial laydown blueprint to steady-state ERP handover.
+          Click any mobilization phase below to inspect deliverables, team deployment, and SLA commitments from day zero to handover.
         </p>
       </div>
 
-      <div class="sla-blueprint-grid" id="slaBlueprintGrid">
-        <div class="sla-step-card">
-          <div class="sla-step-num">01</div>
-          <h4>Site Survey &amp; Layout</h4>
-          <p>Design open/covered storage zones, MHE deployment plans, and gate security norms before bulk arrivals begin.</p>
+      <div class="sla-stepper-track-wrap">
+        <div class="sla-progress-rail"><span class="sla-progress-fill" id="slaProgressFill" style="width: 25%;"></span></div>
+        <div class="sla-blueprint-grid" id="slaBlueprintGrid">
+          <button type="button" class="sla-step-card is-active" data-sla-step="0">
+            <div class="sla-step-num">01</div>
+            <h4>Site Survey &amp; Layout</h4>
+            <p>Design open/covered storage zones, MHE deployment plans, and gate security norms before bulk arrivals begin.</p>
+          </button>
+          <button type="button" class="sla-step-card" data-sla-step="1">
+            <div class="sla-step-num">02</div>
+            <h4>Port &amp; SAP Integration</h4>
+            <p>Activate 24-hr container decantation, MDCC checks, and live SAP MIGO/GRN transaction workflows.</p>
+          </button>
+          <button type="button" class="sla-step-card" data-sla-step="2">
+            <div class="sla-step-num">03</div>
+            <h4>Active Custody &amp; Audits</h4>
+            <p>Execute FIFO preservation, daily cycle counts, heavy-lift rigging, and contractor material reconciliation.</p>
+          </button>
+          <button type="button" class="sla-step-card" data-sla-step="3">
+            <div class="sla-step-num">04</div>
+            <h4>Handover &amp; Steady State</h4>
+            <p>Close discrepancies via RCA/CAPA audits and transition smoothly into long-term plant O&amp;M stores.</p>
+          </button>
         </div>
-        <div class="sla-step-card">
-          <div class="sla-step-num">02</div>
-          <h4>Port &amp; SAP Integration</h4>
-          <p>Activate 24-hr container decantation, MDCC checks, and live SAP MIGO/GRN transaction workflows.</p>
+      </div>
+
+      <div class="sla-detail-banner" id="slaDetailBanner">
+        <div class="sla-detail-left">
+          <span class="sla-detail-phase" id="slaDetailPhase">PHASE 01 // DAY 01–07 MOBILIZATION</span>
+          <h3 id="slaDetailTitle">Blueprinting Laydown Yards, Racking &amp; Security Perimeters</h3>
+          <p id="slaDetailDesc">Our mobilization engineers survey soil load-bearing capacity, drainage gradients, crane turning radii, and covered shed zoning so bulk deliveries never stall at the gate.</p>
         </div>
-        <div class="sla-step-card">
-          <div class="sla-step-num">03</div>
-          <h4>Active Custody &amp; Audits</h4>
-          <p>Execute FIFO preservation, daily cycle counts, heavy-lift rigging, and contractor material reconciliation.</p>
-        </div>
-        <div class="sla-step-card">
-          <div class="sla-step-num">04</div>
-          <h4>Handover &amp; Steady State</h4>
-          <p>Close discrepancies via RCA/CAPA audits and transition smoothly into long-term plant O&amp;M stores.</p>
+        <div class="sla-detail-deliverables" id="slaDetailDeliverables">
+          <span><i class="fa-solid fa-check"></i> CAD Yard Zoning Plan</span>
+          <span><i class="fa-solid fa-check"></i> MHE &amp; Crane Fleet Roster</span>
+          <span><i class="fa-solid fa-check"></i> Gate Security &amp; EHS SOPs</span>
         </div>
       </div>
 
       <div class="sla-kpi-strip">
         <div class="sla-kpi-item">
-          <strong>24h</strong>
+          <strong class="sla-counter" data-target="24" data-suffix="h">24h</strong>
           <span>Port Container Turnaround</span>
         </div>
         <div class="sla-kpi-item">
-          <strong>99.98%</strong>
+          <strong class="sla-counter" data-target="99.98" data-suffix="%" data-decimals="2">99.98%</strong>
           <span>Stock Ledger Accuracy</span>
         </div>
         <div class="sla-kpi-item">
-          <strong>100%</strong>
+          <strong class="sla-counter" data-target="100" data-suffix="%">100%</strong>
           <span>ISO &amp; Statutory EHS Compliance</span>
         </div>
         <div class="sla-kpi-item">
-          <strong>15+ Yrs</strong>
+          <strong class="sla-counter" data-target="15" data-suffix="+ Yrs">15+ Yrs</strong>
           <span>EPC Leadership Experience</span>
         </div>
       </div>
@@ -937,20 +1058,33 @@
         }
       ];
 
-      // 1. Dynamic Category Filter
+      // 1. Dynamic Category Filter + Live Keyword Search
       const filterBtns = document.querySelectorAll('.srv-filter-btn');
       const cards = document.querySelectorAll('.srv-listing-card');
+      const searchInput = document.getElementById('servicesSearchInput');
+      let currentFilter = 'all';
+
+      const applyDirectoryFilter = () => {
+        const query = (searchInput ? searchInput.value : '').trim().toLowerCase();
+        cards.forEach((card) => {
+          const catMatch = currentFilter === 'all' || card.getAttribute('data-cat') === currentFilter;
+          const textMatch = !query || card.textContent.toLowerCase().includes(query);
+          card.classList.toggle('is-hidden', !(catMatch && textMatch));
+        });
+      };
+
       filterBtns.forEach((btn) => {
         btn.addEventListener('click', () => {
           filterBtns.forEach((b) => b.classList.remove('is-active'));
           btn.classList.add('is-active');
-          const filter = btn.getAttribute('data-filter');
-          cards.forEach((card) => {
-            const match = filter === 'all' || card.getAttribute('data-cat') === filter;
-            card.classList.toggle('is-hidden', !match);
-          });
+          currentFilter = btn.getAttribute('data-filter');
+          applyDirectoryFilter();
         });
       });
+
+      if (searchInput) {
+        searchInput.addEventListener('input', applyDirectoryFilter);
+      }
 
       // 2. Know More Detail Modal
       const modal = document.getElementById('serviceDetailModal');
@@ -1081,15 +1215,160 @@
         });
       });
 
-      // 4. GSAP ScrollTrigger Animations
+      // 4. Interactive SAP S/4HANA Control Tower Switcher
+      const ctNodes = [
+        {
+          tag: 'NODE 01 // PORT GATE TELEMETRY',
+          tcode: 'SAP: ME2N / MIGO 101',
+          title: 'Zero-Demurrage Container Clearance & Inbound Gate Sync',
+          desc: 'Every inbound container is scanned at port gate-out, matched against Purchase Order & Packing List quantities, and routed directly to indexed project yard bays within 24 hours.',
+          m1: ['Port Turnaround SLA', '24 Hrs', '96%'],
+          m2: ['Physical-to-ERP Match', '99.98%', '99%'],
+          checks: [
+            'Automated E-Way Bill, LR & CHA dossier validation before unloading',
+            'Photographic seal & ODC condition log synced to project audit trail',
+            'Instant short/excess/damage (OS&D) alert dispatched to procurement'
+          ]
+        },
+        {
+          tag: 'NODE 02 // YARD & BIN INDEXING',
+          tcode: 'SAP: LT01 / LS24',
+          title: 'Zone-Indexed Open & Covered Yard Allocation with RFID',
+          desc: 'Materials are mapped to high-density racks or heavy-duty open laydown bays with barcode/RFID bin labels, enforcing strict FIFO/FEFO and preservation schedules.',
+          m1: ['Bin Traceability', '100%', '100%'],
+          m2: ['Retrieval Speed Gain', '3.4x Faster', '92%'],
+          checks: [
+            'Segregated bays for PV modules, inverters, alloy piping & hazardous goods',
+            'Preservation timers for nitrogen purging, silica desiccant & anti-rust',
+            'Handheld RFID/barcode verification on every inward and outward pick'
+          ]
+        },
+        {
+          tag: 'NODE 03 // LIVE SAP MIGO & GRN SYNC',
+          tcode: 'SAP: MIGO / MIRO / MB52',
+          title: 'Real-Time Goods Receipt & Contractor Issue Reconciliation',
+          desc: 'Zero-lag posting of GRN, quality inspection lot release, and subcontractor reservation issues directly in SAP S/4HANA—eliminating phantom shortages.',
+          m1: ['GRN Posting Window', '< 2 Hrs', '95%'],
+          m2: ['Phantom Variance', '0.00%', '100%'],
+          checks: [
+            'Same-shift MIGO 101/103/105 posting with MDCC & QA/QC attachment',
+            'Subcontractor free-issue & returnable material reconciliation (541/542)',
+            'Automated three-way invoice match readiness for finance teams'
+          ]
+        },
+        {
+          tag: 'NODE 04 // EXECUTIVE AUDIT TELEMETRY',
+          tcode: 'SAP: MB51 / ZAUDIT',
+          title: 'Daily Cycle-Count Audits, RCA/CAPA & Cloud Portals',
+          desc: 'Project directors access live stock health, ABC/XYZ ageing alerts, digital gate-pass approvals, and audit-ready RCA/CAPA dossiers from anywhere.',
+          m1: ['Cycle-Count Accuracy', '99.98%', '99%'],
+          m2: ['Audit Readiness', '100%', '100%'],
+          checks: [
+            'Daily ABC/FSN cycle counts with zero-tolerance variance sign-off',
+            'Custom web portals for contractor material requisitions & gate passes',
+            'Downloadable statutory EHS, statutory compliance & ISO audit packs'
+          ]
+        }
+      ];
+
+      const ctBtns = document.querySelectorAll('.sap-ct-step-btn');
+      const ctConsole = document.getElementById('sapCtConsole');
+      const ctNodeTag = document.getElementById('ctNodeTag');
+      const ctTcodeBadge = document.getElementById('ctTcodeBadge');
+      const ctConsoleTitle = document.getElementById('ctConsoleTitle');
+      const ctConsoleDesc = document.getElementById('ctConsoleDesc');
+      const ctM1L = document.getElementById('ctMeter1Label');
+      const ctM1V = document.getElementById('ctMeter1Val');
+      const ctM1B = document.getElementById('ctMeter1Bar');
+      const ctM2L = document.getElementById('ctMeter2Label');
+      const ctM2V = document.getElementById('ctMeter2Val');
+      const ctM2B = document.getElementById('ctMeter2Bar');
+      const ctChecks = document.getElementById('ctConsoleChecks');
+
+      ctBtns.forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const idx = parseInt(btn.getAttribute('data-ct-step'), 10);
+          const d = ctNodes[idx];
+          if (!d || !ctConsole) return;
+          ctBtns.forEach((b) => {
+            b.classList.remove('is-active');
+            b.setAttribute('aria-selected', 'false');
+          });
+          btn.classList.add('is-active');
+          btn.setAttribute('aria-selected', 'true');
+          ctNodeTag.textContent = d.tag;
+          ctTcodeBadge.textContent = d.tcode;
+          ctConsoleTitle.textContent = d.title;
+          ctConsoleDesc.textContent = d.desc;
+          ctM1L.textContent = d.m1[0];
+          ctM1V.textContent = d.m1[1];
+          ctM1B.style.width = d.m1[2];
+          ctM2L.textContent = d.m2[0];
+          ctM2V.textContent = d.m2[1];
+          ctM2B.style.width = d.m2[2];
+          ctChecks.innerHTML = d.checks.map((c) => `<li><i class="fa-solid fa-circle-check"></i><span>${c}</span></li>`).join('');
+        });
+      });
+
+      // 5. Interactive 4-Stage Mobilization Stepper
+      const slaStages = [
+        {
+          phase: 'PHASE 01 // DAY 01–07 MOBILIZATION',
+          title: 'Blueprinting Laydown Yards, Racking & Security Perimeters',
+          desc: 'Our mobilization engineers survey soil load-bearing capacity, drainage gradients, crane turning radii, and covered shed zoning so bulk deliveries never stall at the gate.',
+          deliverables: ['CAD Yard Zoning Plan', 'MHE & Crane Fleet Roster', 'Gate Security & EHS SOPs']
+        },
+        {
+          phase: 'PHASE 02 // DAY 08–14 INTEGRATION',
+          title: '24-Hour Port Clearance & Live SAP S/4HANA Activation',
+          desc: 'We deploy CHA-linked port clearance desks at Mundra, Kandla & Nhava Sheva while configuring barcode/RFID handhelds and live MIGO/GRN posting queues.',
+          deliverables: ['24-Hr Decantation Desk', 'SAP MIGO/GRN Templates', 'MDCC & QA/QC Gate Matrix']
+        },
+        {
+          phase: 'PHASE 03 // EXECUTION STEWARDSHIP',
+          title: 'Zero-Variance Custody, FIFO Preservation & Heavy Rigging',
+          desc: 'Dedicated site stewards manage daily crane rigging, contractor free-issue reconciliation, and continuous ABC/XYZ cycle counts with full audit traceability.',
+          deliverables: ['Daily Cycle-Count Logs', 'ODC Crane Rigging Plans', 'Contractor Reconciliation']
+        },
+        {
+          phase: 'PHASE 04 // STEADY-STATE HANDOVER',
+          title: 'RCA/CAPA Closure & Plant O&M Stores Transition',
+          desc: 'Upon project commissioning, we close every open variance via structured RCA/CAPA audits and transition clean, bin-indexed spares into permanent plant O&M stores.',
+          deliverables: ['Zero-Variance Sign-Off', 'O&M Spare Catalog', 'Complete Digital Archive']
+        }
+      ];
+
+      const slaBtns = document.querySelectorAll('.sla-step-card[data-sla-step]');
+      const slaFill = document.getElementById('slaProgressFill');
+      const slaPhase = document.getElementById('slaDetailPhase');
+      const slaTitle = document.getElementById('slaDetailTitle');
+      const slaDesc = document.getElementById('slaDetailDesc');
+      const slaDeliv = document.getElementById('slaDetailDeliverables');
+
+      slaBtns.forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const idx = parseInt(btn.getAttribute('data-sla-step'), 10);
+          const d = slaStages[idx];
+          if (!d) return;
+          slaBtns.forEach((b) => b.classList.remove('is-active'));
+          btn.classList.add('is-active');
+          if (slaFill) slaFill.style.width = `${(idx + 1) * 25}%`;
+          if (slaPhase) slaPhase.textContent = d.phase;
+          if (slaTitle) slaTitle.textContent = d.title;
+          if (slaDesc) slaDesc.textContent = d.desc;
+          if (slaDeliv) slaDeliv.innerHTML = d.deliverables.map((item) => `<span><i class="fa-solid fa-check"></i> ${item}</span>`).join('');
+        });
+      });
+
+      // 6. GSAP ScrollTrigger Animations & KPI Counters
       if (typeof gsap !== 'undefined' && typeof ScrollTrigger !== 'undefined') {
         gsap.registerPlugin(ScrollTrigger);
 
         gsap.from('.services-hero-inner > *', {
-          y: 24,
+          y: 22,
           opacity: 0,
-          duration: 0.72,
-          stagger: 0.1,
+          duration: 0.7,
+          stagger: 0.09,
           ease: 'power3.out'
         });
 
@@ -1107,6 +1386,20 @@
           }
         });
 
+        gsap.from('#sapControlTower .sap-ct-step-btn', {
+          x: -24,
+          opacity: 0,
+          duration: 0.55,
+          stagger: 0.08,
+          ease: 'power3.out',
+          clearProps: 'transform',
+          scrollTrigger: {
+            trigger: '#sapControlTower',
+            start: 'top 82%',
+            toggleActions: 'play none none none'
+          }
+        });
+
         gsap.from('.sla-step-card', {
           y: 28,
           opacity: 0,
@@ -1119,6 +1412,26 @@
             start: 'top 86%',
             toggleActions: 'play none none none'
           }
+        });
+
+        document.querySelectorAll('.sla-counter').forEach((el) => {
+          const target = parseFloat(el.getAttribute('data-target') || '0');
+          const decimals = parseInt(el.getAttribute('data-decimals') || '0', 10);
+          const suffix = el.getAttribute('data-suffix') || '';
+          const obj = { val: 0 };
+          gsap.to(obj, {
+            val: target,
+            duration: 1.4,
+            ease: 'power2.out',
+            scrollTrigger: {
+              trigger: '.sla-kpi-strip',
+              start: 'top 88%',
+              once: true
+            },
+            onUpdate: () => {
+              el.textContent = obj.val.toFixed(decimals) + suffix;
+            }
+          });
         });
       }
     })();
