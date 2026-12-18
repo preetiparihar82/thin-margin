@@ -19,7 +19,7 @@
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" crossorigin="anonymous" referrerpolicy="no-referrer" />
 
   <!-- Main Stylesheet -->
-  <link rel="stylesheet" href="assest/css/style.css?v=165.0">
+  <link rel="stylesheet" href="assest/css/style.css?v=166.0">
 </head>
 <body class="tm-body">
 
@@ -198,38 +198,43 @@
       <span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span>
     </div>
 
-    <!-- Interactive Icon Portal Curtain Reveal (Only M-T Emblem Icon -> Hero Expands From Icon) -->
+    <!-- Interactive Icon Curtain Reveal (Exact 3-Part Shared M-T Emblem -> Split Curtain Motion) -->
     <div class="tm-icon-curtain" id="tmLogoCurtain" aria-hidden="true">
-      <div class="icon-curtain-backdrop" id="iconCurtainBackdrop"></div>
-      <div class="icon-curtain-portal-ring" id="iconCurtainRing"></div>
+      <div class="curtain-panel curtain-panel-left" id="iconCurtainLeft"></div>
+      <div class="curtain-panel curtain-panel-right" id="iconCurtainRight"></div>
+      <div class="icon-curtain-seam" id="iconCurtainSeam"></div>
       <button type="button" class="icon-curtain-emblem" id="iconCurtainEmblem" tabindex="-1" aria-label="Reveal Hero">
-        <svg viewBox="0 0 120 110" fill="none" xmlns="http://www.w3.org/2000/svg" class="tm-emblem-svg">
-          <defs>
-            <linearGradient id="tmRedFront" x1="12" y1="14" x2="108" y2="96" gradientUnits="userSpaceOnUse">
-              <stop offset="0%" stop-color="#ff3b49"/>
-              <stop offset="55%" stop-color="#ee2130"/>
-              <stop offset="100%" stop-color="#b91220"/>
-            </linearGradient>
-            <linearGradient id="tmRedSide" x1="0" y1="0" x2="1" y2="1">
-              <stop offset="0%" stop-color="#9e0e19"/>
-              <stop offset="100%" stop-color="#6e0710"/>
-            </linearGradient>
-            <linearGradient id="tmSteel" x1="40" y1="36" x2="80" y2="96" gradientUnits="userSpaceOnUse">
-              <stop offset="0%" stop-color="#f1f5f9"/>
-              <stop offset="55%" stop-color="#cbd5e1"/>
-              <stop offset="100%" stop-color="#94a3b8"/>
-            </linearGradient>
-          </defs>
-          <!-- Outer 3D Red "M" Frame -->
-          <g class="emblem-m-group">
-            <path d="M16 92V22L60 46L104 22V92H88V48L60 64L32 48V92H16Z" fill="url(#tmRedFront)"/>
-            <path d="M16 22L24 16L60 36L96 16L104 22L60 46L16 22Z" fill="#ff5a67"/>
-            <path d="M104 22L110 27V97L104 92V22Z" fill="url(#tmRedSide)"/>
+        <svg viewBox="0 0 120 116" fill="none" xmlns="http://www.w3.org/2000/svg" class="tm-emblem-svg">
+          <!-- Top Grey Isometric Diamond -->
+          <g class="emblem-diamond-group">
+            <polygon points="60,8 78,16 60,24 42,16" fill="#d1d5db"/>
+            <polygon points="42,16 60,24 60,28 42,20" fill="#9ca3af"/>
+            <polygon points="78,16 60,24 60,28 78,20" fill="#6b7280"/>
           </g>
-          <!-- Inner Interlocking Steel "T" Pillar -->
+          <!-- Outer 3D Isometric Red "M" -->
+          <g class="emblem-m-group">
+            <!-- Top faces -->
+            <polygon points="18,30 34,22 60,36 44,44" fill="#ff4d5a"/>
+            <polygon points="102,30 86,22 60,36 76,44" fill="#ff3b49"/>
+            <!-- Left leg front & inner side -->
+            <polygon points="18,30 44,44 44,62 32,55 32,102 18,94" fill="#ee2130"/>
+            <polygon points="32,55 44,62 44,96 32,102" fill="#99111b"/>
+            <!-- Right leg front & inner side -->
+            <polygon points="102,30 76,44 76,62 88,55 88,102 102,94" fill="#c81624"/>
+            <polygon points="88,55 76,62 76,96 88,102" fill="#820c15"/>
+            <!-- Center V-wedge front -->
+            <polygon points="44,44 60,36 76,44 60,54" fill="#ee2130"/>
+            <polygon points="44,44 60,54 60,68 44,58" fill="#d61826"/>
+            <polygon points="76,44 60,54 60,68 76,58" fill="#a3101b"/>
+          </g>
+          <!-- Inner Nested 3D Isometric Grey "T" -->
           <g class="emblem-t-group">
-            <path d="M40 44H80V56H66V94H54V56H40V44Z" fill="url(#tmSteel)"/>
-            <path d="M40 44L46 39H86L80 44H40Z" fill="#ffffff"/>
+            <polygon points="38,68 60,58 82,68 60,78" fill="#e5e7eb"/>
+            <polygon points="38,68 60,78 60,88 53,84 53,106 38,98" fill="#b4bac2"/>
+            <polygon points="38,68 53,75 53,84 38,77" fill="#cbd5e1"/>
+            <polygon points="82,68 60,78 60,88 67,84 67,106 82,98" fill="#8b929e"/>
+            <polygon points="53,75 60,78 60,109 53,106" fill="#cbd5e1"/>
+            <polygon points="67,75 60,78 60,109 67,106" fill="#94a3b8"/>
           </g>
         </svg>
       </button>
@@ -1895,7 +1900,7 @@
   <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/MotionPathPlugin.min.js" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
 
   <!-- Main JavaScript File -->
-  <script src="assest/js/main.js?v=129.0"></script>
+  <script src="assest/js/main.js?v=130.0"></script>
 
 </body>
 </html>

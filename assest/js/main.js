@@ -80,14 +80,16 @@ function initThinMargin() {
     }
   };
 
-  // Interactive Icon Portal Curtain Reveal -> hero expands directly out of the M-T emblem
+  // Interactive Icon Split Curtain Reveal -> 3-part M-T emblem assembles -> curtains slide open -> hero reveals
   if (tmLogoCurtain) {
-    const backdrop = document.getElementById('iconCurtainBackdrop');
-    const portalRing = document.getElementById('iconCurtainRing');
+    const leftPanel = document.getElementById('iconCurtainLeft');
+    const rightPanel = document.getElementById('iconCurtainRight');
+    const seamLine = document.getElementById('iconCurtainSeam');
     const emblemBtn = document.getElementById('iconCurtainEmblem');
     const emblemSvg = emblemBtn ? emblemBtn.querySelector('.tm-emblem-svg') : null;
     const emblemM = tmLogoCurtain.querySelector('.emblem-m-group');
     const emblemT = tmLogoCurtain.querySelector('.emblem-t-group');
+    const emblemDiamond = tmLogoCurtain.querySelector('.emblem-diamond-group');
     let curtainFinished = false;
 
     // Interactive mouse 3D tilt on the emblem icon
@@ -99,13 +101,12 @@ function initThinMargin() {
       emblemSvg.style.transform = `rotateX(${(-ny * 22).toFixed(1)}deg) rotateY(${(nx * 26).toFixed(1)}deg)`;
     });
 
-    const playPortalOpen = () => {
+    const playCurtainOpen = () => {
       if (curtainFinished) return;
       curtainFinished = true;
       tmLogoCurtain.style.pointerEvents = 'none';
 
-      if (typeof gsap !== 'undefined' && backdrop && portalRing && emblemBtn) {
-        const holeProxy = { r: 0 };
+      if (typeof gsap !== 'undefined' && leftPanel && rightPanel && emblemBtn) {
         const openTl = gsap.timeline({
           onComplete: () => {
             tmLogoCurtain.classList.add('is-curtain-done');
@@ -113,37 +114,32 @@ function initThinMargin() {
         });
 
         openTl
-          .to(portalRing, { scale: 1.15, opacity: 1, duration: 0.35, ease: 'power2.out' }, 0)
-          .to(emblemBtn, { scale: 2.35, opacity: 0, duration: 0.65, ease: 'power3.in' }, 0.08)
-          .to(portalRing, { scale: 14, opacity: 0, duration: 0.88, ease: 'expo.inOut' }, 0.1)
-          .to(holeProxy, {
-            r: 120,
-            duration: 0.92,
-            ease: 'expo.inOut',
-            onUpdate: () => {
-              backdrop.style.setProperty('--portal-hole', `${holeProxy.r.toFixed(1)}%`);
-            }
-          }, 0.1)
-          .call(triggerHeroBarsAndText, null, 0.28);
+          .to(seamLine, { scaleY: 1, opacity: 1, duration: 0.28, ease: 'power2.out' }, 0)
+          .to(emblemBtn, { scale: 1.25, opacity: 0, duration: 0.48, ease: 'power3.in' }, 0.08)
+          .to(seamLine, { opacity: 0, duration: 0.25 }, 0.28)
+          .to(leftPanel, { x: '-102%', duration: 0.88, ease: 'expo.inOut' }, 0.16)
+          .to(rightPanel, { x: '102%', duration: 0.88, ease: 'expo.inOut' }, 0.16)
+          .call(triggerHeroBarsAndText, null, 0.34);
       } else {
         tmLogoCurtain.classList.add('is-curtain-done');
         triggerHeroBarsAndText();
       }
     };
 
-    if (typeof gsap !== 'undefined' && emblemM && emblemT && emblemBtn) {
+    if (typeof gsap !== 'undefined' && emblemM && emblemT && emblemDiamond && emblemBtn) {
       const introTl = gsap.timeline();
       introTl
-        .fromTo(emblemM, { y: -18, scale: 0.72, opacity: 0, transformOrigin: 'center' }, { y: 0, scale: 1, opacity: 1, duration: 0.52, ease: 'back.out(1.7)' })
-        .fromTo(emblemT, { y: 22, scale: 0.75, opacity: 0, transformOrigin: 'center' }, { y: 0, scale: 1, opacity: 1, duration: 0.48, ease: 'back.out(1.8)' }, '-=0.28')
-        .to(emblemBtn, { scale: 1.06, duration: 0.25, yoyo: true, repeat: 1, ease: 'sine.inOut' }, '+=0.05')
-        .call(playPortalOpen);
+        .fromTo(emblemM, { y: -16, scale: 0.72, opacity: 0, transformOrigin: 'center' }, { y: 0, scale: 1, opacity: 1, duration: 0.48, ease: 'back.out(1.7)' })
+        .fromTo(emblemT, { y: 20, scale: 0.75, opacity: 0, transformOrigin: 'center' }, { y: 0, scale: 1, opacity: 1, duration: 0.44, ease: 'back.out(1.8)' }, '-=0.25')
+        .fromTo(emblemDiamond, { y: -18, scale: 0.5, opacity: 0, transformOrigin: 'center' }, { y: 0, scale: 1, opacity: 1, duration: 0.38, ease: 'back.out(2)' }, '-=0.2')
+        .to(emblemBtn, { scale: 1.07, duration: 0.22, yoyo: true, repeat: 1, ease: 'sine.inOut' }, '+=0.05')
+        .call(playCurtainOpen);
     } else {
-      setTimeout(playPortalOpen, 650);
+      setTimeout(playCurtainOpen, 700);
     }
 
     if (emblemBtn) {
-      emblemBtn.addEventListener('click', playPortalOpen);
+      emblemBtn.addEventListener('click', playCurtainOpen);
     }
   } else {
     triggerHeroBarsAndText();
