@@ -199,8 +199,8 @@
 
 .services-search-wrap input {
   width: 100%;
-  padding: 10px 14px 10px 40px;
-  border-radius: 8px;
+  padding: 10px 18px 10px 42px;
+  border-radius: 999px;
   border: 1px solid #dce3ec;
   background: #ffffff;
   font-size: 13.5px;
@@ -211,77 +211,65 @@
 
 .services-search-wrap input:focus {
   border-color: var(--color-accent);
-  box-shadow: 0 0 0 3px rgba(229, 25, 42, 0.10);
+  box-shadow: 0 0 0 4px rgba(229, 25, 42, 0.10);
 }
 
 .services-filter-bar {
   display: flex;
   flex-wrap: wrap;
   justify-content: center;
-  gap: 8px;
+  gap: 10px;
   margin: 30px 0 42px;
 }
 
 .srv-filter-btn {
-  border: 1px solid #dce3ec;
+  border: 1.5px solid #e2e8f0;
   background: #ffffff;
   color: #475569;
   font-family: var(--font-heading);
-  font-size: 12.5px;
+  font-size: 13px;
   font-weight: 700;
-  letter-spacing: 0.02em;
-  padding: 10px 18px;
-  border-radius: 8px;
+  padding: 10px 22px;
+  border-radius: 999px;
   cursor: pointer;
-  transition: all 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+  transition: all 0.28s cubic-bezier(0.16, 1, 0.3, 1);
 }
 
 .srv-filter-btn:hover {
-  border-color: #0f172a;
+  border-color: rgba(238, 33, 48, 0.45);
   color: #0f172a;
 }
 
 .srv-filter-btn.is-active {
-  background: #0f172a;
-  border-color: #0f172a;
+  background: var(--color-accent);
+  border-color: var(--color-accent);
   color: #ffffff;
-  box-shadow: 0 8px 20px rgba(15, 23, 42, 0.14);
+  box-shadow: 0 10px 24px rgba(238, 33, 48, 0.22);
 }
 
 .services-listing-grid {
   display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 26px;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 24px;
 }
 
 .srv-listing-card {
   position: relative;
   background: #ffffff;
   border: 1px solid #e2e8f0;
-  border-radius: 12px;
+  border-radius: 22px;
   overflow: hidden;
-  display: flex;
-  flex-direction: column;
-  box-shadow: 0 8px 24px rgba(15, 23, 42, 0.04);
-  transition: transform 0.35s cubic-bezier(0.16, 1, 0.3, 1), border-color 0.3s ease, box-shadow 0.35s ease;
+  display: grid;
+  grid-template-columns: 210px 1fr;
+  min-height: 255px;
+  box-shadow: 0 10px 30px rgba(15, 23, 42, 0.05);
+  transition: transform 0.35s cubic-bezier(0.16, 1, 0.3, 1), border-color 0.3s ease, box-shadow 0.35s ease, background 0.3s ease;
 }
 
-.srv-listing-card::before {
-  content: '';
-  position: absolute;
-  top: 0;
-  left: 0;
-  right: 0;
-  height: 3px;
-  background: linear-gradient(90deg, #e5192a, #0f172a);
-  transform: scaleX(0);
-  transform-origin: left center;
-  transition: transform 0.35s cubic-bezier(0.16, 1, 0.3, 1);
-  z-index: 5;
-}
-
-.srv-listing-card:hover::before {
-  transform: scaleX(1);
+.srv-listing-card:last-child:not(.is-hidden) {
+  grid-column: 1 / -1;
+  grid-template-columns: 320px 1fr;
+  min-height: 230px;
 }
 
 .srv-listing-card.is-hidden {
@@ -289,14 +277,16 @@
 }
 
 .srv-listing-card:hover {
-  transform: translateY(-6px);
-  border-color: rgba(15, 23, 42, 0.22);
-  box-shadow: 0 20px 44px rgba(15, 23, 42, 0.10);
+  transform: translateY(-5px);
+  border-color: rgba(229, 25, 42, 0.38);
+  background: linear-gradient(135deg, #ffffff 65%, #fff5f6 100%);
+  box-shadow: 0 22px 46px rgba(15, 23, 42, 0.10);
 }
 
 .srv-card-media {
   position: relative;
-  height: 205px;
+  height: 100%;
+  min-height: 230px;
   overflow: hidden;
   background: #0c0e12;
 }
@@ -310,83 +300,83 @@
 }
 
 .srv-listing-card:hover .srv-card-media img {
-  transform: scale(1.06);
+  transform: scale(1.08);
 }
 
 .srv-card-media::after {
   content: '';
   position: absolute;
   inset: 0;
-  background: linear-gradient(180deg, rgba(12, 14, 18, 0.10) 0%, rgba(12, 14, 18, 0.68) 100%);
+  background: linear-gradient(180deg, rgba(12, 14, 18, 0.18) 0%, rgba(12, 14, 18, 0.72) 100%);
   pointer-events: none;
 }
 
 .srv-card-num {
   position: absolute;
-  top: 0;
-  left: 0;
+  top: 14px;
+  left: 14px;
   z-index: 2;
-  padding: 8px 14px;
-  border-radius: 0 0 10px 0;
-  background: #0f172a;
+  padding: 5px 12px;
+  border-radius: 999px;
+  background: rgba(15, 23, 42, 0.85);
+  backdrop-filter: blur(6px);
   color: #ffffff;
   font-family: var(--font-number);
-  font-size: 12px;
+  font-size: 11.5px;
   font-weight: 800;
-  letter-spacing: 0.1em;
+  letter-spacing: 0.08em;
 }
 
 .srv-card-cat {
   position: absolute;
   bottom: 14px;
-  left: 16px;
+  left: 14px;
+  right: 14px;
   z-index: 2;
-  padding: 5px 11px;
-  border-radius: 4px;
-  border-left: 3px solid #e5192a;
-  background: rgba(15, 23, 42, 0.82);
-  backdrop-filter: blur(6px);
-  color: #ffffff;
+  width: fit-content;
+  padding: 5px 12px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.94);
+  color: #0f172a;
   font-family: var(--font-heading);
-  font-size: 10.5px;
-  font-weight: 700;
-  letter-spacing: 0.08em;
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 0.06em;
   text-transform: uppercase;
 }
 
 .srv-card-body {
-  padding: 22px 22px 20px;
+  padding: 22px 24px;
   display: flex;
   flex-direction: column;
-  flex: 1;
+  justify-content: space-between;
 }
 
 .srv-card-title-row {
   display: flex;
   align-items: center;
   gap: 12px;
-  margin-bottom: 12px;
+  margin-bottom: 10px;
 }
 
 .srv-card-icon {
-  width: 38px;
-  height: 38px;
-  border-radius: 8px;
-  background: #fff1f2;
-  border: 1px solid rgba(229, 25, 42, 0.16);
+  width: 40px;
+  height: 40px;
+  border-radius: 12px;
+  background: rgba(229, 25, 42, 0.09);
   color: var(--color-accent);
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  font-size: 15px;
+  font-size: 16px;
   flex-shrink: 0;
-  transition: background 0.3s ease, color 0.3s ease, border-color 0.3s ease;
+  transition: background 0.3s ease, color 0.3s ease, transform 0.3s ease;
 }
 
 .srv-listing-card:hover .srv-card-icon {
   background: var(--color-accent);
-  border-color: var(--color-accent);
   color: #ffffff;
+  transform: scale(1.06);
 }
 
 .srv-card-body h3 {
@@ -399,20 +389,19 @@
 }
 
 .srv-card-desc {
-  font-size: 13.5px;
-  line-height: 1.62;
+  font-size: 13.4px;
+  line-height: 1.6;
   color: #475569;
-  margin: 0 0 16px;
+  margin: 0 0 12px;
 }
 
 .srv-card-points {
   list-style: none;
-  padding: 12px 0 0;
-  margin: 0 0 18px;
-  border-top: 1px dashed #e2e8f0;
+  padding: 0;
+  margin: 0 0 16px;
   display: flex;
   flex-direction: column;
-  gap: 7px;
+  gap: 6px;
   flex: 1;
 }
 
@@ -420,7 +409,7 @@
   display: flex;
   align-items: center;
   gap: 8px;
-  font-size: 12.8px;
+  font-size: 12.6px;
   font-weight: 600;
   color: #334155;
 }
@@ -442,25 +431,25 @@
 .srv-know-more-btn {
   display: inline-flex;
   align-items: center;
-  gap: 8px;
-  padding: 9px 16px;
-  border-radius: 6px;
-  border: 1px solid #0f172a;
-  background: #0f172a;
+  gap: 9px;
+  padding: 9px 18px;
+  border-radius: 999px;
+  border: 1.5px solid var(--color-accent);
+  background: var(--color-accent);
   color: #ffffff;
   font-family: var(--font-heading);
   font-size: 12px;
   font-weight: 700;
-  letter-spacing: 0.04em;
-  text-transform: uppercase;
+  letter-spacing: 0.03em;
   cursor: pointer;
-  transition: all 0.25s ease;
+  transition: background 0.25s ease, transform 0.25s ease, box-shadow 0.25s ease;
 }
 
 .srv-know-more-btn:hover {
-  background: var(--color-accent);
-  border-color: var(--color-accent);
-  transform: translateX(2px);
+  background: #c81624;
+  border-color: #c81624;
+  transform: translateY(-2px);
+  box-shadow: 0 10px 22px rgba(229, 25, 42, 0.24);
 }
 
 .srv-know-more-btn i {
@@ -473,14 +462,33 @@
 }
 
 .srv-sla-chip {
-  font-family: monospace;
-  font-size: 11.5px;
+  padding: 5px 12px;
+  border-radius: 999px;
+  background: #f1f5f9;
+  font-size: 11px;
   font-weight: 700;
   color: #475569;
-  background: #f1f5f9;
-  border: 1px solid #e2e8f0;
-  border-radius: 4px;
-  padding: 5px 9px;
+}
+
+@media (max-width: 1080px) {
+  .services-listing-grid {
+    grid-template-columns: 1fr;
+  }
+  .srv-listing-card,
+  .srv-listing-card:last-child:not(.is-hidden) {
+    grid-template-columns: 240px 1fr;
+  }
+}
+
+@media (max-width: 640px) {
+  .srv-listing-card,
+  .srv-listing-card:last-child:not(.is-hidden) {
+    grid-template-columns: 1fr;
+  }
+  .srv-card-media {
+    min-height: 190px;
+    height: 190px;
+  }
 }
 
 /* 3. DYNAMIC SECTOR EXECUTION MATRIX (DARK EDITORIAL CONTRAST SECTION) */
