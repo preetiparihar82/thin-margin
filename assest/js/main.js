@@ -89,16 +89,24 @@ function initThinMargin() {
       const morphProxy = { r: 0 };
       const tl = gsap.timeline({
         onComplete: () => {
-          curtainBg.style.setProperty('--curtain-hole', '135%');
+          curtainBg.style.setProperty('--curtain-hole', '140%');
           tmLogoCurtain.classList.add('is-curtain-done');
         }
       });
 
       tl
         .fromTo(emblemBox, { scale: 0.16, opacity: 0 }, { scale: 1.05, opacity: 1, duration: 0.62, ease: 'back.out(1.45)' })
+        .to(morphProxy, {
+          r: 9,
+          duration: 0.62,
+          ease: 'power2.out',
+          onUpdate: () => {
+            curtainBg.style.setProperty('--curtain-hole', `${morphProxy.r.toFixed(1)}%`);
+          }
+        }, '<')
         .to(emblemBox, { scale: 3.4, opacity: 0, duration: 0.88, ease: 'expo.inOut' }, '+=0.08')
         .to(morphProxy, {
-          r: 135,
+          r: 140,
           duration: 0.92,
           ease: 'expo.inOut',
           onUpdate: () => {
@@ -107,7 +115,7 @@ function initThinMargin() {
         }, '<')
         .call(triggerHeroBarsAndText, null, '-=0.58');
     } else {
-      if (curtainBg) curtainBg.style.setProperty('--curtain-hole', '135%');
+      if (curtainBg) curtainBg.style.setProperty('--curtain-hole', '140%');
       tmLogoCurtain.classList.add('is-curtain-done');
       triggerHeroBarsAndText();
     }
