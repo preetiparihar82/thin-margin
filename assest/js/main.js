@@ -80,16 +80,16 @@ function initThinMargin() {
     }
   };
 
-  // Morph-Motion Icon Reveal -> Exact transparent M-T emblem scales small -> big while morphing hero BG outward
+  // Full-Viewport Morph-Motion Icon Reveal -> Exact transparent M-T emblem scales small -> big while morphing the entire site outward
   if (tmLogoCurtain) {
-    const heroSectionEl = document.getElementById('home');
+    const curtainBg = document.getElementById('iconCurtainBg');
     const emblemBox = document.getElementById('iconCurtainEmblem');
 
-    if (typeof gsap !== 'undefined' && emblemBox && heroSectionEl) {
+    if (typeof gsap !== 'undefined' && emblemBox && curtainBg) {
       const morphProxy = { r: 0 };
       const tl = gsap.timeline({
         onComplete: () => {
-          heroSectionEl.style.setProperty('--hero-morph', '130%');
+          curtainBg.style.setProperty('--curtain-hole', '135%');
           tmLogoCurtain.classList.add('is-curtain-done');
         }
       });
@@ -98,16 +98,16 @@ function initThinMargin() {
         .fromTo(emblemBox, { scale: 0.16, opacity: 0 }, { scale: 1.05, opacity: 1, duration: 0.62, ease: 'back.out(1.45)' })
         .to(emblemBox, { scale: 3.4, opacity: 0, duration: 0.88, ease: 'expo.inOut' }, '+=0.08')
         .to(morphProxy, {
-          r: 130,
+          r: 135,
           duration: 0.92,
           ease: 'expo.inOut',
           onUpdate: () => {
-            heroSectionEl.style.setProperty('--hero-morph', `${morphProxy.r.toFixed(1)}%`);
+            curtainBg.style.setProperty('--curtain-hole', `${morphProxy.r.toFixed(1)}%`);
           }
         }, '<')
         .call(triggerHeroBarsAndText, null, '-=0.58');
     } else {
-      if (heroSectionEl) heroSectionEl.style.setProperty('--hero-morph', '130%');
+      if (curtainBg) curtainBg.style.setProperty('--curtain-hole', '135%');
       tmLogoCurtain.classList.add('is-curtain-done');
       triggerHeroBarsAndText();
     }
