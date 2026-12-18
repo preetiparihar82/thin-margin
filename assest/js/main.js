@@ -80,11 +80,10 @@ function initThinMargin() {
     }
   };
 
-  // Interactive Icon Split Curtain Reveal -> 3-part M-T emblem assembles -> curtains slide open -> hero reveals
+  // Interactive Icon Split Curtain Reveal -> 3-part M-T emblem assembles -> seamless curtains slide open -> hero reveals
   if (tmLogoCurtain) {
     const leftPanel = document.getElementById('iconCurtainLeft');
     const rightPanel = document.getElementById('iconCurtainRight');
-    const seamLine = document.getElementById('iconCurtainSeam');
     const emblemBtn = document.getElementById('iconCurtainEmblem');
     const emblemSvg = emblemBtn ? emblemBtn.querySelector('.tm-emblem-svg') : null;
     const emblemM = tmLogoCurtain.querySelector('.emblem-m-group');
@@ -114,12 +113,10 @@ function initThinMargin() {
         });
 
         openTl
-          .to(seamLine, { scaleY: 1, opacity: 1, duration: 0.28, ease: 'power2.out' }, 0)
-          .to(emblemBtn, { scale: 1.25, opacity: 0, duration: 0.48, ease: 'power3.in' }, 0.08)
-          .to(seamLine, { opacity: 0, duration: 0.25 }, 0.28)
-          .to(leftPanel, { x: '-102%', duration: 0.88, ease: 'expo.inOut' }, 0.16)
-          .to(rightPanel, { x: '102%', duration: 0.88, ease: 'expo.inOut' }, 0.16)
-          .call(triggerHeroBarsAndText, null, 0.34);
+          .to(emblemBtn, { scale: 1.25, opacity: 0, duration: 0.45, ease: 'power3.in' }, 0.05)
+          .to(leftPanel, { x: '-102%', duration: 0.85, ease: 'expo.inOut' }, 0.14)
+          .to(rightPanel, { x: '102%', duration: 0.85, ease: 'expo.inOut' }, 0.14)
+          .call(triggerHeroBarsAndText, null, 0.32);
       } else {
         tmLogoCurtain.classList.add('is-curtain-done');
         triggerHeroBarsAndText();

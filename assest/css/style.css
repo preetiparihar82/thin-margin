@@ -6805,33 +6805,17 @@ div[id] {
   top: 0;
   bottom: 0;
   width: 50.5%;
-  background: linear-gradient(155deg, #090b10 0%, #141923 68%, #260a10 100%);
+  background: #0a0c12;
   will-change: transform;
   z-index: 1;
 }
 
 .curtain-panel-left {
   left: 0;
-  border-right: 1px solid rgba(238, 33, 48, 0.28);
 }
 
 .curtain-panel-right {
   right: 0;
-  border-left: 1px solid rgba(238, 33, 48, 0.28);
-}
-
-.icon-curtain-seam {
-  position: absolute;
-  top: 0;
-  bottom: 0;
-  left: 50%;
-  width: 2px;
-  margin-left: -1px;
-  background: linear-gradient(180deg, transparent 0%, rgba(238, 33, 48, 0.85) 50%, transparent 100%);
-  z-index: 2;
-  opacity: 0;
-  transform: scaleY(0);
-  will-change: transform, opacity;
 }
 
 .icon-curtain-emblem {
