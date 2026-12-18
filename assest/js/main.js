@@ -80,63 +80,26 @@ function initThinMargin() {
     }
   };
 
-  // Interactive Icon Split Curtain Reveal -> 3-part M-T emblem assembles -> seamless curtains slide open -> hero reveals
+  // Small-to-Big Icon Curtain Reveal -> Exact M-T emblem scales small -> big -> center-outward bars & hero reveal
   if (tmLogoCurtain) {
-    const leftPanel = document.getElementById('iconCurtainLeft');
-    const rightPanel = document.getElementById('iconCurtainRight');
-    const emblemBtn = document.getElementById('iconCurtainEmblem');
-    const emblemSvg = emblemBtn ? emblemBtn.querySelector('.tm-emblem-svg') : null;
-    const emblemM = tmLogoCurtain.querySelector('.emblem-m-group');
-    const emblemT = tmLogoCurtain.querySelector('.emblem-t-group');
-    const emblemDiamond = tmLogoCurtain.querySelector('.emblem-diamond-group');
-    let curtainFinished = false;
-
-    // Interactive mouse 3D tilt on the emblem icon
-    tmLogoCurtain.addEventListener('mousemove', (e) => {
-      if (!emblemSvg || curtainFinished) return;
-      const rect = tmLogoCurtain.getBoundingClientRect();
-      const nx = (e.clientX - rect.left) / rect.width - 0.5;
-      const ny = (e.clientY - rect.top) / rect.height - 0.5;
-      emblemSvg.style.transform = `rotateX(${(-ny * 22).toFixed(1)}deg) rotateY(${(nx * 26).toFixed(1)}deg)`;
-    });
-
-    const playCurtainOpen = () => {
-      if (curtainFinished) return;
-      curtainFinished = true;
-      tmLogoCurtain.style.pointerEvents = 'none';
-
-      if (typeof gsap !== 'undefined' && leftPanel && rightPanel && emblemBtn) {
-        const openTl = gsap.timeline({
-          onComplete: () => {
-            tmLogoCurtain.classList.add('is-curtain-done');
-          }
-        });
-
-        openTl
-          .to(emblemBtn, { scale: 1.25, opacity: 0, duration: 0.45, ease: 'power3.in' }, 0.05)
-          .to(leftPanel, { x: '-102%', duration: 0.85, ease: 'expo.inOut' }, 0.14)
-          .to(rightPanel, { x: '102%', duration: 0.85, ease: 'expo.inOut' }, 0.14)
-          .call(triggerHeroBarsAndText, null, 0.32);
-      } else {
-        tmLogoCurtain.classList.add('is-curtain-done');
-        triggerHeroBarsAndText();
-      }
-    };
-
-    if (typeof gsap !== 'undefined' && emblemM && emblemT && emblemDiamond && emblemBtn) {
-      const introTl = gsap.timeline();
-      introTl
-        .fromTo(emblemM, { y: -16, scale: 0.72, opacity: 0, transformOrigin: 'center' }, { y: 0, scale: 1, opacity: 1, duration: 0.48, ease: 'back.out(1.7)' })
-        .fromTo(emblemT, { y: 20, scale: 0.75, opacity: 0, transformOrigin: 'center' }, { y: 0, scale: 1, opacity: 1, duration: 0.44, ease: 'back.out(1.8)' }, '-=0.25')
-        .fromTo(emblemDiamond, { y: -18, scale: 0.5, opacity: 0, transformOrigin: 'center' }, { y: 0, scale: 1, opacity: 1, duration: 0.38, ease: 'back.out(2)' }, '-=0.2')
-        .to(emblemBtn, { scale: 1.07, duration: 0.22, yoyo: true, repeat: 1, ease: 'sine.inOut' }, '+=0.05')
-        .call(playCurtainOpen);
+    const emblemBox = document.getElementById('iconCurtainEmblem');
+    if (typeof gsap !== 'undefined' && emblemBox) {
+      const tl = gsap.timeline({
+        onComplete: () => {
+          tmLogoCurtain.classList.add('is-curtain-done');
+        }
+      });
+      tl
+        .fromTo(
+          emblemBox,
+          { scale: 0.14, opacity: 0 },
+          { scale: 1.05, opacity: 1, duration: 0.68, ease: 'back.out(1.45)' }
+        )
+        .call(triggerHeroBarsAndText, null, 0.42)
+        .to(emblemBox, { scale: 3.1, opacity: 0, duration: 0.72, ease: 'power3.inOut' }, 0.68);
     } else {
-      setTimeout(playCurtainOpen, 700);
-    }
-
-    if (emblemBtn) {
-      emblemBtn.addEventListener('click', playCurtainOpen);
+      tmLogoCurtain.classList.add('is-curtain-done');
+      triggerHeroBarsAndText();
     }
   } else {
     triggerHeroBarsAndText();
