@@ -80,13 +80,10 @@ function initThinMargin() {
     }
   };
 
-  // Morph-Motion Icon Reveal -> Transparent 3-part M-T emblem scales small -> big while morphing hero BG outward
+  // Morph-Motion Icon Reveal -> Exact transparent M-T emblem scales small -> big while morphing hero BG outward
   if (tmLogoCurtain) {
     const heroSectionEl = document.getElementById('home');
     const emblemBox = document.getElementById('iconCurtainEmblem');
-    const emblemM = tmLogoCurtain.querySelector('.emblem-m-group');
-    const emblemT = tmLogoCurtain.querySelector('.emblem-t-group');
-    const emblemDiamond = tmLogoCurtain.querySelector('.emblem-diamond-group');
 
     if (typeof gsap !== 'undefined' && emblemBox && heroSectionEl) {
       const morphProxy = { r: 0 };
@@ -98,9 +95,7 @@ function initThinMargin() {
       });
 
       tl
-        .fromTo(emblemM, { y: -14, scale: 0.45, opacity: 0, transformOrigin: 'center' }, { y: 0, scale: 1, opacity: 1, duration: 0.44, ease: 'back.out(1.7)' })
-        .fromTo(emblemT, { y: 16, scale: 0.45, opacity: 0, transformOrigin: 'center' }, { y: 0, scale: 1, opacity: 1, duration: 0.40, ease: 'back.out(1.7)' }, '-=0.22')
-        .fromTo(emblemDiamond, { y: -14, scale: 0.35, opacity: 0, transformOrigin: 'center' }, { y: 0, scale: 1, opacity: 1, duration: 0.34, ease: 'back.out(1.9)' }, '-=0.18')
+        .fromTo(emblemBox, { scale: 0.16, opacity: 0 }, { scale: 1.05, opacity: 1, duration: 0.62, ease: 'back.out(1.45)' })
         .to(emblemBox, { scale: 3.4, opacity: 0, duration: 0.88, ease: 'expo.inOut' }, '+=0.08')
         .to(morphProxy, {
           r: 130,
@@ -110,7 +105,7 @@ function initThinMargin() {
             heroSectionEl.style.setProperty('--hero-morph', `${morphProxy.r.toFixed(1)}%`);
           }
         }, '<')
-        .call(triggerHeroBarsAndText, null, '-=0.62');
+        .call(triggerHeroBarsAndText, null, '-=0.58');
     } else {
       if (heroSectionEl) heroSectionEl.style.setProperty('--hero-morph', '130%');
       tmLogoCurtain.classList.add('is-curtain-done');
