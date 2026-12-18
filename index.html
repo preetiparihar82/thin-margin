@@ -19,7 +19,7 @@
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" crossorigin="anonymous" referrerpolicy="no-referrer" />
 
   <!-- Main Stylesheet -->
-  <link rel="stylesheet" href="assest/css/style.css?v=168.0">
+  <link rel="stylesheet" href="assest/css/style.css?v=169.0">
 </head>
 <body class="tm-body">
 
@@ -198,10 +198,33 @@
       <span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span>
     </div>
 
-    <!-- Small-to-Big Icon Curtain Reveal (Exact M-T Emblem Icon, No Black BG) -->
+    <!-- Morph-Motion Icon Reveal (Transparent 3-Part M-T Emblem -> Hero Morphs Open Outward, No White/Black Box) -->
     <div class="tm-icon-curtain" id="tmLogoCurtain" aria-hidden="true">
       <div class="icon-curtain-emblem" id="iconCurtainEmblem">
-        <img src="assest/images/tm_emblem_icon.png" alt="Thin Margin" class="tm-emblem-img">
+        <svg viewBox="0 0 120 116" fill="none" xmlns="http://www.w3.org/2000/svg" class="tm-emblem-svg">
+          <g class="emblem-diamond-group">
+            <polygon points="60,8 78,16 60,24 42,16" fill="#e2e8f0"/>
+            <polygon points="42,16 60,24 60,28 42,20" fill="#b4bac2"/>
+            <polygon points="78,16 60,24 60,28 78,20" fill="#8b929e"/>
+          </g>
+          <g class="emblem-m-group">
+            <polygon points="18,30 33,22 60,36 45,44" fill="#ff4d5a"/>
+            <polygon points="102,30 87,22 60,36 75,44" fill="#ff3b49"/>
+            <polygon points="18,30 33,38 33,102 18,94" fill="#ee2130"/>
+            <polygon points="33,38 44,44 44,96 33,102" fill="#9e0e19"/>
+            <polygon points="102,30 87,38 87,102 102,94" fill="#c81624"/>
+            <polygon points="87,38 76,44 76,96 87,102" fill="#820c15"/>
+            <polygon points="33,38 60,52 60,66 33,52" fill="#ee2130"/>
+            <polygon points="87,38 60,52 60,66 87,52" fill="#b91220"/>
+          </g>
+          <g class="emblem-t-group">
+            <polygon points="38,68 60,57 82,68 60,79" fill="#e5e7eb"/>
+            <polygon points="38,68 54,76 54,86 38,78" fill="#b4bac2"/>
+            <polygon points="82,68 66,76 66,86 82,78" fill="#8b929e"/>
+            <polygon points="54,76 60,79 60,108 54,104" fill="#cbd5e1"/>
+            <polygon points="66,76 60,79 60,108 66,104" fill="#94a3b8"/>
+          </g>
+        </svg>
       </div>
     </div>
 
@@ -1865,7 +1888,7 @@
   <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/MotionPathPlugin.min.js" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
 
   <!-- Main JavaScript File -->
-  <script src="assest/js/main.js?v=132.0"></script>
+  <script src="assest/js/main.js?v=133.0"></script>
 
 </body>
 </html>

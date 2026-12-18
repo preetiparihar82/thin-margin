@@ -1092,10 +1092,11 @@ div[id] {
   align-items: center;
   justify-content: center;
   padding: 85px 0;
-  background-color: var(--color-dark);
+  background: linear-gradient(135deg, #f8fafc 0%, #f1f5f9 100%);
   overflow: hidden;
   transform-origin: center center;
   will-change: transform, border-radius;
+  --hero-morph: 0%;
 }
 
 .hero-slides-wrapper {
@@ -1104,6 +1105,14 @@ div[id] {
   width: 100%;
   height: 100%;
   z-index: 1;
+  clip-path: circle(var(--hero-morph, 130%) at 50% 50%);
+  -webkit-clip-path: circle(var(--hero-morph, 130%) at 50% 50%);
+  will-change: clip-path;
+}
+
+.tm-hero .hero-overlay-dark {
+  clip-path: circle(var(--hero-morph, 130%) at 50% 50%);
+  -webkit-clip-path: circle(var(--hero-morph, 130%) at 50% 50%);
 }
 
 .hero-bg-slide {
@@ -6789,18 +6798,18 @@ div[id] {
 .icon-curtain-emblem {
   position: relative;
   z-index: 3;
-  width: clamp(96px, 13vw, 140px);
-  height: auto;
+  width: clamp(96px, 13vw, 136px);
+  height: clamp(92px, 12.5vw, 130px);
   display: flex;
   align-items: center;
   justify-content: center;
   will-change: transform, opacity;
-  filter: drop-shadow(0 18px 34px rgba(15, 23, 42, 0.38));
+  filter: drop-shadow(0 16px 32px rgba(15, 23, 42, 0.24));
 }
 
-.tm-emblem-img {
+.tm-emblem-svg {
   width: 100%;
-  height: auto;
+  height: 100%;
   display: block;
 }
 
