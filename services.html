@@ -22,7 +22,7 @@
   <!-- Shared & Services Stylesheets -->
   <link rel="stylesheet" href="assest/css/style.css?v=173.0">
   <link rel="stylesheet" href="assest/css/about.css?v=111.0">
-  <link rel="stylesheet" href="assest/css/services.css?v=6.0">
+  <link rel="stylesheet" href="assest/css/services.css?v=7.0">
 </head>
 <body class="tm-body">
 
@@ -527,7 +527,40 @@
               <span class="ct-live-dot"></span>
               <span id="ctNodeTag">NODE 01 // PORT GATE TELEMETRY</span>
             </div>
-            <span class="ct-tcode-badge" id="ctTcodeBadge">SAP: ME2N / MIGO 101</span>
+            <div class="ct-topbar-right">
+              <span class="ct-live-clock" id="ctLiveClock">--:--:-- IST</span>
+              <span class="ct-tcode-badge" id="ctTcodeBadge">SAP: ME2N / MIGO 101</span>
+            </div>
+          </div>
+
+          <!-- Animated Real-Work Data Flow Visualizer -->
+          <div class="ct-flow-visualizer" aria-hidden="true">
+            <div class="ct-flow-node is-lit">
+              <i class="fa-solid fa-warehouse"></i>
+              <span id="ctFlowSrc">Port / Gate</span>
+            </div>
+            <div class="ct-flow-wire">
+              <svg viewBox="0 0 120 16" preserveAspectRatio="none">
+                <line x1="0" y1="8" x2="120" y2="8" class="ct-wire-base" />
+                <line x1="0" y1="8" x2="120" y2="8" class="ct-wire-pulse" />
+              </svg>
+              <span class="ct-flow-packet"></span>
+            </div>
+            <div class="ct-flow-node is-lit">
+              <i class="fa-solid fa-barcode"></i>
+              <span id="ctFlowMid">RFID / QA Scan</span>
+            </div>
+            <div class="ct-flow-wire">
+              <svg viewBox="0 0 120 16" preserveAspectRatio="none">
+                <line x1="0" y1="8" x2="120" y2="8" class="ct-wire-base" />
+                <line x1="0" y1="8" x2="120" y2="8" class="ct-wire-pulse" />
+              </svg>
+              <span class="ct-flow-packet ct-flow-packet-delay"></span>
+            </div>
+            <div class="ct-flow-node is-erp">
+              <i class="fa-solid fa-server"></i>
+              <span id="ctFlowDst">SAP S/4HANA</span>
+            </div>
           </div>
 
           <h3 class="ct-console-title" id="ctConsoleTitle">Zero-Demurrage Container Clearance &amp; Inbound Gate Sync</h3>
@@ -550,6 +583,15 @@
               </div>
               <div class="ct-meter-track"><span id="ctMeter2Bar" style="width: 99%;"></span></div>
             </div>
+          </div>
+
+          <!-- Real-Time Live SAP Transaction Stream -->
+          <div class="ct-live-stream-box">
+            <div class="ct-stream-header">
+              <span><i class="fa-solid fa-wave-square"></i> REAL-TIME ERP TRANSACTION STREAM</span>
+              <span class="ct-stream-rate">AUTO-SYNC ACTIVE</span>
+            </div>
+            <ul class="ct-live-stream-list" id="ctLiveStream"></ul>
           </div>
 
           <ul class="ct-console-checks" id="ctConsoleChecks">
@@ -1233,10 +1275,17 @@
         {
           tag: 'NODE 01 // PORT GATE TELEMETRY',
           tcode: 'SAP: ME2N / MIGO 101',
+          flow: ['Mundra / Kandla Gate', 'E-Way & Seal Scan', 'SAP Inbound Queue'],
           title: 'Zero-Demurrage Container Clearance & Inbound Gate Sync',
           desc: 'Every inbound container is scanned at port gate-out, matched against Purchase Order & Packing List quantities, and routed directly to indexed project yard bays within 24 hours.',
           m1: ['Port Turnaround SLA', '24 Hrs', '96%'],
           m2: ['Physical-to-ERP Match', '99.98%', '99%'],
+          events: [
+            ['MIGO 101', 'Container MSKU-884120 cleared Mundra Gate-4'],
+            ['EWAY-OK', 'PO #4500918231 matched 480 PV Module Pallets'],
+            ['QA-SEAL', 'Seal & ODC photo log archived · Bay A-12 assigned'],
+            ['CHA-SYNC', 'Kandla Bonded Lot #19 cleared in 18h 40m']
+          ],
           checks: [
             'Automated E-Way Bill, LR & CHA dossier validation before unloading',
             'Photographic seal & ODC condition log synced to project audit trail',
@@ -1246,10 +1295,17 @@
         {
           tag: 'NODE 02 // YARD & BIN INDEXING',
           tcode: 'SAP: LT01 / LS24',
+          flow: ['Laydown Yard Bay', 'RFID Handheld Scan', 'SAP WM Bin Ledger'],
           title: 'Zone-Indexed Open & Covered Yard Allocation with RFID',
           desc: 'Materials are mapped to high-density racks or heavy-duty open laydown bays with barcode/RFID bin labels, enforcing strict FIFO/FEFO and preservation schedules.',
           m1: ['Bin Traceability', '100%', '100%'],
           m2: ['Retrieval Speed Gain', '3.4x Faster', '92%'],
+          events: [
+            ['LT01-PUT', 'Bin B-04-R12 indexed · 132kV Transformer Spares'],
+            ['RFID-TAG', 'Batch #PV-9042 FIFO lock activated in Yard Zone-C'],
+            ['PRESERVE', 'Nitrogen purge check verified · Inverter Skid #07'],
+            ['LS24-CHK', 'Zero unmapped pallets across 108-acre laydown']
+          ],
           checks: [
             'Segregated bays for PV modules, inverters, alloy piping & hazardous goods',
             'Preservation timers for nitrogen purging, silica desiccant & anti-rust',
@@ -1259,10 +1315,17 @@
         {
           tag: 'NODE 03 // LIVE SAP MIGO & GRN SYNC',
           tcode: 'SAP: MIGO / MIRO / MB52',
+          flow: ['MDCC & QA Release', 'MIGO 101 / 541', 'S/4HANA Live Ledger'],
           title: 'Real-Time Goods Receipt & Contractor Issue Reconciliation',
           desc: 'Zero-lag posting of GRN, quality inspection lot release, and subcontractor reservation issues directly in SAP S/4HANA—eliminating phantom shortages.',
           m1: ['GRN Posting Window', '< 2 Hrs', '95%'],
           m2: ['Phantom Variance', '0.00%', '100%'],
+          events: [
+            ['MIGO 105', 'GRN #5001482910 posted · 100% QA lot released'],
+            ['MOV 541', 'Subcontractor EPC-03 cable drums reconciled'],
+            ['MIRO-3WY', '3-way PO/GRN/Invoice match verified for Finance'],
+            ['MB52-LIVE', 'Real-time unrestricted stock synced across 4 sites']
+          ],
           checks: [
             'Same-shift MIGO 101/103/105 posting with MDCC & QA/QC attachment',
             'Subcontractor free-issue & returnable material reconciliation (541/542)',
@@ -1272,10 +1335,17 @@
         {
           tag: 'NODE 04 // EXECUTIVE AUDIT TELEMETRY',
           tcode: 'SAP: MB51 / ZAUDIT',
+          flow: ['Daily Cycle Count', 'RCA / CAPA Engine', 'Client Web Portal'],
           title: 'Daily Cycle-Count Audits, RCA/CAPA & Cloud Portals',
           desc: 'Project directors access live stock health, ABC/XYZ ageing alerts, digital gate-pass approvals, and audit-ready RCA/CAPA dossiers from anywhere.',
           m1: ['Cycle-Count Accuracy', '99.98%', '99%'],
           m2: ['Audit Readiness', '100%', '100%'],
+          events: [
+            ['ZAUDIT', 'Daily ABC Class-A cycle count · 0.00% variance'],
+            ['GATEPASS', 'Digital Dispatch #GP-7741 approved by Site Lead'],
+            ['AGE-ALRT', 'Slow-moving valve lot flagged for project reallocation'],
+            ['ISO-PACK', 'EHS & statutory PF/ESIC audit dossier exported']
+          ],
           checks: [
             'Daily ABC/FSN cycle counts with zero-tolerance variance sign-off',
             'Custom web portals for contractor material requisitions & gate passes',
@@ -1292,6 +1362,11 @@
       const ctConsole = document.getElementById('sapCtConsole');
       const ctNodeTag = document.getElementById('ctNodeTag');
       const ctTcodeBadge = document.getElementById('ctTcodeBadge');
+      const ctLiveClock = document.getElementById('ctLiveClock');
+      const ctFlowSrc = document.getElementById('ctFlowSrc');
+      const ctFlowMid = document.getElementById('ctFlowMid');
+      const ctFlowDst = document.getElementById('ctFlowDst');
+      const ctLiveStream = document.getElementById('ctLiveStream');
       const ctConsoleTitle = document.getElementById('ctConsoleTitle');
       const ctConsoleDesc = document.getElementById('ctConsoleDesc');
       const ctM1L = document.getElementById('ctMeter1Label');
@@ -1304,7 +1379,35 @@
 
       let ctCurrentIdx = 0;
       let ctAutoTimer = null;
+      let ctStreamTimer = null;
+      let ctStreamCursor = 0;
       let ctIsPlaying = true;
+
+      const formatIstTime = () => {
+        const now = new Date();
+        return now.toLocaleTimeString('en-IN', { hour12: false, hour: '2-digit', minute: '2-digit', second: '2-digit' }) + ' IST';
+      };
+
+      if (ctLiveClock) {
+        ctLiveClock.textContent = formatIstTime();
+        setInterval(() => {
+          ctLiveClock.textContent = formatIstTime();
+        }, 1000);
+      }
+
+      const renderLiveStream = (idx) => {
+        if (!ctLiveStream) return;
+        const d = ctNodes[idx];
+        const ev = d.events[ctStreamCursor % d.events.length];
+        ctStreamCursor++;
+        const li = document.createElement('li');
+        li.className = 'ct-stream-item is-entering';
+        li.innerHTML = `<span class="ct-ev-code">${ev[0]}</span><span class="ct-ev-msg">${ev[1]}</span><span class="ct-ev-time">${formatIstTime()}</span><span class="ct-ev-ok">SYNCED</span>`;
+        ctLiveStream.prepend(li);
+        while (ctLiveStream.children.length > 3) {
+          ctLiveStream.removeChild(ctLiveStream.lastElementChild);
+        }
+      };
 
       const setControlTowerNode = (idx) => {
         const d = ctNodes[idx];
@@ -1328,6 +1431,9 @@
 
         ctNodeTag.textContent = d.tag;
         ctTcodeBadge.textContent = d.tcode;
+        if (ctFlowSrc) ctFlowSrc.textContent = d.flow[0];
+        if (ctFlowMid) ctFlowMid.textContent = d.flow[1];
+        if (ctFlowDst) ctFlowDst.textContent = d.flow[2];
         ctConsoleTitle.textContent = d.title;
         ctConsoleDesc.textContent = d.desc;
         ctM1L.textContent = d.m1[0];
@@ -1337,6 +1443,13 @@
         ctM2V.textContent = d.m2[1];
         ctM2B.style.width = d.m2[2];
         ctChecks.innerHTML = d.checks.map((c) => `<li><i class="fa-solid fa-circle-check"></i><span>${c}</span></li>`).join('');
+
+        if (ctLiveStream) {
+          ctLiveStream.innerHTML = '';
+          ctStreamCursor = 0;
+          renderLiveStream(idx);
+          renderLiveStream(idx);
+        }
       };
 
       const stopCtAuto = () => {
@@ -1360,7 +1473,7 @@
         if (ctAutoPlayLabel) ctAutoPlayLabel.textContent = 'Auto-Cycle: On';
         ctAutoTimer = setInterval(() => {
           setControlTowerNode((ctCurrentIdx + 1) % ctNodes.length);
-        }, 4500);
+        }, 5200);
       };
 
       [...ctBtns, ...ctPipeDots].forEach((trigger) => {
@@ -1378,6 +1491,17 @@
         });
       }
 
+      // React-Bits style Spotlight mouse tracking on Control Tower cards
+      document.querySelectorAll('#sapControlTower .sap-ct-step-btn, #sapCtConsole').forEach((card) => {
+        card.addEventListener('mousemove', (e) => {
+          const rect = card.getBoundingClientRect();
+          card.style.setProperty('--mx', `${e.clientX - rect.left}px`);
+          card.style.setProperty('--my', `${e.clientY - rect.top}px`);
+        });
+      });
+
+      setControlTowerNode(0);
+      ctStreamTimer = setInterval(() => renderLiveStream(ctCurrentIdx), 2300);
       startCtAuto();
 
       // 5. Interactive 4-Stage Mobilization Stepper
@@ -1457,16 +1581,15 @@
         });
 
         gsap.from('#sapControlTower .sap-ct-step-btn', {
-          x: -24,
-          opacity: 0,
-          duration: 0.55,
-          stagger: 0.08,
+          x: -18,
+          duration: 0.45,
+          stagger: 0.06,
           ease: 'power3.out',
-          clearProps: 'transform',
+          clearProps: 'all',
           scrollTrigger: {
             trigger: '#sapControlTower',
-            start: 'top 82%',
-            toggleActions: 'play none none none'
+            start: 'top 88%',
+            once: true
           }
         });
 

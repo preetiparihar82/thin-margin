@@ -796,6 +796,8 @@
 }
 
 .sap-ct-step-btn {
+  position: relative;
+  overflow: hidden;
   display: flex;
   align-items: center;
   gap: 16px;
@@ -809,6 +811,22 @@
   cursor: pointer;
   box-shadow: 0 6px 18px rgba(15, 23, 42, 0.03);
   transition: all 0.28s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.sap-ct-step-btn::before,
+.sap-ct-console::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(280px circle at var(--mx, 50%) var(--my, 50%), rgba(229, 25, 42, 0.08), transparent 65%);
+  opacity: 0;
+  transition: opacity 0.3s ease;
+  pointer-events: none;
+}
+
+.sap-ct-step-btn:hover::before,
+.sap-ct-console:hover::before {
+  opacity: 1;
 }
 
 .sap-ct-step-btn:hover {
@@ -927,6 +945,29 @@
   border-radius: 50%;
   background: #16a34a;
   box-shadow: 0 0 0 4px rgba(22, 163, 74, 0.16);
+  animation: ctLivePulse 1.8s ease-in-out infinite;
+}
+
+@keyframes ctLivePulse {
+  0%, 100% { box-shadow: 0 0 0 3px rgba(22, 163, 74, 0.18); }
+  50% { box-shadow: 0 0 0 7px rgba(22, 163, 74, 0.06); }
+}
+
+.ct-topbar-right {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.ct-live-clock {
+  padding: 5px 10px;
+  border-radius: 999px;
+  background: #f1f5f9;
+  font-family: monospace;
+  font-size: 11.5px;
+  font-weight: 700;
+  color: #334155;
 }
 
 .ct-tcode-badge {
@@ -938,6 +979,214 @@
   font-size: 12px;
   font-weight: 700;
   color: #be123c;
+}
+
+/* Animated Real-Work Data Flow Visualizer */
+.ct-flow-visualizer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 12px 14px;
+  margin-bottom: 18px;
+  border-radius: 14px;
+  background: linear-gradient(135deg, #f8fafc 0%, #fff7f8 100%);
+  border: 1px solid #e2e8f0;
+}
+
+.ct-flow-node {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 7px 11px;
+  border-radius: 10px;
+  background: #ffffff;
+  border: 1px solid #e2e8f0;
+  font-size: 11.5px;
+  font-weight: 700;
+  color: #0f172a;
+  white-space: nowrap;
+  box-shadow: 0 4px 12px rgba(15, 23, 42, 0.04);
+}
+
+.ct-flow-node i {
+  color: var(--color-accent);
+  font-size: 12px;
+}
+
+.ct-flow-node.is-erp {
+  background: #fff1f2;
+  border-color: rgba(229, 25, 42, 0.35);
+  color: #9f1239;
+}
+
+.ct-flow-wire {
+  position: relative;
+  flex: 1;
+  min-width: 28px;
+  height: 16px;
+}
+
+.ct-flow-wire svg {
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
+.ct-wire-base {
+  stroke: #cbd5e1;
+  stroke-width: 2;
+  stroke-dasharray: 4 4;
+}
+
+.ct-wire-pulse {
+  stroke: #e5192a;
+  stroke-width: 2.2;
+  stroke-dasharray: 12 24;
+  animation: ctWireDash 1.4s linear infinite;
+}
+
+@keyframes ctWireDash {
+  from { stroke-dashoffset: 36; }
+  to { stroke-dashoffset: 0; }
+}
+
+.ct-flow-packet {
+  position: absolute;
+  top: 50%;
+  left: 0;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: #e5192a;
+  box-shadow: 0 0 10px rgba(229, 25, 42, 0.65);
+  transform: translateY(-50%);
+  animation: ctPacketTravel 1.8s ease-in-out infinite;
+}
+
+.ct-flow-packet-delay {
+  animation-delay: 0.7s;
+}
+
+@keyframes ctPacketTravel {
+  0% { left: 0%; opacity: 0; }
+  20% { opacity: 1; }
+  80% { opacity: 1; }
+  100% { left: calc(100% - 8px); opacity: 0; }
+}
+
+/* Real-Time Live ERP Transaction Stream */
+.ct-live-stream-box {
+  background: #f8fafc;
+  border: 1px solid #e2e8f0;
+  border-radius: 14px;
+  padding: 12px 14px;
+  margin-bottom: 18px;
+}
+
+.ct-stream-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  font-size: 10.5px;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  color: #475569;
+  margin-bottom: 9px;
+}
+
+.ct-stream-header i {
+  color: var(--color-accent);
+  margin-right: 4px;
+}
+
+.ct-stream-rate {
+  color: #16a34a;
+}
+
+.ct-live-stream-list {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: grid;
+  gap: 6px;
+}
+
+.ct-stream-item {
+  display: grid;
+  grid-template-columns: auto 1fr auto auto;
+  align-items: center;
+  gap: 8px;
+  padding: 7px 10px;
+  border-radius: 8px;
+  background: #ffffff;
+  border: 1px solid #e2e8f0;
+  font-size: 11.8px;
+}
+
+.ct-stream-item.is-entering {
+  animation: ctStreamSlide 0.38s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+@keyframes ctStreamSlide {
+  from {
+    opacity: 0;
+    transform: translateY(-8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.ct-ev-code {
+  padding: 2px 7px;
+  border-radius: 5px;
+  background: #fff1f2;
+  font-family: monospace;
+  font-size: 10.5px;
+  font-weight: 800;
+  color: #be123c;
+}
+
+.ct-ev-msg {
+  color: #1e293b;
+  font-weight: 600;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.ct-ev-time {
+  font-family: monospace;
+  font-size: 10.5px;
+  color: #64748b;
+}
+
+.ct-ev-ok {
+  padding: 2px 7px;
+  border-radius: 999px;
+  background: #dcfce7;
+  color: #15803d;
+  font-size: 10px;
+  font-weight: 800;
+}
+
+@media (max-width: 640px) {
+  .ct-flow-visualizer {
+    flex-direction: column;
+    align-items: stretch;
+  }
+  .ct-flow-wire {
+    display: none;
+  }
+  .ct-stream-item {
+    grid-template-columns: auto 1fr auto;
+  }
+  .ct-ev-time {
+    display: none;
+  }
 }
 
 .ct-console-title {
