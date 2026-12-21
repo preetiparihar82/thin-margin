@@ -782,34 +782,69 @@
 }
 
 .sap-ct-grid {
+  display: flex;
+  flex-direction: column;
+  gap: 28px;
+  margin-top: 38px;
+  align-items: stretch;
+}
+
+.sap-ct-steps {
   display: grid;
-  grid-template-columns: 0.9fr 1.1fr;
-  gap: 34px;
-  margin-top: 42px;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 14px;
+}
+
+.sap-ct-step-btn {
+  position: relative;
+  overflow: hidden;
+  display: flex;
   align-items: center;
+  gap: 12px;
+  width: 100%;
+  text-align: left;
+  padding: 15px 16px;
+  border-radius: 16px;
+  border: 1px solid #e2e8f0;
+  background: #ffffff;
+  color: #0f172a;
+  cursor: pointer;
+  box-shadow: 0 6px 18px rgba(15, 23, 42, 0.03);
+  transition: all 0.28s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.sap-ct-step-btn .ct-step-arrow {
+  display: none;
 }
 
 .ct-media-deck-wrap {
   display: flex;
   flex-direction: column;
-  gap: 18px;
+  gap: 22px;
+  align-items: center;
 }
 
 .ct-media-deck {
   position: relative;
   height: 410px;
   width: 100%;
-  perspective: 1400px;
+  max-width: 1040px;
+  margin: 0 auto;
+  perspective: 1200px;
   transform-style: preserve-3d;
 }
 
 .ct-deck-card {
   position: absolute;
-  inset: 0 56px 0 0;
+  top: 0;
+  left: 50%;
+  width: min(560px, 76vw);
+  height: 100%;
+  margin-left: calc(min(560px, 76vw) / -2);
   border-radius: 24px;
   overflow: hidden;
   background: #0f172a;
-  border: 2px solid rgba(255, 255, 255, 0.92);
+  border: 2px solid rgba(255, 255, 255, 0.94);
   box-shadow: 0 26px 56px rgba(15, 23, 42, 0.18);
   transform-style: preserve-3d;
   transition: transform 0.72s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.55s ease, filter 0.55s ease, box-shadow 0.4s ease;
@@ -824,32 +859,45 @@
   display: block;
 }
 
+/* Concave 3D Placement: Left & Right cards angle inward toward center */
 .ct-deck-card.is-active {
   z-index: 4;
   opacity: 1;
-  transform: translate3d(0, 0, 0) scale(1) rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg));
-  box-shadow: 0 32px 64px rgba(15, 23, 42, 0.22), 0 0 0 1px rgba(229, 25, 42, 0.18);
+  transform: translate3d(0, 0, -20px) scale(1) rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg));
+  box-shadow: 0 30px 64px rgba(15, 23, 42, 0.24), 0 0 0 1px rgba(229, 25, 42, 0.22);
   cursor: default;
+}
+
+.ct-deck-card.is-prev {
+  z-index: 3;
+  opacity: 0.86;
+  transform: translate3d(-56%, 0, 50px) rotateY(30deg) scale(0.84);
+  filter: brightness(0.76);
 }
 
 .ct-deck-card.is-next {
   z-index: 3;
-  opacity: 0.92;
-  transform: translate3d(34px, -10px, -60px) scale(0.93) rotateY(-10deg);
-  filter: brightness(0.84);
+  opacity: 0.86;
+  transform: translate3d(56%, 0, 50px) rotateY(-30deg) scale(0.84);
+  filter: brightness(0.76);
+}
+
+.ct-deck-card.is-prev:hover {
+  opacity: 0.98;
+  filter: brightness(0.92);
+  transform: translate3d(-54%, -4px, 60px) rotateY(26deg) scale(0.86);
+}
+
+.ct-deck-card.is-next:hover {
+  opacity: 0.98;
+  filter: brightness(0.92);
+  transform: translate3d(54%, -4px, 60px) rotateY(-26deg) scale(0.86);
 }
 
 .ct-deck-card.is-back {
-  z-index: 2;
-  opacity: 0.74;
-  transform: translate3d(62px, -20px, -120px) scale(0.86) rotateY(-16deg);
-  filter: brightness(0.70);
-}
-
-.ct-deck-card.is-hidden-card {
   z-index: 1;
   opacity: 0;
-  transform: translate3d(-40px, 12px, -100px) scale(0.88) rotateY(10deg);
+  transform: translate3d(0, 0, -200px) scale(0.7);
   pointer-events: none;
 }
 
@@ -915,9 +963,9 @@
 .ct-deck-controls {
   display: flex;
   align-items: center;
-  justify-content: space-between;
-  gap: 14px;
-  padding-right: 28px;
+  justify-content: center;
+  gap: 24px;
+  width: 100%;
 }
 
 .ct-deck-dots {
@@ -941,40 +989,35 @@
   background: var(--color-accent);
 }
 
+@media (max-width: 991px) {
+  .sap-ct-steps {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .ct-deck-card.is-prev {
+    transform: translate3d(-44%, 0, 30px) rotateY(24deg) scale(0.82);
+  }
+  .ct-deck-card.is-next {
+    transform: translate3d(44%, 0, 30px) rotateY(-24deg) scale(0.82);
+  }
+}
+
 @media (max-width: 640px) {
+  .sap-ct-steps {
+    grid-template-columns: 1fr;
+  }
   .ct-media-deck {
-    height: 320px;
+    height: 310px;
   }
   .ct-deck-card {
-    inset: 0;
+    width: 100%;
+    left: 0;
+    margin-left: 0;
   }
-  .ct-deck-controls {
-    padding-right: 0;
+  .ct-deck-card.is-prev,
+  .ct-deck-card.is-next {
+    opacity: 0;
+    pointer-events: none;
   }
-}
-
-.sap-ct-steps {
-  display: flex;
-  flex-direction: column;
-  gap: 12px;
-}
-
-.sap-ct-step-btn {
-  position: relative;
-  overflow: hidden;
-  display: flex;
-  align-items: center;
-  gap: 16px;
-  width: 100%;
-  text-align: left;
-  padding: 18px 20px;
-  border-radius: 18px;
-  border: 1px solid #e2e8f0;
-  background: #ffffff;
-  color: #0f172a;
-  cursor: pointer;
-  box-shadow: 0 6px 18px rgba(15, 23, 42, 0.03);
-  transition: all 0.28s cubic-bezier(0.16, 1, 0.3, 1);
 }
 
 .sap-ct-step-btn::before,

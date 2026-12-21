@@ -22,7 +22,7 @@
   <!-- Shared & Services Stylesheets -->
   <link rel="stylesheet" href="assest/css/style.css?v=173.0">
   <link rel="stylesheet" href="assest/css/about.css?v=111.0">
-  <link rel="stylesheet" href="assest/css/services.css?v=9.0">
+  <link rel="stylesheet" href="assest/css/services.css?v=10.0">
 </head>
 <body class="tm-body">
 
@@ -1264,7 +1264,7 @@
         });
 
         ctDeckCards.forEach((card, i) => {
-          card.classList.remove('is-active', 'is-next', 'is-back', 'is-hidden-card');
+          card.classList.remove('is-active', 'is-next', 'is-prev', 'is-back', 'is-hidden-card');
           const offset = (i - ctCurrentIdx + total) % total;
           if (offset === 0) {
             card.classList.add('is-active');
@@ -1272,10 +1272,10 @@
             if (vid) vid.play().catch(() => {});
           } else if (offset === 1) {
             card.classList.add('is-next');
-          } else if (offset === 2) {
-            card.classList.add('is-back');
+          } else if (offset === total - 1) {
+            card.classList.add('is-prev');
           } else {
-            card.classList.add('is-hidden-card');
+            card.classList.add('is-back');
           }
         });
       };
