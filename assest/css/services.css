@@ -485,72 +485,145 @@
   }
 }
 
-/* 3. DYNAMIC SECTOR EXECUTION MATRIX (DARK EDITORIAL CONTRAST SECTION) */
+/* 3. DYNAMIC SECTOR EXPANDING BENTO SHOWCASE (SOFT LIGHT THEME) */
 .services-sector-section {
   position: relative;
-  padding: 84px 0;
-  background: linear-gradient(155deg, #0b0e14 0%, #141923 60%, #240c12 100%);
-  color: #ffffff;
+  padding: 86px 0;
+  background: linear-gradient(135deg, #eef2f7 0%, #f5f7fa 52%, #f4eaec 100%);
+  border-top: 1px solid #e2e8f0;
+  border-bottom: 1px solid #e2e8f0;
+  color: #0f172a;
   overflow: hidden;
 }
 
-.services-sector-section .section-heading-large {
-  color: #ffffff;
+.sector-light-ambient {
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(circle at 12% 18%, rgba(229, 25, 42, 0.08) 0%, transparent 45%),
+    radial-gradient(circle at 88% 82%, rgba(15, 23, 42, 0.06) 0%, transparent 48%);
+  pointer-events: none;
 }
 
-.services-sector-section .section-lead-text {
-  color: rgba(255, 255, 255, 0.78);
+.sector-container-rel {
+  position: relative;
+  z-index: 2;
 }
 
-.sector-tabs-row {
+.sector-bento-rail {
   display: flex;
-  flex-wrap: wrap;
-  justify-content: center;
-  gap: 10px;
-  margin: 32px 0 36px;
+  gap: 16px;
+  margin-top: 42px;
+  min-height: 410px;
 }
 
-.sector-tab-btn {
-  border: 1px solid rgba(255, 255, 255, 0.16);
-  background: rgba(255, 255, 255, 0.06);
-  color: rgba(255, 255, 255, 0.80);
-  font-family: var(--font-heading);
-  font-size: 13px;
-  font-weight: 700;
-  padding: 11px 20px;
-  border-radius: 12px;
+.sector-bento-item {
+  position: relative;
+  flex: 0.85;
+  min-width: 0;
+  border-radius: 24px;
+  background: #ffffff;
+  border: 1px solid #dce3ec;
+  overflow: hidden;
   cursor: pointer;
+  box-shadow: 0 12px 32px rgba(15, 23, 42, 0.05);
+  transition: flex 0.65s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.3s ease, box-shadow 0.4s ease;
+}
+
+.sector-bento-item:hover:not(.is-expanded) {
+  border-color: rgba(229, 25, 42, 0.42);
+  box-shadow: 0 16px 36px rgba(15, 23, 42, 0.09);
+}
+
+.sector-bento-item.is-expanded {
+  flex: 3.45;
+  cursor: default;
+  border-color: rgba(229, 25, 42, 0.38);
+  box-shadow: 0 24px 54px rgba(15, 23, 42, 0.10);
+}
+
+.sector-bento-bg {
+  position: absolute;
+  inset: 0;
+  background-size: cover;
+  background-position: center;
+  opacity: 0.14;
+  transition: opacity 0.45s ease, transform 0.6s ease;
+  pointer-events: none;
+}
+
+.sector-bento-item:hover .sector-bento-bg {
+  opacity: 0.22;
+  transform: scale(1.04);
+}
+
+.sector-bento-item.is-expanded .sector-bento-bg {
+  opacity: 0.04;
+}
+
+.sector-bento-collapsed {
+  position: relative;
+  z-index: 2;
+  height: 100%;
+  padding: 26px 18px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: space-between;
+  text-align: center;
+}
+
+.sector-bento-item.is-expanded .sector-bento-collapsed {
+  display: none;
+}
+
+.sector-bento-icon {
+  width: 48px;
+  height: 48px;
+  border-radius: 14px;
+  background: #fff1f2;
+  color: var(--color-accent);
   display: inline-flex;
   align-items: center;
-  gap: 8px;
-  transition: all 0.28s ease;
+  justify-content: center;
+  font-size: 19px;
+  border: 1px solid rgba(229, 25, 42, 0.18);
 }
 
-.sector-tab-btn:hover {
-  border-color: rgba(238, 33, 48, 0.65);
-  color: #ffffff;
+.sector-bento-num {
+  font-family: var(--font-number);
+  font-size: 30px;
+  font-weight: 900;
+  color: rgba(15, 23, 42, 0.16);
 }
 
-.sector-tab-btn.is-active {
-  background: var(--color-accent);
-  border-color: var(--color-accent);
-  color: #ffffff;
+.sector-bento-collapsed h4 {
+  font-family: var(--font-heading);
+  font-size: 14.5px;
+  font-weight: 800;
+  color: #0f172a;
+  margin: 0;
+  line-height: 1.3;
 }
 
-.sector-showcase-panel {
-  display: grid;
-  grid-template-columns: 1.05fr 0.95fr;
-  gap: 36px;
+.sector-bento-expanded {
+  position: relative;
+  z-index: 2;
+  height: 100%;
+  padding: 32px;
+  display: none;
+  grid-template-columns: 1.15fr 0.85fr;
+  gap: 28px;
   align-items: center;
-  background: rgba(255, 255, 255, 0.05);
-  border: 1px solid rgba(255, 255, 255, 0.12);
-  border-radius: 24px;
-  padding: 36px;
-  animation: sectorFadeIn 0.42s cubic-bezier(0.16, 1, 0.3, 1);
+  animation: sectorFadeIn 0.45s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.sector-bento-item.is-expanded .sector-bento-expanded {
+  display: grid;
 }
 
 @keyframes sectorFadeIn {
-  from { opacity: 0; transform: translateY(10px); }
+  from { opacity: 0; transform: translateY(8px); }
   to { opacity: 1; transform: translateY(0); }
 }
 
@@ -560,65 +633,102 @@
   font-weight: 800;
   letter-spacing: 0.12em;
   text-transform: uppercase;
-  color: #ff6b76;
+  color: var(--color-accent);
   margin-bottom: 10px;
 }
 
-.sector-panel-content h3 {
+.sector-exp-copy h3 {
   font-family: var(--font-heading);
-  font-size: clamp(22px, 2.6vw, 30px);
+  font-size: clamp(21px, 2.3vw, 27px);
   font-weight: 800;
-  color: #ffffff;
+  color: #0f172a;
   margin: 0 0 12px;
+  line-height: 1.24;
 }
 
-.sector-panel-content p {
-  font-size: 15px;
-  line-height: 1.72;
-  color: rgba(255, 255, 255, 0.80);
+.sector-exp-copy p {
+  font-size: 14.5px;
+  line-height: 1.66;
+  color: #475569;
   margin: 0 0 22px;
 }
 
 .sector-metrics-row {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 14px;
+  gap: 12px;
   margin-bottom: 24px;
 }
 
 .sector-metric-box {
-  background: rgba(255, 255, 255, 0.06);
-  border: 1px solid rgba(255, 255, 255, 0.10);
-  border-radius: 12px;
-  padding: 14px;
+  background: #f8fafc;
+  border: 1px solid #e2e8f0;
+  border-radius: 14px;
+  padding: 13px 14px;
 }
 
 .sector-metric-box strong {
   display: block;
   font-family: var(--font-number);
-  font-size: 20px;
+  font-size: 18px;
   font-weight: 800;
-  color: #ffffff;
-  margin-bottom: 3px;
+  color: var(--color-accent);
+  margin-bottom: 2px;
 }
 
 .sector-metric-box span {
   font-size: 11.5px;
-  color: rgba(255, 255, 255, 0.70);
+  font-weight: 600;
+  color: #475569;
 }
 
-.sector-panel-media {
-  height: 310px;
+.sector-exp-media {
+  height: 320px;
   border-radius: 18px;
   overflow: hidden;
-  border: 1px solid rgba(255, 255, 255, 0.14);
+  border: 1px solid #e2e8f0;
+  box-shadow: 0 14px 32px rgba(15, 23, 42, 0.08);
 }
 
-.sector-panel-media img {
+.sector-exp-media img {
   width: 100%;
   height: 100%;
   object-fit: cover;
   display: block;
+}
+
+@media (max-width: 1080px) {
+  .sector-bento-rail {
+    flex-direction: column;
+    min-height: 0;
+  }
+  .sector-bento-item,
+  .sector-bento-item.is-expanded {
+    flex: none;
+  }
+  .sector-bento-collapsed {
+    flex-direction: row;
+    justify-content: flex-start;
+    gap: 14px;
+    padding: 18px 22px;
+  }
+  .sector-bento-num {
+    margin-left: auto;
+    font-size: 20px;
+  }
+  .sector-bento-expanded {
+    grid-template-columns: 1fr;
+    padding: 24px;
+  }
+  .sector-exp-media {
+    height: 230px;
+  }
+}
+
+@media (max-width: 640px) {
+  .sector-metrics-row {
+    grid-template-columns: 1fr;
+  }
 }
 
 /* 3.5 INTERACTIVE SAP S/4HANA CONTROL TOWER (LIGHT THEME) */

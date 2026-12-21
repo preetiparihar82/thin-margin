@@ -22,7 +22,7 @@
   <!-- Shared & Services Stylesheets -->
   <link rel="stylesheet" href="assest/css/style.css?v=173.0">
   <link rel="stylesheet" href="assest/css/about.css?v=111.0">
-  <link rel="stylesheet" href="assest/css/services.css?v=12.0">
+  <link rel="stylesheet" href="assest/css/services.css?v=13.0">
 </head>
 <body class="tm-body">
 
@@ -550,55 +550,144 @@
     </div>
   </section>
 
-  <!-- 6. DYNAMIC SECTOR EXECUTION MATRIX -->
+  <!-- 6. DYNAMIC SECTOR EXPANDING BENTO SHOWCASE (LIGHT THEME) -->
   <section class="services-sector-section" id="sectorMatrixSection">
-    <div class="tm-container">
+    <div class="sector-light-ambient" aria-hidden="true"></div>
+    <div class="tm-container sector-container-rel">
       <div class="section-title-wrap center-align">
         <span class="section-kicker-pill">SECTOR EXPERTISE <span class="heading-waveform" aria-hidden="true"><span></span><span></span><span></span><span></span><span></span></span></span>
         <h2 class="section-heading-large">
           Tailored Execution <span class="text-accent">by Industry Sector</span>
         </h2>
         <p class="section-lead-text">
-          Switch sectors below to see how our warehousing, port clearance, and SAP workflows adapt to your project environment.
+          Select any industry pillar below to expand how our warehousing, port clearance, and ERP workflows adapt to your project environment.
         </p>
       </div>
 
-      <div class="sector-tabs-row" id="sectorTabsRow">
-        <button type="button" class="sector-tab-btn is-active" data-sector="solar"><i class="fa-solid fa-solar-panel"></i> Solar &amp; Renewables</button>
-        <button type="button" class="sector-tab-btn" data-sector="wind"><i class="fa-solid fa-wind"></i> Wind &amp; Transmission</button>
-        <button type="button" class="sector-tab-btn" data-sector="petro"><i class="fa-solid fa-industry"></i> Oil, Gas &amp; Refinery</button>
-        <button type="button" class="sector-tab-btn" data-sector="infra"><i class="fa-solid fa-city"></i> Industrial &amp; Infra EPC</button>
-      </div>
-
-      <div class="sector-showcase-panel" id="sectorShowcasePanel">
-        <div class="sector-panel-content">
-          <span class="sector-panel-kicker" id="secKicker">UTILITY-SCALE RENEWABLES</span>
-          <h3 id="secTitle">Solar Parks &amp; BESS Laydown Stewardship</h3>
-          <p id="secDesc">
-            Dedicated 100+ acre yard management for GW-scale solar parks: container de-stuffing at Mundra/Kandla, glass-safe PV module stacking, inverter preservation, and daily contractor issue reconciliation in SAP S/4HANA.
-          </p>
-          <div class="sector-metrics-row" id="secMetrics">
-            <div class="sector-metric-box">
-              <strong>100+ Acres</strong>
-              <span>Managed Laydown Scale</span>
+      <div class="sector-bento-rail" id="sectorBentoRail">
+        <!-- 01 Solar -->
+        <article class="sector-bento-item is-expanded" data-sector="solar">
+          <div class="sector-bento-bg" style="background-image: url('assest/images/hero_indian_yard_team.jpg');"></div>
+          <div class="sector-bento-collapsed">
+            <span class="sector-bento-icon"><i class="fa-solid fa-solar-panel"></i></span>
+            <span class="sector-bento-num">01</span>
+            <h4>Solar &amp; Renewables</h4>
+          </div>
+          <div class="sector-bento-expanded">
+            <div class="sector-exp-copy">
+              <span class="sector-panel-kicker">01 · UTILITY-SCALE RENEWABLES</span>
+              <h3>Solar Parks &amp; BESS Laydown Stewardship</h3>
+              <p>
+                Dedicated 100+ acre yard management for GW-scale solar parks: container de-stuffing at Mundra/Kandla, glass-safe PV module stacking, inverter preservation, and daily contractor reconciliation.
+              </p>
+              <div class="sector-metrics-row">
+                <div class="sector-metric-box"><strong>100+ Acres</strong><span>Laydown Scale</span></div>
+                <div class="sector-metric-box"><strong>24 Hours</strong><span>Port Turnaround</span></div>
+                <div class="sector-metric-box"><strong>0.0%</strong><span>Breakage Target</span></div>
+              </div>
+              <a href="#contact" class="btn-custom btn-nav-cta open-consult-modal">
+                <span class="btn-text">DISCUSS SECTOR SCOPE</span>
+                <span class="btn-circle-badge"><i class="fa-solid fa-arrow-right"></i></span>
+              </a>
             </div>
-            <div class="sector-metric-box">
-              <strong>24 Hours</strong>
-              <span>Port De-stuffing Turn</span>
-            </div>
-            <div class="sector-metric-box">
-              <strong>0.0%</strong>
-              <span>Module Breakage Target</span>
+            <div class="sector-exp-media">
+              <img src="assest/images/hero_indian_yard_team.jpg" alt="Solar and Renewable Laydown Yard">
             </div>
           </div>
-          <a href="#contact" class="btn-custom btn-nav-cta open-consult-modal">
-            <span class="btn-text">DISCUSS SECTOR SCOPE</span>
-            <span class="btn-circle-badge"><i class="fa-solid fa-arrow-right"></i></span>
-          </a>
-        </div>
-        <div class="sector-panel-media">
-          <img id="secImg" src="assest/images/hero_indian_yard_team.jpg" alt="Solar and Renewable Laydown Yard">
-        </div>
+        </article>
+
+        <!-- 02 Wind -->
+        <article class="sector-bento-item" data-sector="wind">
+          <div class="sector-bento-bg" style="background-image: url('assest/images/mechanized_crane_rigging.jpg');"></div>
+          <div class="sector-bento-collapsed">
+            <span class="sector-bento-icon"><i class="fa-solid fa-wind"></i></span>
+            <span class="sector-bento-num">02</span>
+            <h4>Wind &amp; Transmission</h4>
+          </div>
+          <div class="sector-bento-expanded">
+            <div class="sector-exp-copy">
+              <span class="sector-panel-kicker">02 · WIND &amp; POWER TRANSMISSION</span>
+              <h3>ODC Turbine, Tower &amp; Substation Custody</h3>
+              <p>
+                Specialized handling for oversized turbine blades, nacelles, power transformers, and lattice structures—complete with nitrogen purging checks, crane rigging, and multi-site transfers.
+              </p>
+              <div class="sector-metrics-row">
+                <div class="sector-metric-box"><strong>ODC Ready</strong><span>Multi-Axle Ops</span></div>
+                <div class="sector-metric-box"><strong>100%</strong><span>N2 Preservation</span></div>
+                <div class="sector-metric-box"><strong>Zero LTI</strong><span>Rigging Safety</span></div>
+              </div>
+              <a href="#contact" class="btn-custom btn-nav-cta open-consult-modal">
+                <span class="btn-text">DISCUSS SECTOR SCOPE</span>
+                <span class="btn-circle-badge"><i class="fa-solid fa-arrow-right"></i></span>
+              </a>
+            </div>
+            <div class="sector-exp-media">
+              <img src="assest/images/mechanized_crane_rigging.jpg" alt="Wind and Transmission Rigging">
+            </div>
+          </div>
+        </article>
+
+        <!-- 03 Petro -->
+        <article class="sector-bento-item" data-sector="petro">
+          <div class="sector-bento-bg" style="background-image: url('assest/images/port_container_decantation.jpg');"></div>
+          <div class="sector-bento-collapsed">
+            <span class="sector-bento-icon"><i class="fa-solid fa-industry"></i></span>
+            <span class="sector-bento-num">03</span>
+            <h4>Oil, Gas &amp; Refinery</h4>
+          </div>
+          <div class="sector-bento-expanded">
+            <div class="sector-exp-copy">
+              <span class="sector-panel-kicker">03 · OIL, GAS &amp; PETROCHEMICAL</span>
+              <h3>Shutdown, Piping &amp; Hazardous Stores Control</h3>
+              <p>
+                High-precision tagging and traceability for alloy piping, valves, flanges, and critical spares with mill test certificate validation, bonded EXIM clearance, and turnaround kitting.
+              </p>
+              <div class="sector-metrics-row">
+                <div class="sector-metric-box"><strong>MTC / MDCC</strong><span>Heat-No. Trace</span></div>
+                <div class="sector-metric-box"><strong>MOOWR</strong><span>Bonded Advisory</span></div>
+                <div class="sector-metric-box"><strong>24/7</strong><span>Turnaround Desk</span></div>
+              </div>
+              <a href="#contact" class="btn-custom btn-nav-cta open-consult-modal">
+                <span class="btn-text">DISCUSS SECTOR SCOPE</span>
+                <span class="btn-circle-badge"><i class="fa-solid fa-arrow-right"></i></span>
+              </a>
+            </div>
+            <div class="sector-exp-media">
+              <img src="assest/images/port_container_decantation.jpg" alt="Oil Gas and Refinery Logistics">
+            </div>
+          </div>
+        </article>
+
+        <!-- 04 Infra -->
+        <article class="sector-bento-item" data-sector="infra">
+          <div class="sector-bento-bg" style="background-image: url('assest/images/hero_indian_warehouse.jpg');"></div>
+          <div class="sector-bento-collapsed">
+            <span class="sector-bento-icon"><i class="fa-solid fa-city"></i></span>
+            <span class="sector-bento-num">04</span>
+            <h4>Industrial &amp; Infra EPC</h4>
+          </div>
+          <div class="sector-bento-expanded">
+            <div class="sector-exp-copy">
+              <span class="sector-panel-kicker">04 · INDUSTRIAL &amp; INFRASTRUCTURE EPC</span>
+              <h3>Plant Warehousing &amp; Digital Inventory Sync</h3>
+              <p>
+                End-to-end third-party store setup, barcode/RFID bin indexing, ERP automation, and custom web portals giving EPC directors live visibility across multiple project sites.
+              </p>
+              <div class="sector-metrics-row">
+                <div class="sector-metric-box"><strong>99.98%</strong><span>Cycle Accuracy</span></div>
+                <div class="sector-metric-box"><strong>Live Sync</strong><span>MIGO / GRN ERP</span></div>
+                <div class="sector-metric-box"><strong>Web Portal</strong><span>MIS Dashboards</span></div>
+              </div>
+              <a href="#contact" class="btn-custom btn-nav-cta open-consult-modal">
+                <span class="btn-text">DISCUSS SECTOR SCOPE</span>
+                <span class="btn-circle-badge"><i class="fa-solid fa-arrow-right"></i></span>
+              </a>
+            </div>
+            <div class="sector-exp-media">
+              <img src="assest/images/hero_indian_warehouse.jpg" alt="Industrial and Infra EPC Warehouse">
+            </div>
+          </div>
+        </article>
       </div>
     </div>
   </section>
@@ -1133,78 +1222,14 @@
         });
       }
 
-      // 3. Dynamic Sector Switcher
-      const sectorData = {
-        solar: {
-          kicker: 'UTILITY-SCALE RENEWABLES',
-          title: 'Solar Parks & BESS Laydown Stewardship',
-          desc: 'Dedicated 100+ acre yard management for GW-scale solar parks: container de-stuffing at Mundra/Kandla, glass-safe PV module stacking, inverter preservation, and daily contractor issue reconciliation in SAP S/4HANA.',
-          img: 'assest/images/hero_indian_yard_team.jpg',
-          metrics: [
-            ['100+ Acres', 'Managed Laydown Scale'],
-            ['24 Hours', 'Port De-stuffing Turn'],
-            ['0.0%', 'Module Breakage Target']
-          ]
-        },
-        wind: {
-          kicker: 'WIND & POWER TRANSMISSION',
-          title: 'ODC Turbine, Tower & Substation Custody',
-          desc: 'Specialized handling for oversized turbine blades, nacelles, power transformers, and lattice structures—complete with nitrogen purging checks, crane rigging, and multi-site SAP transfers.',
-          img: 'assest/images/mechanized_crane_rigging.jpg',
-          metrics: [
-            ['ODC Ready', 'Multi-Axle & Crane Ops'],
-            ['100%', 'Preservation & N2 Checks'],
-            ['Zero LTI', 'Certified Rigging Safety']
-          ]
-        },
-        petro: {
-          kicker: 'OIL, GAS & PETROCHEMICAL',
-          title: 'Shutdown, Piping & Hazardous Stores Control',
-          desc: 'High-precision tagging and traceability for alloy piping, valves, flanges, and critical spares with mill test certificate validation, bonded EXIM clearance, and turnaround kitting.',
-          img: 'assest/images/port_container_decantation.jpg',
-          metrics: [
-            ['MTC / MDCC', '100% Heat-No. Traceability'],
-            ['MOOWR', 'Customs Bonded Advisory'],
-            ['24/7', 'Turnaround Store Desk']
-          ]
-        },
-        infra: {
-          kicker: 'INDUSTRIAL & INFRASTRUCTURE EPC',
-          title: 'Plant Warehousing & Digital Inventory Sync',
-          desc: 'End-to-end store setup, barcode/RFID bin indexing, SAP S/4HANA automation, and custom web portals giving EPC directors live visibility across multiple project sites.',
-          img: 'assest/images/hero_indian_warehouse.jpg',
-          metrics: [
-            ['99.98%', 'Cycle-Count Accuracy'],
-            ['Live Sync', 'S/4HANA MIGO / GRN'],
-            ['Web Portal', 'Custom Digital Dashboards']
-          ]
-        }
-      };
-
-      const sectorTabs = document.querySelectorAll('.sector-tab-btn');
-      const secPanel = document.getElementById('sectorShowcasePanel');
-      const secKicker = document.getElementById('secKicker');
-      const secTitle = document.getElementById('secTitle');
-      const secDesc = document.getElementById('secDesc');
-      const secMetrics = document.getElementById('secMetrics');
-      const secImg = document.getElementById('secImg');
-
-      sectorTabs.forEach((tab) => {
-        tab.addEventListener('click', () => {
-          const key = tab.getAttribute('data-sector');
-          const d = sectorData[key];
-          if (!d || !secPanel) return;
-          sectorTabs.forEach((t) => t.classList.remove('is-active'));
-          tab.classList.add('is-active');
-          secPanel.style.animation = 'none';
-          void secPanel.offsetWidth;
-          secPanel.style.animation = 'sectorFadeIn 0.42s cubic-bezier(0.16, 1, 0.3, 1)';
-          secKicker.textContent = d.kicker;
-          secTitle.textContent = d.title;
-          secDesc.textContent = d.desc;
-          secImg.src = d.img;
-          secImg.alt = d.title;
-          secMetrics.innerHTML = d.metrics.map(([val, lbl]) => `<div class="sector-metric-box"><strong>${val}</strong><span>${lbl}</span></div>`).join('');
+      // 3. Dynamic Sector Expanding Bento Rail
+      const bentoItems = document.querySelectorAll('#sectorBentoRail .sector-bento-item');
+      bentoItems.forEach((item) => {
+        item.addEventListener('click', (e) => {
+          if (e.target.closest('a')) return;
+          if (item.classList.contains('is-expanded')) return;
+          bentoItems.forEach((el) => el.classList.remove('is-expanded'));
+          item.classList.add('is-expanded');
         });
       });
 
