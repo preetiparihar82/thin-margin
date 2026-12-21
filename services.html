@@ -22,7 +22,7 @@
   <!-- Shared & Services Stylesheets -->
   <link rel="stylesheet" href="assest/css/style.css?v=173.0">
   <link rel="stylesheet" href="assest/css/about.css?v=111.0">
-  <link rel="stylesheet" href="assest/css/services.css?v=10.0">
+  <link rel="stylesheet" href="assest/css/services.css?v=11.0">
 </head>
 <body class="tm-body">
 
@@ -451,131 +451,101 @@
     </div>
   </section>
 
-  <!-- 5. INTERACTIVE END-TO-END SCM 3D EXECUTION SHOWCASE -->
+  <!-- 5. INTERACTIVE END-TO-END SCM SPOTLIGHT CAROUSEL -->
   <section class="sap-control-tower-section" id="sapControlTower">
     <div class="sap-ct-ambient" aria-hidden="true"></div>
     <div class="tm-container sap-ct-container">
-      <div class="section-title-wrap center-align sap-ct-heading">
-        <span class="section-kicker-pill">INTEGRATED SCM EXECUTION <span class="heading-waveform" aria-hidden="true"><span></span><span></span><span></span><span></span><span></span></span></span>
-        <h2 class="section-heading-large">
-          End-to-End <span class="text-accent">Supply Chain</span> Command
-        </h2>
-        <p class="section-lead-text">
-          Synchronized port clearance, mechanized warehousing, ERP visibility, and last-mile site custody across India.
-        </p>
-      </div>
-
-      <div class="sap-ct-grid">
-        <!-- Left Interactive SCM Stage Selector -->
-        <div class="sap-ct-steps" id="sapCtSteps" role="tablist" aria-label="Supply Chain Execution Stages">
-          <button type="button" class="sap-ct-step-btn is-active" data-ct-step="0" role="tab" aria-selected="true">
-            <span class="ct-step-num">01</span>
-            <div class="ct-step-copy">
-              <strong>Port Clearance &amp; EXIM Freight</strong>
-              <span>24-hour container decantation, customs &amp; multi-axle ODC transit.</span>
-            </div>
-            <i class="fa-solid fa-arrow-right ct-step-arrow"></i>
-          </button>
-
-          <button type="button" class="sap-ct-step-btn" data-ct-step="1" role="tab" aria-selected="false">
-            <span class="ct-step-num">02</span>
-            <div class="ct-step-copy">
-              <strong>Warehousing &amp; Yard Stewardship</strong>
-              <span>Zone-indexed laydown yards, heavy racking &amp; RFID/FIFO control.</span>
-            </div>
-            <i class="fa-solid fa-arrow-right ct-step-arrow"></i>
-          </button>
-
-          <button type="button" class="sap-ct-step-btn" data-ct-step="2" role="tab" aria-selected="false">
-            <span class="ct-step-num">03</span>
-            <div class="ct-step-copy">
-              <strong>ERP Sync &amp; Digital Inventory</strong>
-              <span>Real-time stock reconciliation, barcode audits &amp; live MIS portals.</span>
-            </div>
-            <i class="fa-solid fa-arrow-right ct-step-arrow"></i>
-          </button>
-
-          <button type="button" class="sap-ct-step-btn" data-ct-step="3" role="tab" aria-selected="false">
-            <span class="ct-step-num">04</span>
-            <div class="ct-step-copy">
-              <strong>Mechanized Rigging &amp; Site Custody</strong>
-              <span>Certified crane handling, zero-LTI safety &amp; steady-state handover.</span>
-            </div>
-            <i class="fa-solid fa-arrow-right ct-step-arrow"></i>
-          </button>
+      <div class="scm-spotlight-split">
+        <!-- Left Editorial Copy -->
+        <div class="scm-spotlight-copy">
+          <span class="section-kicker-pill"><i class="fa-solid fa-sparkles" style="color: var(--color-accent);"></i> THIN MARGIN ECOSYSTEM</span>
+          <h2 class="section-heading-large">
+            Transforming SCM with <span class="text-accent">Smart Execution</span>
+          </h2>
+          <p class="section-lead-text">
+            We don't just move cargo; we orchestrate a complete supply chain ecosystem. From 24-hour port decantation and RFID-indexed laydown yards to real-time ERP sync and certified site custody, every node runs with zero-demurrage precision.
+          </p>
+          <a href="#contact" class="btn-custom btn-nav-cta open-consult-modal">
+            <span class="btn-text">DISCUSS SCM SCOPE</span>
+            <span class="btn-circle-badge"><i class="fa-solid fa-arrow-right"></i></span>
+          </a>
         </div>
 
-        <!-- Right Dynamic 3D Video & Image Card Deck -->
+        <!-- Right 3D Center-Spotlight + Faded Side Cards -->
         <div class="ct-media-deck-wrap">
           <div class="ct-media-deck" id="ctMediaDeck">
-            <!-- Card 01: Image -->
+            <!-- Card 01 -->
             <div class="ct-deck-card is-active" data-ct-step="0">
-              <img src="assest/images/port_container_decantation.jpg" alt="Port Clearance and EXIM Freight">
-              <div class="ct-deck-scrim"></div>
-              <div class="ct-deck-top">
-                <span class="ct-deck-badge"><i class="fa-solid fa-ship"></i> 01 · Port &amp; EXIM Logistics</span>
+              <div class="scm-card-top">
+                <div class="scm-card-icon"><i class="fa-solid fa-ship"></i></div>
+                <span class="scm-card-tag">01 · PORT &amp; EXIM</span>
               </div>
-              <div class="ct-deck-caption">
-                <h3>24-Hr Port Clearance &amp; ODC Transit</h3>
-                <p>Zero-demurrage container decantation across Mundra, Kandla &amp; Nhava Sheva.</p>
+              <h3>Port Clearance &amp; Transit</h3>
+              <p>
+                24-hour container decantation at Mundra, Kandla &amp; Nhava Sheva with customs bonded advisory, E-Way validation, and multi-axle ODC fleet routing.
+              </p>
+              <div class="scm-card-media-strip">
+                <img src="assest/images/port_container_decantation.jpg" alt="Port Clearance and EXIM Freight">
               </div>
             </div>
 
-            <!-- Card 02: Video -->
+            <!-- Card 02 -->
             <div class="ct-deck-card is-next" data-ct-step="1">
-              <video autoplay muted loop playsinline preload="metadata" poster="assest/images/hero_indian_warehouse.jpg">
-                <source src="assest/images/warehousevid.mp4" type="video/mp4">
-              </video>
-              <div class="ct-deck-scrim"></div>
-              <div class="ct-deck-top">
-                <span class="ct-deck-badge"><i class="fa-solid fa-video"></i> 02 · Live Warehouse Ops</span>
+              <div class="scm-card-top">
+                <div class="scm-card-icon"><i class="fa-solid fa-warehouse"></i></div>
+                <span class="scm-card-tag">02 · WAREHOUSING</span>
               </div>
-              <div class="ct-deck-caption">
-                <h3>Laydown Yards &amp; RFID Preservation</h3>
-                <p>Zone-indexed open &amp; covered storage with strict FIFO &amp; zero-variance custody.</p>
+              <h3>Warehousing &amp; Yard Ops</h3>
+              <p>
+                Zone-indexed open and covered laydown yards with heavy racking, strict FIFO/FEFO preservation, and barcode/RFID bin-location traceability.
+              </p>
+              <div class="scm-card-media-strip">
+                <video autoplay muted loop playsinline preload="metadata" poster="assest/images/hero_indian_warehouse.jpg">
+                  <source src="assest/images/warehousevid.mp4" type="video/mp4">
+                </video>
               </div>
             </div>
 
-            <!-- Card 03: Image -->
+            <!-- Card 03 -->
             <div class="ct-deck-card is-back" data-ct-step="2">
-              <img src="assest/images/hero_indian_erp_tablet.jpg" alt="ERP Sync and Digital Inventory">
-              <div class="ct-deck-scrim"></div>
-              <div class="ct-deck-top">
-                <span class="ct-deck-badge"><i class="fa-solid fa-microchip"></i> 03 · Digital SCM &amp; ERP</span>
+              <div class="scm-card-top">
+                <div class="scm-card-icon"><i class="fa-solid fa-microchip"></i></div>
+                <span class="scm-card-tag">03 · DIGITAL ERP</span>
               </div>
-              <div class="ct-deck-caption">
-                <h3>Live ERP &amp; Digital Inventory Control</h3>
-                <p>99.98% stock ledger accuracy with instant GRN, MIGO &amp; client portal visibility.</p>
+              <h3>ERP &amp; Digital Inventory</h3>
+              <p>
+                Real-time stock reconciliation, automated GRN/MIGO posting, daily cycle-count audits, and live client web portals achieving 99.98% accuracy.
+              </p>
+              <div class="scm-card-media-strip">
+                <img src="assest/images/hero_indian_erp_tablet.jpg" alt="ERP Sync and Digital Inventory">
               </div>
             </div>
 
-            <!-- Card 04: Video -->
-            <div class="ct-deck-card is-hidden-card" data-ct-step="3">
-              <video autoplay muted loop playsinline preload="metadata" poster="assest/images/hero_indian_yard_team.jpg">
-                <source src="assest/images/working in managemnet.mp4" type="video/mp4">
-              </video>
-              <div class="ct-deck-scrim"></div>
-              <div class="ct-deck-top">
-                <span class="ct-deck-badge"><i class="fa-solid fa-video"></i> 04 · Site Execution &amp; EHS</span>
+            <!-- Card 04 -->
+            <div class="ct-deck-card is-prev" data-ct-step="3">
+              <div class="scm-card-top">
+                <div class="scm-card-icon"><i class="fa-solid fa-helmet-safety"></i></div>
+                <span class="scm-card-tag">04 · SITE CUSTODY</span>
               </div>
-              <div class="ct-deck-caption">
-                <h3>Mechanized Handling &amp; Site Custody</h3>
-                <p>Certified rigging, daily cycle counts &amp; ISO 45001 zero-harm execution.</p>
+              <h3>Rigging &amp; Site Custody</h3>
+              <p>
+                Mechanized crane rigging, contractor free-issue reconciliation, ISO 45001 zero-harm safety protocols, and seamless plant O&amp;M handover.
+              </p>
+              <div class="scm-card-media-strip">
+                <video autoplay muted loop playsinline preload="metadata" poster="assest/images/hero_indian_yard_team.jpg">
+                  <source src="assest/images/working in managemnet.mp4" type="video/mp4">
+                </video>
               </div>
             </div>
           </div>
 
           <div class="ct-deck-controls">
             <div class="ct-deck-dots" id="ctDeckDots">
-              <button type="button" class="ct-deck-dot is-active" data-ct-step="0" aria-label="Stage 1"></button>
-              <button type="button" class="ct-deck-dot" data-ct-step="1" aria-label="Stage 2"></button>
-              <button type="button" class="ct-deck-dot" data-ct-step="2" aria-label="Stage 3"></button>
-              <button type="button" class="ct-deck-dot" data-ct-step="3" aria-label="Stage 4"></button>
+              <button type="button" class="ct-deck-dot is-active" data-ct-step="0" aria-label="Card 1"></button>
+              <button type="button" class="ct-deck-dot" data-ct-step="1" aria-label="Card 2"></button>
+              <button type="button" class="ct-deck-dot" data-ct-step="2" aria-label="Card 3"></button>
+              <button type="button" class="ct-deck-dot" data-ct-step="3" aria-label="Card 4"></button>
             </div>
-            <a href="#contact" class="btn-custom btn-nav-cta open-consult-modal">
-              <span class="btn-text">DISCUSS SCM SCOPE</span>
-              <span class="btn-circle-badge"><i class="fa-solid fa-arrow-right"></i></span>
-            </a>
           </div>
         </div>
       </div>
