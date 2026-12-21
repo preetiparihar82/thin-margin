@@ -859,7 +859,7 @@
 
 .ct-media-deck {
   position: relative;
-  height: 430px;
+  height: 365px;
   width: 100%;
   perspective: 1200px;
   transform-style: preserve-3d;
@@ -924,26 +924,34 @@
 }
 
 .ct-deck-card p {
-  font-size: 13.5px;
-  line-height: 1.58;
+  font-size: 13.8px;
+  line-height: 1.62;
   color: #475569;
-  margin: 0 0 12px;
+  margin: 0 0 18px;
 }
 
-.scm-card-media-strip {
-  flex: 1;
-  min-height: 162px;
-  border-radius: 14px;
-  overflow: hidden;
-  background: #0f172a;
+.scm-card-bullets {
+  list-style: none;
+  padding: 14px 0 0;
+  margin: auto 0 0;
+  border-top: 1px dashed #e2e8f0;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
 }
 
-.scm-card-media-strip img,
-.scm-card-media-strip video {
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  display: block;
+.scm-card-bullets li {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  font-size: 12.8px;
+  font-weight: 600;
+  color: #1e293b;
+}
+
+.scm-card-bullets li i {
+  color: var(--color-accent);
+  font-size: 11px;
 }
 
 /* Center Spotlight Card + Blurred/Faded Side Cards */
