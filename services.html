@@ -22,7 +22,7 @@
   <!-- Shared & Services Stylesheets -->
   <link rel="stylesheet" href="assest/css/style.css?v=173.0">
   <link rel="stylesheet" href="assest/css/about.css?v=111.0">
-  <link rel="stylesheet" href="assest/css/services.css?v=7.0">
+  <link rel="stylesheet" href="assest/css/services.css?v=8.0">
 </head>
 <body class="tm-body">
 
@@ -451,7 +451,7 @@
     </div>
   </section>
 
-  <!-- 5. INTERACTIVE SAP S/4HANA & DIGITAL CONTROL TOWER (LIGHT THEME) -->
+  <!-- 5. INTERACTIVE SAP S/4HANA & DIGITAL CONTROL TOWER (DYNAMIC MEDIA CARDS) -->
   <section class="sap-control-tower-section" id="sapControlTower">
     <div class="sap-ct-ambient" aria-hidden="true"></div>
     <div class="tm-container sap-ct-container">
@@ -461,149 +461,119 @@
           Live <span class="text-accent">SAP S/4HANA</span> Control Tower
         </h2>
         <p class="section-lead-text">
-          Select an operational node or enable live auto-sync to inspect how physical yard movements synchronize in real time with enterprise ERP ledgers.
+          Interactive visual workflow from port arrival to live SAP S/4HANA ledger sync.
         </p>
       </div>
 
-      <!-- Interactive Top Pipeline Bar -->
-      <div class="ct-pipeline-bar">
-        <div class="ct-pipeline-nodes">
-          <div class="ct-pipeline-track"><span class="ct-pipeline-fill" id="ctPipelineFill" style="width: 25%;"></span></div>
-          <button type="button" class="ct-pipe-dot is-active" data-ct-step="0"><span>01</span> Port Gate</button>
-          <button type="button" class="ct-pipe-dot" data-ct-step="1"><span>02</span> RFID &amp; Bin</button>
-          <button type="button" class="ct-pipe-dot" data-ct-step="2"><span>03</span> MIGO / GRN</button>
-          <button type="button" class="ct-pipe-dot" data-ct-step="3"><span>04</span> Audit &amp; Portal</button>
-        </div>
-        <button type="button" class="ct-autoplay-btn is-playing" id="ctAutoPlayBtn" aria-pressed="true">
-          <span class="ct-auto-dot"></span>
-          <span id="ctAutoPlayLabel">Auto-Cycle: On</span>
-        </button>
-      </div>
-
       <div class="sap-ct-grid">
-        <!-- Left Interactive Stage Selector -->
+        <!-- Left Interactive Stage Selector (Clean & Concise) -->
         <div class="sap-ct-steps" id="sapCtSteps" role="tablist" aria-label="SAP Control Tower Workflow">
           <button type="button" class="sap-ct-step-btn is-active" data-ct-step="0" role="tab" aria-selected="true">
             <span class="ct-step-num">01</span>
             <div class="ct-step-copy">
-              <strong>Port Gate &amp; E-Way Verification</strong>
-              <span>24-hr container decantation at Mundra &amp; Kandla with MDCC &amp; seal checks.</span>
+              <strong>Port Gate &amp; Container Clearance</strong>
+              <span>24-hour de-stuffing &amp; E-Way validation at Mundra &amp; Kandla.</span>
             </div>
-            <i class="fa-solid fa-chevron-right ct-step-arrow"></i>
+            <i class="fa-solid fa-arrow-right ct-step-arrow"></i>
           </button>
 
           <button type="button" class="sap-ct-step-btn" data-ct-step="1" role="tab" aria-selected="false">
             <span class="ct-step-num">02</span>
             <div class="ct-step-copy">
-              <strong>RFID / Barcode Bin Indexing</strong>
-              <span>Zone-indexed open &amp; covered laydown allocation with FIFO/FEFO tagging.</span>
+              <strong>Warehouse &amp; RFID Yard Indexing</strong>
+              <span>Zone-mapped open &amp; covered bays with FIFO tracking.</span>
             </div>
-            <i class="fa-solid fa-chevron-right ct-step-arrow"></i>
+            <i class="fa-solid fa-arrow-right ct-step-arrow"></i>
           </button>
 
           <button type="button" class="sap-ct-step-btn" data-ct-step="2" role="tab" aria-selected="false">
             <span class="ct-step-num">03</span>
             <div class="ct-step-copy">
-              <strong>Live SAP MIGO / GRN Sync</strong>
-              <span>Instant goods receipt, quality release, and zero-variance ledger posting.</span>
+              <strong>Live SAP S/4HANA MIGO Sync</strong>
+              <span>Instant GRN posting &amp; contractor issue reconciliation.</span>
             </div>
-            <i class="fa-solid fa-chevron-right ct-step-arrow"></i>
+            <i class="fa-solid fa-arrow-right ct-step-arrow"></i>
           </button>
 
           <button type="button" class="sap-ct-step-btn" data-ct-step="3" role="tab" aria-selected="false">
             <span class="ct-step-num">04</span>
             <div class="ct-step-copy">
-              <strong>Contractor Issue &amp; Audit Telemetry</strong>
-              <span>Automated RCA/CAPA reconciliation, gate-pass logs, and executive dashboards.</span>
+              <strong>Site Custody &amp; Executive Portals</strong>
+              <span>Real-time dispatch approvals &amp; audit-ready dashboards.</span>
             </div>
-            <i class="fa-solid fa-chevron-right ct-step-arrow"></i>
+            <i class="fa-solid fa-arrow-right ct-step-arrow"></i>
           </button>
         </div>
 
-        <!-- Right Live Light-Theme Telemetry Console -->
-        <div class="sap-ct-console" id="sapCtConsole">
-          <div class="ct-console-topbar">
-            <div class="ct-console-status">
-              <span class="ct-live-dot"></span>
-              <span id="ctNodeTag">NODE 01 // PORT GATE TELEMETRY</span>
-            </div>
-            <div class="ct-topbar-right">
-              <span class="ct-live-clock" id="ctLiveClock">--:--:-- IST</span>
-              <span class="ct-tcode-badge" id="ctTcodeBadge">SAP: ME2N / MIGO 101</span>
-            </div>
-          </div>
-
-          <!-- Animated Real-Work Data Flow Visualizer -->
-          <div class="ct-flow-visualizer" aria-hidden="true">
-            <div class="ct-flow-node is-lit">
-              <i class="fa-solid fa-warehouse"></i>
-              <span id="ctFlowSrc">Port / Gate</span>
-            </div>
-            <div class="ct-flow-wire">
-              <svg viewBox="0 0 120 16" preserveAspectRatio="none">
-                <line x1="0" y1="8" x2="120" y2="8" class="ct-wire-base" />
-                <line x1="0" y1="8" x2="120" y2="8" class="ct-wire-pulse" />
-              </svg>
-              <span class="ct-flow-packet"></span>
-            </div>
-            <div class="ct-flow-node is-lit">
-              <i class="fa-solid fa-barcode"></i>
-              <span id="ctFlowMid">RFID / QA Scan</span>
-            </div>
-            <div class="ct-flow-wire">
-              <svg viewBox="0 0 120 16" preserveAspectRatio="none">
-                <line x1="0" y1="8" x2="120" y2="8" class="ct-wire-base" />
-                <line x1="0" y1="8" x2="120" y2="8" class="ct-wire-pulse" />
-              </svg>
-              <span class="ct-flow-packet ct-flow-packet-delay"></span>
-            </div>
-            <div class="ct-flow-node is-erp">
-              <i class="fa-solid fa-server"></i>
-              <span id="ctFlowDst">SAP S/4HANA</span>
-            </div>
-          </div>
-
-          <h3 class="ct-console-title" id="ctConsoleTitle">Zero-Demurrage Container Clearance &amp; Inbound Gate Sync</h3>
-          <p class="ct-console-desc" id="ctConsoleDesc">
-            Every inbound container is scanned at port gate-out, matched against Purchase Order &amp; Packing List quantities, and routed directly to indexed project yard bays within 24 hours.
-          </p>
-
-          <div class="ct-meters-grid">
-            <div class="ct-meter-card">
-              <div class="ct-meter-head">
-                <span id="ctMeter1Label">Port Turnaround SLA</span>
-                <strong id="ctMeter1Val">24 Hrs</strong>
+        <!-- Right Dynamic Moving Video & Image Card Deck -->
+        <div class="ct-media-deck-wrap">
+          <div class="ct-media-deck" id="ctMediaDeck">
+            <!-- Card 01: Image -->
+            <div class="ct-deck-card is-active" data-ct-step="0">
+              <img src="assest/images/port_container_decantation.jpg" alt="Port Gate and Container Clearance">
+              <div class="ct-deck-scrim"></div>
+              <div class="ct-deck-top">
+                <span class="ct-deck-badge"><i class="fa-solid fa-ship"></i> Stage 01 · Port Clearance</span>
               </div>
-              <div class="ct-meter-track"><span id="ctMeter1Bar" style="width: 96%;"></span></div>
-            </div>
-            <div class="ct-meter-card">
-              <div class="ct-meter-head">
-                <span id="ctMeter2Label">Physical-to-ERP Match</span>
-                <strong id="ctMeter2Val">99.98%</strong>
+              <div class="ct-deck-caption">
+                <h3>24-Hr Port Gate Clearance</h3>
+                <p>Zero-demurrage container decantation &amp; gate verification.</p>
               </div>
-              <div class="ct-meter-track"><span id="ctMeter2Bar" style="width: 99%;"></span></div>
+            </div>
+
+            <!-- Card 02: Video -->
+            <div class="ct-deck-card is-next" data-ct-step="1">
+              <video autoplay muted loop playsinline preload="metadata" poster="assest/images/hero_indian_warehouse.jpg">
+                <source src="assest/images/warehousevid.mp4" type="video/mp4">
+              </video>
+              <div class="ct-deck-scrim"></div>
+              <div class="ct-deck-top">
+                <span class="ct-deck-badge"><i class="fa-solid fa-video"></i> Stage 02 · Live Warehouse Ops</span>
+              </div>
+              <div class="ct-deck-caption">
+                <h3>RFID &amp; Yard Bin Indexing</h3>
+                <p>Structured racking, open laydown bays &amp; FIFO control.</p>
+              </div>
+            </div>
+
+            <!-- Card 03: Image -->
+            <div class="ct-deck-card is-back" data-ct-step="2">
+              <img src="assest/images/hero_indian_erp_tablet.jpg" alt="Live SAP S/4HANA Sync">
+              <div class="ct-deck-scrim"></div>
+              <div class="ct-deck-top">
+                <span class="ct-deck-badge"><i class="fa-solid fa-network-wired"></i> Stage 03 · SAP S/4HANA</span>
+              </div>
+              <div class="ct-deck-caption">
+                <h3>Live MIGO / GRN Ledger Sync</h3>
+                <p>Real-time tablet reconciliation eliminating shortages.</p>
+              </div>
+            </div>
+
+            <!-- Card 04: Video -->
+            <div class="ct-deck-card is-hidden-card" data-ct-step="3">
+              <video autoplay muted loop playsinline preload="metadata" poster="assest/images/hero_indian_yard_team.jpg">
+                <source src="assest/images/working in managemnet.mp4" type="video/mp4">
+              </video>
+              <div class="ct-deck-scrim"></div>
+              <div class="ct-deck-top">
+                <span class="ct-deck-badge"><i class="fa-solid fa-video"></i> Stage 04 · Execution &amp; Portal</span>
+              </div>
+              <div class="ct-deck-caption">
+                <h3>Site Custody &amp; Client Portals</h3>
+                <p>Live operational visibility across every Indian project site.</p>
+              </div>
             </div>
           </div>
 
-          <!-- Real-Time Live SAP Transaction Stream -->
-          <div class="ct-live-stream-box">
-            <div class="ct-stream-header">
-              <span><i class="fa-solid fa-wave-square"></i> REAL-TIME ERP TRANSACTION STREAM</span>
-              <span class="ct-stream-rate">AUTO-SYNC ACTIVE</span>
+          <div class="ct-deck-controls">
+            <div class="ct-deck-dots" id="ctDeckDots">
+              <button type="button" class="ct-deck-dot is-active" data-ct-step="0" aria-label="Stage 1"></button>
+              <button type="button" class="ct-deck-dot" data-ct-step="1" aria-label="Stage 2"></button>
+              <button type="button" class="ct-deck-dot" data-ct-step="2" aria-label="Stage 3"></button>
+              <button type="button" class="ct-deck-dot" data-ct-step="3" aria-label="Stage 4"></button>
             </div>
-            <ul class="ct-live-stream-list" id="ctLiveStream"></ul>
-          </div>
-
-          <ul class="ct-console-checks" id="ctConsoleChecks">
-            <li><i class="fa-solid fa-circle-check"></i><span>Automated E-Way Bill, LR &amp; CHA dossier validation before unloading</span></li>
-            <li><i class="fa-solid fa-circle-check"></i><span>Photographic seal &amp; ODC condition log synced to project audit trail</span></li>
-            <li><i class="fa-solid fa-circle-check"></i><span>Instant short/excess/damage (OS&amp;D) alert dispatched to procurement</span></li>
-          </ul>
-
-          <div class="ct-console-footer">
-            <span class="ct-sync-latency"><i class="fa-solid fa-bolt"></i> Real-Time S/4HANA Ledger Sync</span>
             <a href="#contact" class="btn-custom btn-nav-cta open-consult-modal">
-              <span class="btn-text">REQUEST SAP DEMO</span>
+              <span class="btn-text">BOOK LIVE DEMO</span>
               <span class="btn-circle-badge"><i class="fa-solid fa-arrow-right"></i></span>
             </a>
           </div>
@@ -1270,229 +1240,73 @@
         });
       });
 
-      // 4. Interactive SAP S/4HANA Control Tower Switcher
-      const ctNodes = [
-        {
-          tag: 'NODE 01 // PORT GATE TELEMETRY',
-          tcode: 'SAP: ME2N / MIGO 101',
-          flow: ['Mundra / Kandla Gate', 'E-Way & Seal Scan', 'SAP Inbound Queue'],
-          title: 'Zero-Demurrage Container Clearance & Inbound Gate Sync',
-          desc: 'Every inbound container is scanned at port gate-out, matched against Purchase Order & Packing List quantities, and routed directly to indexed project yard bays within 24 hours.',
-          m1: ['Port Turnaround SLA', '24 Hrs', '96%'],
-          m2: ['Physical-to-ERP Match', '99.98%', '99%'],
-          events: [
-            ['MIGO 101', 'Container MSKU-884120 cleared Mundra Gate-4'],
-            ['EWAY-OK', 'PO #4500918231 matched 480 PV Module Pallets'],
-            ['QA-SEAL', 'Seal & ODC photo log archived · Bay A-12 assigned'],
-            ['CHA-SYNC', 'Kandla Bonded Lot #19 cleared in 18h 40m']
-          ],
-          checks: [
-            'Automated E-Way Bill, LR & CHA dossier validation before unloading',
-            'Photographic seal & ODC condition log synced to project audit trail',
-            'Instant short/excess/damage (OS&D) alert dispatched to procurement'
-          ]
-        },
-        {
-          tag: 'NODE 02 // YARD & BIN INDEXING',
-          tcode: 'SAP: LT01 / LS24',
-          flow: ['Laydown Yard Bay', 'RFID Handheld Scan', 'SAP WM Bin Ledger'],
-          title: 'Zone-Indexed Open & Covered Yard Allocation with RFID',
-          desc: 'Materials are mapped to high-density racks or heavy-duty open laydown bays with barcode/RFID bin labels, enforcing strict FIFO/FEFO and preservation schedules.',
-          m1: ['Bin Traceability', '100%', '100%'],
-          m2: ['Retrieval Speed Gain', '3.4x Faster', '92%'],
-          events: [
-            ['LT01-PUT', 'Bin B-04-R12 indexed · 132kV Transformer Spares'],
-            ['RFID-TAG', 'Batch #PV-9042 FIFO lock activated in Yard Zone-C'],
-            ['PRESERVE', 'Nitrogen purge check verified · Inverter Skid #07'],
-            ['LS24-CHK', 'Zero unmapped pallets across 108-acre laydown']
-          ],
-          checks: [
-            'Segregated bays for PV modules, inverters, alloy piping & hazardous goods',
-            'Preservation timers for nitrogen purging, silica desiccant & anti-rust',
-            'Handheld RFID/barcode verification on every inward and outward pick'
-          ]
-        },
-        {
-          tag: 'NODE 03 // LIVE SAP MIGO & GRN SYNC',
-          tcode: 'SAP: MIGO / MIRO / MB52',
-          flow: ['MDCC & QA Release', 'MIGO 101 / 541', 'S/4HANA Live Ledger'],
-          title: 'Real-Time Goods Receipt & Contractor Issue Reconciliation',
-          desc: 'Zero-lag posting of GRN, quality inspection lot release, and subcontractor reservation issues directly in SAP S/4HANA—eliminating phantom shortages.',
-          m1: ['GRN Posting Window', '< 2 Hrs', '95%'],
-          m2: ['Phantom Variance', '0.00%', '100%'],
-          events: [
-            ['MIGO 105', 'GRN #5001482910 posted · 100% QA lot released'],
-            ['MOV 541', 'Subcontractor EPC-03 cable drums reconciled'],
-            ['MIRO-3WY', '3-way PO/GRN/Invoice match verified for Finance'],
-            ['MB52-LIVE', 'Real-time unrestricted stock synced across 4 sites']
-          ],
-          checks: [
-            'Same-shift MIGO 101/103/105 posting with MDCC & QA/QC attachment',
-            'Subcontractor free-issue & returnable material reconciliation (541/542)',
-            'Automated three-way invoice match readiness for finance teams'
-          ]
-        },
-        {
-          tag: 'NODE 04 // EXECUTIVE AUDIT TELEMETRY',
-          tcode: 'SAP: MB51 / ZAUDIT',
-          flow: ['Daily Cycle Count', 'RCA / CAPA Engine', 'Client Web Portal'],
-          title: 'Daily Cycle-Count Audits, RCA/CAPA & Cloud Portals',
-          desc: 'Project directors access live stock health, ABC/XYZ ageing alerts, digital gate-pass approvals, and audit-ready RCA/CAPA dossiers from anywhere.',
-          m1: ['Cycle-Count Accuracy', '99.98%', '99%'],
-          m2: ['Audit Readiness', '100%', '100%'],
-          events: [
-            ['ZAUDIT', 'Daily ABC Class-A cycle count · 0.00% variance'],
-            ['GATEPASS', 'Digital Dispatch #GP-7741 approved by Site Lead'],
-            ['AGE-ALRT', 'Slow-moving valve lot flagged for project reallocation'],
-            ['ISO-PACK', 'EHS & statutory PF/ESIC audit dossier exported']
-          ],
-          checks: [
-            'Daily ABC/FSN cycle counts with zero-tolerance variance sign-off',
-            'Custom web portals for contractor material requisitions & gate passes',
-            'Downloadable statutory EHS, statutory compliance & ISO audit packs'
-          ]
-        }
-      ];
-
-      const ctBtns = document.querySelectorAll('.sap-ct-step-btn');
-      const ctPipeDots = document.querySelectorAll('.ct-pipe-dot');
-      const ctPipelineFill = document.getElementById('ctPipelineFill');
-      const ctAutoPlayBtn = document.getElementById('ctAutoPlayBtn');
-      const ctAutoPlayLabel = document.getElementById('ctAutoPlayLabel');
-      const ctConsole = document.getElementById('sapCtConsole');
-      const ctNodeTag = document.getElementById('ctNodeTag');
-      const ctTcodeBadge = document.getElementById('ctTcodeBadge');
-      const ctLiveClock = document.getElementById('ctLiveClock');
-      const ctFlowSrc = document.getElementById('ctFlowSrc');
-      const ctFlowMid = document.getElementById('ctFlowMid');
-      const ctFlowDst = document.getElementById('ctFlowDst');
-      const ctLiveStream = document.getElementById('ctLiveStream');
-      const ctConsoleTitle = document.getElementById('ctConsoleTitle');
-      const ctConsoleDesc = document.getElementById('ctConsoleDesc');
-      const ctM1L = document.getElementById('ctMeter1Label');
-      const ctM1V = document.getElementById('ctMeter1Val');
-      const ctM1B = document.getElementById('ctMeter1Bar');
-      const ctM2L = document.getElementById('ctMeter2Label');
-      const ctM2V = document.getElementById('ctMeter2Val');
-      const ctM2B = document.getElementById('ctMeter2Bar');
-      const ctChecks = document.getElementById('ctConsoleChecks');
+      // 4. Interactive Dynamic Media Card Deck (Images + Videos)
+      const ctBtns = document.querySelectorAll('#sapControlTower .sap-ct-step-btn');
+      const ctDeckCards = document.querySelectorAll('#ctMediaDeck .ct-deck-card');
+      const ctDeckDots = document.querySelectorAll('#ctDeckDots .ct-deck-dot');
 
       let ctCurrentIdx = 0;
       let ctAutoTimer = null;
-      let ctStreamTimer = null;
-      let ctStreamCursor = 0;
-      let ctIsPlaying = true;
 
-      const formatIstTime = () => {
-        const now = new Date();
-        return now.toLocaleTimeString('en-IN', { hour12: false, hour: '2-digit', minute: '2-digit', second: '2-digit' }) + ' IST';
-      };
+      const setControlTowerDeck = (idx) => {
+        const total = ctDeckCards.length;
+        if (!total) return;
+        ctCurrentIdx = (idx + total) % total;
 
-      if (ctLiveClock) {
-        ctLiveClock.textContent = formatIstTime();
-        setInterval(() => {
-          ctLiveClock.textContent = formatIstTime();
-        }, 1000);
-      }
-
-      const renderLiveStream = (idx) => {
-        if (!ctLiveStream) return;
-        const d = ctNodes[idx];
-        const ev = d.events[ctStreamCursor % d.events.length];
-        ctStreamCursor++;
-        const li = document.createElement('li');
-        li.className = 'ct-stream-item is-entering';
-        li.innerHTML = `<span class="ct-ev-code">${ev[0]}</span><span class="ct-ev-msg">${ev[1]}</span><span class="ct-ev-time">${formatIstTime()}</span><span class="ct-ev-ok">SYNCED</span>`;
-        ctLiveStream.prepend(li);
-        while (ctLiveStream.children.length > 3) {
-          ctLiveStream.removeChild(ctLiveStream.lastElementChild);
-        }
-      };
-
-      const setControlTowerNode = (idx) => {
-        const d = ctNodes[idx];
-        if (!d || !ctConsole) return;
-        ctCurrentIdx = idx;
         ctBtns.forEach((b) => {
-          const active = parseInt(b.getAttribute('data-ct-step'), 10) === idx;
+          const active = parseInt(b.getAttribute('data-ct-step'), 10) === ctCurrentIdx;
           b.classList.toggle('is-active', active);
           b.setAttribute('aria-selected', active ? 'true' : 'false');
         });
-        ctPipeDots.forEach((dot) => {
-          const step = parseInt(dot.getAttribute('data-ct-step'), 10);
-          dot.classList.toggle('is-active', step === idx);
-          dot.classList.toggle('is-done', step < idx);
+
+        ctDeckDots.forEach((d) => {
+          d.classList.toggle('is-active', parseInt(d.getAttribute('data-ct-step'), 10) === ctCurrentIdx);
         });
-        if (ctPipelineFill) ctPipelineFill.style.width = `${(idx + 1) * 25}%`;
 
-        ctConsole.classList.remove('is-switching');
-        void ctConsole.offsetWidth;
-        ctConsole.classList.add('is-switching');
-
-        ctNodeTag.textContent = d.tag;
-        ctTcodeBadge.textContent = d.tcode;
-        if (ctFlowSrc) ctFlowSrc.textContent = d.flow[0];
-        if (ctFlowMid) ctFlowMid.textContent = d.flow[1];
-        if (ctFlowDst) ctFlowDst.textContent = d.flow[2];
-        ctConsoleTitle.textContent = d.title;
-        ctConsoleDesc.textContent = d.desc;
-        ctM1L.textContent = d.m1[0];
-        ctM1V.textContent = d.m1[1];
-        ctM1B.style.width = d.m1[2];
-        ctM2L.textContent = d.m2[0];
-        ctM2V.textContent = d.m2[1];
-        ctM2B.style.width = d.m2[2];
-        ctChecks.innerHTML = d.checks.map((c) => `<li><i class="fa-solid fa-circle-check"></i><span>${c}</span></li>`).join('');
-
-        if (ctLiveStream) {
-          ctLiveStream.innerHTML = '';
-          ctStreamCursor = 0;
-          renderLiveStream(idx);
-          renderLiveStream(idx);
-        }
+        ctDeckCards.forEach((card, i) => {
+          card.classList.remove('is-active', 'is-next', 'is-back', 'is-hidden-card');
+          const offset = (i - ctCurrentIdx + total) % total;
+          if (offset === 0) {
+            card.classList.add('is-active');
+            const vid = card.querySelector('video');
+            if (vid) vid.play().catch(() => {});
+          } else if (offset === 1) {
+            card.classList.add('is-next');
+          } else if (offset === 2) {
+            card.classList.add('is-back');
+          } else {
+            card.classList.add('is-hidden-card');
+          }
+        });
       };
 
-      const stopCtAuto = () => {
-        ctIsPlaying = false;
+      const resetCtAuto = () => {
         if (ctAutoTimer) clearInterval(ctAutoTimer);
-        ctAutoTimer = null;
-        if (ctAutoPlayBtn) {
-          ctAutoPlayBtn.classList.remove('is-playing');
-          ctAutoPlayBtn.setAttribute('aria-pressed', 'false');
-        }
-        if (ctAutoPlayLabel) ctAutoPlayLabel.textContent = 'Auto-Cycle: Off';
-      };
-
-      const startCtAuto = () => {
-        if (ctAutoTimer) clearInterval(ctAutoTimer);
-        ctIsPlaying = true;
-        if (ctAutoPlayBtn) {
-          ctAutoPlayBtn.classList.add('is-playing');
-          ctAutoPlayBtn.setAttribute('aria-pressed', 'true');
-        }
-        if (ctAutoPlayLabel) ctAutoPlayLabel.textContent = 'Auto-Cycle: On';
         ctAutoTimer = setInterval(() => {
-          setControlTowerNode((ctCurrentIdx + 1) % ctNodes.length);
-        }, 5200);
+          setControlTowerDeck(ctCurrentIdx + 1);
+        }, 4600);
       };
 
-      [...ctBtns, ...ctPipeDots].forEach((trigger) => {
+      [...ctBtns, ...ctDeckDots].forEach((trigger) => {
         trigger.addEventListener('click', () => {
           const idx = parseInt(trigger.getAttribute('data-ct-step'), 10);
-          stopCtAuto();
-          setControlTowerNode(idx);
+          setControlTowerDeck(idx);
+          resetCtAuto();
         });
       });
 
-      if (ctAutoPlayBtn) {
-        ctAutoPlayBtn.addEventListener('click', () => {
-          if (ctIsPlaying) stopCtAuto();
-          else startCtAuto();
+      ctDeckCards.forEach((card) => {
+        card.addEventListener('click', () => {
+          if (!card.classList.contains('is-active')) {
+            const idx = parseInt(card.getAttribute('data-ct-step'), 10);
+            setControlTowerDeck(idx);
+            resetCtAuto();
+          }
         });
-      }
+      });
 
-      // React-Bits style Spotlight mouse tracking on Control Tower cards
-      document.querySelectorAll('#sapControlTower .sap-ct-step-btn, #sapCtConsole').forEach((card) => {
+      // React-Bits style Spotlight hover tracking
+      document.querySelectorAll('#sapControlTower .sap-ct-step-btn').forEach((card) => {
         card.addEventListener('mousemove', (e) => {
           const rect = card.getBoundingClientRect();
           card.style.setProperty('--mx', `${e.clientX - rect.left}px`);
@@ -1500,9 +1314,8 @@
         });
       });
 
-      setControlTowerNode(0);
-      ctStreamTimer = setInterval(() => renderLiveStream(ctCurrentIdx), 2300);
-      startCtAuto();
+      setControlTowerDeck(0);
+      resetCtAuto();
 
       // 5. Interactive 4-Stage Mobilization Stepper
       const slaStages = [
