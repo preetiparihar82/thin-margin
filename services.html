@@ -22,7 +22,7 @@
   <!-- Shared & Services Stylesheets -->
   <link rel="stylesheet" href="assest/css/style.css?v=173.0">
   <link rel="stylesheet" href="assest/css/about.css?v=111.0">
-  <link rel="stylesheet" href="assest/css/services.css?v=15.0">
+  <link rel="stylesheet" href="assest/css/services.css?v=16.0">
 </head>
 <body class="tm-body">
 
@@ -564,100 +564,76 @@
         </p>
       </div>
 
-      <div class="sector-bento-rail" id="sectorBentoRail">
-        <!-- 01 Solar -->
-        <article class="sector-bento-item" data-sector="solar">
-          <svg class="sector-corner-svg" viewBox="0 0 180 180" fill="none" aria-hidden="true">
-            <circle cx="126" cy="48" r="22" stroke="currentColor" stroke-width="3"/>
-            <path d="M126 14v8M126 74v8M92 48h8M152 48h8M102 24l6 6M144 66l6 6M150 24l-6 6M108 66l-6 6" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"/>
-            <polygon points="34,148 58,92 146,92 122,148" stroke="currentColor" stroke-width="3" fill="currentColor" fill-opacity="0.06"/>
-            <line x1="46" y1="120" x2="134" y2="120" stroke="currentColor" stroke-width="2.5"/>
-            <line x1="88" y1="92" x2="64" y2="148" stroke="currentColor" stroke-width="2.5"/>
-            <line x1="117" y1="92" x2="93" y2="148" stroke="currentColor" stroke-width="2.5"/>
-          </svg>
-          <div class="sector-bento-collapsed">
-            <span class="sector-collapsed-icon"><i class="fa-solid fa-solar-panel"></i></span>
-            <h4>Solar &amp; Renewables</h4>
+      <div class="sector-quad-grid" id="sectorQuadGrid">
+        <!-- 01 -->
+        <article class="sector-quad-card" data-sector="solar">
+          <div class="sector-quad-geo" aria-hidden="true"></div>
+          <div class="sector-quad-head">
+            <span class="sector-quad-tag">UTILITY-SCALE RENEWABLES</span>
+            <span class="sector-quad-arrow"><i class="fa-solid fa-arrow-up-right-from-square"></i></span>
           </div>
-          <div class="sector-bento-expanded">
-            <div class="sector-exp-copy">
-              <span class="sector-panel-kicker">UTILITY-SCALE RENEWABLES</span>
-              <h3>Solar Parks &amp; BESS Laydown Stewardship</h3>
-              <p>
-                Dedicated 100+ acre yard management for GW-scale solar parks with 24-hour port de-stuffing, glass-safe PV module stacking, and inverter preservation.
-              </p>
-            </div>
+          <h3>Solar Parks &amp; BESS Laydown</h3>
+          <p>
+            Dedicated 100+ acre yard stewardship for GW-scale solar parks with 24-hour port de-stuffing, glass-safe PV module stacking, and inverter preservation.
+          </p>
+          <div class="sector-quad-specs">
+            <span>100+ Acre Yards</span>
+            <span>24-Hr Port Turn</span>
+            <span>Zero Breakage</span>
           </div>
         </article>
 
-        <!-- 02 Wind (Default Center Active) -->
-        <article class="sector-bento-item is-expanded" data-sector="wind">
-          <svg class="sector-corner-svg" viewBox="0 0 180 180" fill="none" aria-hidden="true">
-            <circle cx="96" cy="64" r="7" stroke="currentColor" stroke-width="3"/>
-            <path d="M96 71v84M76 155h40" stroke="currentColor" stroke-width="3.2" stroke-linecap="round"/>
-            <path d="M96 57C94 34 98 18 103 18c5 0 6 18-7 39z" stroke="currentColor" stroke-width="2.6" fill="currentColor" fill-opacity="0.06"/>
-            <path d="M102 68c21 10 34 22 31 27-3 5-18-3-31-27z" stroke="currentColor" stroke-width="2.6" fill="currentColor" fill-opacity="0.06"/>
-            <path d="M90 68c-21 10-34 22-31 27 3 5 18-3 31-27z" stroke="currentColor" stroke-width="2.6" fill="currentColor" fill-opacity="0.06"/>
-          </svg>
-          <div class="sector-bento-collapsed">
-            <span class="sector-collapsed-icon"><i class="fa-solid fa-wind"></i></span>
-            <h4>Wind &amp; Transmission</h4>
+        <!-- 02 -->
+        <article class="sector-quad-card is-active" data-sector="wind">
+          <div class="sector-quad-geo" aria-hidden="true"></div>
+          <div class="sector-quad-head">
+            <span class="sector-quad-tag">WIND &amp; TRANSMISSION</span>
+            <span class="sector-quad-arrow"><i class="fa-solid fa-arrow-up-right-from-square"></i></span>
           </div>
-          <div class="sector-bento-expanded">
-            <div class="sector-exp-copy">
-              <span class="sector-panel-kicker">WIND &amp; POWER TRANSMISSION</span>
-              <h3>ODC Turbine, Tower &amp; Substation Custody</h3>
-              <p>
-                Specialized crane rigging, nitrogen purging checks, and multi-site yard custody for oversized turbine blades, nacelles, and power transformers.
-              </p>
-            </div>
+          <h3>ODC Turbine &amp; Substation Custody</h3>
+          <p>
+            Specialized crane rigging, nitrogen purging checks, and multi-site yard custody engineered for oversized turbine blades, nacelles, and transformers.
+          </p>
+          <div class="sector-quad-specs">
+            <span>ODC Multi-Axle</span>
+            <span>N2 Preservation</span>
+            <span>Zero-LTI Rigging</span>
           </div>
         </article>
 
-        <!-- 03 Petro -->
-        <article class="sector-bento-item" data-sector="petro">
-          <svg class="sector-corner-svg" viewBox="0 0 180 180" fill="none" aria-hidden="true">
-            <rect x="34" y="88" width="44" height="66" rx="4" stroke="currentColor" stroke-width="3" fill="currentColor" fill-opacity="0.06"/>
-            <rect x="92" y="60" width="32" height="94" rx="4" stroke="currentColor" stroke-width="3" fill="currentColor" fill-opacity="0.06"/>
-            <path d="M138 154V42h14v112M24 154h136M78 112h14M124 94h14" stroke="currentColor" stroke-width="3" stroke-linecap="round"/>
-            <path d="M145 34c0-8 10-10 10-18" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"/>
-          </svg>
-          <div class="sector-bento-collapsed">
-            <span class="sector-collapsed-icon"><i class="fa-solid fa-industry"></i></span>
-            <h4>Oil, Gas &amp; Refinery</h4>
+        <!-- 03 -->
+        <article class="sector-quad-card" data-sector="petro">
+          <div class="sector-quad-geo" aria-hidden="true"></div>
+          <div class="sector-quad-head">
+            <span class="sector-quad-tag">OIL, GAS &amp; REFINERY</span>
+            <span class="sector-quad-arrow"><i class="fa-solid fa-arrow-up-right-from-square"></i></span>
           </div>
-          <div class="sector-bento-expanded">
-            <div class="sector-exp-copy">
-              <span class="sector-panel-kicker">OIL, GAS &amp; PETROCHEMICAL</span>
-              <h3>Shutdown, Piping &amp; Hazardous Stores Control</h3>
-              <p>
-                Heat-number traceability, mill test certificate validation, and 24/7 turnaround stores backed by customs-bonded EXIM clearance.
-              </p>
-            </div>
+          <h3>Shutdown &amp; Alloy Piping Stores</h3>
+          <p>
+            Heat-number traceability, mill test certificate validation, and 24/7 turnaround stores backed by customs-bonded EXIM clearance.
+          </p>
+          <div class="sector-quad-specs">
+            <span>MTC / MDCC</span>
+            <span>MOOWR Bonded</span>
+            <span>24/7 Turnaround</span>
           </div>
         </article>
 
-        <!-- 04 Infra -->
-        <article class="sector-bento-item" data-sector="infra">
-          <svg class="sector-corner-svg" viewBox="0 0 180 180" fill="none" aria-hidden="true">
-            <path d="M28 152V68l62-28 62 28v84H28z" stroke="currentColor" stroke-width="3" fill="currentColor" fill-opacity="0.05"/>
-            <rect x="50" y="96" width="28" height="56" stroke="currentColor" stroke-width="2.6"/>
-            <rect x="102" y="96" width="28" height="56" stroke="currentColor" stroke-width="2.6"/>
-            <line x1="50" y1="124" x2="78" y2="124" stroke="currentColor" stroke-width="2.4"/>
-            <line x1="102" y1="124" x2="130" y2="124" stroke="currentColor" stroke-width="2.4"/>
-          </svg>
-          <div class="sector-bento-collapsed">
-            <span class="sector-collapsed-icon"><i class="fa-solid fa-city"></i></span>
-            <h4>Industrial &amp; Infra EPC</h4>
+        <!-- 04 -->
+        <article class="sector-quad-card" data-sector="infra">
+          <div class="sector-quad-geo" aria-hidden="true"></div>
+          <div class="sector-quad-head">
+            <span class="sector-quad-tag">INDUSTRIAL &amp; INFRA EPC</span>
+            <span class="sector-quad-arrow"><i class="fa-solid fa-arrow-up-right-from-square"></i></span>
           </div>
-          <div class="sector-bento-expanded">
-            <div class="sector-exp-copy">
-              <span class="sector-panel-kicker">INDUSTRIAL &amp; INFRA EPC</span>
-              <h3>Plant Warehousing &amp; Digital Inventory Sync</h3>
-              <p>
-                Turnkey third-party stores, RFID bin indexing, and live multi-site inventory visibility engineered for large-scale infrastructure EPC teams.
-              </p>
-            </div>
+          <h3>Plant Warehousing &amp; Digital Sync</h3>
+          <p>
+            Turnkey third-party stores, RFID bin indexing, and live multi-site inventory visibility engineered for large-scale infrastructure EPC teams.
+          </p>
+          <div class="sector-quad-specs">
+            <span>99.98% Accuracy</span>
+            <span>Live ERP Sync</span>
+            <span>Client Portals</span>
           </div>
         </article>
       </div>
@@ -1194,45 +1170,45 @@
         });
       }
 
-      // 3. Dynamic Sector Expanding Bento Rail (Center Default + Auto-Cycle + Hover/Click)
-      const bentoRail = document.getElementById('sectorBentoRail');
-      const bentoItems = Array.from(document.querySelectorAll('#sectorBentoRail .sector-bento-item'));
-      let bentoIdx = 1; // Center card active by default
-      let bentoTimer = null;
+      // 3. Dynamic Sector 2x2 Architectural Matrix (Auto-Cycle + Hover/Click)
+      const quadGrid = document.getElementById('sectorQuadGrid');
+      const quadCards = Array.from(document.querySelectorAll('#sectorQuadGrid .sector-quad-card'));
+      let quadIdx = 1;
+      let quadTimer = null;
 
-      const setExpandedBento = (idx) => {
-        if (!bentoItems.length) return;
-        bentoIdx = (idx + bentoItems.length) % bentoItems.length;
-        bentoItems.forEach((el, i) => el.classList.toggle('is-expanded', i === bentoIdx));
+      const setActiveQuad = (idx) => {
+        if (!quadCards.length) return;
+        quadIdx = (idx + quadCards.length) % quadCards.length;
+        quadCards.forEach((el, i) => el.classList.toggle('is-active', i === quadIdx));
       };
 
-      const startBentoAuto = () => {
-        if (bentoTimer) clearInterval(bentoTimer);
-        bentoTimer = setInterval(() => setExpandedBento(bentoIdx + 1), 4000);
+      const startQuadAuto = () => {
+        if (quadTimer) clearInterval(quadTimer);
+        quadTimer = setInterval(() => setActiveQuad(quadIdx + 1), 3600);
       };
 
-      const stopBentoAuto = () => {
-        if (bentoTimer) clearInterval(bentoTimer);
-        bentoTimer = null;
+      const stopQuadAuto = () => {
+        if (quadTimer) clearInterval(quadTimer);
+        quadTimer = null;
       };
 
-      bentoItems.forEach((item, idx) => {
-        item.addEventListener('mouseenter', () => {
-          stopBentoAuto();
-          setExpandedBento(idx);
+      quadCards.forEach((card, idx) => {
+        card.addEventListener('mouseenter', () => {
+          stopQuadAuto();
+          setActiveQuad(idx);
         });
-        item.addEventListener('click', () => {
-          stopBentoAuto();
-          setExpandedBento(idx);
+        card.addEventListener('click', () => {
+          stopQuadAuto();
+          setActiveQuad(idx);
         });
       });
 
-      if (bentoRail) {
-        bentoRail.addEventListener('mouseleave', startBentoAuto);
+      if (quadGrid) {
+        quadGrid.addEventListener('mouseleave', startQuadAuto);
       }
 
-      setExpandedBento(1);
-      startBentoAuto();
+      setActiveQuad(1);
+      startQuadAuto();
 
       // 4. Interactive Dynamic Media Card Deck (Images + Videos)
       const ctBtns = document.querySelectorAll('#sapControlTower .sap-ct-step-btn');
