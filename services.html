@@ -22,7 +22,7 @@
   <!-- Shared & Services Stylesheets -->
   <link rel="stylesheet" href="assest/css/style.css?v=173.0">
   <link rel="stylesheet" href="assest/css/about.css?v=111.0">
-  <link rel="stylesheet" href="assest/css/services.css?v=5.0">
+  <link rel="stylesheet" href="assest/css/services.css?v=6.0">
 </head>
 <body class="tm-body">
 
@@ -451,18 +451,33 @@
     </div>
   </section>
 
-  <!-- 5. INTERACTIVE SAP S/4HANA & DIGITAL CONTROL TOWER -->
+  <!-- 5. INTERACTIVE SAP S/4HANA & DIGITAL CONTROL TOWER (LIGHT THEME) -->
   <section class="sap-control-tower-section" id="sapControlTower">
     <div class="sap-ct-ambient" aria-hidden="true"></div>
     <div class="tm-container sap-ct-container">
       <div class="section-title-wrap center-align sap-ct-heading">
-        <span class="section-kicker-pill sap-ct-kicker">DIGITAL EXECUTION ARCHITECTURE <span class="heading-waveform" aria-hidden="true"><span></span><span></span><span></span><span></span><span></span></span></span>
+        <span class="section-kicker-pill">DIGITAL EXECUTION ARCHITECTURE <span class="heading-waveform" aria-hidden="true"><span></span><span></span><span></span><span></span><span></span></span></span>
         <h2 class="section-heading-large">
           Live <span class="text-accent">SAP S/4HANA</span> Control Tower
         </h2>
         <p class="section-lead-text">
-          Select an operational node below to inspect how physical yard movements synchronize in real time with enterprise ERP ledgers.
+          Select an operational node or enable live auto-sync to inspect how physical yard movements synchronize in real time with enterprise ERP ledgers.
         </p>
+      </div>
+
+      <!-- Interactive Top Pipeline Bar -->
+      <div class="ct-pipeline-bar">
+        <div class="ct-pipeline-nodes">
+          <div class="ct-pipeline-track"><span class="ct-pipeline-fill" id="ctPipelineFill" style="width: 25%;"></span></div>
+          <button type="button" class="ct-pipe-dot is-active" data-ct-step="0"><span>01</span> Port Gate</button>
+          <button type="button" class="ct-pipe-dot" data-ct-step="1"><span>02</span> RFID &amp; Bin</button>
+          <button type="button" class="ct-pipe-dot" data-ct-step="2"><span>03</span> MIGO / GRN</button>
+          <button type="button" class="ct-pipe-dot" data-ct-step="3"><span>04</span> Audit &amp; Portal</button>
+        </div>
+        <button type="button" class="ct-autoplay-btn is-playing" id="ctAutoPlayBtn" aria-pressed="true">
+          <span class="ct-auto-dot"></span>
+          <span id="ctAutoPlayLabel">Auto-Cycle: On</span>
+        </button>
       </div>
 
       <div class="sap-ct-grid">
@@ -505,7 +520,7 @@
           </button>
         </div>
 
-        <!-- Right Live Telemetry Console -->
+        <!-- Right Live Light-Theme Telemetry Console -->
         <div class="sap-ct-console" id="sapCtConsole">
           <div class="ct-console-topbar">
             <div class="ct-console-status">
@@ -542,6 +557,14 @@
             <li><i class="fa-solid fa-circle-check"></i><span>Photographic seal &amp; ODC condition log synced to project audit trail</span></li>
             <li><i class="fa-solid fa-circle-check"></i><span>Instant short/excess/damage (OS&amp;D) alert dispatched to procurement</span></li>
           </ul>
+
+          <div class="ct-console-footer">
+            <span class="ct-sync-latency"><i class="fa-solid fa-bolt"></i> Real-Time S/4HANA Ledger Sync</span>
+            <a href="#contact" class="btn-custom btn-nav-cta open-consult-modal">
+              <span class="btn-text">REQUEST SAP DEMO</span>
+              <span class="btn-circle-badge"><i class="fa-solid fa-arrow-right"></i></span>
+            </a>
+          </div>
         </div>
       </div>
     </div>
@@ -1262,6 +1285,10 @@
       ];
 
       const ctBtns = document.querySelectorAll('.sap-ct-step-btn');
+      const ctPipeDots = document.querySelectorAll('.ct-pipe-dot');
+      const ctPipelineFill = document.getElementById('ctPipelineFill');
+      const ctAutoPlayBtn = document.getElementById('ctAutoPlayBtn');
+      const ctAutoPlayLabel = document.getElementById('ctAutoPlayLabel');
       const ctConsole = document.getElementById('sapCtConsole');
       const ctNodeTag = document.getElementById('ctNodeTag');
       const ctTcodeBadge = document.getElementById('ctTcodeBadge');
@@ -1275,30 +1302,83 @@
       const ctM2B = document.getElementById('ctMeter2Bar');
       const ctChecks = document.getElementById('ctConsoleChecks');
 
-      ctBtns.forEach((btn) => {
-        btn.addEventListener('click', () => {
-          const idx = parseInt(btn.getAttribute('data-ct-step'), 10);
-          const d = ctNodes[idx];
-          if (!d || !ctConsole) return;
-          ctBtns.forEach((b) => {
-            b.classList.remove('is-active');
-            b.setAttribute('aria-selected', 'false');
-          });
-          btn.classList.add('is-active');
-          btn.setAttribute('aria-selected', 'true');
-          ctNodeTag.textContent = d.tag;
-          ctTcodeBadge.textContent = d.tcode;
-          ctConsoleTitle.textContent = d.title;
-          ctConsoleDesc.textContent = d.desc;
-          ctM1L.textContent = d.m1[0];
-          ctM1V.textContent = d.m1[1];
-          ctM1B.style.width = d.m1[2];
-          ctM2L.textContent = d.m2[0];
-          ctM2V.textContent = d.m2[1];
-          ctM2B.style.width = d.m2[2];
-          ctChecks.innerHTML = d.checks.map((c) => `<li><i class="fa-solid fa-circle-check"></i><span>${c}</span></li>`).join('');
+      let ctCurrentIdx = 0;
+      let ctAutoTimer = null;
+      let ctIsPlaying = true;
+
+      const setControlTowerNode = (idx) => {
+        const d = ctNodes[idx];
+        if (!d || !ctConsole) return;
+        ctCurrentIdx = idx;
+        ctBtns.forEach((b) => {
+          const active = parseInt(b.getAttribute('data-ct-step'), 10) === idx;
+          b.classList.toggle('is-active', active);
+          b.setAttribute('aria-selected', active ? 'true' : 'false');
+        });
+        ctPipeDots.forEach((dot) => {
+          const step = parseInt(dot.getAttribute('data-ct-step'), 10);
+          dot.classList.toggle('is-active', step === idx);
+          dot.classList.toggle('is-done', step < idx);
+        });
+        if (ctPipelineFill) ctPipelineFill.style.width = `${(idx + 1) * 25}%`;
+
+        ctConsole.classList.remove('is-switching');
+        void ctConsole.offsetWidth;
+        ctConsole.classList.add('is-switching');
+
+        ctNodeTag.textContent = d.tag;
+        ctTcodeBadge.textContent = d.tcode;
+        ctConsoleTitle.textContent = d.title;
+        ctConsoleDesc.textContent = d.desc;
+        ctM1L.textContent = d.m1[0];
+        ctM1V.textContent = d.m1[1];
+        ctM1B.style.width = d.m1[2];
+        ctM2L.textContent = d.m2[0];
+        ctM2V.textContent = d.m2[1];
+        ctM2B.style.width = d.m2[2];
+        ctChecks.innerHTML = d.checks.map((c) => `<li><i class="fa-solid fa-circle-check"></i><span>${c}</span></li>`).join('');
+      };
+
+      const stopCtAuto = () => {
+        ctIsPlaying = false;
+        if (ctAutoTimer) clearInterval(ctAutoTimer);
+        ctAutoTimer = null;
+        if (ctAutoPlayBtn) {
+          ctAutoPlayBtn.classList.remove('is-playing');
+          ctAutoPlayBtn.setAttribute('aria-pressed', 'false');
+        }
+        if (ctAutoPlayLabel) ctAutoPlayLabel.textContent = 'Auto-Cycle: Off';
+      };
+
+      const startCtAuto = () => {
+        if (ctAutoTimer) clearInterval(ctAutoTimer);
+        ctIsPlaying = true;
+        if (ctAutoPlayBtn) {
+          ctAutoPlayBtn.classList.add('is-playing');
+          ctAutoPlayBtn.setAttribute('aria-pressed', 'true');
+        }
+        if (ctAutoPlayLabel) ctAutoPlayLabel.textContent = 'Auto-Cycle: On';
+        ctAutoTimer = setInterval(() => {
+          setControlTowerNode((ctCurrentIdx + 1) % ctNodes.length);
+        }, 4500);
+      };
+
+      [...ctBtns, ...ctPipeDots].forEach((trigger) => {
+        trigger.addEventListener('click', () => {
+          const idx = parseInt(trigger.getAttribute('data-ct-step'), 10);
+          stopCtAuto();
+          setControlTowerNode(idx);
         });
       });
+
+      if (ctAutoPlayBtn) {
+        ctAutoPlayBtn.addEventListener('click', () => {
+          if (ctIsPlaying) stopCtAuto();
+          else startCtAuto();
+        });
+      }
+
+      startCtAuto();
 
       // 5. Interactive 4-Stage Mobilization Stepper
       const slaStages = [
