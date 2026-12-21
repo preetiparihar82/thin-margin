@@ -817,7 +817,7 @@
 
 .ct-media-deck {
   position: relative;
-  height: 410px;
+  height: 430px;
   width: 100%;
   perspective: 1200px;
   transform-style: preserve-3d;
@@ -827,11 +827,11 @@
   position: absolute;
   top: 0;
   left: 50%;
-  width: min(320px, 82vw);
+  width: min(332px, 84vw);
   height: 100%;
-  margin-left: calc(min(320px, 82vw) / -2);
+  margin-left: calc(min(332px, 84vw) / -2);
   border-radius: 22px;
-  padding: 24px 22px 20px;
+  padding: 22px 22px 20px;
   background: #ffffff;
   border: 1.5px solid #e2e8f0;
   box-shadow: 0 22px 48px rgba(15, 23, 42, 0.08);
@@ -847,7 +847,7 @@
   align-items: center;
   justify-content: space-between;
   gap: 10px;
-  margin-bottom: 18px;
+  margin-bottom: 14px;
 }
 
 .scm-card-icon {
@@ -883,15 +883,15 @@
 
 .ct-deck-card p {
   font-size: 13.5px;
-  line-height: 1.62;
+  line-height: 1.58;
   color: #475569;
-  margin: 0 0 16px;
-  flex: 1;
+  margin: 0 0 12px;
 }
 
 .scm-card-media-strip {
-  height: 108px;
-  border-radius: 12px;
+  flex: 1;
+  min-height: 162px;
+  border-radius: 14px;
   overflow: hidden;
   background: #0f172a;
 }
