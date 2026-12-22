@@ -1644,24 +1644,12 @@
 .sla-live-panel {
   position: relative;
   overflow: hidden;
-  background: linear-gradient(150deg, #ffffff 60%, #fff6f7 100%);
+  background: linear-gradient(145deg, #ffffff 55%, #fff5f6 100%);
   border: 1px solid #e2e8f0;
+  border-left: 4px solid var(--color-accent);
   border-radius: 24px;
   padding: 36px 38px 34px;
   box-shadow: 0 24px 56px rgba(15, 23, 42, 0.07);
-}
-
-.sla-panel-watermark {
-  position: absolute;
-  top: 14px;
-  right: 26px;
-  font-family: var(--font-number);
-  font-size: 84px;
-  font-weight: 900;
-  line-height: 1;
-  color: rgba(229, 25, 42, 0.07);
-  pointer-events: none;
-  user-select: none;
 }
 
 .sla-live-panel.is-switching {
@@ -1678,16 +1666,16 @@
 }
 
 .sla-panel-icon {
-  width: 42px;
-  height: 42px;
+  width: 44px;
+  height: 44px;
   border-radius: 12px;
-  background: #fff1f2;
-  border: 1px solid rgba(229, 25, 42, 0.2);
-  color: var(--color-accent);
+  background: var(--color-accent);
+  color: #ffffff;
   display: inline-flex;
   align-items: center;
   justify-content: center;
   font-size: 16px;
+  box-shadow: 0 10px 22px rgba(229, 25, 42, 0.22);
 }
 
 .sla-detail-phase {
@@ -1713,35 +1701,49 @@
   position: relative;
   z-index: 2;
   font-size: 14.5px;
-  line-height: 1.68;
-  color: #475569;
+  line-height: 1.66;
+  color: #334155;
+  margin: 0 0 10px;
+}
+
+.sla-live-subdesc {
+  position: relative;
+  z-index: 2;
+  font-size: 14px;
+  line-height: 1.66;
+  color: #64748b;
   margin: 0 0 22px;
 }
 
-.sla-checklist-rows {
+.sla-benefit-grid {
   position: relative;
   z-index: 2;
-  list-style: none;
-  padding: 0;
-  margin: 0 0 24px;
   display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 10px;
+  margin-bottom: 24px;
 }
 
-.sla-checklist-rows li {
+.sla-benefit-chip {
   display: flex;
   align-items: center;
-  gap: 12px;
-  padding: 12px 16px;
+  gap: 10px;
+  padding: 12px 14px;
   border-radius: 12px;
   background: #ffffff;
   border: 1px solid #e2e8f0;
-  font-size: 13.5px;
-  font-weight: 600;
+  font-size: 13px;
+  font-weight: 700;
   color: #1e293b;
+  transition: border-color 0.25s ease, transform 0.25s ease;
 }
 
-.sla-checklist-rows li i {
+.sla-benefit-chip:hover {
+  border-color: rgba(229, 25, 42, 0.35);
+  transform: translateY(-2px);
+}
+
+.sla-benefit-chip i {
   color: var(--color-accent);
   font-size: 14px;
   flex-shrink: 0;
@@ -1761,8 +1763,11 @@
   .sla-live-panel {
     padding: 28px 22px;
   }
-  .sla-panel-watermark {
-    font-size: 62px;
+}
+
+@media (max-width: 560px) {
+  .sla-benefit-grid {
+    grid-template-columns: 1fr;
   }
 }
 

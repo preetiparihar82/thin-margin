@@ -22,7 +22,7 @@
   <!-- Shared & Services Stylesheets -->
   <link rel="stylesheet" href="assest/css/style.css?v=173.0">
   <link rel="stylesheet" href="assest/css/about.css?v=111.0">
-  <link rel="stylesheet" href="assest/css/services.css?v=27.0">
+  <link rel="stylesheet" href="assest/css/services.css?v=28.0">
 </head>
 <body class="tm-body">
 
@@ -631,64 +631,67 @@
       </div>
 
       <div class="sla-timeline-layout" id="slaTimelineLayout">
-        <!-- Left: Vertical Milestone Spine -->
+        <!-- Left: Icon-Based Vertical Milestone Spine (Zero Numbers) -->
         <div class="sla-spine-list" id="slaBlueprintGrid">
           <div class="sla-spine-rail"><span class="sla-spine-fill" id="slaProgressFill" style="height: 25%;"></span></div>
 
           <button type="button" class="sla-spine-item is-active" data-sla-step="0">
-            <span class="sla-spine-dot">01</span>
+            <span class="sla-spine-dot"><i class="fa-solid fa-compass"></i></span>
             <div class="sla-spine-copy">
-              <span class="sla-spine-day">STEP 01 · LISTEN &amp; PLAN</span>
+              <span class="sla-spine-day">DISCOVERY · LISTEN &amp; PLAN</span>
               <h4>Understand Your Needs</h4>
             </div>
             <i class="fa-solid fa-arrow-right sla-spine-arrow"></i>
           </button>
 
           <button type="button" class="sla-spine-item" data-sla-step="1">
-            <span class="sla-spine-dot">02</span>
+            <span class="sla-spine-dot"><i class="fa-solid fa-boxes-packing"></i></span>
             <div class="sla-spine-copy">
-              <span class="sla-spine-day">STEP 02 · ORGANIZE</span>
+              <span class="sla-spine-day">SETUP · ORGANIZE</span>
               <h4>Set Up &amp; Connect</h4>
             </div>
             <i class="fa-solid fa-arrow-right sla-spine-arrow"></i>
           </button>
 
           <button type="button" class="sla-spine-item" data-sla-step="2">
-            <span class="sla-spine-dot">03</span>
+            <span class="sla-spine-dot"><i class="fa-solid fa-truck-ramp-box"></i></span>
             <div class="sla-spine-copy">
-              <span class="sla-spine-day">STEP 03 · EXECUTE</span>
+              <span class="sla-spine-day">OPERATIONS · EXECUTE</span>
               <h4>Run Daily Operations</h4>
             </div>
             <i class="fa-solid fa-arrow-right sla-spine-arrow"></i>
           </button>
 
           <button type="button" class="sla-spine-item" data-sla-step="3">
-            <span class="sla-spine-dot">04</span>
+            <span class="sla-spine-dot"><i class="fa-solid fa-arrow-up-right-dots"></i></span>
             <div class="sla-spine-copy">
-              <span class="sla-spine-day">STEP 04 · GROW</span>
+              <span class="sla-spine-day">EXPANSION · GROW</span>
               <h4>Scale With Confidence</h4>
             </div>
             <i class="fa-solid fa-arrow-right sla-spine-arrow"></i>
           </button>
         </div>
 
-        <!-- Right: Clean Architectural Step Card (No Stats / No Gauge) -->
+        <!-- Right: Rich Split-Accent Stage Panel (Zero Numbers) -->
         <div class="sla-live-panel" id="slaDetailBanner">
-          <span class="sla-panel-watermark" id="slaPanelNum" aria-hidden="true">01</span>
           <div class="sla-panel-top">
-            <span class="sla-panel-icon" id="slaPanelIcon"><i class="fa-solid fa-clipboard-check"></i></span>
-            <span class="sla-detail-phase" id="slaDetailPhase">STEP 01 · LISTEN &amp; PLAN</span>
+            <span class="sla-panel-icon" id="slaPanelIcon"><i class="fa-solid fa-compass"></i></span>
+            <span class="sla-detail-phase" id="slaDetailPhase">DISCOVERY · LISTEN &amp; PLAN</span>
           </div>
           <h3 class="sla-panel-title" id="slaDetailTitle">Understand Your Space, Stock &amp; Daily Goals</h3>
           <p class="sla-live-desc" id="slaDetailDesc">
-            Whether you run a growing local warehouse or a multi-city operation, we start by reviewing your inventory, storage layout, and daily dispatch flow to build a clear, practical plan.
+            Whether you run a growing local warehouse, a busy factory store, or a multi-city distribution network, we begin by studying your current stock flow, storage layout, and dispatch bottlenecks.
+          </p>
+          <p class="sla-live-subdesc" id="slaDetailSubDesc">
+            Instead of forcing a rigid template, our team listens to your supervisors and builds a practical, budget-friendly plan that fits seamlessly around your existing operations without slowing down daily work.
           </p>
 
-          <ul class="sla-checklist-rows" id="slaDetailDeliverables">
-            <li><i class="fa-solid fa-circle-check"></i><span>Complete review of storage space &amp; stock flow</span></li>
-            <li><i class="fa-solid fa-circle-check"></i><span>Custom step-by-step plan tailored to your budget</span></li>
-            <li><i class="fa-solid fa-circle-check"></i><span>Clear timeline with zero disruption to daily work</span></li>
-          </ul>
+          <div class="sla-benefit-grid" id="slaDetailDeliverables">
+            <div class="sla-benefit-chip"><i class="fa-solid fa-layer-group"></i><span>Space &amp; Stock Review</span></div>
+            <div class="sla-benefit-chip"><i class="fa-solid fa-route"></i><span>Custom Action Plan</span></div>
+            <div class="sla-benefit-chip"><i class="fa-solid fa-clock"></i><span>Smooth Transition</span></div>
+            <div class="sla-benefit-chip"><i class="fa-solid fa-handshake"></i><span>Zero Work Disruption</span></div>
+          </div>
 
           <div class="sla-panel-footer">
             <a href="#contact" class="btn-custom btn-nav-cta open-consult-modal">
@@ -1281,54 +1284,58 @@
       setControlTowerDeck(0);
       resetCtAuto();
 
-      // 5. Interactive Vertical Milestone Spine (Universal Business Language, No Stats)
+      // 5. Interactive Vertical Milestone Spine (Rich Descriptions, Zero Numbers)
       const slaStages = [
         {
-          num: '01',
-          icon: 'fa-solid fa-clipboard-check',
-          phase: 'STEP 01 · LISTEN & PLAN',
+          icon: 'fa-solid fa-compass',
+          phase: 'DISCOVERY · LISTEN & PLAN',
           title: 'Understand Your Space, Stock & Daily Goals',
-          desc: 'Whether you run a growing local warehouse or a multi-city operation, we start by reviewing your inventory, storage layout, and daily dispatch flow to build a clear, practical plan.',
+          desc: 'Whether you run a growing local warehouse, a busy factory store, or a multi-city distribution network, we begin by studying your current stock flow, storage layout, and dispatch bottlenecks.',
+          subDesc: 'Instead of forcing a rigid template, our team listens to your supervisors and builds a practical, budget-friendly plan that fits seamlessly around your existing operations without slowing down daily work.',
           deliverables: [
-            'Complete review of storage space & stock flow',
-            'Custom step-by-step plan tailored to your budget',
-            'Clear timeline with zero disruption to daily work'
+            ['fa-solid fa-layer-group', 'Space & Stock Review'],
+            ['fa-solid fa-route', 'Custom Action Plan'],
+            ['fa-solid fa-clock', 'Smooth Transition'],
+            ['fa-solid fa-handshake', 'Zero Work Disruption']
           ]
         },
         {
-          num: '02',
           icon: 'fa-solid fa-boxes-packing',
-          phase: 'STEP 02 · ORGANIZE',
+          phase: 'SETUP · ORGANIZE & CONNECT',
           title: 'Clean Setup, Labeling & Live Tracking',
-          desc: 'We organize shelves and storage zones, label every item clearly, and connect simple digital tracking so your team always knows what is in stock and where it is kept.',
+          desc: 'We organize your racks, pallets, and storage zones, label every item clearly, and connect simple digital tracking so your team always knows exactly what is in stock and where it is kept.',
+          subDesc: 'From small retail back-rooms to large industrial yards, our trained staff sets up clear receiving desks, safety rules, and barcode or ERP workflows tailored to the tools you already use.',
           deliverables: [
-            'Organized racks, bins & clear storage zones',
-            'Barcode or digital tracking connected to your system',
-            'Trained on-site staff ready from day one'
+            ['fa-solid fa-tags', 'Clear Shelf & Bin Labels'],
+            ['fa-solid fa-barcode', 'Easy Barcode & ERP Sync'],
+            ['fa-solid fa-users-gear', 'Trained On-Site Team'],
+            ['fa-solid fa-shield-halved', 'Safe Yard & Store Rules']
           ]
         },
         {
-          num: '03',
           icon: 'fa-solid fa-truck-ramp-box',
-          phase: 'STEP 03 · EXECUTE',
+          phase: 'OPERATIONS · DAILY EXECUTION',
           title: 'Smooth Receiving, Storage & Fast Dispatch',
-          desc: 'Our dedicated team manages daily inward checks, safe material handling, accurate packing, and regular stock counts—keeping every department informed.',
+          desc: 'Our dedicated team manages daily inward unloading, quality verification, safe material stacking, accurate order picking, and regular stock counts—keeping every department updated.',
+          subDesc: 'You get complete peace of mind knowing every box, pallet, or heavy component is accounted for, protected from damage, and dispatched on schedule to your customers or project sites.',
           deliverables: [
-            'Fast unloading, quality checks & safe stacking',
-            'Regular stock counts with clear, honest reporting',
-            'On-time dispatch to keep customers & sites moving'
+            ['fa-solid fa-dolly', 'Fast Inward & Quality Check'],
+            ['fa-solid fa-boxes-stacked', 'FIFO Safe Stacking'],
+            ['fa-solid fa-clipboard-list', 'Regular Stock Counts'],
+            ['fa-solid fa-truck-fast', 'On-Time Site Dispatch']
           ]
         },
         {
-          num: '04',
-          icon: 'fa-solid fa-chart-line',
-          phase: 'STEP 04 · GROW',
+          icon: 'fa-solid fa-arrow-up-right-dots',
+          phase: 'EXPANSION · SCALE & SUPPORT',
           title: 'Scale Smoothly Across Any Location',
-          desc: 'As your business expands into new products, cities, or larger orders, we scale your store operations, transport coordination, and reporting effortlessly.',
+          desc: 'As your business expands into new product lines, seasonal peaks, or additional cities, we scale your store operations, transport coordination, and reporting effortlessly.',
+          subDesc: 'You avoid heavy hiring headaches and wasted storage costs—gaining a reliable long-term operations partner ready to support your growth anywhere across India and beyond.',
           deliverables: [
-            'Flexible capacity as your order volume grows',
-            'Lower storage waste, fewer delays & better margins',
-            'Ongoing support whenever and wherever you expand'
+            ['fa-solid fa-expand', 'Flexible Peak Capacity'],
+            ['fa-solid fa-piggy-bank', 'Lower Storage Waste'],
+            ['fa-solid fa-chart-pie', 'Clear Live Dashboards'],
+            ['fa-solid fa-earth-asia', 'Multi-Location Ready']
           ]
         }
       ];
@@ -1336,11 +1343,11 @@
       const slaLayout = document.getElementById('slaTimelineLayout');
       const slaBtns = Array.from(document.querySelectorAll('.sla-spine-item[data-sla-step]'));
       const slaFill = document.getElementById('slaProgressFill');
-      const slaNum = document.getElementById('slaPanelNum');
       const slaIcon = document.getElementById('slaPanelIcon');
       const slaPhase = document.getElementById('slaDetailPhase');
       const slaTitle = document.getElementById('slaDetailTitle');
       const slaDesc = document.getElementById('slaDetailDesc');
+      const slaSubDesc = document.getElementById('slaDetailSubDesc');
       const slaDeliv = document.getElementById('slaDetailDeliverables');
       const slaBanner = document.getElementById('slaDetailBanner');
       let slaIdx = 0;
@@ -1361,12 +1368,12 @@
           void slaBanner.offsetWidth;
           slaBanner.classList.add('is-switching');
         }
-        if (slaNum) slaNum.textContent = d.num;
         if (slaIcon) slaIcon.innerHTML = `<i class="${d.icon}"></i>`;
         if (slaPhase) slaPhase.textContent = d.phase;
         if (slaTitle) slaTitle.textContent = d.title;
         if (slaDesc) slaDesc.textContent = d.desc;
-        if (slaDeliv) slaDeliv.innerHTML = d.deliverables.map((item) => `<li><i class="fa-solid fa-circle-check"></i><span>${item}</span></li>`).join('');
+        if (slaSubDesc) slaSubDesc.textContent = d.subDesc;
+        if (slaDeliv) slaDeliv.innerHTML = d.deliverables.map(([ic, txt]) => `<div class="sla-benefit-chip"><i class="${ic}"></i><span>${txt}</span></div>`).join('');
       };
 
       const startSlaAuto = () => {
