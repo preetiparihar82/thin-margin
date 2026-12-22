@@ -1513,156 +1513,186 @@
   }
 }
 
-/* 4. HOW WE WORK: ALTERNATING OPEN-CANVAS PROCESS FLOW */
+/* 4. HOW WE WORK: 2x2 CONNECTED PROCESS CARDS WITH WAVE PATCH BG */
 .services-sla-section {
-  padding: 86px 0;
-  background: linear-gradient(180deg, #ffffff 0%, #f8fafc 55%, #fff6f7 100%);
-  border-top: 1px solid #eef2f7;
-}
-
-.process-flow-rows {
-  display: flex;
-  flex-direction: column;
-  gap: 28px;
-  margin-top: 48px;
-}
-
-.process-flow-row {
-  display: grid;
-  grid-template-columns: 280px 1fr;
-  gap: 36px;
-  align-items: center;
-  padding: 32px 0;
-  border-bottom: 1px solid #e2e8f0;
-  transition: border-color 0.3s ease;
-}
-
-.process-flow-row:last-child {
-  border-bottom: none;
-}
-
-.process-flow-row:hover {
-  border-bottom-color: rgba(229, 25, 42, 0.38);
-}
-
-.process-flow-row.is-reversed {
-  grid-template-columns: 1fr 280px;
-}
-
-.process-flow-row.is-reversed .process-visual-side {
-  order: 2;
-}
-
-.process-flow-row.is-reversed .process-copy-side {
-  order: 1;
-}
-
-.process-visual-side {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  gap: 16px;
-  text-align: center;
-}
-
-.process-orb-badge {
   position: relative;
-  width: 98px;
-  height: 98px;
-  border-radius: 50%;
+  padding: 88px 0;
   background: #ffffff;
-  border: 1.5px solid rgba(229, 25, 42, 0.28);
-  box-shadow: 0 18px 40px rgba(229, 25, 42, 0.10);
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  font-size: 30px;
-  color: var(--color-accent);
-  transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1), background 0.3s ease, color 0.3s ease;
+  border-top: 1px solid #eef2f7;
+  overflow: hidden;
 }
 
-.process-orb-ring {
+.process-bg-wave-patch {
   position: absolute;
-  inset: -10px;
-  border-radius: 50%;
-  border: 1.5px dashed rgba(229, 25, 42, 0.28);
-  animation: orbitRotateSlow 18s linear infinite;
+  inset: 0;
+  width: 100%;
+  height: 100%;
   pointer-events: none;
+  z-index: 0;
 }
 
-.process-flow-row:hover .process-orb-badge {
-  transform: scale(1.07);
-  background: var(--color-accent);
-  color: #ffffff;
+.process-container-rel {
+  position: relative;
+  z-index: 2;
 }
 
-.process-phase-label {
-  padding: 5px 13px;
-  border-radius: 999px;
-  background: #fff1f2;
-  border: 1px solid rgba(229, 25, 42, 0.2);
+.process-quad-wrap {
+  position: relative;
+  margin-top: 46px;
+}
+
+.process-connectors-svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 4;
+}
+
+.proc-dash-path {
+  stroke: #e5192a;
+  stroke-width: 2;
+  stroke-dasharray: 6 6;
+  animation: procDashFlow 2.2s linear infinite;
+}
+
+.proc-dash-arrow {
+  stroke: #e5192a;
+  stroke-width: 2.2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+@keyframes procDashFlow {
+  from { stroke-dashoffset: 24; }
+  to { stroke-dashoffset: 0; }
+}
+
+.process-quad-grid {
+  position: relative;
+  z-index: 2;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 54px 64px;
+}
+
+.process-quad-card {
+  position: relative;
+  background: #ffffff;
+  border-radius: 16px;
+  border: 1px solid #eef2f7;
+  box-shadow: 0 14px 36px rgba(15, 23, 42, 0.06);
+  overflow: hidden;
+  cursor: pointer;
+  transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.35s ease, border-color 0.35s ease;
+}
+
+.process-quad-card:hover,
+.process-quad-card.is-active {
+  transform: translateY(-6px);
+  border-color: rgba(229, 25, 42, 0.32);
+  box-shadow: 0 24px 50px rgba(229, 25, 42, 0.10);
+}
+
+.proc-card-topbar {
+  height: 10px;
+  width: 100%;
+  background: #e5192a;
+}
+
+.proc-card-body {
+  padding: 28px 30px 30px;
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.proc-card-icon {
+  font-size: 30px;
+  color: #cbd5e1;
+  margin-bottom: 10px;
+  transition: color 0.3s ease, transform 0.3s ease;
+}
+
+.process-quad-card.is-active .proc-card-icon,
+.process-quad-card:hover .proc-card-icon {
+  color: #e5192a;
+  transform: scale(1.08);
+}
+
+.proc-card-phase {
+  display: inline-block;
   font-size: 10.5px;
   font-weight: 800;
   letter-spacing: 0.1em;
-  color: #be123c;
+  color: #94a3b8;
+  margin-bottom: 8px;
+  transition: color 0.3s ease;
 }
 
-.process-copy-side h3 {
+.process-quad-card.is-active .proc-card-phase,
+.process-quad-card:hover .proc-card-phase {
+  color: #e5192a;
+}
+
+.proc-card-body h3 {
   font-family: var(--font-heading);
-  font-size: clamp(21px, 2.3vw, 26px);
+  font-size: 20px;
   font-weight: 800;
   color: #0f172a;
-  margin: 0 0 10px;
-  line-height: 1.25;
+  margin: 0 0 12px;
+  line-height: 1.3;
+  transition: color 0.3s ease;
 }
 
-.process-copy-side p {
-  font-size: 14.8px;
-  line-height: 1.66;
-  color: #334155;
+.process-quad-card.is-active .proc-card-body h3,
+.process-quad-card:hover .proc-card-body h3 {
+  color: #e5192a;
+}
+
+.proc-card-body p {
+  font-size: 13.8px;
+  line-height: 1.62;
+  color: #475569;
   margin: 0 0 10px;
 }
 
-.process-copy-side .process-subcopy {
-  font-size: 14px;
+.proc-card-body .proc-card-sub {
+  font-size: 13.2px;
   color: #64748b;
-  margin-bottom: 18px;
+  margin-bottom: 16px;
 }
 
-.process-tags-row {
+.proc-card-tags {
   display: flex;
   flex-wrap: wrap;
-  gap: 10px;
-}
-
-.process-tags-row span {
-  display: inline-flex;
-  align-items: center;
+  justify-content: center;
   gap: 8px;
-  padding: 7px 14px;
+  margin-top: auto;
+}
+
+.proc-card-tags span {
+  padding: 5px 11px;
   border-radius: 999px;
-  background: #ffffff;
+  background: #f8fafc;
   border: 1px solid #e2e8f0;
-  font-size: 12.5px;
+  font-size: 11.5px;
   font-weight: 700;
-  color: #1e293b;
-  transition: border-color 0.25s ease, transform 0.25s ease;
+  color: #334155;
 }
 
-.process-tags-row span i {
-  color: var(--color-accent);
-  font-size: 12px;
-}
-
-.process-flow-row:hover .process-tags-row span {
-  border-color: rgba(229, 25, 42, 0.28);
+.process-quad-card.is-active .proc-card-tags span {
+  background: #fff5f6;
+  border-color: rgba(229, 25, 42, 0.22);
+  color: #9f1239;
 }
 
 .process-cta-bar {
-  margin-top: 38px;
+  margin-top: 42px;
   padding: 28px 34px;
-  border-radius: 22px;
+  border-radius: 20px;
   background: #ffffff;
   border: 1px solid #e2e8f0;
   box-shadow: 0 18px 44px rgba(15, 23, 42, 0.06);
@@ -1687,19 +1717,13 @@
   margin: 0;
 }
 
-@media (max-width: 860px) {
-  .process-flow-row,
-  .process-flow-row.is-reversed {
+@media (max-width: 991px) {
+  .process-connectors-svg {
+    display: none;
+  }
+  .process-quad-grid {
     grid-template-columns: 1fr;
-    gap: 22px;
-    text-align: center;
-  }
-  .process-flow-row.is-reversed .process-visual-side,
-  .process-flow-row.is-reversed .process-copy-side {
-    order: unset;
-  }
-  .process-tags-row {
-    justify-content: center;
+    gap: 24px;
   }
   .process-cta-bar {
     flex-direction: column;

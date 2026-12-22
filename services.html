@@ -22,7 +22,7 @@
   <!-- Shared & Services Stylesheets -->
   <link rel="stylesheet" href="assest/css/style.css?v=173.0">
   <link rel="stylesheet" href="assest/css/about.css?v=111.0">
-  <link rel="stylesheet" href="assest/css/services.css?v=29.0">
+  <link rel="stylesheet" href="assest/css/services.css?v=30.0">
 </head>
 <body class="tm-body">
 
@@ -617,9 +617,15 @@
     </div>
   </section>
 
-  <!-- 7. HOW WE WORK: ALTERNATING OPEN-CANVAS PROCESS FLOW (ZERO NUMBERS, ZERO BOXY SPLIT) -->
+  <!-- 7. HOW WE WORK: 2x2 CONNECTED PROCESS CARDS WITH WAVE PATCH BG -->
   <section class="services-sla-section" id="deliveryBlueprintSection">
-    <div class="tm-container">
+    <!-- Subtle Light Crimson Background Wave Patch -->
+    <svg class="process-bg-wave-patch" viewBox="0 0 1440 720" preserveAspectRatio="none" aria-hidden="true">
+      <path d="M0,160 C240,290 420,420 560,540 C690,650 760,700 780,720 L0,720 Z" fill="rgba(229, 25, 42, 0.055)" />
+      <path d="M1440,80 C1180,140 1020,260 920,420 C840,550 860,660 940,720 L1440,720 Z" fill="rgba(229, 25, 42, 0.04)" />
+    </svg>
+
+    <div class="tm-container process-container-rel">
       <div class="section-title-wrap center-align">
         <span class="section-kicker-pill">HOW WE WORK <span class="heading-waveform" aria-hidden="true"><span></span><span></span><span></span><span></span><span></span></span></span>
         <h2 class="section-heading-large">
@@ -630,110 +636,109 @@
         </p>
       </div>
 
-      <div class="process-flow-rows" id="slaBlueprintGrid">
-        <!-- Row 1: Discovery -->
-        <article class="process-flow-row">
-          <div class="process-visual-side">
-            <div class="process-orb-badge">
-              <div class="process-orb-ring"></div>
-              <i class="fa-solid fa-compass"></i>
-            </div>
-            <span class="process-phase-label">DISCOVERY · LISTEN &amp; PLAN</span>
-          </div>
-          <div class="process-copy-side">
-            <h3>Understand Your Space, Stock &amp; Daily Goals</h3>
-            <p>
-              Whether you run a growing local warehouse, a busy factory store, or a multi-city distribution network, we begin by studying your current stock flow, storage layout, and dispatch bottlenecks.
-            </p>
-            <p class="process-subcopy">
-              Instead of forcing a rigid template, our team listens to your supervisors and builds a practical, budget-friendly plan that fits seamlessly around your existing operations without slowing down daily work.
-            </p>
-            <div class="process-tags-row">
-              <span><i class="fa-solid fa-layer-group"></i> Space &amp; Stock Review</span>
-              <span><i class="fa-solid fa-route"></i> Custom Action Plan</span>
-              <span><i class="fa-solid fa-clock"></i> Smooth Transition</span>
-              <span><i class="fa-solid fa-handshake"></i> Zero Work Disruption</span>
-            </div>
-          </div>
-        </article>
+      <div class="process-quad-wrap" id="slaBlueprintGrid">
+        <!-- Curved Dashed Connector Arrows (Desktop) -->
+        <svg class="process-connectors-svg" viewBox="0 0 1000 620" fill="none" aria-hidden="true">
+          <!-- Card 1 to Card 2 -->
+          <path d="M 435 235 C 475 265, 515 215, 545 185" class="proc-dash-path" />
+          <path d="M 534 184 L 547 183 L 544 196" class="proc-dash-arrow" />
+          <!-- Card 2 down to Card 3 -->
+          <path d="M 745 278 C 745 335, 305 295, 295 352" class="proc-dash-path" />
+          <path d="M 288 342 L 295 355 L 304 343" class="proc-dash-arrow" />
+          <!-- Card 3 to Card 4 -->
+          <path d="M 435 555 C 475 585, 515 535, 545 505" class="proc-dash-path" />
+          <path d="M 534 504 L 547 503 L 544 516" class="proc-dash-arrow" />
+        </svg>
 
-        <!-- Row 2: Setup (Reversed) -->
-        <article class="process-flow-row is-reversed">
-          <div class="process-visual-side">
-            <div class="process-orb-badge">
-              <div class="process-orb-ring"></div>
-              <i class="fa-solid fa-boxes-packing"></i>
+        <div class="process-quad-grid">
+          <!-- Card 1: Discovery -->
+          <article class="process-quad-card is-active" data-proc-idx="0">
+            <div class="proc-card-topbar"></div>
+            <div class="proc-card-body">
+              <div class="proc-card-icon"><i class="fa-solid fa-compass"></i></div>
+              <span class="proc-card-phase">DISCOVERY · LISTEN &amp; PLAN</span>
+              <h3>Understand Your Space, Stock &amp; Daily Goals</h3>
+              <p>
+                Whether you run a growing local warehouse, a busy factory store, or a multi-city distribution network, we begin by studying your current stock flow, storage layout, and dispatch bottlenecks.
+              </p>
+              <p class="proc-card-sub">
+                Instead of forcing a rigid template, our team listens to your supervisors and builds a practical, budget-friendly plan that fits seamlessly around your existing operations without slowing down daily work.
+              </p>
+              <div class="proc-card-tags">
+                <span>Space &amp; Stock Review</span>
+                <span>Custom Action Plan</span>
+                <span>Smooth Transition</span>
+                <span>Zero Work Disruption</span>
+              </div>
             </div>
-            <span class="process-phase-label">SETUP · ORGANIZE &amp; CONNECT</span>
-          </div>
-          <div class="process-copy-side">
-            <h3>Clean Setup, Labeling &amp; Live Tracking</h3>
-            <p>
-              We organize your racks, pallets, and storage zones, label every item clearly, and connect simple digital tracking so your team always knows exactly what is in stock and where it is kept.
-            </p>
-            <p class="process-subcopy">
-              From small retail back-rooms to large industrial yards, our trained staff sets up clear receiving desks, safety rules, and barcode or ERP workflows tailored to the tools you already use.
-            </p>
-            <div class="process-tags-row">
-              <span><i class="fa-solid fa-tags"></i> Clear Shelf &amp; Bin Labels</span>
-              <span><i class="fa-solid fa-barcode"></i> Easy Barcode &amp; ERP Sync</span>
-              <span><i class="fa-solid fa-users-gear"></i> Trained On-Site Team</span>
-              <span><i class="fa-solid fa-shield-halved"></i> Safe Yard &amp; Store Rules</span>
-            </div>
-          </div>
-        </article>
+          </article>
 
-        <!-- Row 3: Operations -->
-        <article class="process-flow-row">
-          <div class="process-visual-side">
-            <div class="process-orb-badge">
-              <div class="process-orb-ring"></div>
-              <i class="fa-solid fa-truck-ramp-box"></i>
+          <!-- Card 2: Setup -->
+          <article class="process-quad-card" data-proc-idx="1">
+            <div class="proc-card-topbar"></div>
+            <div class="proc-card-body">
+              <div class="proc-card-icon"><i class="fa-solid fa-boxes-packing"></i></div>
+              <span class="proc-card-phase">SETUP · ORGANIZE &amp; CONNECT</span>
+              <h3>Clean Setup, Labeling &amp; Live Tracking</h3>
+              <p>
+                We organize your racks, pallets, and storage zones, label every item clearly, and connect simple digital tracking so your team always knows exactly what is in stock and where it is kept.
+              </p>
+              <p class="proc-card-sub">
+                From small retail back-rooms to large industrial yards, our trained staff sets up clear receiving desks, safety rules, and barcode or ERP workflows tailored to the tools you already use.
+              </p>
+              <div class="proc-card-tags">
+                <span>Clear Shelf &amp; Bin Labels</span>
+                <span>Easy Barcode &amp; ERP Sync</span>
+                <span>Trained On-Site Team</span>
+                <span>Safe Yard &amp; Store Rules</span>
+              </div>
             </div>
-            <span class="process-phase-label">OPERATIONS · DAILY EXECUTION</span>
-          </div>
-          <div class="process-copy-side">
-            <h3>Smooth Receiving, Storage &amp; Fast Dispatch</h3>
-            <p>
-              Our dedicated team manages daily inward unloading, quality verification, safe material stacking, accurate order picking, and regular stock counts—keeping every department updated.
-            </p>
-            <p class="process-subcopy">
-              You get complete peace of mind knowing every box, pallet, or heavy component is accounted for, protected from damage, and dispatched on schedule to your customers or project sites.
-            </p>
-            <div class="process-tags-row">
-              <span><i class="fa-solid fa-dolly"></i> Fast Inward &amp; Quality Check</span>
-              <span><i class="fa-solid fa-boxes-stacked"></i> Safe FIFO Stacking</span>
-              <span><i class="fa-solid fa-clipboard-list"></i> Regular Stock Counts</span>
-              <span><i class="fa-solid fa-truck-fast"></i> On-Time Site Dispatch</span>
-            </div>
-          </div>
-        </article>
+          </article>
 
-        <!-- Row 4: Expansion (Reversed) -->
-        <article class="process-flow-row is-reversed">
-          <div class="process-visual-side">
-            <div class="process-orb-badge">
-              <div class="process-orb-ring"></div>
-              <i class="fa-solid fa-arrow-up-right-dots"></i>
+          <!-- Card 3: Operations -->
+          <article class="process-quad-card" data-proc-idx="2">
+            <div class="proc-card-topbar"></div>
+            <div class="proc-card-body">
+              <div class="proc-card-icon"><i class="fa-solid fa-truck-ramp-box"></i></div>
+              <span class="proc-card-phase">OPERATIONS · DAILY EXECUTION</span>
+              <h3>Smooth Receiving, Storage &amp; Fast Dispatch</h3>
+              <p>
+                Our dedicated team manages daily inward unloading, quality verification, safe material stacking, accurate order picking, and regular stock counts—keeping every department updated.
+              </p>
+              <p class="proc-card-sub">
+                You get complete peace of mind knowing every box, pallet, or heavy component is accounted for, protected from damage, and dispatched on schedule to your customers or project sites.
+              </p>
+              <div class="proc-card-tags">
+                <span>Fast Inward &amp; Quality Check</span>
+                <span>Safe FIFO Stacking</span>
+                <span>Regular Stock Counts</span>
+                <span>On-Time Site Dispatch</span>
+              </div>
             </div>
-            <span class="process-phase-label">EXPANSION · SCALE &amp; SUPPORT</span>
-          </div>
-          <div class="process-copy-side">
-            <h3>Scale Smoothly Across Any Location</h3>
-            <p>
-              As your business expands into new product lines, seasonal peaks, or additional cities, we scale your store operations, transport coordination, and reporting effortlessly.
-            </p>
-            <p class="process-subcopy">
-              You avoid heavy hiring headaches and wasted storage costs—gaining a reliable long-term operations partner ready to support your growth anywhere across India and beyond.
-            </p>
-            <div class="process-tags-row">
-              <span><i class="fa-solid fa-expand"></i> Flexible Peak Capacity</span>
-              <span><i class="fa-solid fa-piggy-bank"></i> Lower Storage Waste</span>
-              <span><i class="fa-solid fa-chart-pie"></i> Clear Live Dashboards</span>
-              <span><i class="fa-solid fa-earth-asia"></i> Multi-Location Ready</span>
+          </article>
+
+          <!-- Card 4: Expansion -->
+          <article class="process-quad-card" data-proc-idx="3">
+            <div class="proc-card-topbar"></div>
+            <div class="proc-card-body">
+              <div class="proc-card-icon"><i class="fa-solid fa-arrow-up-right-dots"></i></div>
+              <span class="proc-card-phase">EXPANSION · SCALE &amp; SUPPORT</span>
+              <h3>Scale Smoothly Across Any Location</h3>
+              <p>
+                As your business expands into new product lines, seasonal peaks, or additional cities, we scale your store operations, transport coordination, and reporting effortlessly.
+              </p>
+              <p class="proc-card-sub">
+                You avoid heavy hiring headaches and wasted storage costs—gaining a reliable long-term operations partner ready to support your growth anywhere across India and beyond.
+              </p>
+              <div class="proc-card-tags">
+                <span>Flexible Peak Capacity</span>
+                <span>Lower Storage Waste</span>
+                <span>Clear Live Dashboards</span>
+                <span>Multi-Location Ready</span>
+              </div>
             </div>
-          </div>
-        </article>
+          </article>
+        </div>
       </div>
 
       <div class="process-cta-bar">
@@ -1441,6 +1446,37 @@
       setSlaStage(0);
       startSlaAuto();
 
+      // 5. Interactive 2x2 Process Cards (Auto-Cycle + Hover/Click)
+      const procCards = Array.from(document.querySelectorAll('#slaBlueprintGrid .process-quad-card'));
+      let procIdx = 0;
+      let procTimer = null;
+
+      const setActiveProc = (idx) => {
+        if (!procCards.length) return;
+        procIdx = (idx + procCards.length) % procCards.length;
+        procCards.forEach((c, i) => c.classList.toggle('is-active', i === procIdx));
+      };
+
+      const startProcAuto = () => {
+        if (procTimer) clearInterval(procTimer);
+        procTimer = setInterval(() => setActiveProc(procIdx + 1), 3800);
+      };
+
+      procCards.forEach((card, idx) => {
+        card.addEventListener('mouseenter', () => {
+          if (procTimer) clearInterval(procTimer);
+          setActiveProc(idx);
+        });
+        card.addEventListener('click', () => {
+          if (procTimer) clearInterval(procTimer);
+          setActiveProc(idx);
+        });
+      });
+
+      const procWrap = document.getElementById('slaBlueprintGrid');
+      if (procWrap) procWrap.addEventListener('mouseleave', startProcAuto);
+      startProcAuto();
+
       // 6. GSAP ScrollTrigger Animations & KPI Counters
       if (typeof gsap !== 'undefined' && typeof ScrollTrigger !== 'undefined') {
         gsap.registerPlugin(ScrollTrigger);
@@ -1480,7 +1516,7 @@
           }
         });
 
-        gsap.from('.process-flow-row', {
+        gsap.from('.process-quad-card', {
           y: 28,
           duration: 0.65,
           stagger: 0.14,
