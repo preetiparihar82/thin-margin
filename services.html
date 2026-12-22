@@ -22,7 +22,7 @@
   <!-- Shared & Services Stylesheets -->
   <link rel="stylesheet" href="assest/css/style.css?v=173.0">
   <link rel="stylesheet" href="assest/css/about.css?v=111.0">
-  <link rel="stylesheet" href="assest/css/services.css?v=32.0">
+  <link rel="stylesheet" href="assest/css/services.css?v=33.0">
 </head>
 <body class="tm-body">
 
@@ -639,11 +639,11 @@
         <!-- Curved Dashed Connector Arrows Positioned Cleanly Inside Gaps -->
         <svg class="process-connectors-svg" id="processConnectorsSvg" viewBox="0 0 1000 700" fill="none" aria-hidden="true">
           <defs>
-            <marker id="procArrowMuted" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="5.5" markerHeight="5.5" orient="auto-start-reverse">
-              <path d="M 2 2 L 8 5 L 2 8" fill="none" stroke="rgba(229, 25, 42, 0.35)" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" />
+            <marker id="procArrowMuted" viewBox="0 0 10 10" refX="7.5" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse">
+              <path d="M 1.5 1.5 L 8 5 L 1.5 8.5" fill="none" stroke="rgba(229, 25, 42, 0.48)" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" />
             </marker>
-            <marker id="procArrowLit" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="5.5" markerHeight="5.5" orient="auto-start-reverse">
-              <path d="M 2 2 L 8 5 L 2 8" fill="none" stroke="#e5192a" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+            <marker id="procArrowLit" viewBox="0 0 10 10" refX="7.5" refY="5" markerWidth="8.5" markerHeight="8.5" orient="auto-start-reverse">
+              <path d="M 1.5 1.5 L 8 5 L 1.5 8.5" fill="none" stroke="#e5192a" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" />
             </marker>
           </defs>
           <!-- Arrow 0: Card 1 to Card 2 -->
@@ -1460,59 +1460,56 @@
 
       const updateProcessArrows = () => {
         if (!procWrap || !procSvg || procCards.length < 4 || procArrows.length < 3) return;
-        const wrapRect = procWrap.getBoundingClientRect();
-        if (wrapRect.width < 100 || wrapRect.height < 100) return;
+        const w = procWrap.clientWidth;
+        const h = procWrap.clientHeight;
+        if (w < 100 || h < 100) return;
 
-        procSvg.setAttribute('viewBox', `0 0 ${Math.round(wrapRect.width)} ${Math.round(wrapRect.height)}`);
+        procSvg.setAttribute('viewBox', `0 0 ${w} ${h}`);
 
-        const rel = (el) => {
-          const r = el.getBoundingClientRect();
-          return {
-            left: r.left - wrapRect.left,
-            right: r.right - wrapRect.left,
-            top: r.top - wrapRect.top,
-            bottom: r.bottom - wrapRect.top,
-            width: r.width,
-            height: r.height
-          };
-        };
+        const box = (el) => ({
+          left: el.offsetLeft,
+          right: el.offsetLeft + el.offsetWidth,
+          top: el.offsetTop,
+          bottom: el.offsetTop + el.offsetHeight,
+          width: el.offsetWidth,
+          height: el.offsetHeight
+        });
 
-        const c1 = rel(procCards[0]);
-        const c2 = rel(procCards[1]);
-        const c3 = rel(procCards[2]);
-        const c4 = rel(procCards[3]);
+        const c1 = box(procCards[0]);
+        const c2 = box(procCards[1]);
+        const c3 = box(procCards[2]);
+        const c4 = box(procCards[3]);
 
-        // Arrow 0: Card 1 right edge -> Card 2 left edge (inside column gap)
-        const a0x1 = c1.right + 4;
-        const a0y1 = c1.top + c1.height * 0.56;
-        const a0x2 = c2.left - 8;
-        const a0y2 = c2.top + c2.height * 0.42;
+        // Arrow 0: Card 1 lower-right -> Card 2 upper-left (graceful wide sweep)
+        const a0x1 = c1.right - 26;
+        const a0y1 = c1.bottom - 30;
+        const a0x2 = c2.left - 5;
+        const a0y2 = c2.top + c2.height * 0.34;
         const a0dx = a0x2 - a0x1;
         procArrows[0].setAttribute(
           'd',
-          `M ${a0x1.toFixed(1)} ${a0y1.toFixed(1)} C ${(a0x1 + a0dx * 0.45).toFixed(1)} ${(a0y1 + 22).toFixed(1)}, ${(a0x1 + a0dx * 0.55).toFixed(1)} ${(a0y2 - 14).toFixed(1)}, ${a0x2.toFixed(1)} ${a0y2.toFixed(1)}`
+          `M ${a0x1.toFixed(1)} ${a0y1.toFixed(1)} C ${(a0x1 + a0dx * 0.45).toFixed(1)} ${(a0y1 + 26).toFixed(1)}, ${(a0x1 + a0dx * 0.55).toFixed(1)} ${(a0y2 - 20).toFixed(1)}, ${a0x2.toFixed(1)} ${a0y2.toFixed(1)}`
         );
 
-        // Arrow 1: Card 2 bottom -> Card 3 top (smooth S-curve inside row gap)
-        const a1x1 = c2.left + c2.width * 0.52;
-        const a1y1 = c2.bottom + 6;
-        const a1x2 = c3.left + c3.width * 0.48;
-        const a1y2 = c3.top - 10;
-        const a1dy = a1y2 - a1y1;
+        // Arrow 1: Card 2 bottom-center -> Card 3 top-center (deep S-curve inside row gap)
+        const a1x1 = c2.left + c2.width * 0.5;
+        const a1y1 = c2.bottom + 2;
+        const a1x2 = c3.left + c3.width * 0.5;
+        const a1y2 = c3.top - 5;
         procArrows[1].setAttribute(
           'd',
-          `M ${a1x1.toFixed(1)} ${a1y1.toFixed(1)} C ${a1x1.toFixed(1)} ${(a1y1 + a1dy * 0.58).toFixed(1)}, ${a1x2.toFixed(1)} ${(a1y2 - a1dy * 0.58).toFixed(1)}, ${a1x2.toFixed(1)} ${a1y2.toFixed(1)}`
+          `M ${a1x1.toFixed(1)} ${a1y1.toFixed(1)} C ${a1x1.toFixed(1)} ${(a1y1 + 52).toFixed(1)}, ${a1x2.toFixed(1)} ${(a1y2 - 52).toFixed(1)}, ${a1x2.toFixed(1)} ${a1y2.toFixed(1)}`
         );
 
-        // Arrow 2: Card 3 right edge -> Card 4 left edge (inside column gap)
-        const a2x1 = c3.right + 4;
-        const a2y1 = c3.top + c3.height * 0.56;
-        const a2x2 = c4.left - 8;
-        const a2y2 = c4.top + c4.height * 0.42;
+        // Arrow 2: Card 3 lower-right -> Card 4 upper-left (graceful wide sweep)
+        const a2x1 = c3.right - 26;
+        const a2y1 = c3.bottom - 30;
+        const a2x2 = c4.left - 5;
+        const a2y2 = c4.top + c4.height * 0.34;
         const a2dx = a2x2 - a2x1;
         procArrows[2].setAttribute(
           'd',
-          `M ${a2x1.toFixed(1)} ${a2y1.toFixed(1)} C ${(a2x1 + a2dx * 0.45).toFixed(1)} ${(a2y1 + 22).toFixed(1)}, ${(a2x1 + a2dx * 0.55).toFixed(1)} ${(a2y2 - 14).toFixed(1)}, ${a2x2.toFixed(1)} ${a2y2.toFixed(1)}`
+          `M ${a2x1.toFixed(1)} ${a2y1.toFixed(1)} C ${(a2x1 + a2dx * 0.45).toFixed(1)} ${(a2y1 + 26).toFixed(1)}, ${(a2x1 + a2dx * 0.55).toFixed(1)} ${(a2y2 - 20).toFixed(1)}, ${a2x2.toFixed(1)} ${a2y2.toFixed(1)}`
         );
       };
 
