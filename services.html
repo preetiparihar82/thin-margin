@@ -22,7 +22,7 @@
   <!-- Shared & Services Stylesheets -->
   <link rel="stylesheet" href="assest/css/style.css?v=173.0">
   <link rel="stylesheet" href="assest/css/about.css?v=111.0">
-  <link rel="stylesheet" href="assest/css/services.css?v=24.0">
+  <link rel="stylesheet" href="assest/css/services.css?v=25.0">
 </head>
 <body class="tm-body">
 
@@ -556,7 +556,7 @@
     </div>
   </section>
 
-  <!-- 6. INDUSTRIES WE SERVE: INTERACTIVE KINETIC LIST + CIRCULAR ORBITAL HUB (NO CARDS) -->
+  <!-- 6. INDUSTRIES WE SERVE: FULL-BLEED EXPANDING PHOTO STRIP SHOWCASE -->
   <section class="services-sector-section" id="sectorMatrixSection">
     <div class="tm-container sector-container-rel">
       <div class="section-title-wrap center-align">
@@ -569,82 +569,50 @@
         </p>
       </div>
 
-      <div class="sector-orbital-layout" id="sectorOrbitalLayout">
-        <!-- Left: Typographic Accordion List (No Card Boxes) -->
-        <div class="sector-kinetic-list" id="sectorKineticList">
-          <div class="sector-k-row is-active" data-ind-idx="0" tabindex="0">
-            <div class="sector-k-head">
-              <span class="sector-k-num">01</span>
-              <h3>Solar &amp; Clean Energy</h3>
-              <span class="sector-k-arrow"><i class="fa-solid fa-arrow-right"></i></span>
-            </div>
-            <div class="sector-k-body">
-              <p>Safe open-yard storage and fast port delivery for solar panels, batteries, and project equipment.</p>
-              <div class="sector-k-tags"><span>100+ Acre Yards</span><span>24-Hr Delivery</span></div>
-            </div>
+      <div class="sector-photostrip" id="sectorPhotoStrip">
+        <!-- 01 Solar -->
+        <article class="sector-strip-panel" data-strip-idx="0">
+          <img src="assest/images/sector_solar_new.jpg" alt="Solar and Clean Energy">
+          <div class="sector-strip-scrim"></div>
+          <div class="sector-strip-caption">
+            <span class="sector-strip-tag">01 · SOLAR ENERGY</span>
+            <h3>Solar &amp; Clean Energy</h3>
+            <p>Safe open-yard storage &amp; 24-hr port delivery · 100+ Acre Yards</p>
           </div>
+        </article>
 
-          <div class="sector-k-row" data-ind-idx="1" tabindex="0">
-            <div class="sector-k-head">
-              <span class="sector-k-num">02</span>
-              <h3>Wind &amp; Power Projects</h3>
-              <span class="sector-k-arrow"><i class="fa-solid fa-arrow-right"></i></span>
-            </div>
-            <div class="sector-k-body">
-              <p>Careful crane lifting, heavy transport, and safe storage for wind turbines and power transformers.</p>
-              <div class="sector-k-tags"><span>Heavy Transport</span><span>Zero Damage</span></div>
-            </div>
+        <!-- 02 Wind -->
+        <article class="sector-strip-panel" data-strip-idx="1">
+          <img src="assest/images/sector_wind_new.jpg" alt="Wind and Power Projects">
+          <div class="sector-strip-scrim"></div>
+          <div class="sector-strip-caption">
+            <span class="sector-strip-tag">02 · WIND &amp; POWER</span>
+            <h3>Wind &amp; Power Projects</h3>
+            <p>Careful crane lifting, heavy transport &amp; zero-damage turbine storage</p>
           </div>
+        </article>
 
-          <div class="sector-k-row" data-ind-idx="2" tabindex="0">
-            <div class="sector-k-head">
-              <span class="sector-k-num">03</span>
-              <h3>Oil, Gas &amp; Factories</h3>
-              <span class="sector-k-arrow"><i class="fa-solid fa-arrow-right"></i></span>
-            </div>
-            <div class="sector-k-body">
-              <p>Organized tracking and 24/7 store support for pipes, valves, and critical spare parts.</p>
-              <div class="sector-k-tags"><span>100% Tracking</span><span>24/7 Support</span></div>
-            </div>
+        <!-- 03 Oil & Gas (Default Center Active) -->
+        <article class="sector-strip-panel is-expanded" data-strip-idx="2">
+          <img src="assest/images/sector_oilgas_new.jpg" alt="Oil Gas and Factories">
+          <div class="sector-strip-scrim"></div>
+          <div class="sector-strip-caption">
+            <span class="sector-strip-tag">03 · OIL &amp; GAS</span>
+            <h3>Oil, Gas &amp; Factories</h3>
+            <p>100% tracking &amp; 24/7 store support for pipes, valves, and spare parts</p>
           </div>
+        </article>
 
-          <div class="sector-k-row" data-ind-idx="3" tabindex="0">
-            <div class="sector-k-head">
-              <span class="sector-k-num">04</span>
-              <h3>Construction &amp; Infra</h3>
-              <span class="sector-k-arrow"><i class="fa-solid fa-arrow-right"></i></span>
-            </div>
-            <div class="sector-k-body">
-              <p>Complete third-party store handling and live stock updates across all your project sites.</p>
-              <div class="sector-k-tags"><span>99.98% Accuracy</span><span>Live Updates</span></div>
-            </div>
+        <!-- 04 Infra -->
+        <article class="sector-strip-panel" data-strip-idx="3">
+          <img src="assest/images/sector_infra_new.jpg" alt="Construction and Infra">
+          <div class="sector-strip-scrim"></div>
+          <div class="sector-strip-caption">
+            <span class="sector-strip-tag">04 · INFRASTRUCTURE</span>
+            <h3>Construction &amp; Infra</h3>
+            <p>Complete third-party store handling &amp; 99.98% live stock accuracy</p>
           </div>
-        </div>
-
-        <!-- Right: Interactive Circular Orbital Dial (Non-Card) -->
-        <div class="sector-orbital-wrap">
-          <div class="sector-orbital-ring">
-            <div class="sector-orbit-spin" aria-hidden="true"></div>
-            <button type="button" class="sector-orbit-node node-top is-active" data-ind-idx="0" aria-label="Solar and Clean Energy">
-              <i class="fa-solid fa-solar-panel"></i>
-            </button>
-            <button type="button" class="sector-orbit-node node-right" data-ind-idx="1" aria-label="Wind and Power Projects">
-              <i class="fa-solid fa-wind"></i>
-            </button>
-            <button type="button" class="sector-orbit-node node-bottom" data-ind-idx="2" aria-label="Oil Gas and Factories">
-              <i class="fa-solid fa-industry"></i>
-            </button>
-            <button type="button" class="sector-orbit-node node-left" data-ind-idx="3" aria-label="Construction and Infra">
-              <i class="fa-solid fa-city"></i>
-            </button>
-
-            <div class="sector-orbit-core" id="sectorOrbitCore">
-              <span class="orbit-core-num" id="orbitCoreNum">01 / 04</span>
-              <h4 id="orbitCoreTitle">Solar &amp; Clean Energy</h4>
-              <span class="orbit-core-metric" id="orbitCoreMetric">100+ Acre Yards · 24-Hr Delivery</span>
-            </div>
-          </div>
-        </div>
+        </article>
       </div>
     </div>
   </section>
@@ -1179,58 +1147,36 @@
         });
       }
 
-      // 3. Interactive Kinetic Industry List + Circular Orbital Hub (Auto-Cycle + Hover/Click)
-      const orbitData = [
-        { num: '01 / 04', title: 'Solar & Clean Energy', metric: '100+ Acre Yards · 24-Hr Delivery' },
-        { num: '02 / 04', title: 'Wind & Power Projects', metric: 'Heavy Transport · Zero Damage' },
-        { num: '03 / 04', title: 'Oil, Gas & Factories', metric: '100% Tracking · 24/7 Support' },
-        { num: '04 / 04', title: 'Construction & Infra', metric: '99.98% Accuracy · Live Updates' }
-      ];
-      const orbitLayout = document.getElementById('sectorOrbitalLayout');
-      const kRows = Array.from(document.querySelectorAll('#sectorKineticList .sector-k-row'));
-      const orbitNodes = Array.from(document.querySelectorAll('#sectorOrbitalLayout .sector-orbit-node'));
-      const orbitCore = document.getElementById('sectorOrbitCore');
-      const orbitNum = document.getElementById('orbitCoreNum');
-      const orbitTitle = document.getElementById('orbitCoreTitle');
-      const orbitMetric = document.getElementById('orbitCoreMetric');
-      let indIdx = 0;
-      let indTimer = null;
+      // 3. Interactive Expanding Photo Strip Showcase (Auto-Cycle + Hover/Click)
+      const photoStrip = document.getElementById('sectorPhotoStrip');
+      const stripPanels = Array.from(document.querySelectorAll('#sectorPhotoStrip .sector-strip-panel'));
+      let stripIdx = 2;
+      let stripTimer = null;
 
-      const setActiveIndustry = (idx) => {
-        if (!kRows.length) return;
-        indIdx = (idx + orbitData.length) % orbitData.length;
-        const d = orbitData[indIdx];
-        kRows.forEach((r, i) => r.classList.toggle('is-active', i === indIdx));
-        orbitNodes.forEach((n, i) => n.classList.toggle('is-active', i === indIdx));
-        if (orbitCore) {
-          orbitCore.classList.remove('is-pop');
-          void orbitCore.offsetWidth;
-          orbitCore.classList.add('is-pop');
-        }
-        if (orbitNum) orbitNum.textContent = d.num;
-        if (orbitTitle) orbitTitle.textContent = d.title;
-        if (orbitMetric) orbitMetric.textContent = d.metric;
+      const setExpandedStrip = (idx) => {
+        if (!stripPanels.length) return;
+        stripIdx = (idx + stripPanels.length) % stripPanels.length;
+        stripPanels.forEach((p, i) => p.classList.toggle('is-expanded', i === stripIdx));
       };
 
-      const startIndAuto = () => {
-        if (indTimer) clearInterval(indTimer);
-        indTimer = setInterval(() => setActiveIndustry(indIdx + 1), 3800);
+      const startStripAuto = () => {
+        if (stripTimer) clearInterval(stripTimer);
+        stripTimer = setInterval(() => setExpandedStrip(stripIdx + 1), 4200);
       };
 
-      [...kRows, ...orbitNodes].forEach((el) => {
-        const idx = parseInt(el.getAttribute('data-ind-idx'), 10);
-        el.addEventListener('mouseenter', () => {
-          if (indTimer) clearInterval(indTimer);
-          setActiveIndustry(idx);
+      stripPanels.forEach((panel, idx) => {
+        panel.addEventListener('mouseenter', () => {
+          if (stripTimer) clearInterval(stripTimer);
+          setExpandedStrip(idx);
         });
-        el.addEventListener('click', () => {
-          if (indTimer) clearInterval(indTimer);
-          setActiveIndustry(idx);
+        panel.addEventListener('click', () => {
+          if (stripTimer) clearInterval(stripTimer);
+          setExpandedStrip(idx);
         });
       });
 
-      if (orbitLayout) orbitLayout.addEventListener('mouseleave', startIndAuto);
-      startIndAuto();
+      if (photoStrip) photoStrip.addEventListener('mouseleave', startStripAuto);
+      startStripAuto();
 
       // 4. Interactive Dynamic Media Card Deck (Images + Videos)
       const ctBtns = document.querySelectorAll('#sapControlTower .sap-ct-step-btn');
