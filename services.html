@@ -619,9 +619,15 @@
 
   <!-- 7. HOW WE WORK: 2x2 CONNECTED PROCESS CARDS WITH WAVE PATCH BG -->
   <section class="services-sla-section" id="deliveryBlueprintSection">
-    <!-- Subtle Light Crimson Background Wave Patch (Left Side Only, Compact Size) -->
+    <!-- Subtle Cool Slate Background Wave Patch (Left Side Only, Compact Size) -->
     <svg class="process-bg-wave-patch" viewBox="0 0 1440 720" preserveAspectRatio="none" aria-hidden="true">
-      <path d="M0,250 C140,330 270,450 360,580 C410,650 440,700 460,720 L0,720 Z" fill="rgba(229, 25, 42, 0.05)" />
+      <defs>
+        <linearGradient id="procWaveCoolGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+          <stop offset="0%" stop-color="rgba(51, 65, 85, 0.065)" />
+          <stop offset="100%" stop-color="rgba(100, 116, 139, 0.025)" />
+        </linearGradient>
+      </defs>
+      <path d="M0,250 C140,330 270,450 360,580 C410,650 440,700 460,720 L0,720 Z" fill="url(#procWaveCoolGrad)" />
     </svg>
 
     <div class="tm-container process-container-rel">
@@ -640,10 +646,10 @@
         <svg class="process-connectors-svg" id="processConnectorsSvg" viewBox="0 0 1000 700" fill="none" aria-hidden="true">
           <defs>
             <marker id="procArrowMuted" viewBox="0 0 10 10" refX="7.5" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse">
-              <path d="M 1.5 1.5 L 8 5 L 1.5 8.5" fill="none" stroke="rgba(229, 25, 42, 0.48)" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" />
+              <path d="M 1.5 1.5 L 8 5 L 1.5 8.5" fill="none" stroke="rgba(100, 116, 139, 0.62)" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" />
             </marker>
             <marker id="procArrowLit" viewBox="0 0 10 10" refX="7.5" refY="5" markerWidth="8.5" markerHeight="8.5" orient="auto-start-reverse">
-              <path d="M 1.5 1.5 L 8 5 L 1.5 8.5" fill="none" stroke="#e5192a" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" />
+              <path d="M 1.5 1.5 L 8 5 L 1.5 8.5" fill="none" stroke="#fb7185" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" />
             </marker>
           </defs>
           <!-- Arrow 0: Card 1 to Card 2 -->

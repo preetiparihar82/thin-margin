@@ -1551,14 +1551,14 @@
 }
 
 .proc-dash-path {
-  stroke: rgba(229, 25, 42, 0.48);
+  stroke: rgba(100, 116, 139, 0.52);
   stroke-width: 2;
   stroke-dasharray: 6 6;
   transition: stroke 0.35s ease, stroke-width 0.35s ease;
 }
 
 .proc-dash-path.is-lit {
-  stroke: #e5192a;
+  stroke: #fb7185;
   stroke-width: 2.5;
   animation: procDashFlow 1.6s linear infinite;
 }
@@ -1595,9 +1595,15 @@
 }
 
 .proc-card-topbar {
-  height: 10px;
+  height: 8px;
   width: 100%;
-  background: #e5192a;
+  background: linear-gradient(90deg, #fecdd3 0%, #fda4af 100%);
+  transition: background 0.35s ease;
+}
+
+.process-quad-card.is-active .proc-card-topbar,
+.process-quad-card:hover .proc-card-topbar {
+  background: linear-gradient(90deg, #fb7185 0%, #fda4af 100%);
 }
 
 .proc-card-body {
@@ -1936,6 +1942,12 @@
 }
 
 /* RESPONSIVE BREAKPOINTS */
+@media screen and (max-width: 1366px) {
+  .process-quad-grid {
+    gap: 66px 52px;
+  }
+}
+
 @media screen and (max-width: 1024px) {
   .services-listing-grid {
     grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -1944,6 +1956,18 @@
   .sla-blueprint-grid,
   .sla-kpi-strip {
     grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .process-quad-grid {
+    gap: 54px 36px;
+  }
+
+  .proc-card-body {
+    padding: 24px 20px 26px;
+  }
+
+  .proc-card-body h3 {
+    font-size: 18px;
   }
 }
 
@@ -1964,6 +1988,23 @@
   .srv-modal-deliverables {
     grid-template-columns: 1fr;
   }
+
+  .process-quad-grid {
+    grid-template-columns: 1fr;
+    gap: 22px;
+  }
+
+  .process-connectors-svg {
+    display: none;
+  }
+
+  .process-cta-bar {
+    flex-direction: column;
+    align-items: stretch;
+    text-align: center;
+    gap: 16px;
+    padding: 22px 18px;
+  }
 }
 
 @media screen and (max-width: 640px) {
@@ -1980,7 +2021,35 @@
   }
 
   .srv-listing-card:hover,
-  .sla-step-card:hover {
+  .sla-step-card:hover,
+  .process-quad-card:hover {
     transform: none;
+  }
+
+  .proc-card-body {
+    padding: 22px 18px 24px;
+  }
+}
+
+@media screen and (max-width: 480px) {
+  .services-sla-section {
+    padding: 44px 0;
+  }
+
+  .process-quad-wrap {
+    margin-top: 28px;
+  }
+
+  .proc-card-body h3 {
+    font-size: 17px;
+  }
+
+  .proc-card-body p {
+    font-size: 13.2px;
+  }
+
+  .proc-card-tags span {
+    font-size: 11px;
+    padding: 4px 9px;
   }
 }
