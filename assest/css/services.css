@@ -505,224 +505,265 @@
   z-index: 2;
 }
 
-.sector-wave-stage {
-  position: relative;
-  margin-top: 48px;
-  padding: 20px 0 36px;
-}
-
-.sector-wave-connector {
-  position: absolute;
-  left: 0;
-  right: 0;
-  top: 50%;
-  width: 100%;
-  height: 120px;
-  transform: translateY(-50%);
-  pointer-events: none;
-  z-index: 0;
-}
-
-.sector-wave-base {
-  fill: none;
-  stroke: #e2e8f0;
-  stroke-width: 2.5;
-  stroke-dasharray: 6 6;
-}
-
-.sector-wave-flow {
-  fill: none;
-  stroke: rgba(229, 25, 42, 0.45);
-  stroke-width: 2.5;
-  stroke-dasharray: 18 36;
-  animation: sectorWaveDash 2.2s linear infinite;
-}
-
-@keyframes sectorWaveDash {
-  from { stroke-dashoffset: 54; }
-  to { stroke-dashoffset: 0; }
-}
-
-.sector-wave-grid {
-  position: relative;
-  z-index: 2;
+.sector-orbital-layout {
   display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
-  gap: 22px;
-  align-items: start;
+  grid-template-columns: 1.08fr 0.92fr;
+  gap: 48px;
+  align-items: center;
+  margin-top: 46px;
 }
 
-.sector-wave-card {
-  position: relative;
-  overflow: hidden;
+/* Left Kinetic Typographic Rows (Zero Boxy Cards) */
+.sector-kinetic-list {
   display: flex;
   flex-direction: column;
-  min-height: 274px;
-  padding: 28px 24px 24px;
-  border-radius: 22px;
-  background: rgba(255, 255, 255, 0.96);
-  backdrop-filter: blur(8px);
-  border: 1.5px solid #e2e8f0;
-  box-shadow: 0 14px 34px rgba(15, 23, 42, 0.05);
+  border-top: 1px solid #e2e8f0;
+}
+
+.sector-k-row {
+  padding: 20px 8px;
+  border-bottom: 1px solid #e2e8f0;
   cursor: pointer;
-  transition: transform 0.42s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.32s ease, box-shadow 0.42s ease, background 0.32s ease;
+  transition: padding-left 0.32s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.3s ease;
 }
 
-.sector-wave-card::before {
-  content: '';
-  position: absolute;
-  inset: 0;
-  background: radial-gradient(240px circle at var(--mx, 50%) var(--my, 50%), rgba(229, 25, 42, 0.08), transparent 65%);
-  opacity: 0;
-  transition: opacity 0.3s ease;
-  pointer-events: none;
+.sector-k-row.is-active,
+.sector-k-row:hover {
+  padding-left: 16px;
+  border-bottom-color: rgba(229, 25, 42, 0.45);
 }
 
-.sector-wave-card::after {
-  content: '';
-  position: absolute;
-  top: 0;
-  left: 24px;
-  right: 24px;
-  height: 3px;
-  border-radius: 0 0 4px 4px;
-  background: linear-gradient(90deg, #e5192a, #ff6b76);
-  transform: scaleX(0);
-  transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1);
-}
-
-.sector-wave-card:hover::before {
-  opacity: 1;
-}
-
-.sector-wave-card.is-active::after,
-.sector-wave-card:hover::after {
-  transform: scaleX(1);
-}
-
-.sector-wave-card.is-up {
-  transform: translateY(-14px);
-}
-
-.sector-wave-card.is-down {
-  transform: translateY(22px);
-}
-
-.sector-wave-card.is-up.is-active,
-.sector-wave-card.is-up:hover {
-  transform: translateY(-24px) scale(1.02);
-}
-
-.sector-wave-card.is-down.is-active,
-.sector-wave-card.is-down:hover {
-  transform: translateY(10px) scale(1.02);
-}
-
-.sector-wave-card.is-active,
-.sector-wave-card:hover {
-  background: linear-gradient(155deg, #ffffff 60%, #fff4f5 100%);
-  border-color: rgba(229, 25, 42, 0.55);
-  box-shadow: 0 26px 54px rgba(229, 25, 42, 0.12);
-}
-
-.sector-wave-badge {
-  position: relative;
-  z-index: 2;
-  display: inline-flex;
+.sector-k-head {
+  display: flex;
   align-items: center;
-  gap: 7px;
-  width: fit-content;
-  padding: 6px 13px;
-  border-radius: 999px;
-  background: #f1f5f9;
-  color: #475569;
-  font-size: 10.5px;
-  font-weight: 800;
-  letter-spacing: 0.08em;
-  margin-bottom: 16px;
-  transition: background 0.3s ease, color 0.3s ease;
+  gap: 16px;
 }
 
-.sector-wave-badge i {
-  font-size: 11px;
-  color: var(--color-accent);
+.sector-k-num {
+  font-family: var(--font-number);
+  font-size: 16px;
+  font-weight: 800;
+  color: #94a3b8;
   transition: color 0.3s ease;
 }
 
-.sector-wave-card.is-active .sector-wave-badge,
-.sector-wave-card:hover .sector-wave-badge {
-  background: var(--color-accent);
-  color: #ffffff;
+.sector-k-row.is-active .sector-k-num,
+.sector-k-row:hover .sector-k-num {
+  color: var(--color-accent);
 }
 
-.sector-wave-card.is-active .sector-wave-badge i,
-.sector-wave-card:hover .sector-wave-badge i {
-  color: #ffffff;
-}
-
-.sector-wave-card h3 {
+.sector-k-head h3 {
   font-family: var(--font-heading);
-  font-size: 19px;
+  font-size: clamp(19px, 2.2vw, 24px);
   font-weight: 800;
-  color: #0f172a;
-  margin: 0 0 10px;
-  line-height: 1.28;
+  color: #334155;
+  margin: 0;
+  transition: color 0.3s ease;
 }
 
-.sector-wave-card p {
-  font-size: 13.8px;
+.sector-k-row.is-active .sector-k-head h3,
+.sector-k-row:hover .sector-k-head h3 {
+  color: #0f172a;
+}
+
+.sector-k-arrow {
+  margin-left: auto;
+  font-size: 13px;
+  color: #cbd5e1;
+  transition: transform 0.3s ease, color 0.3s ease;
+}
+
+.sector-k-row.is-active .sector-k-arrow,
+.sector-k-row:hover .sector-k-arrow {
+  color: var(--color-accent);
+  transform: translateX(4px);
+}
+
+.sector-k-body {
+  display: grid;
+  grid-template-rows: 0fr;
+  opacity: 0;
+  transition: grid-template-rows 0.38s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.32s ease, margin-top 0.32s ease;
+  margin-top: 0;
+  padding-left: 36px;
+}
+
+.sector-k-row.is-active .sector-k-body {
+  grid-template-rows: 1fr;
+  opacity: 1;
+  margin-top: 10px;
+}
+
+.sector-k-body > * {
+  overflow: hidden;
+}
+
+.sector-k-body p {
+  font-size: 14px;
   line-height: 1.62;
   color: #475569;
-  margin: 0 0 18px;
-  flex: 1;
+  margin: 0 0 10px;
 }
 
-.sector-wave-pills {
+.sector-k-tags {
   display: flex;
   flex-wrap: wrap;
   gap: 8px;
-  padding-top: 14px;
-  border-top: 1px dashed #e2e8f0;
 }
 
-.sector-wave-pills span {
-  padding: 5px 11px;
-  border-radius: 999px;
-  background: #f8fafc;
-  border: 1px solid #e2e8f0;
+.sector-k-tags span {
   font-size: 11.5px;
   font-weight: 700;
-  color: #334155;
+  color: var(--color-accent);
+  background: #fff1f2;
+  padding: 4px 11px;
+  border-radius: 999px;
 }
 
-.sector-wave-card.is-active .sector-wave-pills span {
+/* Right Interactive Circular Orbital Dial */
+.sector-orbital-wrap {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px 0;
+}
+
+.sector-orbital-ring {
+  position: relative;
+  width: 340px;
+  height: 340px;
+  border-radius: 50%;
+  border: 1.5px solid #e2e8f0;
+  background: radial-gradient(circle, rgba(229, 25, 42, 0.05) 0%, rgba(255, 255, 255, 0.7) 68%, transparent 100%);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.sector-orbit-spin {
+  position: absolute;
+  inset: 18px;
+  border-radius: 50%;
+  border: 1.5px dashed rgba(229, 25, 42, 0.28);
+  animation: orbitRotateSlow 26s linear infinite;
+  pointer-events: none;
+}
+
+@keyframes orbitRotateSlow {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+
+.sector-orbit-node {
+  position: absolute;
+  width: 52px;
+  height: 52px;
+  border-radius: 50%;
+  border: 1.5px solid #e2e8f0;
   background: #ffffff;
-  border-color: rgba(229, 25, 42, 0.25);
+  color: #475569;
+  font-size: 18px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  box-shadow: 0 10px 24px rgba(15, 23, 42, 0.08);
+  transition: all 0.32s cubic-bezier(0.22, 1, 0.36, 1);
+  z-index: 3;
+}
+
+.sector-orbit-node.node-top { top: -26px; left: 50%; transform: translateX(-50%); }
+.sector-orbit-node.node-right { right: -26px; top: 50%; transform: translateY(-50%); }
+.sector-orbit-node.node-bottom { bottom: -26px; left: 50%; transform: translateX(-50%); }
+.sector-orbit-node.node-left { left: -26px; top: 50%; transform: translateY(-50%); }
+
+.sector-orbit-node.is-active,
+.sector-orbit-node:hover {
+  background: var(--color-accent);
+  border-color: var(--color-accent);
+  color: #ffffff;
+  box-shadow: 0 14px 30px rgba(229, 25, 42, 0.28);
+}
+
+.sector-orbit-node.node-top.is-active,
+.sector-orbit-node.node-top:hover { transform: translateX(-50%) scale(1.14); }
+.sector-orbit-node.node-right.is-active,
+.sector-orbit-node.node-right:hover { transform: translateY(-50%) scale(1.14); }
+.sector-orbit-node.node-bottom.is-active,
+.sector-orbit-node.node-bottom:hover { transform: translateX(-50%) scale(1.14); }
+.sector-orbit-node.node-left.is-active,
+.sector-orbit-node.node-left:hover { transform: translateY(-50%) scale(1.14); }
+
+.sector-orbit-core {
+  position: relative;
+  z-index: 2;
+  width: 214px;
+  height: 214px;
+  border-radius: 50%;
+  background: #ffffff;
+  border: 1px solid rgba(229, 25, 42, 0.22);
+  box-shadow: 0 22px 48px rgba(15, 23, 42, 0.09);
+  padding: 22px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+}
+
+.sector-orbit-core.is-pop {
+  animation: orbitCorePop 0.36s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+@keyframes orbitCorePop {
+  from { transform: scale(0.94); opacity: 0.7; }
+  to { transform: scale(1); opacity: 1; }
+}
+
+.orbit-core-num {
+  font-family: var(--font-number);
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 0.12em;
+  color: var(--color-accent);
+  margin-bottom: 6px;
+}
+
+.sector-orbit-core h4 {
+  font-family: var(--font-heading);
+  font-size: 17px;
+  font-weight: 800;
   color: #0f172a;
+  margin: 0 0 8px;
+  line-height: 1.25;
 }
 
-@media (max-width: 1080px) {
-  .sector-wave-connector {
-    display: none;
-  }
-  .sector-wave-grid {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-  }
-  .sector-wave-card.is-up,
-  .sector-wave-card.is-down {
-    transform: translateY(0);
-  }
-  .sector-wave-card.is-up.is-active,
-  .sector-wave-card.is-down.is-active,
-  .sector-wave-card.is-up:hover,
-  .sector-wave-card.is-down:hover {
-    transform: translateY(-6px);
-  }
+.orbit-core-metric {
+  font-size: 11.5px;
+  font-weight: 700;
+  color: #64748b;
+  line-height: 1.4;
 }
 
-@media (max-width: 640px) {
-  .sector-wave-grid {
+@media (max-width: 991px) {
+  .sector-orbital-layout {
     grid-template-columns: 1fr;
+    gap: 44px;
+  }
+}
+
+@media (max-width: 480px) {
+  .sector-orbital-ring {
+    width: 270px;
+    height: 270px;
+  }
+  .sector-orbit-core {
+    width: 174px;
+    height: 174px;
+    padding: 16px;
+  }
+  .sector-orbit-core h4 {
+    font-size: 15px;
   }
 }
 
