@@ -22,7 +22,7 @@
   <!-- Shared & Services Stylesheets -->
   <link rel="stylesheet" href="assest/css/style.css?v=173.0">
   <link rel="stylesheet" href="assest/css/about.css?v=111.0">
-  <link rel="stylesheet" href="assest/css/services.css?v=28.0">
+  <link rel="stylesheet" href="assest/css/services.css?v=29.0">
 </head>
 <body class="tm-body">
 
@@ -617,7 +617,7 @@
     </div>
   </section>
 
-  <!-- 7. HOW WE WORK: 4-STEP PROCESS FOR ALL BUSINESS SIZES -->
+  <!-- 7. HOW WE WORK: ALTERNATING OPEN-CANVAS PROCESS FLOW (ZERO NUMBERS, ZERO BOXY SPLIT) -->
   <section class="services-sla-section" id="deliveryBlueprintSection">
     <div class="tm-container">
       <div class="section-title-wrap center-align">
@@ -626,80 +626,125 @@
           How We <span class="text-accent">Get Started</span>
         </h2>
         <p class="section-lead-text">
-          A simple 4-step process to set up, manage, and scale your warehouse and supply chain—built for businesses of every size, anywhere.
+          A clear, flexible process to set up, manage, and scale your warehouse and supply chain—built for businesses of every size, anywhere.
         </p>
       </div>
 
-      <div class="sla-timeline-layout" id="slaTimelineLayout">
-        <!-- Left: Icon-Based Vertical Milestone Spine (Zero Numbers) -->
-        <div class="sla-spine-list" id="slaBlueprintGrid">
-          <div class="sla-spine-rail"><span class="sla-spine-fill" id="slaProgressFill" style="height: 25%;"></span></div>
-
-          <button type="button" class="sla-spine-item is-active" data-sla-step="0">
-            <span class="sla-spine-dot"><i class="fa-solid fa-compass"></i></span>
-            <div class="sla-spine-copy">
-              <span class="sla-spine-day">DISCOVERY · LISTEN &amp; PLAN</span>
-              <h4>Understand Your Needs</h4>
+      <div class="process-flow-rows" id="slaBlueprintGrid">
+        <!-- Row 1: Discovery -->
+        <article class="process-flow-row">
+          <div class="process-visual-side">
+            <div class="process-orb-badge">
+              <div class="process-orb-ring"></div>
+              <i class="fa-solid fa-compass"></i>
             </div>
-            <i class="fa-solid fa-arrow-right sla-spine-arrow"></i>
-          </button>
-
-          <button type="button" class="sla-spine-item" data-sla-step="1">
-            <span class="sla-spine-dot"><i class="fa-solid fa-boxes-packing"></i></span>
-            <div class="sla-spine-copy">
-              <span class="sla-spine-day">SETUP · ORGANIZE</span>
-              <h4>Set Up &amp; Connect</h4>
+            <span class="process-phase-label">DISCOVERY · LISTEN &amp; PLAN</span>
+          </div>
+          <div class="process-copy-side">
+            <h3>Understand Your Space, Stock &amp; Daily Goals</h3>
+            <p>
+              Whether you run a growing local warehouse, a busy factory store, or a multi-city distribution network, we begin by studying your current stock flow, storage layout, and dispatch bottlenecks.
+            </p>
+            <p class="process-subcopy">
+              Instead of forcing a rigid template, our team listens to your supervisors and builds a practical, budget-friendly plan that fits seamlessly around your existing operations without slowing down daily work.
+            </p>
+            <div class="process-tags-row">
+              <span><i class="fa-solid fa-layer-group"></i> Space &amp; Stock Review</span>
+              <span><i class="fa-solid fa-route"></i> Custom Action Plan</span>
+              <span><i class="fa-solid fa-clock"></i> Smooth Transition</span>
+              <span><i class="fa-solid fa-handshake"></i> Zero Work Disruption</span>
             </div>
-            <i class="fa-solid fa-arrow-right sla-spine-arrow"></i>
-          </button>
+          </div>
+        </article>
 
-          <button type="button" class="sla-spine-item" data-sla-step="2">
-            <span class="sla-spine-dot"><i class="fa-solid fa-truck-ramp-box"></i></span>
-            <div class="sla-spine-copy">
-              <span class="sla-spine-day">OPERATIONS · EXECUTE</span>
-              <h4>Run Daily Operations</h4>
+        <!-- Row 2: Setup (Reversed) -->
+        <article class="process-flow-row is-reversed">
+          <div class="process-visual-side">
+            <div class="process-orb-badge">
+              <div class="process-orb-ring"></div>
+              <i class="fa-solid fa-boxes-packing"></i>
             </div>
-            <i class="fa-solid fa-arrow-right sla-spine-arrow"></i>
-          </button>
+            <span class="process-phase-label">SETUP · ORGANIZE &amp; CONNECT</span>
+          </div>
+          <div class="process-copy-side">
+            <h3>Clean Setup, Labeling &amp; Live Tracking</h3>
+            <p>
+              We organize your racks, pallets, and storage zones, label every item clearly, and connect simple digital tracking so your team always knows exactly what is in stock and where it is kept.
+            </p>
+            <p class="process-subcopy">
+              From small retail back-rooms to large industrial yards, our trained staff sets up clear receiving desks, safety rules, and barcode or ERP workflows tailored to the tools you already use.
+            </p>
+            <div class="process-tags-row">
+              <span><i class="fa-solid fa-tags"></i> Clear Shelf &amp; Bin Labels</span>
+              <span><i class="fa-solid fa-barcode"></i> Easy Barcode &amp; ERP Sync</span>
+              <span><i class="fa-solid fa-users-gear"></i> Trained On-Site Team</span>
+              <span><i class="fa-solid fa-shield-halved"></i> Safe Yard &amp; Store Rules</span>
+            </div>
+          </div>
+        </article>
 
-          <button type="button" class="sla-spine-item" data-sla-step="3">
-            <span class="sla-spine-dot"><i class="fa-solid fa-arrow-up-right-dots"></i></span>
-            <div class="sla-spine-copy">
-              <span class="sla-spine-day">EXPANSION · GROW</span>
-              <h4>Scale With Confidence</h4>
+        <!-- Row 3: Operations -->
+        <article class="process-flow-row">
+          <div class="process-visual-side">
+            <div class="process-orb-badge">
+              <div class="process-orb-ring"></div>
+              <i class="fa-solid fa-truck-ramp-box"></i>
             </div>
-            <i class="fa-solid fa-arrow-right sla-spine-arrow"></i>
-          </button>
+            <span class="process-phase-label">OPERATIONS · DAILY EXECUTION</span>
+          </div>
+          <div class="process-copy-side">
+            <h3>Smooth Receiving, Storage &amp; Fast Dispatch</h3>
+            <p>
+              Our dedicated team manages daily inward unloading, quality verification, safe material stacking, accurate order picking, and regular stock counts—keeping every department updated.
+            </p>
+            <p class="process-subcopy">
+              You get complete peace of mind knowing every box, pallet, or heavy component is accounted for, protected from damage, and dispatched on schedule to your customers or project sites.
+            </p>
+            <div class="process-tags-row">
+              <span><i class="fa-solid fa-dolly"></i> Fast Inward &amp; Quality Check</span>
+              <span><i class="fa-solid fa-boxes-stacked"></i> Safe FIFO Stacking</span>
+              <span><i class="fa-solid fa-clipboard-list"></i> Regular Stock Counts</span>
+              <span><i class="fa-solid fa-truck-fast"></i> On-Time Site Dispatch</span>
+            </div>
+          </div>
+        </article>
+
+        <!-- Row 4: Expansion (Reversed) -->
+        <article class="process-flow-row is-reversed">
+          <div class="process-visual-side">
+            <div class="process-orb-badge">
+              <div class="process-orb-ring"></div>
+              <i class="fa-solid fa-arrow-up-right-dots"></i>
+            </div>
+            <span class="process-phase-label">EXPANSION · SCALE &amp; SUPPORT</span>
+          </div>
+          <div class="process-copy-side">
+            <h3>Scale Smoothly Across Any Location</h3>
+            <p>
+              As your business expands into new product lines, seasonal peaks, or additional cities, we scale your store operations, transport coordination, and reporting effortlessly.
+            </p>
+            <p class="process-subcopy">
+              You avoid heavy hiring headaches and wasted storage costs—gaining a reliable long-term operations partner ready to support your growth anywhere across India and beyond.
+            </p>
+            <div class="process-tags-row">
+              <span><i class="fa-solid fa-expand"></i> Flexible Peak Capacity</span>
+              <span><i class="fa-solid fa-piggy-bank"></i> Lower Storage Waste</span>
+              <span><i class="fa-solid fa-chart-pie"></i> Clear Live Dashboards</span>
+              <span><i class="fa-solid fa-earth-asia"></i> Multi-Location Ready</span>
+            </div>
+          </div>
+        </article>
+      </div>
+
+      <div class="process-cta-bar">
+        <div>
+          <h4>Ready to simplify your warehouse &amp; supply chain?</h4>
+          <p>Talk with our team for a custom operations plan built for your business size and location.</p>
         </div>
-
-        <!-- Right: Rich Split-Accent Stage Panel (Zero Numbers) -->
-        <div class="sla-live-panel" id="slaDetailBanner">
-          <div class="sla-panel-top">
-            <span class="sla-panel-icon" id="slaPanelIcon"><i class="fa-solid fa-compass"></i></span>
-            <span class="sla-detail-phase" id="slaDetailPhase">DISCOVERY · LISTEN &amp; PLAN</span>
-          </div>
-          <h3 class="sla-panel-title" id="slaDetailTitle">Understand Your Space, Stock &amp; Daily Goals</h3>
-          <p class="sla-live-desc" id="slaDetailDesc">
-            Whether you run a growing local warehouse, a busy factory store, or a multi-city distribution network, we begin by studying your current stock flow, storage layout, and dispatch bottlenecks.
-          </p>
-          <p class="sla-live-subdesc" id="slaDetailSubDesc">
-            Instead of forcing a rigid template, our team listens to your supervisors and builds a practical, budget-friendly plan that fits seamlessly around your existing operations without slowing down daily work.
-          </p>
-
-          <div class="sla-benefit-grid" id="slaDetailDeliverables">
-            <div class="sla-benefit-chip"><i class="fa-solid fa-layer-group"></i><span>Space &amp; Stock Review</span></div>
-            <div class="sla-benefit-chip"><i class="fa-solid fa-route"></i><span>Custom Action Plan</span></div>
-            <div class="sla-benefit-chip"><i class="fa-solid fa-clock"></i><span>Smooth Transition</span></div>
-            <div class="sla-benefit-chip"><i class="fa-solid fa-handshake"></i><span>Zero Work Disruption</span></div>
-          </div>
-
-          <div class="sla-panel-footer">
-            <a href="#contact" class="btn-custom btn-nav-cta open-consult-modal">
-              <span class="btn-text">GET STARTED TODAY</span>
-              <span class="btn-circle-badge"><i class="fa-solid fa-arrow-right"></i></span>
-            </a>
-          </div>
-        </div>
+        <a href="#contact" class="btn-custom btn-nav-cta open-consult-modal">
+          <span class="btn-text">GET STARTED TODAY</span>
+          <span class="btn-circle-badge"><i class="fa-solid fa-arrow-right"></i></span>
+        </a>
       </div>
     </div>
   </section>
@@ -1435,10 +1480,10 @@
           }
         });
 
-        gsap.from('.sla-spine-item', {
-          x: -20,
-          duration: 0.5,
-          stagger: 0.08,
+        gsap.from('.process-flow-row', {
+          y: 28,
+          duration: 0.65,
+          stagger: 0.14,
           ease: 'power3.out',
           clearProps: 'all',
           scrollTrigger: {
