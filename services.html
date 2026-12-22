@@ -637,7 +637,7 @@
 
       <div class="process-quad-wrap" id="slaBlueprintGrid">
         <!-- Curved Dashed Connector Arrows Positioned Cleanly Inside Gaps -->
-        <svg class="process-connectors-svg" viewBox="0 0 1000 700" preserveAspectRatio="none" fill="none" aria-hidden="true">
+        <svg class="process-connectors-svg" id="processConnectorsSvg" viewBox="0 0 1000 700" fill="none" aria-hidden="true">
           <defs>
             <marker id="procArrowMuted" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="5.5" markerHeight="5.5" orient="auto-start-reverse">
               <path d="M 2 2 L 8 5 L 2 8" fill="none" stroke="rgba(229, 25, 42, 0.35)" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" />
@@ -1450,11 +1450,71 @@
       setSlaStage(0);
       startSlaAuto();
 
-      // 5. Interactive 2x2 Process Cards + Synced Arrow Animation (Auto-Cycle + Hover/Click)
+      // 5. Interactive 2x2 Process Cards + Dynamic Gap-Aligned Arrows (Auto-Cycle + Hover/Click)
+      const procWrap = document.getElementById('slaBlueprintGrid');
+      const procSvg = document.getElementById('processConnectorsSvg');
       const procCards = Array.from(document.querySelectorAll('#slaBlueprintGrid .process-quad-card'));
       const procArrows = Array.from(document.querySelectorAll('#slaBlueprintGrid .proc-dash-path'));
       let procIdx = 0;
       let procTimer = null;
+
+      const updateProcessArrows = () => {
+        if (!procWrap || !procSvg || procCards.length < 4 || procArrows.length < 3) return;
+        const wrapRect = procWrap.getBoundingClientRect();
+        if (wrapRect.width < 100 || wrapRect.height < 100) return;
+
+        procSvg.setAttribute('viewBox', `0 0 ${Math.round(wrapRect.width)} ${Math.round(wrapRect.height)}`);
+
+        const rel = (el) => {
+          const r = el.getBoundingClientRect();
+          return {
+            left: r.left - wrapRect.left,
+            right: r.right - wrapRect.left,
+            top: r.top - wrapRect.top,
+            bottom: r.bottom - wrapRect.top,
+            width: r.width,
+            height: r.height
+          };
+        };
+
+        const c1 = rel(procCards[0]);
+        const c2 = rel(procCards[1]);
+        const c3 = rel(procCards[2]);
+        const c4 = rel(procCards[3]);
+
+        // Arrow 0: Card 1 right edge -> Card 2 left edge (inside column gap)
+        const a0x1 = c1.right + 4;
+        const a0y1 = c1.top + c1.height * 0.56;
+        const a0x2 = c2.left - 8;
+        const a0y2 = c2.top + c2.height * 0.42;
+        const a0dx = a0x2 - a0x1;
+        procArrows[0].setAttribute(
+          'd',
+          `M ${a0x1.toFixed(1)} ${a0y1.toFixed(1)} C ${(a0x1 + a0dx * 0.45).toFixed(1)} ${(a0y1 + 22).toFixed(1)}, ${(a0x1 + a0dx * 0.55).toFixed(1)} ${(a0y2 - 14).toFixed(1)}, ${a0x2.toFixed(1)} ${a0y2.toFixed(1)}`
+        );
+
+        // Arrow 1: Card 2 bottom -> Card 3 top (smooth S-curve inside row gap)
+        const a1x1 = c2.left + c2.width * 0.52;
+        const a1y1 = c2.bottom + 6;
+        const a1x2 = c3.left + c3.width * 0.48;
+        const a1y2 = c3.top - 10;
+        const a1dy = a1y2 - a1y1;
+        procArrows[1].setAttribute(
+          'd',
+          `M ${a1x1.toFixed(1)} ${a1y1.toFixed(1)} C ${a1x1.toFixed(1)} ${(a1y1 + a1dy * 0.58).toFixed(1)}, ${a1x2.toFixed(1)} ${(a1y2 - a1dy * 0.58).toFixed(1)}, ${a1x2.toFixed(1)} ${a1y2.toFixed(1)}`
+        );
+
+        // Arrow 2: Card 3 right edge -> Card 4 left edge (inside column gap)
+        const a2x1 = c3.right + 4;
+        const a2y1 = c3.top + c3.height * 0.56;
+        const a2x2 = c4.left - 8;
+        const a2y2 = c4.top + c4.height * 0.42;
+        const a2dx = a2x2 - a2x1;
+        procArrows[2].setAttribute(
+          'd',
+          `M ${a2x1.toFixed(1)} ${a2y1.toFixed(1)} C ${(a2x1 + a2dx * 0.45).toFixed(1)} ${(a2y1 + 22).toFixed(1)}, ${(a2x1 + a2dx * 0.55).toFixed(1)} ${(a2y2 - 14).toFixed(1)}, ${a2x2.toFixed(1)} ${a2y2.toFixed(1)}`
+        );
+      };
 
       const setActiveProc = (idx) => {
         if (!procCards.length) return;
@@ -1483,8 +1543,12 @@
         });
       });
 
-      const procWrap = document.getElementById('slaBlueprintGrid');
       if (procWrap) procWrap.addEventListener('mouseleave', startProcAuto);
+      updateProcessArrows();
+      window.addEventListener('resize', updateProcessArrows);
+      if (document.fonts && document.fonts.ready) {
+        document.fonts.ready.then(updateProcessArrows);
+      }
       startProcAuto();
 
       // 6. GSAP ScrollTrigger Animations & KPI Counters
@@ -1526,18 +1590,37 @@
           }
         });
 
-        gsap.from('.process-quad-card', {
-          y: 28,
-          duration: 0.65,
-          stagger: 0.14,
-          ease: 'power3.out',
-          clearProps: 'all',
+        const procTl = gsap.timeline({
           scrollTrigger: {
             trigger: '#slaBlueprintGrid',
-            start: 'top 86%',
+            start: 'top 84%',
             once: true
-          }
+          },
+          onComplete: updateProcessArrows
         });
+
+        procTl.from('.process-quad-card', {
+          y: 36,
+          opacity: 0,
+          scale: 0.96,
+          duration: 0.6,
+          stagger: 0.14,
+          ease: 'power3.out',
+          clearProps: 'all'
+        });
+
+        procTl.fromTo('.proc-dash-path',
+          { opacity: 0, strokeDashoffset: 48 },
+          {
+            opacity: 1,
+            strokeDashoffset: 0,
+            duration: 0.55,
+            stagger: 0.18,
+            ease: 'power2.out',
+            clearProps: 'opacity,strokeDashoffset'
+          },
+          '-=0.42'
+        );
 
         document.querySelectorAll('.sla-counter').forEach((el) => {
           const target = parseFloat(el.getAttribute('data-target') || '0');
