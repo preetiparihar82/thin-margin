@@ -22,7 +22,7 @@
   <!-- Shared & Services Stylesheets -->
   <link rel="stylesheet" href="assest/css/style.css?v=173.0">
   <link rel="stylesheet" href="assest/css/about.css?v=111.0">
-  <link rel="stylesheet" href="assest/css/services.css?v=20.0">
+  <link rel="stylesheet" href="assest/css/services.css?v=21.0">
 </head>
 <body class="tm-body">
 
@@ -556,7 +556,7 @@
     </div>
   </section>
 
-  <!-- 6. SECTOR EXPERTISE: INTERACTIVE EXECUTION PROPOSAL MATRIX (LIGHT THEME) -->
+  <!-- 6. SECTOR EXPERTISE: 4-COLUMN ARCHITECTURAL EXECUTION MATRIX -->
   <section class="services-sector-section" id="sectorMatrixSection">
     <div class="tm-container sector-container-rel">
       <div class="section-title-wrap center-align">
@@ -565,80 +565,74 @@
           Tailored Execution <span class="text-accent">by Industry Sector</span>
         </h2>
         <p class="section-lead-text">
-          Select an industry sector below to review our dedicated warehousing, port clearance, and execution proposal.
+          Engineered warehousing, port clearance, and material stewardship protocols calibrated for India's core infrastructure sectors.
         </p>
       </div>
 
-      <div class="sector-proposal-layout" id="sectorProposalLayout">
-        <!-- Left Interactive Sector Index -->
-        <div class="sector-index-list" role="tablist" aria-label="Industry Sectors">
-          <button type="button" class="sector-index-btn is-active" data-sector-idx="0" role="tab" aria-selected="true">
-            <div class="sector-idx-copy">
-              <span class="sector-idx-kicker">UTILITY-SCALE RENEWABLES</span>
-              <strong>Solar Parks &amp; BESS Laydown</strong>
-            </div>
-            <i class="fa-solid fa-chevron-right"></i>
-          </button>
-
-          <button type="button" class="sector-index-btn" data-sector-idx="1" role="tab" aria-selected="false">
-            <div class="sector-idx-copy">
-              <span class="sector-idx-kicker">WIND &amp; TRANSMISSION</span>
-              <strong>ODC Turbine &amp; Substation Custody</strong>
-            </div>
-            <i class="fa-solid fa-chevron-right"></i>
-          </button>
-
-          <button type="button" class="sector-index-btn" data-sector-idx="2" role="tab" aria-selected="false">
-            <div class="sector-idx-copy">
-              <span class="sector-idx-kicker">OIL, GAS &amp; REFINERY</span>
-              <strong>Shutdown &amp; Alloy Piping Stores</strong>
-            </div>
-            <i class="fa-solid fa-chevron-right"></i>
-          </button>
-
-          <button type="button" class="sector-index-btn" data-sector-idx="3" role="tab" aria-selected="false">
-            <div class="sector-idx-copy">
-              <span class="sector-idx-kicker">INDUSTRIAL &amp; INFRA EPC</span>
-              <strong>Plant Warehousing &amp; Digital Sync</strong>
-            </div>
-            <i class="fa-solid fa-chevron-right"></i>
-          </button>
-        </div>
-
-        <!-- Right Dynamic Sector Proposal Sheet -->
-        <div class="sector-proposal-card" id="sectorProposalCard">
-          <div class="sector-prop-header">
-            <span class="sector-panel-kicker" id="secPropKicker">UTILITY-SCALE RENEWABLES</span>
-            <h3 id="secPropTitle">Solar Parks &amp; BESS Laydown Stewardship</h3>
-            <p id="secPropDesc">
-              Dedicated 100+ acre yard stewardship for GW-scale solar parks with 24-hour port de-stuffing, glass-safe PV module stacking, and inverter preservation.
-            </p>
+      <div class="sector-arch-grid" id="sectorArchGrid">
+        <!-- 01 -->
+        <article class="sector-arch-card">
+          <div class="sector-arch-top">
+            <span class="sector-arch-num">01</span>
+            <span class="sector-arch-kicker">RENEWABLES</span>
           </div>
-
-          <div class="sector-prop-columns">
-            <div class="sector-prop-scope">
-              <h4>Execution Scope</h4>
-              <ul id="secPropScope">
-                <li><i class="fa-solid fa-check"></i><span>24-hr Mundra &amp; Kandla container de-stuffing</span></li>
-                <li><i class="fa-solid fa-check"></i><span>Glass-safe PV module &amp; BESS yard zoning</span></li>
-                <li><i class="fa-solid fa-check"></i><span>Daily subcontractor issue reconciliation</span></li>
-              </ul>
-            </div>
-            <div class="sector-prop-kpis" id="secPropKpis">
-              <div class="sector-prop-kpi-row"><span>Managed Laydown</span><strong>100+ Acres</strong></div>
-              <div class="sector-prop-kpi-row"><span>Port Turnaround</span><strong>24 Hours</strong></div>
-              <div class="sector-prop-kpi-row"><span>Breakage Target</span><strong>Zero Breakage</strong></div>
-            </div>
+          <h3>Solar Parks &amp; BESS Laydown</h3>
+          <p>
+            Dedicated 100+ acre yard stewardship with 24-hour port de-stuffing, glass-safe PV module stacking, and inverter preservation.
+          </p>
+          <div class="sector-arch-kpis">
+            <div><strong>100+ Acres</strong><span>Yard Scale</span></div>
+            <div><strong>24 Hrs</strong><span>Port Turn</span></div>
           </div>
+        </article>
 
-          <div class="sector-prop-footer">
-            <span class="sector-prop-status"><i class="fa-solid fa-circle-check"></i> Turnkey Site Mobilization Ready</span>
-            <a href="#contact" class="btn-custom btn-nav-cta open-consult-modal">
-              <span class="btn-text">REQUEST SECTOR PROPOSAL</span>
-              <span class="btn-circle-badge"><i class="fa-solid fa-arrow-right"></i></span>
-            </a>
+        <!-- 02 -->
+        <article class="sector-arch-card is-active">
+          <div class="sector-arch-top">
+            <span class="sector-arch-num">02</span>
+            <span class="sector-arch-kicker">WIND &amp; GRID</span>
           </div>
-        </div>
+          <h3>ODC Turbine &amp; Substation Custody</h3>
+          <p>
+            Specialized crane rigging, nitrogen purging checks, and multi-site custody for oversized turbine blades, nacelles, and transformers.
+          </p>
+          <div class="sector-arch-kpis">
+            <div><strong>ODC Ready</strong><span>Multi-Axle</span></div>
+            <div><strong>Zero LTI</strong><span>Safety</span></div>
+          </div>
+        </article>
+
+        <!-- 03 -->
+        <article class="sector-arch-card">
+          <div class="sector-arch-top">
+            <span class="sector-arch-num">03</span>
+            <span class="sector-arch-kicker">OIL &amp; GAS</span>
+          </div>
+          <h3>Shutdown &amp; Alloy Piping Stores</h3>
+          <p>
+            Heat-number traceability, mill test certificate validation, and 24/7 turnaround stores backed by bonded EXIM clearance.
+          </p>
+          <div class="sector-arch-kpis">
+            <div><strong>MTC / MDCC</strong><span>Traceability</span></div>
+            <div><strong>24/7</strong><span>Store Desk</span></div>
+          </div>
+        </article>
+
+        <!-- 04 -->
+        <article class="sector-arch-card">
+          <div class="sector-arch-top">
+            <span class="sector-arch-num">04</span>
+            <span class="sector-arch-kicker">INFRA EPC</span>
+          </div>
+          <h3>Plant Warehousing &amp; Digital Sync</h3>
+          <p>
+            Turnkey third-party stores, RFID bin indexing, and live multi-site inventory visibility engineered for large infrastructure teams.
+          </p>
+          <div class="sector-arch-kpis">
+            <div><strong>99.98%</strong><span>Accuracy</span></div>
+            <div><strong>Live ERP</strong><span>Ledger Sync</span></div>
+          </div>
+        </article>
       </div>
     </div>
   </section>
@@ -1173,118 +1167,36 @@
         });
       }
 
-      // 3. Dynamic Sector Execution Proposal Switcher
-      const sectorProposals = [
-        {
-          kicker: 'UTILITY-SCALE RENEWABLES',
-          title: 'Solar Parks & BESS Laydown Stewardship',
-          desc: 'Dedicated 100+ acre yard stewardship for GW-scale solar parks with 24-hour port de-stuffing, glass-safe PV module stacking, and inverter preservation.',
-          scope: [
-            '24-hr Mundra & Kandla container de-stuffing',
-            'Glass-safe PV module & BESS yard zoning',
-            'Daily subcontractor issue reconciliation'
-          ],
-          kpis: [
-            ['Managed Laydown', '100+ Acres'],
-            ['Port Turnaround', '24 Hours'],
-            ['Breakage Target', 'Zero Breakage']
-          ]
-        },
-        {
-          kicker: 'WIND & TRANSMISSION',
-          title: 'ODC Turbine & Substation Custody',
-          desc: 'Specialized crane rigging, nitrogen purging checks, and multi-site yard custody engineered for oversized turbine blades, nacelles, and transformers.',
-          scope: [
-            'ODC & multi-axle route survey coordination',
-            'Transformer N2 purging & OEM preservation',
-            'Certified heavy-lift rigging & zero-LTI safety'
-          ],
-          kpis: [
-            ['Fleet Capability', 'ODC Multi-Axle'],
-            ['Preservation', '100% N2 Checks'],
-            ['Safety Standard', 'Zero-LTI Rigging']
-          ]
-        },
-        {
-          kicker: 'OIL, GAS & REFINERY',
-          title: 'Shutdown & Alloy Piping Stores',
-          desc: 'Heat-number traceability, mill test certificate validation, and 24/7 turnaround stores backed by customs-bonded EXIM clearance.',
-          scope: [
-            '100% heat-number, MTC & MDCC verification',
-            'Customs bonded & MOOWR warehousing advisory',
-            '24/7 plant turnaround & shutdown kitting'
-          ],
-          kpis: [
-            ['Traceability', 'MTC / MDCC'],
-            ['EXIM Advisory', 'MOOWR Bonded'],
-            ['Desk Coverage', '24/7 Turnaround']
-          ]
-        },
-        {
-          kicker: 'INDUSTRIAL & INFRA EPC',
-          title: 'Plant Warehousing & Digital Sync',
-          desc: 'Turnkey third-party stores, RFID bin indexing, and live multi-site inventory visibility engineered for large-scale infrastructure EPC teams.',
-          scope: [
-            'End-to-end third-party store operations',
-            'RFID/barcode bin indexing & FIFO control',
-            'Live multi-site ERP & client portal sync'
-          ],
-          kpis: [
-            ['Stock Accuracy', '99.98%'],
-            ['Ledger Posting', 'Live ERP Sync'],
-            ['Visibility', 'Client Portals']
-          ]
-        }
-      ];
+      // 3. Interactive 4-Column Architectural Sector Grid (Auto-Cycle + Hover/Click)
+      const archGrid = document.getElementById('sectorArchGrid');
+      const archCards = Array.from(document.querySelectorAll('#sectorArchGrid .sector-arch-card'));
+      let archIdx = 1;
+      let archTimer = null;
 
-      const propBtns = Array.from(document.querySelectorAll('#sectorProposalLayout .sector-index-btn'));
-      const propCard = document.getElementById('sectorProposalCard');
-      const propKicker = document.getElementById('secPropKicker');
-      const propTitle = document.getElementById('secPropTitle');
-      const propDesc = document.getElementById('secPropDesc');
-      const propScope = document.getElementById('secPropScope');
-      const propKpis = document.getElementById('secPropKpis');
-      let propIdx = 0;
-      let propTimer = null;
-
-      const setSectorProposal = (idx) => {
-        const d = sectorProposals[idx];
-        if (!d || !propCard) return;
-        propIdx = idx;
-        propBtns.forEach((b, i) => {
-          const active = i === idx;
-          b.classList.toggle('is-active', active);
-          b.setAttribute('aria-selected', active ? 'true' : 'false');
-        });
-        propCard.classList.remove('is-switching');
-        void propCard.offsetWidth;
-        propCard.classList.add('is-switching');
-        propKicker.textContent = d.kicker;
-        propTitle.textContent = d.title;
-        propDesc.textContent = d.desc;
-        propScope.innerHTML = d.scope.map((s) => `<li><i class="fa-solid fa-check"></i><span>${s}</span></li>`).join('');
-        propKpis.innerHTML = d.kpis.map(([k, v]) => `<div class="sector-prop-kpi-row"><span>${k}</span><strong>${v}</strong></div>`).join('');
+      const setActiveArch = (idx) => {
+        if (!archCards.length) return;
+        archIdx = (idx + archCards.length) % archCards.length;
+        archCards.forEach((c, i) => c.classList.toggle('is-active', i === archIdx));
       };
 
-      const startPropAuto = () => {
-        if (propTimer) clearInterval(propTimer);
-        propTimer = setInterval(() => setSectorProposal((propIdx + 1) % sectorProposals.length), 4500);
+      const startArchAuto = () => {
+        if (archTimer) clearInterval(archTimer);
+        archTimer = setInterval(() => setActiveArch(archIdx + 1), 3600);
       };
 
-      propBtns.forEach((btn, idx) => {
-        btn.addEventListener('click', () => {
-          setSectorProposal(idx);
-          startPropAuto();
+      archCards.forEach((card, idx) => {
+        card.addEventListener('mouseenter', () => {
+          if (archTimer) clearInterval(archTimer);
+          setActiveArch(idx);
         });
-        btn.addEventListener('mouseenter', () => {
-          setSectorProposal(idx);
-          if (propTimer) clearInterval(propTimer);
+        card.addEventListener('click', () => {
+          if (archTimer) clearInterval(archTimer);
+          setActiveArch(idx);
         });
       });
 
-      const propLayout = document.getElementById('sectorProposalLayout');
-      if (propLayout) propLayout.addEventListener('mouseleave', startPropAuto);
-      startPropAuto();
+      if (archGrid) archGrid.addEventListener('mouseleave', startArchAuto);
+      startArchAuto();
 
       // 4. Interactive Dynamic Media Card Deck (Images + Videos)
       const ctBtns = document.querySelectorAll('#sapControlTower .sap-ct-step-btn');
