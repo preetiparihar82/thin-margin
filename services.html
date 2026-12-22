@@ -22,7 +22,7 @@
   <!-- Shared & Services Stylesheets -->
   <link rel="stylesheet" href="assest/css/style.css?v=173.0">
   <link rel="stylesheet" href="assest/css/about.css?v=111.0">
-  <link rel="stylesheet" href="assest/css/services.css?v=31.0">
+  <link rel="stylesheet" href="assest/css/services.css?v=32.0">
 </head>
 <body class="tm-body">
 
@@ -638,15 +638,20 @@
       <div class="process-quad-wrap" id="slaBlueprintGrid">
         <!-- Curved Dashed Connector Arrows Positioned Cleanly Inside Gaps -->
         <svg class="process-connectors-svg" viewBox="0 0 1000 700" preserveAspectRatio="none" fill="none" aria-hidden="true">
-          <!-- Card 1 to Card 2 -->
-          <path d="M 464 210 C 488 228, 510 190, 532 162" class="proc-dash-path" />
-          <path d="M 521 163 L 533 160 L 532 173" class="proc-dash-arrow" />
-          <!-- Card 2 down to Card 3 (S-Curve inside 84px row gap) -->
-          <path d="M 750 318 C 750 356, 250 338, 250 378" class="proc-dash-path" />
-          <path d="M 243 368 L 250 380 L 257 368" class="proc-dash-arrow" />
-          <!-- Card 3 to Card 4 -->
-          <path d="M 464 575 C 488 593, 510 555, 532 527" class="proc-dash-path" />
-          <path d="M 521 528 L 533 525 L 532 538" class="proc-dash-arrow" />
+          <defs>
+            <marker id="procArrowMuted" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="5.5" markerHeight="5.5" orient="auto-start-reverse">
+              <path d="M 2 2 L 8 5 L 2 8" fill="none" stroke="rgba(229, 25, 42, 0.35)" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" />
+            </marker>
+            <marker id="procArrowLit" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="5.5" markerHeight="5.5" orient="auto-start-reverse">
+              <path d="M 2 2 L 8 5 L 2 8" fill="none" stroke="#e5192a" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+            </marker>
+          </defs>
+          <!-- Arrow 0: Card 1 to Card 2 -->
+          <path d="M 472 204 C 492 216, 510 182, 528 158" class="proc-dash-path is-lit" data-arrow-idx="0" vector-effect="non-scaling-stroke" marker-end="url(#procArrowLit)" />
+          <!-- Arrow 1: Card 2 down to Card 3 -->
+          <path d="M 750 318 C 750 346, 250 338, 250 368" class="proc-dash-path" data-arrow-idx="1" vector-effect="non-scaling-stroke" marker-end="url(#procArrowMuted)" />
+          <!-- Arrow 2: Card 3 to Card 4 -->
+          <path d="M 472 568 C 492 580, 510 546, 528 522" class="proc-dash-path" data-arrow-idx="2" vector-effect="non-scaling-stroke" marker-end="url(#procArrowMuted)" />
         </svg>
 
         <div class="process-quad-grid">
@@ -1445,8 +1450,9 @@
       setSlaStage(0);
       startSlaAuto();
 
-      // 5. Interactive 2x2 Process Cards (Auto-Cycle + Hover/Click)
+      // 5. Interactive 2x2 Process Cards + Synced Arrow Animation (Auto-Cycle + Hover/Click)
       const procCards = Array.from(document.querySelectorAll('#slaBlueprintGrid .process-quad-card'));
+      const procArrows = Array.from(document.querySelectorAll('#slaBlueprintGrid .proc-dash-path'));
       let procIdx = 0;
       let procTimer = null;
 
@@ -1454,6 +1460,11 @@
         if (!procCards.length) return;
         procIdx = (idx + procCards.length) % procCards.length;
         procCards.forEach((c, i) => c.classList.toggle('is-active', i === procIdx));
+        procArrows.forEach((arrow, i) => {
+          const lit = i === procIdx || (procIdx === 3 && i <= 2);
+          arrow.classList.toggle('is-lit', lit);
+          arrow.setAttribute('marker-end', lit ? 'url(#procArrowLit)' : 'url(#procArrowMuted)');
+        });
       };
 
       const startProcAuto = () => {

@@ -1551,17 +1551,16 @@
 }
 
 .proc-dash-path {
-  stroke: #e5192a;
-  stroke-width: 2;
-  stroke-dasharray: 6 6;
-  animation: procDashFlow 2.2s linear infinite;
+  stroke: rgba(229, 25, 42, 0.30);
+  stroke-width: 1.8;
+  stroke-dasharray: 5 5;
+  transition: stroke 0.35s ease, stroke-width 0.35s ease;
 }
 
-.proc-dash-arrow {
+.proc-dash-path.is-lit {
   stroke: #e5192a;
   stroke-width: 2.2;
-  stroke-linecap: round;
-  stroke-linejoin: round;
+  animation: procDashFlow 1.6s linear infinite;
 }
 
 @keyframes procDashFlow {
