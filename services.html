@@ -22,7 +22,7 @@
   <!-- Shared & Services Stylesheets -->
   <link rel="stylesheet" href="assest/css/style.css?v=173.0">
   <link rel="stylesheet" href="assest/css/about.css?v=111.0">
-  <link rel="stylesheet" href="assest/css/services.css?v=25.0">
+  <link rel="stylesheet" href="assest/css/services.css?v=26.0">
 </head>
 <body class="tm-body">
 
@@ -617,7 +617,7 @@
     </div>
   </section>
 
-  <!-- 7. INTERACTIVE 4-STAGE MOBILIZATION & SLA BLUEPRINT -->
+  <!-- 7. INTERACTIVE VERTICAL MILESTONE SPINE & LIVE SLA GAUGE -->
   <section class="services-sla-section" id="deliveryBlueprintSection">
     <div class="tm-container">
       <div class="section-title-wrap center-align">
@@ -626,65 +626,96 @@
           4-Stage <span class="text-accent">Mobilization &amp; SLA</span>
         </h2>
         <p class="section-lead-text">
-          Click any mobilization phase below to inspect deliverables, team deployment, and SLA commitments from day zero to handover.
+          Hover or click any milestone along the timeline to inspect deliverables, team deployment, and live SLA commitments.
         </p>
       </div>
 
-      <div class="sla-stepper-track-wrap">
-        <div class="sla-progress-rail"><span class="sla-progress-fill" id="slaProgressFill" style="width: 25%;"></span></div>
-        <div class="sla-blueprint-grid" id="slaBlueprintGrid">
-          <button type="button" class="sla-step-card is-active" data-sla-step="0">
-            <div class="sla-step-num">01</div>
-            <h4>Site Survey &amp; Layout</h4>
-            <p>Design open/covered storage zones, MHE deployment plans, and gate security norms before bulk arrivals begin.</p>
-          </button>
-          <button type="button" class="sla-step-card" data-sla-step="1">
-            <div class="sla-step-num">02</div>
-            <h4>Port &amp; SAP Integration</h4>
-            <p>Activate 24-hr container decantation, MDCC checks, and live SAP MIGO/GRN transaction workflows.</p>
-          </button>
-          <button type="button" class="sla-step-card" data-sla-step="2">
-            <div class="sla-step-num">03</div>
-            <h4>Active Custody &amp; Audits</h4>
-            <p>Execute FIFO preservation, daily cycle counts, heavy-lift rigging, and contractor material reconciliation.</p>
-          </button>
-          <button type="button" class="sla-step-card" data-sla-step="3">
-            <div class="sla-step-num">04</div>
-            <h4>Handover &amp; Steady State</h4>
-            <p>Close discrepancies via RCA/CAPA audits and transition smoothly into long-term plant O&amp;M stores.</p>
-          </button>
-        </div>
-      </div>
+      <div class="sla-timeline-layout" id="slaTimelineLayout">
+        <!-- Left: Vertical Milestone Spine (No Boxy Cards) -->
+        <div class="sla-spine-list" id="slaBlueprintGrid">
+          <div class="sla-spine-rail"><span class="sla-spine-fill" id="slaProgressFill" style="height: 25%;"></span></div>
 
-      <div class="sla-detail-banner" id="slaDetailBanner">
-        <div class="sla-detail-left">
-          <span class="sla-detail-phase" id="slaDetailPhase">PHASE 01 // DAY 01–07 MOBILIZATION</span>
-          <h3 id="slaDetailTitle">Blueprinting Laydown Yards, Racking &amp; Security Perimeters</h3>
-          <p id="slaDetailDesc">Our mobilization engineers survey soil load-bearing capacity, drainage gradients, crane turning radii, and covered shed zoning so bulk deliveries never stall at the gate.</p>
-        </div>
-        <div class="sla-detail-deliverables" id="slaDetailDeliverables">
-          <span><i class="fa-solid fa-check"></i> CAD Yard Zoning Plan</span>
-          <span><i class="fa-solid fa-check"></i> MHE &amp; Crane Fleet Roster</span>
-          <span><i class="fa-solid fa-check"></i> Gate Security &amp; EHS SOPs</span>
-        </div>
-      </div>
+          <button type="button" class="sla-spine-item is-active" data-sla-step="0">
+            <span class="sla-spine-dot">01</span>
+            <div class="sla-spine-copy">
+              <span class="sla-spine-day">DAY 01–07 · MOBILIZATION</span>
+              <h4>Site Survey &amp; Yard Layout</h4>
+            </div>
+            <i class="fa-solid fa-arrow-right sla-spine-arrow"></i>
+          </button>
 
-      <div class="sla-kpi-strip">
-        <div class="sla-kpi-item">
-          <strong class="sla-counter" data-target="24" data-suffix="h">24h</strong>
-          <span>Port Container Turnaround</span>
+          <button type="button" class="sla-spine-item" data-sla-step="1">
+            <span class="sla-spine-dot">02</span>
+            <div class="sla-spine-copy">
+              <span class="sla-spine-day">DAY 08–14 · INTEGRATION</span>
+              <h4>Port &amp; ERP Activation</h4>
+            </div>
+            <i class="fa-solid fa-arrow-right sla-spine-arrow"></i>
+          </button>
+
+          <button type="button" class="sla-spine-item" data-sla-step="2">
+            <span class="sla-spine-dot">03</span>
+            <div class="sla-spine-copy">
+              <span class="sla-spine-day">ACTIVE OPS · STEWARDSHIP</span>
+              <h4>Daily Custody &amp; Audits</h4>
+            </div>
+            <i class="fa-solid fa-arrow-right sla-spine-arrow"></i>
+          </button>
+
+          <button type="button" class="sla-spine-item" data-sla-step="3">
+            <span class="sla-spine-dot">04</span>
+            <div class="sla-spine-copy">
+              <span class="sla-spine-day">COMPLETION · HANDOVER</span>
+              <h4>Steady-State Transition</h4>
+            </div>
+            <i class="fa-solid fa-arrow-right sla-spine-arrow"></i>
+          </button>
         </div>
-        <div class="sla-kpi-item">
-          <strong class="sla-counter" data-target="99.98" data-suffix="%" data-decimals="2">99.98%</strong>
-          <span>Stock Ledger Accuracy</span>
-        </div>
-        <div class="sla-kpi-item">
-          <strong class="sla-counter" data-target="100" data-suffix="%">100%</strong>
-          <span>ISO &amp; Statutory EHS Compliance</span>
-        </div>
-        <div class="sla-kpi-item">
-          <strong class="sla-counter" data-target="15" data-suffix="+ Yrs">15+ Yrs</strong>
-          <span>EPC Leadership Experience</span>
+
+        <!-- Right: Live Phase Blueprint + Animated Circular SLA Gauge -->
+        <div class="sla-live-panel" id="slaDetailBanner">
+          <div class="sla-live-head">
+            <div class="sla-ring-gauge" aria-hidden="true">
+              <svg viewBox="0 0 80 80" class="sla-ring-svg">
+                <circle cx="40" cy="40" r="32" class="sla-ring-bg" />
+                <circle cx="40" cy="40" r="32" class="sla-ring-progress" id="slaRingProgress" style="stroke-dashoffset: 150.8;" />
+              </svg>
+              <span class="sla-ring-pct" id="slaRingPct">25%</span>
+            </div>
+            <div class="sla-live-titles">
+              <span class="sla-detail-phase" id="slaDetailPhase">PHASE 01 // DAY 01–07 MOBILIZATION</span>
+              <h3 id="slaDetailTitle">Blueprinting Laydown Yards, Racking &amp; Security</h3>
+            </div>
+          </div>
+
+          <p class="sla-live-desc" id="slaDetailDesc">
+            Our engineers survey ground load limits, drainage, crane turning paths, and covered storage zones so incoming deliveries never wait at the gate.
+          </p>
+
+          <div class="sla-detail-deliverables" id="slaDetailDeliverables">
+            <span><i class="fa-solid fa-check"></i> CAD Yard Zoning Plan</span>
+            <span><i class="fa-solid fa-check"></i> MHE &amp; Crane Fleet Roster</span>
+            <span><i class="fa-solid fa-check"></i> Gate Security &amp; EHS SOPs</span>
+          </div>
+
+          <div class="sla-kpi-strip">
+            <div class="sla-kpi-item">
+              <strong class="sla-counter" data-target="24" data-suffix="h">24h</strong>
+              <span>Port Turnaround</span>
+            </div>
+            <div class="sla-kpi-item">
+              <strong class="sla-counter" data-target="99.98" data-suffix="%" data-decimals="2">99.98%</strong>
+              <span>Stock Accuracy</span>
+            </div>
+            <div class="sla-kpi-item">
+              <strong class="sla-counter" data-target="100" data-suffix="%">100%</strong>
+              <span>EHS Compliance</span>
+            </div>
+            <div class="sla-kpi-item">
+              <strong class="sla-counter" data-target="15" data-suffix="+ Yrs">15+ Yrs</strong>
+              <span>EPC Experience</span>
+            </div>
+          </div>
         </div>
       </div>
     </div>
@@ -1270,55 +1301,90 @@
       setControlTowerDeck(0);
       resetCtAuto();
 
-      // 5. Interactive 4-Stage Mobilization Stepper
+      // 5. Interactive Vertical Milestone Spine + Live SLA Gauge (Auto-Cycle + Hover/Click)
       const slaStages = [
         {
           phase: 'PHASE 01 // DAY 01–07 MOBILIZATION',
-          title: 'Blueprinting Laydown Yards, Racking & Security Perimeters',
-          desc: 'Our mobilization engineers survey soil load-bearing capacity, drainage gradients, crane turning radii, and covered shed zoning so bulk deliveries never stall at the gate.',
+          title: 'Blueprinting Laydown Yards, Racking & Security',
+          desc: 'Our engineers survey ground load limits, drainage, crane turning paths, and covered storage zones so incoming deliveries never wait at the gate.',
           deliverables: ['CAD Yard Zoning Plan', 'MHE & Crane Fleet Roster', 'Gate Security & EHS SOPs']
         },
         {
           phase: 'PHASE 02 // DAY 08–14 INTEGRATION',
-          title: '24-Hour Port Clearance & Live SAP S/4HANA Activation',
-          desc: 'We deploy CHA-linked port clearance desks at Mundra, Kandla & Nhava Sheva while configuring barcode/RFID handhelds and live MIGO/GRN posting queues.',
-          deliverables: ['24-Hr Decantation Desk', 'SAP MIGO/GRN Templates', 'MDCC & QA/QC Gate Matrix']
+          title: '24-Hour Port Clearance & Live ERP Activation',
+          desc: 'We deploy port clearance desks at Mundra, Kandla & Nhava Sheva while configuring barcode/RFID handhelds and real-time stock posting.',
+          deliverables: ['24-Hr Port Clearance', 'Live ERP Stock Sync', 'QA/QC Gate Checklist']
         },
         {
           phase: 'PHASE 03 // EXECUTION STEWARDSHIP',
-          title: 'Zero-Variance Custody, FIFO Preservation & Heavy Rigging',
-          desc: 'Dedicated site stewards manage daily crane rigging, contractor free-issue reconciliation, and continuous ABC/XYZ cycle counts with full audit traceability.',
+          title: 'Zero-Variance Custody, FIFO & Heavy Rigging',
+          desc: 'Dedicated site teams manage daily crane lifting, contractor material reconciliation, and continuous cycle counts with complete audit trails.',
           deliverables: ['Daily Cycle-Count Logs', 'ODC Crane Rigging Plans', 'Contractor Reconciliation']
         },
         {
           phase: 'PHASE 04 // STEADY-STATE HANDOVER',
-          title: 'RCA/CAPA Closure & Plant O&M Stores Transition',
-          desc: 'Upon project commissioning, we close every open variance via structured RCA/CAPA audits and transition clean, bin-indexed spares into permanent plant O&M stores.',
+          title: 'Audit Closure & Plant O&M Stores Transition',
+          desc: 'Upon project completion, we resolve every variance via structured audits and hand over clean, bin-indexed spares to your permanent O&M team.',
           deliverables: ['Zero-Variance Sign-Off', 'O&M Spare Catalog', 'Complete Digital Archive']
         }
       ];
 
-      const slaBtns = document.querySelectorAll('.sla-step-card[data-sla-step]');
+      const slaLayout = document.getElementById('slaTimelineLayout');
+      const slaBtns = Array.from(document.querySelectorAll('.sla-spine-item[data-sla-step]'));
       const slaFill = document.getElementById('slaProgressFill');
+      const slaRing = document.getElementById('slaRingProgress');
+      const slaPct = document.getElementById('slaRingPct');
       const slaPhase = document.getElementById('slaDetailPhase');
       const slaTitle = document.getElementById('slaDetailTitle');
       const slaDesc = document.getElementById('slaDetailDesc');
       const slaDeliv = document.getElementById('slaDetailDeliverables');
+      const slaBanner = document.getElementById('slaDetailBanner');
+      let slaIdx = 0;
+      let slaTimer = null;
 
-      slaBtns.forEach((btn) => {
+      const setSlaStage = (idx) => {
+        const d = slaStages[idx];
+        if (!d) return;
+        slaIdx = idx;
+        const pct = (idx + 1) * 25;
+        const circum = 201.06;
+        slaBtns.forEach((b, i) => {
+          b.classList.toggle('is-active', i === idx);
+          b.classList.toggle('is-done', i < idx);
+        });
+        if (slaFill) slaFill.style.height = `${pct}%`;
+        if (slaRing) slaRing.style.strokeDashoffset = (circum * (1 - pct / 100)).toFixed(1);
+        if (slaPct) slaPct.textContent = `${pct}%`;
+        if (slaBanner) {
+          slaBanner.classList.remove('is-switching');
+          void slaBanner.offsetWidth;
+          slaBanner.classList.add('is-switching');
+        }
+        if (slaPhase) slaPhase.textContent = d.phase;
+        if (slaTitle) slaTitle.textContent = d.title;
+        if (slaDesc) slaDesc.textContent = d.desc;
+        if (slaDeliv) slaDeliv.innerHTML = d.deliverables.map((item) => `<span><i class="fa-solid fa-check"></i> ${item}</span>`).join('');
+      };
+
+      const startSlaAuto = () => {
+        if (slaTimer) clearInterval(slaTimer);
+        slaTimer = setInterval(() => setSlaStage((slaIdx + 1) % slaStages.length), 4400);
+      };
+
+      slaBtns.forEach((btn, idx) => {
+        btn.addEventListener('mouseenter', () => {
+          if (slaTimer) clearInterval(slaTimer);
+          setSlaStage(idx);
+        });
         btn.addEventListener('click', () => {
-          const idx = parseInt(btn.getAttribute('data-sla-step'), 10);
-          const d = slaStages[idx];
-          if (!d) return;
-          slaBtns.forEach((b) => b.classList.remove('is-active'));
-          btn.classList.add('is-active');
-          if (slaFill) slaFill.style.width = `${(idx + 1) * 25}%`;
-          if (slaPhase) slaPhase.textContent = d.phase;
-          if (slaTitle) slaTitle.textContent = d.title;
-          if (slaDesc) slaDesc.textContent = d.desc;
-          if (slaDeliv) slaDeliv.innerHTML = d.deliverables.map((item) => `<span><i class="fa-solid fa-check"></i> ${item}</span>`).join('');
+          if (slaTimer) clearInterval(slaTimer);
+          setSlaStage(idx);
         });
       });
+
+      if (slaLayout) slaLayout.addEventListener('mouseleave', startSlaAuto);
+      setSlaStage(0);
+      startSlaAuto();
 
       // 6. GSAP ScrollTrigger Animations & KPI Counters
       if (typeof gsap !== 'undefined' && typeof ScrollTrigger !== 'undefined') {
@@ -1359,17 +1425,16 @@
           }
         });
 
-        gsap.from('.sla-step-card', {
-          y: 28,
-          opacity: 0,
-          duration: 0.6,
-          stagger: 0.1,
+        gsap.from('.sla-spine-item', {
+          x: -20,
+          duration: 0.5,
+          stagger: 0.08,
           ease: 'power3.out',
-          clearProps: 'transform',
+          clearProps: 'all',
           scrollTrigger: {
             trigger: '#slaBlueprintGrid',
             start: 'top 86%',
-            toggleActions: 'play none none none'
+            once: true
           }
         });
 
