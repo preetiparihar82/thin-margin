@@ -22,7 +22,7 @@
   <!-- Shared & Services Stylesheets -->
   <link rel="stylesheet" href="assest/css/style.css?v=173.0">
   <link rel="stylesheet" href="assest/css/about.css?v=111.0">
-  <link rel="stylesheet" href="assest/css/services.css?v=21.0">
+  <link rel="stylesheet" href="assest/css/services.css?v=22.0">
 </head>
 <body class="tm-body">
 
@@ -556,83 +556,79 @@
     </div>
   </section>
 
-  <!-- 6. SECTOR EXPERTISE: 4-COLUMN ARCHITECTURAL EXECUTION MATRIX -->
+  <!-- 6. SECTOR EXPERTISE: STAGGERED ANIMATED WAVE SHOWCASE (SIMPLE & DYNAMIC) -->
   <section class="services-sector-section" id="sectorMatrixSection">
     <div class="tm-container sector-container-rel">
       <div class="section-title-wrap center-align">
-        <span class="section-kicker-pill">SECTOR EXPERTISE <span class="heading-waveform" aria-hidden="true"><span></span><span></span><span></span><span></span><span></span></span></span>
+        <span class="section-kicker-pill">INDUSTRIES WE SERVE <span class="heading-waveform" aria-hidden="true"><span></span><span></span><span></span><span></span><span></span></span></span>
         <h2 class="section-heading-large">
-          Tailored Execution <span class="text-accent">by Industry Sector</span>
+          Smart Solutions <span class="text-accent">for Every Industry</span>
         </h2>
         <p class="section-lead-text">
-          Engineered warehousing, port clearance, and material stewardship protocols calibrated for India's core infrastructure sectors.
+          Simple, reliable warehouse, transport, and stock management tailored to your industry needs.
         </p>
       </div>
 
-      <div class="sector-arch-grid" id="sectorArchGrid">
-        <!-- 01 -->
-        <article class="sector-arch-card">
-          <div class="sector-arch-top">
-            <span class="sector-arch-num">01</span>
-            <span class="sector-arch-kicker">RENEWABLES</span>
-          </div>
-          <h3>Solar Parks &amp; BESS Laydown</h3>
-          <p>
-            Dedicated 100+ acre yard stewardship with 24-hour port de-stuffing, glass-safe PV module stacking, and inverter preservation.
-          </p>
-          <div class="sector-arch-kpis">
-            <div><strong>100+ Acres</strong><span>Yard Scale</span></div>
-            <div><strong>24 Hrs</strong><span>Port Turn</span></div>
-          </div>
-        </article>
+      <div class="sector-wave-stage" id="sectorArchGrid">
+        <!-- Animated Connecting Wave Line Behind Cards -->
+        <svg class="sector-wave-connector" viewBox="0 0 1200 120" preserveAspectRatio="none" aria-hidden="true">
+          <path d="M 80 35 C 230 35, 250 95, 420 95 C 590 95, 610 35, 780 35 C 950 35, 970 95, 1120 95" class="sector-wave-base" />
+          <path d="M 80 35 C 230 35, 250 95, 420 95 C 590 95, 610 35, 780 35 C 950 35, 970 95, 1120 95" class="sector-wave-flow" />
+        </svg>
 
-        <!-- 02 -->
-        <article class="sector-arch-card is-active">
-          <div class="sector-arch-top">
-            <span class="sector-arch-num">02</span>
-            <span class="sector-arch-kicker">WIND &amp; GRID</span>
-          </div>
-          <h3>ODC Turbine &amp; Substation Custody</h3>
-          <p>
-            Specialized crane rigging, nitrogen purging checks, and multi-site custody for oversized turbine blades, nacelles, and transformers.
-          </p>
-          <div class="sector-arch-kpis">
-            <div><strong>ODC Ready</strong><span>Multi-Axle</span></div>
-            <div><strong>Zero LTI</strong><span>Safety</span></div>
-          </div>
-        </article>
+        <div class="sector-wave-grid">
+          <!-- 01 -->
+          <article class="sector-wave-card is-up is-active">
+            <div class="sector-wave-badge">01 · SOLAR ENERGY</div>
+            <h3>Solar &amp; Clean Energy</h3>
+            <p>
+              Safe open-yard storage and fast port delivery for solar panels, batteries, and project equipment.
+            </p>
+            <div class="sector-wave-pills">
+              <span>100+ Acre Yards</span>
+              <span>24-Hr Delivery</span>
+            </div>
+          </article>
 
-        <!-- 03 -->
-        <article class="sector-arch-card">
-          <div class="sector-arch-top">
-            <span class="sector-arch-num">03</span>
-            <span class="sector-arch-kicker">OIL &amp; GAS</span>
-          </div>
-          <h3>Shutdown &amp; Alloy Piping Stores</h3>
-          <p>
-            Heat-number traceability, mill test certificate validation, and 24/7 turnaround stores backed by bonded EXIM clearance.
-          </p>
-          <div class="sector-arch-kpis">
-            <div><strong>MTC / MDCC</strong><span>Traceability</span></div>
-            <div><strong>24/7</strong><span>Store Desk</span></div>
-          </div>
-        </article>
+          <!-- 02 -->
+          <article class="sector-wave-card is-down">
+            <div class="sector-wave-badge">02 · WIND &amp; POWER</div>
+            <h3>Wind &amp; Power Projects</h3>
+            <p>
+              Careful crane lifting, heavy transport, and safe storage for wind turbines and power transformers.
+            </p>
+            <div class="sector-wave-pills">
+              <span>Heavy Transport</span>
+              <span>Zero Damage</span>
+            </div>
+          </article>
 
-        <!-- 04 -->
-        <article class="sector-arch-card">
-          <div class="sector-arch-top">
-            <span class="sector-arch-num">04</span>
-            <span class="sector-arch-kicker">INFRA EPC</span>
-          </div>
-          <h3>Plant Warehousing &amp; Digital Sync</h3>
-          <p>
-            Turnkey third-party stores, RFID bin indexing, and live multi-site inventory visibility engineered for large infrastructure teams.
-          </p>
-          <div class="sector-arch-kpis">
-            <div><strong>99.98%</strong><span>Accuracy</span></div>
-            <div><strong>Live ERP</strong><span>Ledger Sync</span></div>
-          </div>
-        </article>
+          <!-- 03 -->
+          <article class="sector-wave-card is-up">
+            <div class="sector-wave-badge">03 · OIL &amp; GAS</div>
+            <h3>Oil, Gas &amp; Factories</h3>
+            <p>
+              Organized tracking and 24/7 store support for pipes, valves, and critical spare parts.
+            </p>
+            <div class="sector-wave-pills">
+              <span>100% Tracking</span>
+              <span>24/7 Support</span>
+            </div>
+          </article>
+
+          <!-- 04 -->
+          <article class="sector-wave-card is-down">
+            <div class="sector-wave-badge">04 · INFRASTRUCTURE</div>
+            <h3>Construction &amp; Infra</h3>
+            <p>
+              Complete third-party store handling and live stock updates across all your project sites.
+            </p>
+            <div class="sector-wave-pills">
+              <span>99.98% Accuracy</span>
+              <span>Live Updates</span>
+            </div>
+          </article>
+        </div>
       </div>
     </div>
   </section>
@@ -1167,10 +1163,10 @@
         });
       }
 
-      // 3. Interactive 4-Column Architectural Sector Grid (Auto-Cycle + Hover/Click)
+      // 3. Interactive Staggered Wave Industry Showcase (Auto-Cycle + Hover/Click)
       const archGrid = document.getElementById('sectorArchGrid');
-      const archCards = Array.from(document.querySelectorAll('#sectorArchGrid .sector-arch-card'));
-      let archIdx = 1;
+      const archCards = Array.from(document.querySelectorAll('#sectorArchGrid .sector-wave-card'));
+      let archIdx = 0;
       let archTimer = null;
 
       const setActiveArch = (idx) => {
@@ -1181,7 +1177,7 @@
 
       const startArchAuto = () => {
         if (archTimer) clearInterval(archTimer);
-        archTimer = setInterval(() => setActiveArch(archIdx + 1), 3600);
+        archTimer = setInterval(() => setActiveArch(archIdx + 1), 3500);
       };
 
       archCards.forEach((card, idx) => {
