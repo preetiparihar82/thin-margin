@@ -22,7 +22,7 @@
   <!-- Shared & Services Stylesheets -->
   <link rel="stylesheet" href="assest/css/style.css?v=173.0">
   <link rel="stylesheet" href="assest/css/about.css?v=111.0">
-  <link rel="stylesheet" href="assest/css/services.css?v=22.0">
+  <link rel="stylesheet" href="assest/css/services.css?v=23.0">
 </head>
 <body class="tm-body">
 
@@ -579,7 +579,7 @@
         <div class="sector-wave-grid">
           <!-- 01 -->
           <article class="sector-wave-card is-up is-active">
-            <div class="sector-wave-badge">01 · SOLAR ENERGY</div>
+            <div class="sector-wave-badge"><i class="fa-solid fa-solar-panel"></i> 01 · SOLAR ENERGY</div>
             <h3>Solar &amp; Clean Energy</h3>
             <p>
               Safe open-yard storage and fast port delivery for solar panels, batteries, and project equipment.
@@ -592,7 +592,7 @@
 
           <!-- 02 -->
           <article class="sector-wave-card is-down">
-            <div class="sector-wave-badge">02 · WIND &amp; POWER</div>
+            <div class="sector-wave-badge"><i class="fa-solid fa-wind"></i> 02 · WIND &amp; POWER</div>
             <h3>Wind &amp; Power Projects</h3>
             <p>
               Careful crane lifting, heavy transport, and safe storage for wind turbines and power transformers.
@@ -605,7 +605,7 @@
 
           <!-- 03 -->
           <article class="sector-wave-card is-up">
-            <div class="sector-wave-badge">03 · OIL &amp; GAS</div>
+            <div class="sector-wave-badge"><i class="fa-solid fa-industry"></i> 03 · OIL &amp; GAS</div>
             <h3>Oil, Gas &amp; Factories</h3>
             <p>
               Organized tracking and 24/7 store support for pipes, valves, and critical spare parts.
@@ -618,7 +618,7 @@
 
           <!-- 04 -->
           <article class="sector-wave-card is-down">
-            <div class="sector-wave-badge">04 · INFRASTRUCTURE</div>
+            <div class="sector-wave-badge"><i class="fa-solid fa-city"></i> 04 · INFRASTRUCTURE</div>
             <h3>Construction &amp; Infra</h3>
             <p>
               Complete third-party store handling and live stock updates across all your project sites.
@@ -1184,6 +1184,11 @@
         card.addEventListener('mouseenter', () => {
           if (archTimer) clearInterval(archTimer);
           setActiveArch(idx);
+        });
+        card.addEventListener('mousemove', (e) => {
+          const rect = card.getBoundingClientRect();
+          card.style.setProperty('--mx', `${e.clientX - rect.left}px`);
+          card.style.setProperty('--my', `${e.clientY - rect.top}px`);
         });
         card.addEventListener('click', () => {
           if (archTimer) clearInterval(archTimer);

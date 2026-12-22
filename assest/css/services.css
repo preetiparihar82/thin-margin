@@ -485,11 +485,11 @@
   }
 }
 
-/* 3. DYNAMIC SECTOR EXPANDING BENTO SHOWCASE (CLEAN WHITE THEME) */
+/* 3. STAGGERED ANIMATED WAVE INDUSTRY SHOWCASE */
 .services-sector-section {
   position: relative;
-  padding: 82px 0;
-  background: #ffffff;
+  padding: 86px 0;
+  background: linear-gradient(180deg, #ffffff 0%, #f8fafc 55%, #fff7f8 100%);
   border-top: 1px solid #eef2f7;
   border-bottom: 1px solid #eef2f7;
   color: #0f172a;
@@ -554,16 +554,50 @@
 
 .sector-wave-card {
   position: relative;
+  overflow: hidden;
   display: flex;
   flex-direction: column;
-  padding: 26px 22px 22px;
+  min-height: 274px;
+  padding: 28px 24px 24px;
   border-radius: 22px;
-  background: rgba(255, 255, 255, 0.92);
+  background: rgba(255, 255, 255, 0.96);
   backdrop-filter: blur(8px);
   border: 1.5px solid #e2e8f0;
-  box-shadow: 0 12px 30px rgba(15, 23, 42, 0.05);
+  box-shadow: 0 14px 34px rgba(15, 23, 42, 0.05);
   cursor: pointer;
   transition: transform 0.42s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.32s ease, box-shadow 0.42s ease, background 0.32s ease;
+}
+
+.sector-wave-card::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(240px circle at var(--mx, 50%) var(--my, 50%), rgba(229, 25, 42, 0.08), transparent 65%);
+  opacity: 0;
+  transition: opacity 0.3s ease;
+  pointer-events: none;
+}
+
+.sector-wave-card::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 24px;
+  right: 24px;
+  height: 3px;
+  border-radius: 0 0 4px 4px;
+  background: linear-gradient(90deg, #e5192a, #ff6b76);
+  transform: scaleX(0);
+  transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.sector-wave-card:hover::before {
+  opacity: 1;
+}
+
+.sector-wave-card.is-active::after,
+.sector-wave-card:hover::after {
+  transform: scaleX(1);
 }
 
 .sector-wave-card.is-up {
@@ -587,27 +621,42 @@
 .sector-wave-card.is-active,
 .sector-wave-card:hover {
   background: linear-gradient(155deg, #ffffff 60%, #fff4f5 100%);
-  border-color: var(--color-accent);
-  box-shadow: 0 24px 50px rgba(229, 25, 42, 0.12);
+  border-color: rgba(229, 25, 42, 0.55);
+  box-shadow: 0 26px 54px rgba(229, 25, 42, 0.12);
 }
 
 .sector-wave-badge {
-  display: inline-block;
+  position: relative;
+  z-index: 2;
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
   width: fit-content;
-  padding: 5px 12px;
+  padding: 6px 13px;
   border-radius: 999px;
   background: #f1f5f9;
   color: #475569;
   font-size: 10.5px;
   font-weight: 800;
   letter-spacing: 0.08em;
-  margin-bottom: 14px;
+  margin-bottom: 16px;
   transition: background 0.3s ease, color 0.3s ease;
+}
+
+.sector-wave-badge i {
+  font-size: 11px;
+  color: var(--color-accent);
+  transition: color 0.3s ease;
 }
 
 .sector-wave-card.is-active .sector-wave-badge,
 .sector-wave-card:hover .sector-wave-badge {
   background: var(--color-accent);
+  color: #ffffff;
+}
+
+.sector-wave-card.is-active .sector-wave-badge i,
+.sector-wave-card:hover .sector-wave-badge i {
   color: #ffffff;
 }
 
