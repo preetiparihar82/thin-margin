@@ -22,7 +22,7 @@
   <!-- Shared & Services Stylesheets -->
   <link rel="stylesheet" href="assest/css/style.css?v=173.0">
   <link rel="stylesheet" href="assest/css/about.css?v=111.0">
-  <link rel="stylesheet" href="assest/css/services.css?v=37.0">
+  <link rel="stylesheet" href="assest/css/services.css?v=38.0">
 </head>
 <body class="tm-body">
 
@@ -653,11 +653,11 @@
             </marker>
           </defs>
           <!-- Arrow 0: Card 1 to Card 2 -->
-          <path d="M 472 204 C 492 216, 510 182, 528 158" class="proc-dash-path is-lit" data-arrow-idx="0" vector-effect="non-scaling-stroke" marker-mid="url(#procArrowLit)" marker-end="url(#procArrowLit)" />
+          <path d="M 472 204 C 492 216, 510 182, 528 158" class="proc-dash-path is-lit" data-arrow-idx="0" vector-effect="non-scaling-stroke" marker-end="url(#procArrowLit)" />
           <!-- Arrow 1: Card 2 down to Card 3 -->
-          <path d="M 750 318 C 750 346, 250 338, 250 368" class="proc-dash-path" data-arrow-idx="1" vector-effect="non-scaling-stroke" marker-mid="url(#procArrowMuted)" marker-end="url(#procArrowMuted)" />
+          <path d="M 750 318 C 750 346, 250 338, 250 368" class="proc-dash-path" data-arrow-idx="1" vector-effect="non-scaling-stroke" marker-end="url(#procArrowMuted)" />
           <!-- Arrow 2: Card 3 to Card 4 -->
-          <path d="M 472 568 C 492 580, 510 546, 528 522" class="proc-dash-path" data-arrow-idx="2" vector-effect="non-scaling-stroke" marker-mid="url(#procArrowMuted)" marker-end="url(#procArrowMuted)" />
+          <path d="M 472 568 C 492 580, 510 546, 528 522" class="proc-dash-path" data-arrow-idx="2" vector-effect="non-scaling-stroke" marker-end="url(#procArrowMuted)" />
         </svg>
 
         <div class="process-quad-grid">
@@ -1515,20 +1515,20 @@
           return;
         }
 
-        // Arrow 0: Card 1 right-center -> Card 2 left-center (smooth wave + centered arrow + straight tip)
-        const a0x1 = c1.right + 6;
+        // Arrow 0: Card 1 right-center -> Card 2 left-center (long flowing horizontal wave)
+        const a0x1 = c1.right + 4;
         const a0y1 = c1.top + c1.height * 0.5;
-        const a0x2 = c2.left - 8;
+        const a0x2 = c2.left - 6;
         const a0y2 = c2.top + c2.height * 0.5;
         const a0w = a0x2 - a0x1;
         const a0mx = (a0x1 + a0x2) * 0.5;
         const a0my = (a0y1 + a0y2) * 0.5;
         procArrows[0].setAttribute(
           'd',
-          `M ${a0x1.toFixed(1)} ${a0y1.toFixed(1)} C ${(a0x1 + a0w * 0.18).toFixed(1)} ${a0y1.toFixed(1)}, ${(a0x1 + a0w * 0.28).toFixed(1)} ${(a0y1 - 12).toFixed(1)}, ${a0mx.toFixed(1)} ${a0my.toFixed(1)} C ${(a0x1 + a0w * 0.72).toFixed(1)} ${(a0y2 + 12).toFixed(1)}, ${(a0x1 + a0w * 0.82).toFixed(1)} ${a0y2.toFixed(1)}, ${a0x2.toFixed(1)} ${a0y2.toFixed(1)}`
+          `M ${a0x1.toFixed(1)} ${a0y1.toFixed(1)} C ${(a0x1 + a0w * 0.16).toFixed(1)} ${a0y1.toFixed(1)}, ${(a0x1 + a0w * 0.28).toFixed(1)} ${(a0y1 - 18).toFixed(1)}, ${a0mx.toFixed(1)} ${a0my.toFixed(1)} C ${(a0x1 + a0w * 0.72).toFixed(1)} ${(a0y2 + 18).toFixed(1)}, ${(a0x1 + a0w * 0.84).toFixed(1)} ${a0y2.toFixed(1)}, ${a0x2.toFixed(1)} ${a0y2.toFixed(1)}`
         );
 
-        // Arrow 1: Card 2 bottom-center -> Card 3 top-center (broad smooth S-wave + centered arrow)
+        // Arrow 1: Card 2 bottom-center -> Card 3 top-center (broad smooth S-wave)
         const a1x1 = c2.left + c2.width * 0.5;
         const a1y1 = c2.bottom + 6;
         const a1x2 = c3.left + c3.width * 0.5;
@@ -1537,29 +1537,20 @@
         const a1dy = Math.max(28, a1y2 - a1y1);
         procArrows[1].setAttribute(
           'd',
-          splitCubic(
-            a1x1,
-            a1y1,
-            a1x1 - a1dx * 0.08,
-            a1y1 + a1dy * 0.62,
-            a1x2 + a1dx * 0.08,
-            a1y2 - a1dy * 0.62,
-            a1x2,
-            a1y2
-          )
+          `M ${a1x1.toFixed(1)} ${a1y1.toFixed(1)} C ${(a1x1 - a1dx * 0.08).toFixed(1)} ${(a1y1 + a1dy * 0.62).toFixed(1)}, ${(a1x2 + a1dx * 0.08).toFixed(1)} ${(a1y2 - a1dy * 0.62).toFixed(1)}, ${a1x2.toFixed(1)} ${a1y2.toFixed(1)}`
         );
 
-        // Arrow 2: Card 3 right-center -> Card 4 left-center (smooth wave + centered arrow + straight tip)
-        const a2x1 = c3.right + 6;
+        // Arrow 2: Card 3 right-center -> Card 4 left-center (long flowing horizontal wave)
+        const a2x1 = c3.right + 4;
         const a2y1 = c3.top + c3.height * 0.5;
-        const a2x2 = c4.left - 8;
+        const a2x2 = c4.left - 6;
         const a2y2 = c4.top + c4.height * 0.5;
         const a2w = a2x2 - a2x1;
         const a2mx = (a2x1 + a2x2) * 0.5;
         const a2my = (a2y1 + a2y2) * 0.5;
         procArrows[2].setAttribute(
           'd',
-          `M ${a2x1.toFixed(1)} ${a2y1.toFixed(1)} C ${(a2x1 + a2w * 0.18).toFixed(1)} ${a2y1.toFixed(1)}, ${(a2x1 + a2w * 0.28).toFixed(1)} ${(a2y1 - 12).toFixed(1)}, ${a2mx.toFixed(1)} ${a2my.toFixed(1)} C ${(a2x1 + a2w * 0.72).toFixed(1)} ${(a2y2 + 12).toFixed(1)}, ${(a2x1 + a2w * 0.82).toFixed(1)} ${a2y2.toFixed(1)}, ${a2x2.toFixed(1)} ${a2y2.toFixed(1)}`
+          `M ${a2x1.toFixed(1)} ${a2y1.toFixed(1)} C ${(a2x1 + a2w * 0.16).toFixed(1)} ${a2y1.toFixed(1)}, ${(a2x1 + a2w * 0.28).toFixed(1)} ${(a2y1 - 18).toFixed(1)}, ${a2mx.toFixed(1)} ${a2my.toFixed(1)} C ${(a2x1 + a2w * 0.72).toFixed(1)} ${(a2y2 + 18).toFixed(1)}, ${(a2x1 + a2w * 0.84).toFixed(1)} ${a2y2.toFixed(1)}, ${a2x2.toFixed(1)} ${a2y2.toFixed(1)}`
         );
       };
 
@@ -1570,7 +1561,6 @@
         procArrows.forEach((arrow, i) => {
           const lit = i === procIdx || (procIdx === 3 && i <= 2);
           arrow.classList.toggle('is-lit', lit);
-          arrow.setAttribute('marker-mid', lit ? 'url(#procArrowLit)' : 'url(#procArrowMuted)');
           arrow.setAttribute('marker-end', lit ? 'url(#procArrowLit)' : 'url(#procArrowMuted)');
         });
       };
