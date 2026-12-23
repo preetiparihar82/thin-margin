@@ -1805,6 +1805,31 @@
   transform: translateY(-1px);
 }
 
+.process-cta-right {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  align-items: center;
+  gap: 24px;
+}
+
+.process-cta-svg {
+  width: 190px;
+  height: auto;
+  flex-shrink: 0;
+  opacity: 0.92;
+  transition: transform 0.35s ease, opacity 0.35s ease;
+}
+
+.process-cta-bar:hover .process-cta-svg {
+  transform: translateY(-2px) scale(1.03);
+  opacity: 1;
+}
+
+.cta-svg-flow {
+  animation: procDashFlow 2.2s linear infinite;
+}
+
 .process-cta-actions {
   position: relative;
   z-index: 2;
@@ -1814,33 +1839,16 @@
   gap: 12px;
 }
 
-.process-cta-call-btn {
-  display: inline-flex;
-  align-items: center;
-  gap: 9px;
-  padding: 13px 20px;
-  border-radius: 999px;
-  background: rgba(255, 255, 255, 0.08);
-  border: 1px solid rgba(255, 255, 255, 0.18);
-  color: #ffffff;
-  font-size: 13px;
-  font-weight: 700;
-  text-decoration: none;
-  transition: background 0.25s ease, border-color 0.25s ease, transform 0.25s ease;
-}
-
-.process-cta-call-btn:hover {
-  background: rgba(255, 255, 255, 0.16);
-  border-color: rgba(251, 113, 133, 0.55);
-  color: #ffffff;
-  transform: translateY(-2px);
-}
-
 @media (max-width: 991px) {
   .process-cta-bar {
     flex-direction: column;
     align-items: flex-start;
     padding: 28px 24px;
+  }
+
+  .process-cta-right {
+    width: 100%;
+    justify-content: space-between;
   }
 }
 
@@ -2098,7 +2106,17 @@
 
   .process-quad-grid {
     grid-template-columns: 1fr;
-    gap: 52px;
+    gap: 64px;
+  }
+
+  .process-cta-right {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 16px;
+  }
+
+  .process-cta-svg {
+    width: 160px;
   }
 
   .process-bg-wave-patch {

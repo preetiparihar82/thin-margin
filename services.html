@@ -22,7 +22,7 @@
   <!-- Shared & Services Stylesheets -->
   <link rel="stylesheet" href="assest/css/style.css?v=173.0">
   <link rel="stylesheet" href="assest/css/about.css?v=111.0">
-  <link rel="stylesheet" href="assest/css/services.css?v=40.0">
+  <link rel="stylesheet" href="assest/css/services.css?v=41.0">
 </head>
 <body class="tm-body">
 
@@ -755,7 +755,6 @@
         <div class="process-cta-glow" aria-hidden="true"></div>
         <div class="process-cta-content">
           <span class="process-cta-pill">
-            <span class="process-cta-pulse" aria-hidden="true"></span>
             CUSTOM OPERATIONS PLAN
           </span>
           <h4>Ready to simplify your warehouse &amp; supply chain?</h4>
@@ -766,15 +765,35 @@
             <span><i class="fa-solid fa-location-dot"></i> Pan-India Support</span>
           </div>
         </div>
-        <div class="process-cta-actions">
-          <a href="#contact" class="btn-custom btn-nav-cta open-consult-modal process-cta-primary">
-            <span class="btn-text">GET STARTED TODAY</span>
-            <span class="btn-circle-badge"><i class="fa-solid fa-arrow-right"></i></span>
-          </a>
-          <a href="tel:+912261234567" class="process-cta-call-btn">
-            <i class="fa-solid fa-phone-volume"></i>
-            <span>+91 22 6123 4567</span>
-          </a>
+        <div class="process-cta-right">
+          <!-- Bespoke Supply Chain Network SVG Illustration -->
+          <svg class="process-cta-svg" viewBox="0 0 220 120" fill="none" aria-hidden="true">
+            <defs>
+              <linearGradient id="ctaRouteGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                <stop offset="0%" stop-color="rgba(251, 113, 133, 0.85)" />
+                <stop offset="100%" stop-color="rgba(255, 255, 255, 0.25)" />
+              </linearGradient>
+            </defs>
+            <!-- Isometric Grid & Route Paths -->
+            <path d="M18 92 C62 92, 68 34, 112 34 C156 34, 158 76, 202 76" stroke="rgba(255,255,255,0.14)" stroke-width="1.5" />
+            <path d="M18 92 C62 92, 68 34, 112 34 C156 34, 158 76, 202 76" stroke="url(#ctaRouteGrad)" stroke-width="2" stroke-dasharray="5 5" class="cta-svg-flow" />
+            <!-- Node 1: Origin Hub -->
+            <rect x="10" y="80" width="22" height="22" rx="6" fill="rgba(255,255,255,0.08)" stroke="rgba(255,255,255,0.22)" stroke-width="1.2" />
+            <path d="M16 91 H26 M21 86 V96" stroke="#fda4af" stroke-width="1.5" stroke-linecap="round" />
+            <!-- Node 2: Central Control Tower -->
+            <circle cx="112" cy="34" r="18" fill="rgba(229, 25, 42, 0.16)" stroke="rgba(251, 113, 133, 0.55)" stroke-width="1.4" />
+            <rect x="104" y="26" width="16" height="16" rx="4" fill="rgba(15, 23, 42, 0.85)" stroke="#fb7185" stroke-width="1.3" />
+            <path d="M108 34 L111 37 L116 31" stroke="#ffffff" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" />
+            <!-- Node 3: Destination Site -->
+            <rect x="188" y="64" width="24" height="24" rx="7" fill="rgba(255,255,255,0.08)" stroke="rgba(255,255,255,0.22)" stroke-width="1.2" />
+            <path d="M195 79 L200 72 L205 79 M197 79 V83 H203 V79" stroke="#e2e8f0" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" />
+          </svg>
+          <div class="process-cta-actions">
+            <a href="#contact" class="btn-custom btn-nav-cta open-consult-modal process-cta-primary">
+              <span class="btn-text">CONTACT US</span>
+              <span class="btn-circle-badge"><i class="fa-solid fa-arrow-right"></i></span>
+            </a>
+          </div>
         </div>
       </div>
     </div>
@@ -1510,30 +1529,21 @@
         const c3 = box(procCards[2]);
         const c4 = box(procCards[3]);
 
-        const splitCubic = (x0, y0, cx1, cy1, cx2, cy2, x3, y3) => {
-          const mid = (a, b) => (a + b) * 0.5;
-          const q0x = mid(x0, cx1), q0y = mid(y0, cy1);
-          const q1x = mid(cx1, cx2), q1y = mid(cy1, cy2);
-          const q2x = mid(cx2, x3), q2y = mid(cy2, y3);
-          const r0x = mid(q0x, q1x), r0y = mid(q0y, q1y);
-          const r1x = mid(q1x, q2x), r1y = mid(q1y, q2y);
-          const mx = mid(r0x, r1x), my = mid(r0y, r1y);
-          return `M ${x0.toFixed(1)} ${y0.toFixed(1)} C ${q0x.toFixed(1)} ${q0y.toFixed(1)}, ${r0x.toFixed(1)} ${r0y.toFixed(1)}, ${mx.toFixed(1)} ${my.toFixed(1)} C ${r1x.toFixed(1)} ${r1y.toFixed(1)}, ${q2x.toFixed(1)} ${q2y.toFixed(1)}, ${x3.toFixed(1)} ${y3.toFixed(1)}`;
-        };
+        const isStacked = c2.top > c1.bottom - 10;
 
-        if (window.innerWidth <= 768) {
-          // Mobile 1-column stack: smooth vertical wave connectors with centered arrow
+        if (isStacked) {
+          // Mobile 1-column stack: smooth vertical S-wave connectors inside row gaps
           const pairs = [[c1, c2], [c2, c3], [c3, c4]];
           pairs.forEach(([from, to], idx) => {
             const x1 = from.left + from.width * 0.5;
             const y1 = from.bottom + 6;
             const x2 = to.left + to.width * 0.5;
             const y2 = to.top - 8;
-            const dy = Math.max(20, y2 - y1);
-            const swing = idx % 2 === 0 ? 18 : -18;
+            const dy = Math.max(24, y2 - y1);
+            const swing = idx % 2 === 0 ? 22 : -22;
             procArrows[idx].setAttribute(
               'd',
-              splitCubic(x1, y1, x1 + swing, y1 + dy * 0.35, x2 - swing, y2 - dy * 0.35, x2, y2)
+              `M ${x1.toFixed(1)} ${y1.toFixed(1)} C ${(x1 + swing).toFixed(1)} ${(y1 + dy * 0.35).toFixed(1)}, ${(x2 - swing).toFixed(1)} ${(y2 - dy * 0.35).toFixed(1)}, ${x2.toFixed(1)} ${y2.toFixed(1)}`
             );
           });
           return;
@@ -1608,6 +1618,9 @@
       if (procWrap) procWrap.addEventListener('mouseleave', startProcAuto);
       updateProcessArrows();
       window.addEventListener('resize', updateProcessArrows);
+      if (typeof ResizeObserver !== 'undefined' && procWrap) {
+        new ResizeObserver(updateProcessArrows).observe(procWrap);
+      }
       if (document.fonts && document.fonts.ready) {
         document.fonts.ready.then(updateProcessArrows);
       }
