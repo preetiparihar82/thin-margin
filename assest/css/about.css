@@ -136,8 +136,8 @@
 }
 
 .about-hero-subtitle {
-  font-size: clamp(13.5px, 2vw, 15.5px);
-  line-height: 1.62;
+  font-size: clamp(14.5px, 2vw, 16.5px);
+  line-height: 1.64;
   color: rgba(255, 255, 255, 0.84);
   max-width: 620px;
   margin: 0 auto;
@@ -188,7 +188,7 @@
 }
 
 .about-company-lead {
-  font-size: clamp(14.5px, 2vw, 15.8px);
+  font-size: clamp(15.5px, 2vw, 16.8px);
   line-height: 1.74;
   color: var(--color-text);
   margin-bottom: 24px;
@@ -246,8 +246,8 @@
 }
 
 .about-support-item p {
-  font-size: 13.6px;
-  line-height: 1.56;
+  font-size: 14.6px;
+  line-height: 1.58;
   color: #475569;
   margin: 0;
 }
@@ -823,7 +823,7 @@
 }
 
 .approach-flow-desc {
-  font-size: 16.5px;
+  font-size: 17.5px;
   line-height: 1.75;
   color: #334155;
   margin: 0 0 18px;

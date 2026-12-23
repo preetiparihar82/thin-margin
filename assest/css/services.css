@@ -382,8 +382,8 @@
 }
 
 .srv-card-desc {
-  font-size: 13.4px;
-  line-height: 1.6;
+  font-size: 14.4px;
+  line-height: 1.62;
   color: #475569;
   margin: 0 0 12px;
 }
@@ -600,7 +600,7 @@
 }
 
 .sector-strip-caption p {
-  font-size: 14px;
+  font-size: 15px;
   color: rgba(255, 255, 255, 0.86);
   margin: 0;
 }
@@ -892,8 +892,8 @@
 .ct-deck-card p {
   position: relative;
   z-index: 2;
-  font-size: 13.8px;
-  line-height: 1.6;
+  font-size: 14.8px;
+  line-height: 1.62;
   color: #475569;
   margin: 0 0 14px;
 }
@@ -1659,14 +1659,14 @@
 }
 
 .proc-card-body p {
-  font-size: 13.8px;
-  line-height: 1.62;
+  font-size: 14.8px;
+  line-height: 1.64;
   color: #475569;
   margin: 0 0 10px;
 }
 
 .proc-card-body .proc-card-sub {
-  font-size: 13.2px;
+  font-size: 14.2px;
   color: #64748b;
   margin-bottom: 16px;
 }
@@ -1796,7 +1796,7 @@
 }
 
 .process-cta-bar p {
-  font-size: 14.2px;
+  font-size: 15.2px;
   color: #cbd5e1;
   margin: 0 0 16px;
   line-height: 1.55;
@@ -2005,8 +2005,8 @@
 }
 
 .srv-modal-desc {
-  font-size: 14.8px;
-  line-height: 1.72;
+  font-size: 15.8px;
+  line-height: 1.74;
   color: #334155;
   margin: 0 0 20px;
 }
