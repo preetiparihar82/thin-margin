@@ -22,7 +22,7 @@
   <!-- Shared & Services Stylesheets -->
   <link rel="stylesheet" href="assest/css/style.css?v=173.0">
   <link rel="stylesheet" href="assest/css/about.css?v=111.0">
-  <link rel="stylesheet" href="assest/css/services.css?v=39.0">
+  <link rel="stylesheet" href="assest/css/services.css?v=40.0">
 </head>
 <body class="tm-body">
 
@@ -751,15 +751,31 @@
         </div>
       </div>
 
-      <div class="process-cta-bar">
-        <div>
+      <div class="process-cta-bar" id="processCtaBanner">
+        <div class="process-cta-glow" aria-hidden="true"></div>
+        <div class="process-cta-content">
+          <span class="process-cta-pill">
+            <span class="process-cta-pulse" aria-hidden="true"></span>
+            CUSTOM OPERATIONS PLAN
+          </span>
           <h4>Ready to simplify your warehouse &amp; supply chain?</h4>
           <p>Talk with our team for a custom operations plan built for your business size and location.</p>
+          <div class="process-cta-perks">
+            <span><i class="fa-solid fa-bolt"></i> Fast Site Assessment</span>
+            <span><i class="fa-solid fa-shield-check"></i> Zero Work Disruption</span>
+            <span><i class="fa-solid fa-location-dot"></i> Pan-India Support</span>
+          </div>
         </div>
-        <a href="#contact" class="btn-custom btn-nav-cta open-consult-modal">
-          <span class="btn-text">GET STARTED TODAY</span>
-          <span class="btn-circle-badge"><i class="fa-solid fa-arrow-right"></i></span>
-        </a>
+        <div class="process-cta-actions">
+          <a href="#contact" class="btn-custom btn-nav-cta open-consult-modal process-cta-primary">
+            <span class="btn-text">GET STARTED TODAY</span>
+            <span class="btn-circle-badge"><i class="fa-solid fa-arrow-right"></i></span>
+          </a>
+          <a href="tel:+912261234567" class="process-cta-call-btn">
+            <i class="fa-solid fa-phone-volume"></i>
+            <span>+91 22 6123 4567</span>
+          </a>
+        </div>
       </div>
     </div>
   </section>
@@ -1458,6 +1474,14 @@
 
       // 5. Interactive 2x2 Process Cards + Dynamic Gap-Aligned Arrows (Auto-Cycle + Hover/Click)
       const procWrap = document.getElementById('slaBlueprintGrid');
+      const procCta = document.getElementById('processCtaBanner');
+      if (procCta) {
+        procCta.addEventListener('mousemove', (e) => {
+          const rect = procCta.getBoundingClientRect();
+          procCta.style.setProperty('--cta-mx', `${e.clientX - rect.left}px`);
+          procCta.style.setProperty('--cta-my', `${e.clientY - rect.top}px`);
+        });
+      }
       const procSvg = document.getElementById('processConnectorsSvg');
       const procCards = Array.from(document.querySelectorAll('#slaBlueprintGrid .process-quad-card'));
       const procArrows = Array.from(document.querySelectorAll('#slaBlueprintGrid .proc-dash-path'));
