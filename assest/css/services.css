@@ -1573,7 +1573,7 @@
   z-index: 2;
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 84px 72px;
+  gap: 104px 84px;
 }
 
 .process-quad-card {

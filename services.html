@@ -22,7 +22,7 @@
   <!-- Shared & Services Stylesheets -->
   <link rel="stylesheet" href="assest/css/style.css?v=173.0">
   <link rel="stylesheet" href="assest/css/about.css?v=111.0">
-  <link rel="stylesheet" href="assest/css/services.css?v=34.0">
+  <link rel="stylesheet" href="assest/css/services.css?v=35.0">
 </head>
 <body class="tm-body">
 
@@ -1504,37 +1504,38 @@
           return;
         }
 
-        // Arrow 0: Card 1 right edge -> Card 2 left edge (clean S-wave inside column gap)
+        // Arrow 0: Card 1 right edge -> Card 2 left edge (smooth horizontal-tangent S-curve inside column gap)
         const a0x1 = c1.right + 4;
-        const a0y1 = c1.top + c1.height * 0.58;
+        const a0y1 = c1.top + c1.height * 0.54;
         const a0x2 = c2.left - 6;
-        const a0y2 = c2.top + c2.height * 0.42;
-        const a0dx = a0x2 - a0x1;
+        const a0y2 = c2.top + c2.height * 0.46;
+        const a0mx = (a0x1 + a0x2) * 0.5;
         procArrows[0].setAttribute(
           'd',
-          `M ${a0x1.toFixed(1)} ${a0y1.toFixed(1)} C ${(a0x1 + a0dx * 0.45).toFixed(1)} ${(a0y1 + 24).toFixed(1)}, ${(a0x1 + a0dx * 0.55).toFixed(1)} ${(a0y2 - 24).toFixed(1)}, ${a0x2.toFixed(1)} ${a0y2.toFixed(1)}`
+          `M ${a0x1.toFixed(1)} ${a0y1.toFixed(1)} C ${a0mx.toFixed(1)} ${a0y1.toFixed(1)}, ${a0mx.toFixed(1)} ${a0y2.toFixed(1)}, ${a0x2.toFixed(1)} ${a0y2.toFixed(1)}`
         );
 
-        // Arrow 1: Card 2 bottom-center -> Card 3 top-center (monotonic S-curve inside row gap)
+        // Arrow 1: Card 2 bottom-center -> Card 3 top-center (vertical-tangent monotonic S-curve inside row gap)
         const a1x1 = c2.left + c2.width * 0.5;
         const a1y1 = c2.bottom + 4;
         const a1x2 = c3.left + c3.width * 0.5;
         const a1y2 = c3.top - 6;
         const a1dy = Math.max(24, a1y2 - a1y1);
+        const a1arm = a1dy * 0.49;
         procArrows[1].setAttribute(
           'd',
-          `M ${a1x1.toFixed(1)} ${a1y1.toFixed(1)} C ${a1x1.toFixed(1)} ${(a1y1 + a1dy * 0.48).toFixed(1)}, ${a1x2.toFixed(1)} ${(a1y2 - a1dy * 0.48).toFixed(1)}, ${a1x2.toFixed(1)} ${a1y2.toFixed(1)}`
+          `M ${a1x1.toFixed(1)} ${a1y1.toFixed(1)} C ${a1x1.toFixed(1)} ${(a1y1 + a1arm).toFixed(1)}, ${a1x2.toFixed(1)} ${(a1y2 - a1arm).toFixed(1)}, ${a1x2.toFixed(1)} ${a1y2.toFixed(1)}`
         );
 
-        // Arrow 2: Card 3 right edge -> Card 4 left edge (clean S-wave inside column gap)
+        // Arrow 2: Card 3 right edge -> Card 4 left edge (smooth horizontal-tangent S-curve inside column gap)
         const a2x1 = c3.right + 4;
-        const a2y1 = c3.top + c3.height * 0.58;
+        const a2y1 = c3.top + c3.height * 0.54;
         const a2x2 = c4.left - 6;
-        const a2y2 = c4.top + c4.height * 0.42;
-        const a2dx = a2x2 - a2x1;
+        const a2y2 = c4.top + c4.height * 0.46;
+        const a2mx = (a2x1 + a2x2) * 0.5;
         procArrows[2].setAttribute(
           'd',
-          `M ${a2x1.toFixed(1)} ${a2y1.toFixed(1)} C ${(a2x1 + a2dx * 0.45).toFixed(1)} ${(a2y1 + 24).toFixed(1)}, ${(a2x1 + a2dx * 0.55).toFixed(1)} ${(a2y2 - 24).toFixed(1)}, ${a2x2.toFixed(1)} ${a2y2.toFixed(1)}`
+          `M ${a2x1.toFixed(1)} ${a2y1.toFixed(1)} C ${a2mx.toFixed(1)} ${a2y1.toFixed(1)}, ${a2mx.toFixed(1)} ${a2y2.toFixed(1)}, ${a2x2.toFixed(1)} ${a2y2.toFixed(1)}`
         );
       };
 
