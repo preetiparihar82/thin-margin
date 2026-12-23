@@ -1752,7 +1752,7 @@
 .process-cta-content {
   position: relative;
   z-index: 2;
-  max-width: 600px;
+  max-width: 68%;
 }
 
 .process-cta-pill {
@@ -1787,11 +1787,12 @@
 
 .process-cta-bar h4 {
   font-family: var(--font-heading);
-  font-size: clamp(20px, 2.2vw, 25px);
+  font-size: clamp(18px, 1.78vw, 23.5px);
   font-weight: 800;
   color: #ffffff;
   margin: 0 0 8px;
   line-height: 1.25;
+  white-space: nowrap;
 }
 
 .process-cta-bar p {
@@ -2077,6 +2078,15 @@
   .proc-card-body h3 {
     font-size: 18px;
   }
+
+  .process-cta-content {
+    max-width: 66%;
+  }
+
+  .process-cta-bar h4 {
+    white-space: normal;
+    font-size: 20px;
+  }
 }
 
 @media screen and (max-width: 768px) {
@@ -2118,9 +2128,18 @@
   .process-cta-bar {
     flex-direction: column;
     align-items: stretch;
-    text-align: center;
+    text-align: left;
     gap: 16px;
-    padding: 22px 18px;
+    padding: 24px 20px;
+  }
+
+  .process-cta-content {
+    max-width: 100%;
+  }
+
+  .process-cta-bar h4 {
+    white-space: normal;
+    font-size: 19px;
   }
 }
 
