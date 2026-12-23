@@ -22,7 +22,7 @@
   <!-- Shared & Services Stylesheets -->
   <link rel="stylesheet" href="assest/css/style.css?v=173.0">
   <link rel="stylesheet" href="assest/css/about.css?v=111.0">
-  <link rel="stylesheet" href="assest/css/services.css?v=33.0">
+  <link rel="stylesheet" href="assest/css/services.css?v=34.0">
 </head>
 <body class="tm-body">
 
@@ -619,8 +619,8 @@
 
   <!-- 7. HOW WE WORK: 2x2 CONNECTED PROCESS CARDS WITH WAVE PATCH BG -->
   <section class="services-sla-section" id="deliveryBlueprintSection">
-    <!-- Subtle Cool Slate Background Wave Patch (Left Side Only, Compact Size) -->
-    <svg class="process-bg-wave-patch" viewBox="0 0 1440 720" preserveAspectRatio="none" aria-hidden="true">
+    <!-- Subtle Cool Slate Background Wave Patch (Left Side Only, Responsive) -->
+    <svg class="process-bg-wave-patch" viewBox="0 0 1440 720" preserveAspectRatio="xMinYMax slice" aria-hidden="true">
       <defs>
         <linearGradient id="procWaveCoolGrad" x1="0%" y1="0%" x2="100%" y2="100%">
           <stop offset="0%" stop-color="rgba(51, 65, 85, 0.065)" />
@@ -1486,36 +1486,55 @@
         const c3 = box(procCards[2]);
         const c4 = box(procCards[3]);
 
-        // Arrow 0: Card 1 lower-right -> Card 2 upper-left (graceful wide sweep)
-        const a0x1 = c1.right - 26;
-        const a0y1 = c1.bottom - 30;
-        const a0x2 = c2.left - 5;
-        const a0y2 = c2.top + c2.height * 0.34;
+        if (window.innerWidth <= 768) {
+          // Mobile 1-column stack: curved vertical wave connectors inside row gaps
+          const pairs = [[c1, c2], [c2, c3], [c3, c4]];
+          pairs.forEach(([from, to], idx) => {
+            const x1 = from.left + from.width * 0.5;
+            const y1 = from.bottom + 4;
+            const x2 = to.left + to.width * 0.5;
+            const y2 = to.top - 6;
+            const dy = Math.max(20, y2 - y1);
+            const swing = idx % 2 === 0 ? 16 : -16;
+            procArrows[idx].setAttribute(
+              'd',
+              `M ${x1.toFixed(1)} ${y1.toFixed(1)} C ${(x1 + swing).toFixed(1)} ${(y1 + dy * 0.35).toFixed(1)}, ${(x2 - swing).toFixed(1)} ${(y2 - dy * 0.35).toFixed(1)}, ${x2.toFixed(1)} ${y2.toFixed(1)}`
+            );
+          });
+          return;
+        }
+
+        // Arrow 0: Card 1 right edge -> Card 2 left edge (clean S-wave inside column gap)
+        const a0x1 = c1.right + 4;
+        const a0y1 = c1.top + c1.height * 0.58;
+        const a0x2 = c2.left - 6;
+        const a0y2 = c2.top + c2.height * 0.42;
         const a0dx = a0x2 - a0x1;
         procArrows[0].setAttribute(
           'd',
-          `M ${a0x1.toFixed(1)} ${a0y1.toFixed(1)} C ${(a0x1 + a0dx * 0.45).toFixed(1)} ${(a0y1 + 26).toFixed(1)}, ${(a0x1 + a0dx * 0.55).toFixed(1)} ${(a0y2 - 20).toFixed(1)}, ${a0x2.toFixed(1)} ${a0y2.toFixed(1)}`
+          `M ${a0x1.toFixed(1)} ${a0y1.toFixed(1)} C ${(a0x1 + a0dx * 0.45).toFixed(1)} ${(a0y1 + 24).toFixed(1)}, ${(a0x1 + a0dx * 0.55).toFixed(1)} ${(a0y2 - 24).toFixed(1)}, ${a0x2.toFixed(1)} ${a0y2.toFixed(1)}`
         );
 
-        // Arrow 1: Card 2 bottom-center -> Card 3 top-center (deep S-curve inside row gap)
+        // Arrow 1: Card 2 bottom-center -> Card 3 top-center (monotonic S-curve inside row gap)
         const a1x1 = c2.left + c2.width * 0.5;
-        const a1y1 = c2.bottom + 2;
+        const a1y1 = c2.bottom + 4;
         const a1x2 = c3.left + c3.width * 0.5;
-        const a1y2 = c3.top - 5;
+        const a1y2 = c3.top - 6;
+        const a1dy = Math.max(24, a1y2 - a1y1);
         procArrows[1].setAttribute(
           'd',
-          `M ${a1x1.toFixed(1)} ${a1y1.toFixed(1)} C ${a1x1.toFixed(1)} ${(a1y1 + 52).toFixed(1)}, ${a1x2.toFixed(1)} ${(a1y2 - 52).toFixed(1)}, ${a1x2.toFixed(1)} ${a1y2.toFixed(1)}`
+          `M ${a1x1.toFixed(1)} ${a1y1.toFixed(1)} C ${a1x1.toFixed(1)} ${(a1y1 + a1dy * 0.48).toFixed(1)}, ${a1x2.toFixed(1)} ${(a1y2 - a1dy * 0.48).toFixed(1)}, ${a1x2.toFixed(1)} ${a1y2.toFixed(1)}`
         );
 
-        // Arrow 2: Card 3 lower-right -> Card 4 upper-left (graceful wide sweep)
-        const a2x1 = c3.right - 26;
-        const a2y1 = c3.bottom - 30;
-        const a2x2 = c4.left - 5;
-        const a2y2 = c4.top + c4.height * 0.34;
+        // Arrow 2: Card 3 right edge -> Card 4 left edge (clean S-wave inside column gap)
+        const a2x1 = c3.right + 4;
+        const a2y1 = c3.top + c3.height * 0.58;
+        const a2x2 = c4.left - 6;
+        const a2y2 = c4.top + c4.height * 0.42;
         const a2dx = a2x2 - a2x1;
         procArrows[2].setAttribute(
           'd',
-          `M ${a2x1.toFixed(1)} ${a2y1.toFixed(1)} C ${(a2x1 + a2dx * 0.45).toFixed(1)} ${(a2y1 + 26).toFixed(1)}, ${(a2x1 + a2dx * 0.55).toFixed(1)} ${(a2y2 - 20).toFixed(1)}, ${a2x2.toFixed(1)} ${a2y2.toFixed(1)}`
+          `M ${a2x1.toFixed(1)} ${a2y1.toFixed(1)} C ${(a2x1 + a2dx * 0.45).toFixed(1)} ${(a2y1 + 24).toFixed(1)}, ${(a2x1 + a2dx * 0.55).toFixed(1)} ${(a2y2 - 24).toFixed(1)}, ${a2x2.toFixed(1)} ${a2y2.toFixed(1)}`
         );
       };
 
@@ -1596,34 +1615,34 @@
         const procTl = gsap.timeline({
           scrollTrigger: {
             trigger: '#slaBlueprintGrid',
-            start: 'top 84%',
+            start: 'top 86%',
             once: true
           },
+          onStart: updateProcessArrows,
           onComplete: updateProcessArrows
         });
 
         procTl.from('.process-quad-card', {
-          y: 36,
+          y: 30,
           opacity: 0,
-          scale: 0.96,
-          duration: 0.6,
-          stagger: 0.14,
+          duration: 0.58,
+          stagger: 0.13,
           ease: 'power3.out',
-          clearProps: 'all'
+          clearProps: 'transform,opacity'
         });
 
-        procTl.fromTo('.proc-dash-path',
-          { opacity: 0, strokeDashoffset: 48 },
-          {
-            opacity: 1,
-            strokeDashoffset: 0,
-            duration: 0.55,
-            stagger: 0.18,
-            ease: 'power2.out',
-            clearProps: 'opacity,strokeDashoffset'
-          },
-          '-=0.42'
-        );
+        procTl.from('.proc-dash-path', {
+          opacity: 0,
+          duration: 0.45,
+          stagger: 0.16,
+          ease: 'power2.out',
+          clearProps: 'opacity'
+        }, '-=0.36');
+
+        window.addEventListener('load', () => {
+          updateProcessArrows();
+          ScrollTrigger.refresh();
+        });
 
         document.querySelectorAll('.sla-counter').forEach((el) => {
           const target = parseFloat(el.getAttribute('data-target') || '0');

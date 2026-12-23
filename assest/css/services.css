@@ -1991,11 +1991,13 @@
 
   .process-quad-grid {
     grid-template-columns: 1fr;
-    gap: 22px;
+    gap: 52px;
   }
 
-  .process-connectors-svg {
-    display: none;
+  .process-bg-wave-patch {
+    height: 360px;
+    top: auto;
+    bottom: 0;
   }
 
   .process-cta-bar {
@@ -2034,6 +2036,10 @@
 @media screen and (max-width: 480px) {
   .services-sla-section {
     padding: 44px 0;
+  }
+
+  .process-bg-wave-patch {
+    height: 280px;
   }
 
   .process-quad-wrap {
