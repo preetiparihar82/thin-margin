@@ -653,11 +653,11 @@
             </marker>
           </defs>
           <!-- Arrow 0: Card 1 to Card 2 -->
-          <path d="M 472 204 C 492 216, 510 182, 528 158" class="proc-dash-path is-lit" data-arrow-idx="0" vector-effect="non-scaling-stroke" marker-end="url(#procArrowLit)" />
+          <path d="M 472 204 C 492 216, 510 182, 528 158" class="proc-dash-path is-lit" data-arrow-idx="0" vector-effect="non-scaling-stroke" marker-mid="url(#procArrowLit)" marker-end="url(#procArrowLit)" />
           <!-- Arrow 1: Card 2 down to Card 3 -->
-          <path d="M 750 318 C 750 346, 250 338, 250 368" class="proc-dash-path" data-arrow-idx="1" vector-effect="non-scaling-stroke" marker-end="url(#procArrowMuted)" />
+          <path d="M 750 318 C 750 346, 250 338, 250 368" class="proc-dash-path" data-arrow-idx="1" vector-effect="non-scaling-stroke" marker-mid="url(#procArrowMuted)" marker-end="url(#procArrowMuted)" />
           <!-- Arrow 2: Card 3 to Card 4 -->
-          <path d="M 472 568 C 492 580, 510 546, 528 522" class="proc-dash-path" data-arrow-idx="2" vector-effect="non-scaling-stroke" marker-end="url(#procArrowMuted)" />
+          <path d="M 472 568 C 492 580, 510 546, 528 522" class="proc-dash-path" data-arrow-idx="2" vector-effect="non-scaling-stroke" marker-mid="url(#procArrowMuted)" marker-end="url(#procArrowMuted)" />
         </svg>
 
         <div class="process-quad-grid">
@@ -1486,25 +1486,36 @@
         const c3 = box(procCards[2]);
         const c4 = box(procCards[3]);
 
+        const splitCubic = (x0, y0, cx1, cy1, cx2, cy2, x3, y3) => {
+          const mid = (a, b) => (a + b) * 0.5;
+          const q0x = mid(x0, cx1), q0y = mid(y0, cy1);
+          const q1x = mid(cx1, cx2), q1y = mid(cy1, cy2);
+          const q2x = mid(cx2, x3), q2y = mid(cy2, y3);
+          const r0x = mid(q0x, q1x), r0y = mid(q0y, q1y);
+          const r1x = mid(q1x, q2x), r1y = mid(q1y, q2y);
+          const mx = mid(r0x, r1x), my = mid(r0y, r1y);
+          return `M ${x0.toFixed(1)} ${y0.toFixed(1)} C ${q0x.toFixed(1)} ${q0y.toFixed(1)}, ${r0x.toFixed(1)} ${r0y.toFixed(1)}, ${mx.toFixed(1)} ${my.toFixed(1)} C ${r1x.toFixed(1)} ${r1y.toFixed(1)}, ${q2x.toFixed(1)} ${q2y.toFixed(1)}, ${x3.toFixed(1)} ${y3.toFixed(1)}`;
+        };
+
         if (window.innerWidth <= 768) {
-          // Mobile 1-column stack: curved vertical wave connectors inside row gaps
+          // Mobile 1-column stack: smooth vertical wave connectors with centered arrow
           const pairs = [[c1, c2], [c2, c3], [c3, c4]];
           pairs.forEach(([from, to], idx) => {
             const x1 = from.left + from.width * 0.5;
-            const y1 = from.bottom + 4;
+            const y1 = from.bottom + 6;
             const x2 = to.left + to.width * 0.5;
-            const y2 = to.top - 6;
+            const y2 = to.top - 8;
             const dy = Math.max(20, y2 - y1);
-            const swing = idx % 2 === 0 ? 16 : -16;
+            const swing = idx % 2 === 0 ? 18 : -18;
             procArrows[idx].setAttribute(
               'd',
-              `M ${x1.toFixed(1)} ${y1.toFixed(1)} C ${(x1 + swing).toFixed(1)} ${(y1 + dy * 0.35).toFixed(1)}, ${(x2 - swing).toFixed(1)} ${(y2 - dy * 0.35).toFixed(1)}, ${x2.toFixed(1)} ${y2.toFixed(1)}`
+              splitCubic(x1, y1, x1 + swing, y1 + dy * 0.35, x2 - swing, y2 - dy * 0.35, x2, y2)
             );
           });
           return;
         }
 
-        // Arrow 0: Card 1 right-center -> Card 2 left-center (centered wave with straight horizontal tip)
+        // Arrow 0: Card 1 right-center -> Card 2 left-center (smooth wave + centered arrow + straight tip)
         const a0x1 = c1.right + 6;
         const a0y1 = c1.top + c1.height * 0.5;
         const a0x2 = c2.left - 8;
@@ -1517,19 +1528,28 @@
           `M ${a0x1.toFixed(1)} ${a0y1.toFixed(1)} C ${(a0x1 + a0w * 0.18).toFixed(1)} ${a0y1.toFixed(1)}, ${(a0x1 + a0w * 0.28).toFixed(1)} ${(a0y1 - 12).toFixed(1)}, ${a0mx.toFixed(1)} ${a0my.toFixed(1)} C ${(a0x1 + a0w * 0.72).toFixed(1)} ${(a0y2 + 12).toFixed(1)}, ${(a0x1 + a0w * 0.82).toFixed(1)} ${a0y2.toFixed(1)}, ${a0x2.toFixed(1)} ${a0y2.toFixed(1)}`
         );
 
-        // Arrow 1: Card 2 bottom-center -> Card 3 top-center (longer vertical-tangent S-curve inside row gap)
+        // Arrow 1: Card 2 bottom-center -> Card 3 top-center (broad smooth S-wave + centered arrow)
         const a1x1 = c2.left + c2.width * 0.5;
         const a1y1 = c2.bottom + 6;
         const a1x2 = c3.left + c3.width * 0.5;
         const a1y2 = c3.top - 8;
+        const a1dx = a1x1 - a1x2;
         const a1dy = Math.max(28, a1y2 - a1y1);
-        const a1arm = a1dy * 0.49;
         procArrows[1].setAttribute(
           'd',
-          `M ${a1x1.toFixed(1)} ${a1y1.toFixed(1)} C ${a1x1.toFixed(1)} ${(a1y1 + a1arm).toFixed(1)}, ${a1x2.toFixed(1)} ${(a1y2 - a1arm).toFixed(1)}, ${a1x2.toFixed(1)} ${a1y2.toFixed(1)}`
+          splitCubic(
+            a1x1,
+            a1y1,
+            a1x1 - a1dx * 0.08,
+            a1y1 + a1dy * 0.62,
+            a1x2 + a1dx * 0.08,
+            a1y2 - a1dy * 0.62,
+            a1x2,
+            a1y2
+          )
         );
 
-        // Arrow 2: Card 3 right-center -> Card 4 left-center (centered wave with straight horizontal tip)
+        // Arrow 2: Card 3 right-center -> Card 4 left-center (smooth wave + centered arrow + straight tip)
         const a2x1 = c3.right + 6;
         const a2y1 = c3.top + c3.height * 0.5;
         const a2x2 = c4.left - 8;
@@ -1550,6 +1570,7 @@
         procArrows.forEach((arrow, i) => {
           const lit = i === procIdx || (procIdx === 3 && i <= 2);
           arrow.classList.toggle('is-lit', lit);
+          arrow.setAttribute('marker-mid', lit ? 'url(#procArrowLit)' : 'url(#procArrowMuted)');
           arrow.setAttribute('marker-end', lit ? 'url(#procArrowLit)' : 'url(#procArrowMuted)');
         });
       };
