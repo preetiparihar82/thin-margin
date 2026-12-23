@@ -22,7 +22,7 @@
   <!-- Shared & Services Stylesheets -->
   <link rel="stylesheet" href="assest/css/style.css?v=173.0">
   <link rel="stylesheet" href="assest/css/about.css?v=111.0">
-  <link rel="stylesheet" href="assest/css/services.css?v=35.0">
+  <link rel="stylesheet" href="assest/css/services.css?v=36.0">
 </head>
 <body class="tm-body">
 
@@ -645,11 +645,11 @@
         <!-- Curved Dashed Connector Arrows Positioned Cleanly Inside Gaps -->
         <svg class="process-connectors-svg" id="processConnectorsSvg" viewBox="0 0 1000 700" fill="none" aria-hidden="true">
           <defs>
-            <marker id="procArrowMuted" viewBox="0 0 10 10" refX="7.5" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse">
-              <path d="M 1.5 1.5 L 8 5 L 1.5 8.5" fill="none" stroke="rgba(100, 116, 139, 0.62)" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" />
+            <marker id="procArrowMuted" viewBox="0 0 10 10" refX="7.5" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+              <path d="M 1 2 L 8.5 5 L 1 8 L 2.8 5 Z" fill="rgba(100, 116, 139, 0.72)" />
             </marker>
-            <marker id="procArrowLit" viewBox="0 0 10 10" refX="7.5" refY="5" markerWidth="8.5" markerHeight="8.5" orient="auto-start-reverse">
-              <path d="M 1.5 1.5 L 8 5 L 1.5 8.5" fill="none" stroke="#fb7185" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" />
+            <marker id="procArrowLit" viewBox="0 0 10 10" refX="7.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+              <path d="M 1 2 L 8.5 5 L 1 8 L 2.8 5 Z" fill="#fb7185" />
             </marker>
           </defs>
           <!-- Arrow 0: Card 1 to Card 2 -->
@@ -1504,22 +1504,22 @@
           return;
         }
 
-        // Arrow 0: Card 1 right edge -> Card 2 left edge (smooth horizontal-tangent S-curve inside column gap)
-        const a0x1 = c1.right + 4;
-        const a0y1 = c1.top + c1.height * 0.54;
-        const a0x2 = c2.left - 6;
-        const a0y2 = c2.top + c2.height * 0.46;
-        const a0mx = (a0x1 + a0x2) * 0.5;
+        // Arrow 0: Card 1 right-center -> Card 2 left-center (centered gentle wave inside column gap)
+        const a0x1 = c1.right + 8;
+        const a0y1 = c1.top + c1.height * 0.5;
+        const a0x2 = c2.left - 10;
+        const a0y2 = c2.top + c2.height * 0.5;
+        const a0dx = a0x2 - a0x1;
         procArrows[0].setAttribute(
           'd',
-          `M ${a0x1.toFixed(1)} ${a0y1.toFixed(1)} C ${a0mx.toFixed(1)} ${a0y1.toFixed(1)}, ${a0mx.toFixed(1)} ${a0y2.toFixed(1)}, ${a0x2.toFixed(1)} ${a0y2.toFixed(1)}`
+          `M ${a0x1.toFixed(1)} ${a0y1.toFixed(1)} C ${(a0x1 + a0dx * 0.35).toFixed(1)} ${(a0y1 - 9).toFixed(1)}, ${(a0x1 + a0dx * 0.65).toFixed(1)} ${(a0y2 + 9).toFixed(1)}, ${a0x2.toFixed(1)} ${a0y2.toFixed(1)}`
         );
 
         // Arrow 1: Card 2 bottom-center -> Card 3 top-center (vertical-tangent monotonic S-curve inside row gap)
         const a1x1 = c2.left + c2.width * 0.5;
-        const a1y1 = c2.bottom + 4;
+        const a1y1 = c2.bottom + 8;
         const a1x2 = c3.left + c3.width * 0.5;
-        const a1y2 = c3.top - 6;
+        const a1y2 = c3.top - 10;
         const a1dy = Math.max(24, a1y2 - a1y1);
         const a1arm = a1dy * 0.49;
         procArrows[1].setAttribute(
@@ -1527,15 +1527,15 @@
           `M ${a1x1.toFixed(1)} ${a1y1.toFixed(1)} C ${a1x1.toFixed(1)} ${(a1y1 + a1arm).toFixed(1)}, ${a1x2.toFixed(1)} ${(a1y2 - a1arm).toFixed(1)}, ${a1x2.toFixed(1)} ${a1y2.toFixed(1)}`
         );
 
-        // Arrow 2: Card 3 right edge -> Card 4 left edge (smooth horizontal-tangent S-curve inside column gap)
-        const a2x1 = c3.right + 4;
-        const a2y1 = c3.top + c3.height * 0.54;
-        const a2x2 = c4.left - 6;
-        const a2y2 = c4.top + c4.height * 0.46;
-        const a2mx = (a2x1 + a2x2) * 0.5;
+        // Arrow 2: Card 3 right-center -> Card 4 left-center (centered gentle wave inside column gap)
+        const a2x1 = c3.right + 8;
+        const a2y1 = c3.top + c3.height * 0.5;
+        const a2x2 = c4.left - 10;
+        const a2y2 = c4.top + c4.height * 0.5;
+        const a2dx = a2x2 - a2x1;
         procArrows[2].setAttribute(
           'd',
-          `M ${a2x1.toFixed(1)} ${a2y1.toFixed(1)} C ${a2mx.toFixed(1)} ${a2y1.toFixed(1)}, ${a2mx.toFixed(1)} ${a2y2.toFixed(1)}, ${a2x2.toFixed(1)} ${a2y2.toFixed(1)}`
+          `M ${a2x1.toFixed(1)} ${a2y1.toFixed(1)} C ${(a2x1 + a2dx * 0.35).toFixed(1)} ${(a2y1 - 9).toFixed(1)}, ${(a2x1 + a2dx * 0.65).toFixed(1)} ${(a2y2 + 9).toFixed(1)}, ${a2x2.toFixed(1)} ${a2y2.toFixed(1)}`
         );
       };
 
