@@ -1718,9 +1718,31 @@
   box-shadow: 0 26px 56px rgba(15, 23, 42, 0.22);
 }
 
+.process-cta-bg-img {
+  position: absolute;
+  top: 0;
+  right: 0;
+  width: 54%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 22%;
+  opacity: 0.72;
+  pointer-events: none;
+  z-index: 0;
+  -webkit-mask-image: linear-gradient(90deg, transparent 0%, rgba(0, 0, 0, 0.55) 28%, #000 62%);
+  mask-image: linear-gradient(90deg, transparent 0%, rgba(0, 0, 0, 0.55) 28%, #000 62%);
+  transition: transform 0.6s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.4s ease;
+}
+
+.process-cta-bar:hover .process-cta-bg-img {
+  transform: scale(1.035);
+  opacity: 0.84;
+}
+
 .process-cta-glow {
   position: absolute;
   inset: 0;
+  z-index: 1;
   pointer-events: none;
   background: radial-gradient(360px circle at var(--cta-mx, 85%) var(--cta-my, 50%), rgba(229, 25, 42, 0.22), transparent 68%);
   opacity: 0.75;
@@ -2115,8 +2137,11 @@
     gap: 16px;
   }
 
-  .process-cta-svg {
-    width: 160px;
+  .process-cta-bg-img {
+    width: 100%;
+    opacity: 0.24;
+    -webkit-mask-image: linear-gradient(180deg, rgba(0, 0, 0, 0.15) 0%, #000 100%);
+    mask-image: linear-gradient(180deg, rgba(0, 0, 0, 0.15) 0%, #000 100%);
   }
 
   .process-bg-wave-patch {
