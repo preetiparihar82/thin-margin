@@ -1574,7 +1574,7 @@
   z-index: 2;
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 104px 84px;
+  gap: 124px 104px;
 }
 
 .process-quad-card {
@@ -1945,7 +1945,7 @@
 /* RESPONSIVE BREAKPOINTS */
 @media screen and (max-width: 1366px) {
   .process-quad-grid {
-    gap: 66px 52px;
+    gap: 106px 86px;
   }
 }
 
