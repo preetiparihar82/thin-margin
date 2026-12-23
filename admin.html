@@ -1,0 +1,544 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="robots" content="noindex, nofollow">
+  <title>Thin Margin | Admin CMS &amp; Reach Control Center</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+  <link rel="stylesheet" href="assest/css/admin.css?v=1.0">
+</head>
+<body>
+
+  <!-- Login Screen -->
+  <section class="admin-login-screen" id="adminLoginScreen">
+    <div class="admin-login-card">
+      <img src="assest/images/thin_margin_logo_tight.png" alt="Thin Margin">
+      <h1>Admin Control Center</h1>
+      <p>Manage blogs, website content, SEO tags, mail leads, and live reach analytics.</p>
+      <form id="adminLoginForm">
+        <div class="admin-field">
+          <label for="adminPasswordInput">Admin Password</label>
+          <input type="password" id="adminPasswordInput" required placeholder="Enter admin password (default: ThinMargin@2026)">
+        </div>
+        <button type="submit" class="admin-btn admin-btn-primary" style="width: 100%;">
+          <i class="fa-solid fa-lock-open"></i> Sign In to Dashboard
+        </button>
+        <p id="loginErrorMsg" style="color: #e5192a; margin-top: 12px; display: none; font-weight: 600;"></p>
+      </form>
+    </div>
+  </section>
+
+  <!-- Main Admin Shell -->
+  <div class="admin-shell" id="adminApp" style="display: none;">
+    <aside class="admin-sidebar">
+      <div class="admin-brand">
+        <img src="assest/images/thin_margin_logo_white_tight.png?v=4" alt="Thin Margin">
+      </div>
+      <nav class="admin-nav">
+        <button type="button" class="admin-nav-btn is-active" data-tab="reach"><i class="fa-solid fa-chart-line"></i> Reach &amp; Analytics</button>
+        <button type="button" class="admin-nav-btn" data-tab="leads"><i class="fa-solid fa-envelope-open-text"></i> Leads &amp; Consultations</button>
+        <button type="button" class="admin-nav-btn" data-tab="blogs"><i class="fa-solid fa-newspaper"></i> Blog Manager</button>
+        <button type="button" class="admin-nav-btn" data-tab="site"><i class="fa-solid fa-sliders"></i> Site &amp; SEO Controls</button>
+      </nav>
+      <div class="admin-sidebar-footer">
+        <a href="index.html" target="_blank" class="admin-btn admin-btn-outline" style="text-decoration:none;"><i class="fa-solid fa-arrow-up-right-from-square"></i> View Website</a>
+        <button type="button" class="admin-btn admin-btn-danger" id="adminLogoutBtn"><i class="fa-solid fa-right-from-bracket"></i> Sign Out</button>
+      </div>
+    </aside>
+
+    <main class="admin-main">
+      <div class="admin-topbar">
+        <h2 id="adminPageHeading">Reach &amp; Analytics Overview</h2>
+        <button type="button" class="admin-btn admin-btn-outline" id="refreshDashboardBtn">
+          <i class="fa-solid fa-rotate"></i> Refresh Data
+        </button>
+      </div>
+
+      <!-- TAB 1: REACH & ANALYTICS -->
+      <section class="admin-tab-pane is-active" id="tab-reach">
+        <div class="admin-kpi-grid">
+          <div class="admin-kpi-card">
+            <span>Total Page Views</span>
+            <strong id="kpiViews">0</strong>
+          </div>
+          <div class="admin-kpi-card">
+            <span>CTA Interactions</span>
+            <strong id="kpiClicks">0</strong>
+          </div>
+          <div class="admin-kpi-card">
+            <span>Leads &amp; Consultations</span>
+            <strong id="kpiLeads">0</strong>
+          </div>
+          <div class="admin-kpi-card">
+            <span>Conversion Rate</span>
+            <strong id="kpiConv">0%</strong>
+          </div>
+        </div>
+
+        <div class="admin-grid-2">
+          <div class="admin-panel-card">
+            <h3>Page Reach Breakdown</h3>
+            <div class="reach-bar-list" id="pageReachList"></div>
+          </div>
+          <div class="admin-panel-card">
+            <h3>Top CTA Clicks</h3>
+            <div class="reach-bar-list" id="ctaClickList"></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- TAB 2: LEADS & CONSULTATIONS -->
+      <section class="admin-tab-pane" id="tab-leads">
+        <div class="admin-panel-card">
+          <div style="display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:16px;">
+            <h3 style="margin:0;">Submitted Enquiries &amp; Free Consultations</h3>
+            <button type="button" class="admin-btn admin-btn-outline" id="exportLeadsBtn">
+              <i class="fa-solid fa-download"></i> Export CSV
+            </button>
+          </div>
+          <div class="admin-table-wrap">
+            <table class="admin-table">
+              <thead>
+                <tr>
+                  <th>Date</th>
+                  <th>Type</th>
+                  <th>Contact</th>
+                  <th>Service / Topic</th>
+                  <th>Slot (up to 8 PM)</th>
+                  <th>Message</th>
+                  <th>Status</th>
+                  <th>Action</th>
+                </tr>
+              </thead>
+              <tbody id="leadsTableBody"></tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <!-- TAB 3: BLOG MANAGER -->
+      <section class="admin-tab-pane" id="tab-blogs">
+        <div class="admin-grid-2" style="align-items:start;">
+          <div class="admin-panel-card">
+            <h3 id="blogFormHeading">Publish / Edit Blog Post</h3>
+            <form id="blogEditorForm">
+              <input type="hidden" id="blogId">
+              <div class="admin-field">
+                <label for="blogTitle">Article Title *</label>
+                <input type="text" id="blogTitle" required placeholder="e.g., 24-Hour Port Decantation Checklist">
+              </div>
+              <div class="admin-grid-2">
+                <div class="admin-field">
+                  <label for="blogCategory">Category</label>
+                  <input type="text" id="blogCategory" value="Supply Chain" placeholder="Port Demurrage Strategy">
+                </div>
+                <div class="admin-field">
+                  <label for="blogDateBadge">Date Badge</label>
+                  <input type="text" id="blogDateBadge" value="DEC 2026" placeholder="DEC 2026">
+                </div>
+              </div>
+              <div class="admin-grid-2">
+                <div class="admin-field">
+                  <label for="blogImage">Cover Image Path / URL</label>
+                  <input type="text" id="blogImage" value="assest/images/hero_supply_chain.jpg">
+                </div>
+                <div class="admin-field">
+                  <label for="blogStatus">Visibility</label>
+                  <select id="blogStatus">
+                    <option value="published">Published (Live on Website)</option>
+                    <option value="draft">Draft (Hidden)</option>
+                  </select>
+                </div>
+              </div>
+              <div class="admin-field">
+                <label for="blogSnippet">Short Summary (Card Excerpt) *</label>
+                <textarea id="blogSnippet" rows="2" required placeholder="Concise summary displayed on the blog card..."></textarea>
+              </div>
+              <div class="admin-field">
+                <label for="blogContent">Full Article Content</label>
+                <textarea id="blogContent" rows="5" placeholder="Full article text shown when opened..."></textarea>
+              </div>
+              <div class="admin-field">
+                <label for="blogSeoTitle">SEO Meta Title</label>
+                <input type="text" id="blogSeoTitle" placeholder="Custom SEO title for search engines">
+              </div>
+              <div class="admin-field">
+                <label for="blogSeoDesc">SEO Meta Description</label>
+                <textarea id="blogSeoDesc" rows="2" placeholder="Search snippet description (150-160 chars)"></textarea>
+              </div>
+              <div style="display:flex;gap:10px;flex-wrap:wrap;">
+                <button type="submit" class="admin-btn admin-btn-primary"><i class="fa-solid fa-floppy-disk"></i> Save Blog Post</button>
+                <button type="button" class="admin-btn admin-btn-outline" id="resetBlogFormBtn">New Post</button>
+              </div>
+            </form>
+          </div>
+
+          <div class="admin-panel-card">
+            <h3>Published &amp; Draft Articles</h3>
+            <div id="blogsListWrap" style="display:flex;flex-direction:column;gap:12px;"></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- TAB 4: WEBSITE & SEO CONTROLS -->
+      <section class="admin-tab-pane" id="tab-site">
+        <form id="siteConfigForm">
+          <div class="admin-panel-card">
+            <h3>Global Website &amp; Mail Routing Controls</h3>
+            <div class="admin-grid-2">
+              <div class="admin-field">
+                <label for="cfgLeadEmail">Lead &amp; Consultation Mail Recipient *</label>
+                <input type="email" id="cfgLeadEmail" required>
+              </div>
+              <div class="admin-field">
+                <label for="cfgPhone">Contact Phone</label>
+                <input type="text" id="cfgPhone">
+              </div>
+              <div class="admin-field">
+                <label for="cfgWhatsapp">WhatsApp Number (digits only)</label>
+                <input type="text" id="cfgWhatsapp">
+              </div>
+              <div class="admin-field">
+                <label for="cfgPorts">Port Corridors Summary</label>
+                <input type="text" id="cfgPorts">
+              </div>
+            </div>
+            <div class="admin-field">
+              <label for="cfgAddress">Registered HQ Address</label>
+              <input type="text" id="cfgAddress">
+            </div>
+            <div class="admin-field">
+              <label for="cfgHeroTitle">Home Hero Title Override</label>
+              <input type="text" id="cfgHeroTitle">
+            </div>
+            <div class="admin-field">
+              <label for="cfgHeroSub">Home Hero Subtitle Override</label>
+              <textarea id="cfgHeroSub" rows="2"></textarea>
+            </div>
+          </div>
+
+          <div class="admin-panel-card">
+            <h3>SEO Meta Tag Controls (Home, Services, About)</h3>
+            <div class="admin-grid-2">
+              <div class="admin-field">
+                <label for="seoIndexTitle">Home Page SEO Title</label>
+                <input type="text" id="seoIndexTitle">
+              </div>
+              <div class="admin-field">
+                <label for="seoIndexDesc">Home Page Meta Description</label>
+                <input type="text" id="seoIndexDesc">
+              </div>
+              <div class="admin-field">
+                <label for="seoServicesTitle">Services Page SEO Title</label>
+                <input type="text" id="seoServicesTitle">
+              </div>
+              <div class="admin-field">
+                <label for="seoServicesDesc">Services Page Meta Description</label>
+                <input type="text" id="seoServicesDesc">
+              </div>
+              <div class="admin-field">
+                <label for="seoAboutTitle">About Page SEO Title</label>
+                <input type="text" id="seoAboutTitle">
+              </div>
+              <div class="admin-field">
+                <label for="seoAboutDesc">About Page Meta Description</label>
+                <input type="text" id="seoAboutDesc">
+              </div>
+            </div>
+            <div class="admin-field">
+              <label for="cfgNewPassword">Change Admin Password (optional, min 6 chars)</label>
+              <input type="password" id="cfgNewPassword" placeholder="Leave blank to keep current password">
+            </div>
+            <button type="submit" class="admin-btn admin-btn-primary"><i class="fa-solid fa-check"></i> Save All Site &amp; SEO Settings</button>
+          </div>
+        </form>
+      </section>
+    </main>
+  </div>
+
+  <div class="admin-toast" id="adminToast"></div>
+
+  <script>
+    (() => {
+      const api = async (action, payload = null) => {
+        const opts = payload
+          ? { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(payload) }
+          : { method: 'GET' };
+        const res = await fetch(`api/admin-api.php?action=${encodeURIComponent(action)}`, opts);
+        return res.json();
+      };
+
+      const toast = (msg) => {
+        const el = document.getElementById('adminToast');
+        el.textContent = msg;
+        el.classList.add('is-show');
+        setTimeout(() => el.classList.remove('is-show'), 2800);
+      };
+
+      let state = { analytics: {}, leads: [], blogs: [], config: {} };
+
+      const renderDashboard = () => {
+        const a = state.analytics || {};
+        const views = Number(a.totalPageViews || 0);
+        const clicks = Number(a.totalCtaClicks || 0);
+        const leadsCount = Number(state.leads?.length || a.totalFormSubmissions || 0);
+        const conv = views > 0 ? ((leadsCount / views) * 100).toFixed(1) + '%' : '0%';
+
+        document.getElementById('kpiViews').textContent = views;
+        document.getElementById('kpiClicks').textContent = clicks;
+        document.getElementById('kpiLeads').textContent = leadsCount;
+        document.getElementById('kpiConv').textContent = conv;
+
+        const pages = a.pages || {};
+        const maxP = Math.max(1, ...Object.values(pages).map(Number));
+        document.getElementById('pageReachList').innerHTML = Object.keys(pages).length
+          ? Object.entries(pages).map(([k, v]) => `
+              <div class="reach-bar-row">
+                <span>${k}</span>
+                <div class="reach-bar-track"><div class="reach-bar-fill" style="width:${(Number(v)/maxP)*100}%"></div></div>
+                <strong>${v}</strong>
+              </div>`).join('')
+          : '<p style="color:#64748b;font-size:13px;">No page views recorded yet.</p>';
+
+        const ctas = a.ctaClicks || {};
+        const maxC = Math.max(1, ...Object.values(ctas).map(Number));
+        document.getElementById('ctaClickList').innerHTML = Object.keys(ctas).length
+          ? Object.entries(ctas).sort((x, y) => y[1] - x[1]).slice(0, 6).map(([k, v]) => `
+              <div class="reach-bar-row">
+                <span>${k}</span>
+                <div class="reach-bar-track"><div class="reach-bar-fill" style="width:${(Number(v)/maxC)*100}%"></div></div>
+                <strong>${v}</strong>
+              </div>`).join('')
+          : '<p style="color:#64748b;font-size:13px;">No CTA clicks recorded yet.</p>';
+
+        // Leads Table
+        const tbody = document.getElementById('leadsTableBody');
+        tbody.innerHTML = state.leads.length
+          ? state.leads.map(l => `
+              <tr>
+                <td>${(l.createdAt || '').slice(0, 10)}</td>
+                <td><span class="admin-badge">${l.formType || 'Enquiry'}</span></td>
+                <td><strong>${l.name || ''}</strong><br><small>${l.email || ''}</small><br><small>${l.phone || ''}</small></td>
+                <td>${l.serviceTopic || '—'}${l.company ? `<br><small>${l.company}</small>` : ''}</td>
+                <td>${l.meetingDate || '—'}<br><small>${l.meetingTime || ''}</small></td>
+                <td style="max-width:240px;">${l.message || '—'}</td>
+                <td>
+                  <select onchange="window.__updateLeadStatus('${l.id}', this.value)" style="padding:5px 8px;border-radius:8px;border:1px solid #cbd5e1;font-size:12px;">
+                    ${['New', 'Contacted', 'Scheduled', 'Closed'].map(s => `<option value="${s}" ${l.status === s ? 'selected' : ''}>${s}</option>`).join('')}
+                  </select>
+                </td>
+                <td><button class="admin-btn admin-btn-danger" style="padding:6px 10px;" onclick="window.__deleteLead('${l.id}')"><i class="fa-solid fa-trash"></i></button></td>
+              </tr>`).join('')
+          : '<tr><td colspan="8" style="text-align:center;color:#64748b;padding:24px;">No enquiries or consultations yet.</td></tr>';
+
+        // Blogs List
+        const blogsWrap = document.getElementById('blogsListWrap');
+        blogsWrap.innerHTML = state.blogs.map(b => `
+          <div style="border:1px solid #e2e8f0;border-radius:12px;padding:14px;display:flex;justify-content:space-between;gap:12px;align-items:flex-start;">
+            <div>
+              <span class="admin-badge ${b.status === 'published' ? 'is-published' : 'is-draft'}">${b.status || 'published'}</span>
+              <span class="admin-badge">${b.category || ''}</span>
+              <h4 style="margin:8px 0 4px;font-size:14.5px;">${b.title}</h4>
+              <p style="margin:0;font-size:12.5px;color:#64748b;">${b.snippet || ''}</p>
+            </div>
+            <div style="display:flex;gap:6px;flex-shrink:0;">
+              <button class="admin-btn admin-btn-outline" style="padding:6px 10px;" onclick="window.__editBlog('${b.id}')"><i class="fa-solid fa-pen"></i></button>
+              <button class="admin-btn admin-btn-danger" style="padding:6px 10px;" onclick="window.__deleteBlog('${b.id}')"><i class="fa-solid fa-trash"></i></button>
+            </div>
+          </div>`).join('');
+
+        // Config Form
+        const c = state.config || {};
+        document.getElementById('cfgLeadEmail').value = c.leadRecipientEmail || '';
+        document.getElementById('cfgPhone').value = c.contactPhone || '';
+        document.getElementById('cfgWhatsapp').value = c.whatsappNumber || '';
+        document.getElementById('cfgPorts').value = c.portsSummary || '';
+        document.getElementById('cfgAddress').value = c.hqAddress || '';
+        document.getElementById('cfgHeroTitle').value = c.heroTitle || '';
+        document.getElementById('cfgHeroSub').value = c.heroSubtitle || '';
+        const seo = c.seo || {};
+        document.getElementById('seoIndexTitle').value = seo.index?.title || '';
+        document.getElementById('seoIndexDesc').value = seo.index?.description || '';
+        document.getElementById('seoServicesTitle').value = seo.services?.title || '';
+        document.getElementById('seoServicesDesc').value = seo.services?.description || '';
+        document.getElementById('seoAboutTitle').value = seo.about?.title || '';
+        document.getElementById('seoAboutDesc').value = seo.about?.description || '';
+      };
+
+      const loadDashboard = async () => {
+        const res = await api('dashboard');
+        if (res.success) {
+          state = res;
+          renderDashboard();
+        }
+      };
+
+      window.__updateLeadStatus = async (id, status) => {
+        const res = await api('update_lead_status', { id, status });
+        if (res.success) {
+          state.leads = res.leads;
+          toast('Lead status updated');
+        }
+      };
+
+      window.__deleteLead = async (id) => {
+        if (!confirm('Delete this lead?')) return;
+        const res = await api('delete_lead', { id });
+        if (res.success) {
+          state.leads = res.leads;
+          renderDashboard();
+          toast('Lead deleted');
+        }
+      };
+
+      window.__editBlog = (id) => {
+        const b = state.blogs.find(x => x.id === id);
+        if (!b) return;
+        document.getElementById('blogId').value = b.id;
+        document.getElementById('blogTitle').value = b.title || '';
+        document.getElementById('blogCategory').value = b.category || '';
+        document.getElementById('blogDateBadge').value = b.dateBadge || '';
+        document.getElementById('blogImage').value = b.image || '';
+        document.getElementById('blogStatus').value = b.status || 'published';
+        document.getElementById('blogSnippet').value = b.snippet || '';
+        document.getElementById('blogContent').value = b.content || '';
+        document.getElementById('blogSeoTitle').value = b.seoTitle || '';
+        document.getElementById('blogSeoDesc').value = b.seoDescription || '';
+        document.getElementById('blogFormHeading').textContent = 'Edit Blog Post';
+      };
+
+      window.__deleteBlog = async (id) => {
+        if (!confirm('Delete this blog article?')) return;
+        const res = await api('delete_blog', { id });
+        if (res.success) {
+          state.blogs = res.blogs;
+          renderDashboard();
+          toast('Blog article deleted');
+        }
+      };
+
+      document.getElementById('resetBlogFormBtn').addEventListener('click', () => {
+        document.getElementById('blogEditorForm').reset();
+        document.getElementById('blogId').value = '';
+        document.getElementById('blogFormHeading').textContent = 'Publish / Edit Blog Post';
+      });
+
+      document.getElementById('blogEditorForm').addEventListener('submit', async (e) => {
+        e.preventDefault();
+        const res = await api('save_blog', {
+          id: document.getElementById('blogId').value,
+          title: document.getElementById('blogTitle').value,
+          category: document.getElementById('blogCategory').value,
+          dateBadge: document.getElementById('blogDateBadge').value,
+          image: document.getElementById('blogImage').value,
+          status: document.getElementById('blogStatus').value,
+          snippet: document.getElementById('blogSnippet').value,
+          content: document.getElementById('blogContent').value,
+          seoTitle: document.getElementById('blogSeoTitle').value,
+          seoDescription: document.getElementById('blogSeoDesc').value
+        });
+        if (res.success) {
+          state.blogs = res.blogs;
+          document.getElementById('resetBlogFormBtn').click();
+          renderDashboard();
+          toast('Blog post saved and synced!');
+        }
+      });
+
+      document.getElementById('siteConfigForm').addEventListener('submit', async (e) => {
+        e.preventDefault();
+        const payload = {
+          leadRecipientEmail: document.getElementById('cfgLeadEmail').value,
+          contactPhone: document.getElementById('cfgPhone').value,
+          whatsappNumber: document.getElementById('cfgWhatsapp').value,
+          portsSummary: document.getElementById('cfgPorts').value,
+          hqAddress: document.getElementById('cfgAddress').value,
+          heroTitle: document.getElementById('cfgHeroTitle').value,
+          heroSubtitle: document.getElementById('cfgHeroSub').value,
+          newPassword: document.getElementById('cfgNewPassword').value,
+          seo: {
+            index: {
+              title: document.getElementById('seoIndexTitle').value,
+              description: document.getElementById('seoIndexDesc').value
+            },
+            services: {
+              title: document.getElementById('seoServicesTitle').value,
+              description: document.getElementById('seoServicesDesc').value
+            },
+            about: {
+              title: document.getElementById('seoAboutTitle').value,
+              description: document.getElementById('seoAboutDesc').value
+            }
+          }
+        };
+        const res = await api('save_config', payload);
+        if (res.success) {
+          state.config = res.config;
+          document.getElementById('cfgNewPassword').value = '';
+          toast('Website & SEO settings saved!');
+        }
+      });
+
+      document.getElementById('exportLeadsBtn').addEventListener('click', () => {
+        const headers = ['Date', 'Type', 'Name', 'Email', 'Phone', 'Company', 'Service', 'PreferredDate', 'TimeSlot', 'Status', 'Message'];
+        const rows = state.leads.map(l => [
+          l.createdAt, l.formType, l.name, l.email, l.phone, l.company, l.serviceTopic, l.meetingDate, l.meetingTime, l.status, (l.message || '').replace(/\n/g, ' ')
+        ].map(v => `"${String(v || '').replace(/"/g, '""')}"`).join(','));
+        const csv = [headers.join(','), ...rows].join('\n');
+        const blob = new Blob([csv], { type: 'text/csv;charset=utf-8;' });
+        const a = document.createElement('a');
+        a.href = URL.createObjectURL(blob);
+        a.download = `thinmargin-leads-${new Date().toISOString().slice(0, 10)}.csv`;
+        a.click();
+      });
+
+      document.querySelectorAll('.admin-nav-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          document.querySelectorAll('.admin-nav-btn').forEach(b => b.classList.remove('is-active'));
+          document.querySelectorAll('.admin-tab-pane').forEach(p => p.classList.remove('is-active'));
+          btn.classList.add('is-active');
+          document.getElementById(`tab-${btn.dataset.tab}`).classList.add('is-active');
+          document.getElementById('adminPageHeading').textContent = btn.textContent.trim();
+        });
+      });
+
+      document.getElementById('refreshDashboardBtn').addEventListener('click', () => {
+        loadDashboard();
+        toast('Dashboard refreshed');
+      });
+
+      document.getElementById('adminLoginForm').addEventListener('submit', async (e) => {
+        e.preventDefault();
+        const err = document.getElementById('loginErrorMsg');
+        err.style.display = 'none';
+        const res = await api('login', { password: document.getElementById('adminPasswordInput').value });
+        if (res.success) {
+          document.getElementById('adminLoginScreen').style.display = 'none';
+          document.getElementById('adminApp').style.display = 'grid';
+          loadDashboard();
+        } else {
+          err.textContent = res.message || 'Invalid password';
+          err.style.display = 'block';
+        }
+      });
+
+      document.getElementById('adminLogoutBtn').addEventListener('click', async () => {
+        await api('logout');
+        location.reload();
+      });
+
+      api('me').then(res => {
+        if (res.authenticated) {
+          document.getElementById('adminLoginScreen').style.display = 'none';
+          document.getElementById('adminApp').style.display = 'grid';
+          loadDashboard();
+        }
+      });
+    })();
+  </script>
+</body>
+</html>

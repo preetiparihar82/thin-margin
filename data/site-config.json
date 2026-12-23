@@ -1,0 +1,46 @@
+{
+  "brandName": "Thin Margin",
+  "leadRecipientEmail": "info@thethinmargin.com",
+  "contactPhone": "+91 22 6123 4567",
+  "whatsappNumber": "912261234567",
+  "hqAddress": "131- Riddhi Siddhi Nagar 1, Revenue Village, Kunhari, Kota - 324001",
+  "portsSummary": "Mundra • Kandla • Ahmedabad • Nhava Sheva",
+  "announcementText": "24-Hour Port Decantation & Institutional Supply Chain Stewardship Across India",
+  "heroTitle": "Institutional Supply Chain & Warehouse Stewardship",
+  "heroSubtitle": "24-hour seaport container decantation, RFID-indexed laydown yards, and real-time SAP S/4HANA reconciliation.",
+  "consultationSlots": [
+    "09:00 AM",
+    "10:00 AM",
+    "11:00 AM",
+    "12:00 PM",
+    "01:00 PM",
+    "02:00 PM",
+    "03:00 PM",
+    "04:00 PM",
+    "05:00 PM",
+    "06:00 PM",
+    "07:00 PM",
+    "08:00 PM"
+  ],
+  "seo": {
+    "index": {
+      "title": "Thin Margin | Institutional Supply Chain, Warehouse & Port Logistics India",
+      "description": "Thin Margin delivers 24-hour port container decantation, 100+ acre EPC laydown yard stewardship, third-party store management, and real-time SAP S/4HANA stock reconciliation across India.",
+      "keywords": "warehouse management India, port decantation Mundra Kandla, third party store management, SAP S/4HANA MIGO reconciliation, EPC laydown yard stewardship, Thin Margin",
+      "ogImage": "assest/images/hero_supply_chain.jpg"
+    },
+    "services": {
+      "title": "Services | Warehouse, Material Management, SAP & Logistics — Thin Margin",
+      "description": "Explore Thin Margin's 9 end-to-end supply chain services: warehouse & stores management, inventory control, SAP/ERP sync, port clearance, EHS compliance, and digital operations.",
+      "keywords": "warehouse services India, material inventory management, SAP ERP supply chain, EXIM port clearance, EHS warehouse compliance, Thin Margin services",
+      "ogImage": "assest/img/cta_warehouse_ops.jpg"
+    },
+    "about": {
+      "title": "About Us | Thin Margin — Supply Chain & Industrial Yard Leadership",
+      "description": "Learn about Thin Margin's operating principles, leadership, pan-India port corridors, and zero-demurrage industrial warehousing execution.",
+      "keywords": "about Thin Margin, industrial warehousing India, supply chain leadership, Mundra Kandla Nhava Sheva logistics",
+      "ogImage": "assest/images/hero_supply_chain.jpg"
+    }
+  },
+  "adminPasswordHash": "0c7e6a7d4fa7fd5245aef1fda441c3e3a3deaa273d7b4029a3ab3c1f0bbcc2de"
+}

@@ -5,6 +5,32 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
   <meta http-equiv="X-UA-Compatible" content="ie=edge">
   <title>Thin Margin - Supply Chain, Laydown Yards &amp; Warehouse Management</title>
+  <meta name="description" content="Thin Margin delivers 24-hour port container decantation, 100+ acre EPC laydown yard stewardship, third-party store management, and real-time SAP S/4HANA stock reconciliation across India.">
+  <meta name="keywords" content="warehouse management India, port decantation Mundra Kandla, third party store management, SAP S/4HANA MIGO reconciliation, EPC laydown yard stewardship, Thin Margin">
+  <meta name="robots" content="index, follow">
+  <link rel="canonical" href="https://thethinmargin.com/">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Thin Margin | Institutional Supply Chain &amp; Warehouse Stewardship">
+  <meta property="og:description" content="24-hour seaport decantation, RFID-indexed laydown yards, and zero-variance SAP S/4HANA store operations across India.">
+  <meta property="og:image" content="assest/images/hero_supply_chain.jpg">
+  <meta name="twitter:card" content="summary_large_image">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Organization",
+    "name": "Thin Margin",
+    "url": "https://thethinmargin.com/",
+    "logo": "https://thethinmargin.com/assest/images/thin_margin_logo_tight.png",
+    "telephone": "+91-22-6123-4567",
+    "address": {
+      "@type": "PostalAddress",
+      "streetAddress": "131- Riddhi Siddhi Nagar 1, Revenue Village, Kunhari",
+      "addressLocality": "Kota",
+      "postalCode": "324001",
+      "addressCountry": "IN"
+    }
+  }
+  </script>
   
   <!-- Favicon -->
   <link rel="icon" type="image/jpeg" href="assest/images/thin_margin_favicon.jpeg">
@@ -1824,8 +1850,22 @@
                 <input type="date" id="consultDate" name="meeting_date" required placeholder="dd-mm-yyyy">
               </div>
               <div class="form-group">
-                <label for="consultTime">Time of Meeting *</label>
-                <input type="time" id="consultTime" name="meeting_time" required placeholder="--:--">
+                <label for="consultTime">Time Slot (9 AM - 8 PM) *</label>
+                <select id="consultTime" name="meeting_time" required>
+                  <option value="">Select time slot...</option>
+                  <option value="09:00 AM">09:00 AM</option>
+                  <option value="10:00 AM">10:00 AM</option>
+                  <option value="11:00 AM">11:00 AM</option>
+                  <option value="12:00 PM">12:00 PM</option>
+                  <option value="01:00 PM">01:00 PM</option>
+                  <option value="02:00 PM">02:00 PM</option>
+                  <option value="03:00 PM">03:00 PM</option>
+                  <option value="04:00 PM">04:00 PM</option>
+                  <option value="05:00 PM">05:00 PM</option>
+                  <option value="06:00 PM">06:00 PM</option>
+                  <option value="07:00 PM">07:00 PM</option>
+                  <option value="08:00 PM">08:00 PM</option>
+                </select>
               </div>
             </div>
 
@@ -1879,7 +1919,8 @@
   <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/MotionPathPlugin.min.js" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
 
   <!-- Main JavaScript File -->
-  <script src="assest/js/main.js?v=137.0"></script>
+  <script src="assest/js/main.js?v=138.0"></script>
+  <script src="assest/js/cms-sync.js?v=1.0" defer></script>
 
 </body>
 </html>

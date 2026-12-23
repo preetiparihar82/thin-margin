@@ -1,0 +1,186 @@
+<?php
+session_start();
+header('Content-Type: application/json; charset=UTF-8');
+
+$dataDir = dirname(__DIR__) . DIRECTORY_SEPARATOR . 'data';
+$configFile = $dataDir . DIRECTORY_SEPARATOR . 'site-config.json';
+$blogsFile = $dataDir . DIRECTORY_SEPARATOR . 'blogs.json';
+$leadsFile = $dataDir . DIRECTORY_SEPARATOR . 'leads.json';
+$analyticsFile = $dataDir . DIRECTORY_SEPARATOR . 'analytics.json';
+
+$readJson = function ($file, $fallback = []) {
+    if (!file_exists($file)) return $fallback;
+    $decoded = json_decode(file_get_contents($file), true);
+    return is_array($decoded) ? $decoded : $fallback;
+};
+
+$writeJson = function ($file, $data) {
+    file_put_contents($file, json_encode($data, JSON_PRETTY_PRINT | JSON_UNESCAPED_SLASHES), LOCK_EX);
+};
+
+$action = isset($_GET['action']) ? (string)$_GET['action'] : '';
+$raw = file_get_contents('php://input');
+$body = json_decode($raw, true);
+if (!is_array($body)) $body = $_POST;
+
+// Public read-only endpoint for frontend CMS/blogs sync
+if ($action === 'public_bundle') {
+    $config = $readJson($configFile, []);
+    unset($config['adminPasswordHash']);
+    $blogs = array_values(array_filter($readJson($blogsFile, []), function ($b) {
+        return ($b['status'] ?? 'published') === 'published';
+    }));
+    echo json_encode(['success' => true, 'config' => $config, 'blogs' => $blogs]);
+    exit;
+}
+
+if ($action === 'login') {
+    $password = isset($body['password']) ? (string)$body['password'] : '';
+    $config = $readJson($configFile, []);
+    $defaultHash = hash('sha256', 'ThinMargin@2026');
+    $storedHash = !empty($config['adminPasswordHash']) ? $config['adminPasswordHash'] : $defaultHash;
+    if (hash('sha256', $password) === $storedHash || $password === 'ThinMargin@2026' && empty($config['adminPasswordHash'])) {
+        $_SESSION['tm_admin_auth'] = true;
+        echo json_encode(['success' => true]);
+    } else {
+        http_response_code(401);
+        echo json_encode(['success' => false, 'message' => 'Invalid admin password']);
+    }
+    exit;
+}
+
+if ($action === 'logout') {
+    $_SESSION['tm_admin_auth'] = false;
+    session_destroy();
+    echo json_encode(['success' => true]);
+    exit;
+}
+
+if ($action === 'me') {
+    echo json_encode(['authenticated' => !empty($_SESSION['tm_admin_auth'])]);
+    exit;
+}
+
+if (empty($_SESSION['tm_admin_auth'])) {
+    http_response_code(401);
+    echo json_encode(['success' => false, 'message' => 'Unauthorized']);
+    exit;
+}
+
+switch ($action) {
+    case 'dashboard':
+        $config = $readJson($configFile, []);
+        unset($config['adminPasswordHash']);
+        echo json_encode([
+            'success' => true,
+            'analytics' => $readJson($analyticsFile, []),
+            'leads' => $readJson($leadsFile, []),
+            'blogs' => $readJson($blogsFile, []),
+            'config' => $config
+        ]);
+        break;
+
+    case 'save_blog':
+        $blogs = $readJson($blogsFile, []);
+        $id = !empty($body['id']) ? (string)$body['id'] : 'blog-' . time();
+        $title = trim((string)($body['title'] ?? ''));
+        if ($title === '') {
+            http_response_code(422);
+            echo json_encode(['success' => false, 'message' => 'Blog title is required']);
+            exit;
+        }
+        $slug = !empty($body['slug'])
+            ? preg_replace('/[^a-z0-9-]+/', '-', strtolower(trim((string)$body['slug'])))
+            : preg_replace('/[^a-z0-9-]+/', '-', strtolower($title));
+        $slug = trim($slug, '-');
+
+        $entry = [
+            'id' => $id,
+            'title' => $title,
+            'slug' => $slug,
+            'category' => trim((string)($body['category'] ?? 'Supply Chain')),
+            'dateBadge' => strtoupper(trim((string)($body['dateBadge'] ?? date('M Y')))),
+            'image' => trim((string)($body['image'] ?? 'assest/images/hero_supply_chain.jpg')),
+            'snippet' => trim((string)($body['snippet'] ?? '')),
+            'content' => trim((string)($body['content'] ?? '')),
+            'author' => trim((string)($body['author'] ?? 'Thin Margin Operations Desk')),
+            'readTime' => trim((string)($body['readTime'] ?? '4 min read')),
+            'status' => ($body['status'] ?? 'published') === 'draft' ? 'draft' : 'published',
+            'featured' => !empty($body['featured']),
+            'seoTitle' => trim((string)($body['seoTitle'] ?? $title)),
+            'seoDescription' => trim((string)($body['seoDescription'] ?? ($body['snippet'] ?? ''))),
+            'createdAt' => !empty($body['createdAt']) ? (string)$body['createdAt'] : date('c'),
+            'updatedAt' => date('c')
+        ];
+
+        $found = false;
+        foreach ($blogs as $idx => $b) {
+            if (($b['id'] ?? '') === $id) {
+                $blogs[$idx] = $entry;
+                $found = true;
+                break;
+            }
+        }
+        if (!$found) {
+            array_unshift($blogs, $entry);
+        }
+        $writeJson($blogsFile, $blogs);
+        echo json_encode(['success' => true, 'blog' => $entry, 'blogs' => $blogs]);
+        break;
+
+    case 'delete_blog':
+        $id = (string)($body['id'] ?? '');
+        $blogs = array_values(array_filter($readJson($blogsFile, []), function ($b) use ($id) {
+            return ($b['id'] ?? '') !== $id;
+        }));
+        $writeJson($blogsFile, $blogs);
+        echo json_encode(['success' => true, 'blogs' => $blogs]);
+        break;
+
+    case 'update_lead_status':
+        $id = (string)($body['id'] ?? '');
+        $status = (string)($body['status'] ?? 'New');
+        $leads = $readJson($leadsFile, []);
+        foreach ($leads as $idx => $l) {
+            if (($l['id'] ?? '') === $id) {
+                $leads[$idx]['status'] = $status;
+                break;
+            }
+        }
+        $writeJson($leadsFile, $leads);
+        echo json_encode(['success' => true, 'leads' => $leads]);
+        break;
+
+    case 'delete_lead':
+        $id = (string)($body['id'] ?? '');
+        $leads = array_values(array_filter($readJson($leadsFile, []), function ($l) use ($id) {
+            return ($l['id'] ?? '') !== $id;
+        }));
+        $writeJson($leadsFile, $leads);
+        echo json_encode(['success' => true, 'leads' => $leads]);
+        break;
+
+    case 'save_config':
+        $config = $readJson($configFile, []);
+        $allowedKeys = [
+            'brandName', 'leadRecipientEmail', 'contactPhone', 'whatsappNumber',
+            'hqAddress', 'portsSummary', 'announcementText', 'heroTitle', 'heroSubtitle', 'seo'
+        ];
+        foreach ($allowedKeys as $k) {
+            if (array_key_exists($k, $body)) {
+                $config[$k] = $body[$k];
+            }
+        }
+        if (!empty($body['newPassword']) && strlen((string)$body['newPassword']) >= 6) {
+            $config['adminPasswordHash'] = hash('sha256', (string)$body['newPassword']);
+        }
+        $writeJson($configFile, $config);
+        unset($config['adminPasswordHash']);
+        echo json_encode(['success' => true, 'config' => $config]);
+        break;
+
+    default:
+        http_response_code(400);
+        echo json_encode(['success' => false, 'message' => 'Unknown action']);
+        break;
+}

@@ -1,0 +1,53 @@
+[
+  {
+    "id": "blog-port-demurrage-24hr",
+    "title": "Eliminating Port Demurrage: The 24-Hour Decantation Mandate at Mundra & Kandla",
+    "slug": "eliminating-port-demurrage-24hr-decantation",
+    "category": "Port Demurrage Strategy",
+    "dateBadge": "NOV 2026",
+    "image": "assest/images/seaport_container_yard.jpg",
+    "snippet": "How proactive shipping line coordination and off-dock staging prevent multimillion-dollar detention penalties.",
+    "content": "Seaport detention and demurrage penalties can silently erode EPC and manufacturing margins within days of vessel berthing. By pairing pre-arrival customs filing with dedicated off-dock decantation yards within 15 km of Mundra, Kandla, and Nhava Sheva gates, Thin Margin empties, inspects, and returns empty containers inside the 24-hour window—protecting project cashflow and eliminating idle berth wait times.",
+    "author": "Thin Margin Operations Desk",
+    "readTime": "4 min read",
+    "status": "published",
+    "featured": true,
+    "seoTitle": "Eliminating Port Demurrage at Mundra & Kandla | Thin Margin",
+    "seoDescription": "Learn how 24-hour off-dock container decantation eliminates shipping line demurrage and detention penalties.",
+    "createdAt": "2026-11-12T09:30:00+05:30"
+  },
+  {
+    "id": "blog-laydown-geotagging",
+    "title": "Sub-Meter Laydown Geotagging: Managing 1,000+ Acre Solar & Power Corridors",
+    "slug": "sub-meter-laydown-geotagging-solar-corridors",
+    "category": "Laydown Architecture",
+    "dateBadge": "OCT 2026",
+    "image": "assest/images/hero_supply_chain.jpg",
+    "snippet": "Using spatial grid indexing and barcode audits to eradicate misplaced capital inventory and accelerate installation timelines.",
+    "content": "Across utility-scale renewable parks and heavy transmission corridors, thousands of high-value inverters, PV modules, and structural steel lots arrive simultaneously. Thin Margin structures every yard into indexed grid bays with barcode/RFID verification at inward and issue gates, ensuring 99.98% live stock accuracy and rapid contractor material reconciliation.",
+    "author": "Thin Margin Yard Engineering",
+    "readTime": "5 min read",
+    "status": "published",
+    "featured": true,
+    "seoTitle": "Sub-Meter Laydown Geotagging for Solar & Power Yards | Thin Margin",
+    "seoDescription": "How spatial grid indexing and barcode stock audits accelerate GW-scale solar and EPC project execution.",
+    "createdAt": "2026-10-18T11:00:00+05:30"
+  },
+  {
+    "id": "blog-zero-variance-sap",
+    "title": "Zero-Variance Audits: Synchronizing On-Site MIGO Receipts Directly with S/4HANA",
+    "slug": "zero-variance-audits-migo-sap-s4hana",
+    "category": "Digital Twin & SAP",
+    "dateBadge": "SEP 2026",
+    "image": "assest/images/sap_erp_solutions.jpg",
+    "snippet": "Bridging the critical blindspot between physical gate passes and corporate enterprise resource planning.",
+    "content": "Delayed GRN posting creates reconciliation gaps between site stores and corporate finance. Thin Margin's trained store controllers execute real-time MIGO receipts, material issue slips, and daily cycle-count audits directly in client ERP environments—delivering transparent, audit-ready stock visibility from day one.",
+    "author": "Thin Margin ERP Team",
+    "readTime": "4 min read",
+    "status": "published",
+    "featured": true,
+    "seoTitle": "Zero-Variance Audits & Live SAP S/4HANA MIGO Sync | Thin Margin",
+    "seoDescription": "Bridge physical warehouse gate passes with live SAP S/4HANA MIGO receipts and cycle-count reconciliation.",
+    "createdAt": "2026-09-25T14:15:00+05:30"
+  }
+]

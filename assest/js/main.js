@@ -677,6 +677,10 @@ function initThinMargin() {
       const contactSelect = document.getElementById('cEnquiry');
       if (contactSelect) contactSelect.value = enquiryTopic;
     }
+    const consultDateInput = document.getElementById('consultDate');
+    if (consultDateInput) {
+      consultDateInput.min = new Date().toISOString().split('T')[0];
+    }
     consultModal.classList.add('open');
     document.body.style.overflow = 'hidden';
   };
@@ -715,13 +719,34 @@ function initThinMargin() {
     }
   });
 
+  const postLeadToMail = async (formEl, formType) => {
+    const fd = new FormData(formEl);
+    const payload = { form_type: formType, page_url: window.location.href };
+    fd.forEach((val, key) => { payload[key] = val; });
+    try {
+      const res = await fetch('api/submit-lead.php', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(payload)
+      });
+      return res.ok ? await res.json() : { success: false };
+    } catch (_) {
+      return { success: false };
+    }
+  };
+
   // Handle Enquiry Form Submit
   const enquiryForm = document.getElementById('enquiryForm');
   if (enquiryForm) {
-    enquiryForm.addEventListener('submit', (e) => {
+    enquiryForm.addEventListener('submit', async (e) => {
       e.preventDefault();
       const submitBtn = enquiryForm.querySelector('button[type="submit"]');
       const origHtml = submitBtn ? submitBtn.innerHTML : '';
+      if (submitBtn) {
+        submitBtn.disabled = true;
+        submitBtn.innerHTML = '<span>SENDING ENQUIRY...</span>';
+      }
+      await postLeadToMail(enquiryForm, 'Service Enquiry');
       if (submitBtn) {
         submitBtn.innerHTML = '<span>ENQUIRY RECEIVED! WE WILL CONTACT YOU.</span>';
         submitBtn.style.backgroundColor = '#10b981';
@@ -730,20 +755,26 @@ function initThinMargin() {
         closeDrawer();
         enquiryForm.reset();
         if (submitBtn) {
+          submitBtn.disabled = false;
           submitBtn.innerHTML = origHtml;
           submitBtn.style.backgroundColor = '';
         }
-      }, 2500);
+      }, 2200);
     });
   }
 
   // Handle Free Consultation Form Submit
   const consultationForm = document.getElementById('consultationForm');
   if (consultationForm) {
-    consultationForm.addEventListener('submit', (e) => {
+    consultationForm.addEventListener('submit', async (e) => {
       e.preventDefault();
       const submitBtn = consultationForm.querySelector('button[type="submit"]');
       const origHtml = submitBtn ? submitBtn.innerHTML : '';
+      if (submitBtn) {
+        submitBtn.disabled = true;
+        submitBtn.innerHTML = '<span>BOOKING CONSULTATION...</span>';
+      }
+      await postLeadToMail(consultationForm, 'Free Consultation');
       if (submitBtn) {
         submitBtn.innerHTML = '<span>CONSULTATION SCHEDULED! CHECK YOUR EMAIL.</span>';
         submitBtn.style.backgroundColor = '#10b981';
@@ -752,10 +783,11 @@ function initThinMargin() {
         closeDrawer();
         consultationForm.reset();
         if (submitBtn) {
+          submitBtn.disabled = false;
           submitBtn.innerHTML = origHtml;
           submitBtn.style.backgroundColor = '';
         }
-      }, 2500);
+      }, 2200);
     });
   }
 
@@ -1219,6 +1251,8 @@ function initThinMargin() {
       if (contactStatus) {
         contactStatus.innerHTML = '<span style="color: #ee2130; display: inline-flex; align-items: center; gap: 6px; font-weight: 600;"><i class="fa-solid fa-plane-departure fa-beat"></i> Launching inquiry dispatch...</span>';
       }
+
+      postLeadToMail(contactSectionForm, 'Contact Form');
 
       // 2. Flight Duration & Mission Landed Success State
       setTimeout(() => {
