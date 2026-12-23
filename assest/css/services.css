@@ -1752,7 +1752,7 @@
 .process-cta-content {
   position: relative;
   z-index: 2;
-  max-width: 640px;
+  max-width: 600px;
 }
 
 .process-cta-pill {
@@ -1827,34 +1827,10 @@
   transform: translateY(-1px);
 }
 
-.process-cta-right {
-  position: relative;
-  z-index: 2;
-  display: flex;
-  align-items: center;
-  gap: 24px;
-}
-
-.process-cta-svg {
-  width: 190px;
-  height: auto;
-  flex-shrink: 0;
-  opacity: 0.92;
-  transition: transform 0.35s ease, opacity 0.35s ease;
-}
-
-.process-cta-bar:hover .process-cta-svg {
-  transform: translateY(-2px) scale(1.03);
-  opacity: 1;
-}
-
-.cta-svg-flow {
-  animation: procDashFlow 2.2s linear infinite;
-}
-
 .process-cta-actions {
   position: relative;
   z-index: 2;
+  margin-top: 22px;
   display: flex;
   flex-wrap: wrap;
   align-items: center;
@@ -1866,11 +1842,6 @@
     flex-direction: column;
     align-items: flex-start;
     padding: 28px 24px;
-  }
-
-  .process-cta-right {
-    width: 100%;
-    justify-content: space-between;
   }
 }
 
@@ -2129,12 +2100,6 @@
   .process-quad-grid {
     grid-template-columns: 1fr;
     gap: 64px;
-  }
-
-  .process-cta-right {
-    flex-direction: column;
-    align-items: flex-start;
-    gap: 16px;
   }
 
   .process-cta-bg-img {
