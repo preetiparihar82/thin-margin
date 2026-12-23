@@ -660,7 +660,7 @@ function initThinMargin() {
   tabBtnEnquiry?.addEventListener('click', () => switchDrawerTab('enquiry'));
   tabBtnConsultation?.addEventListener('click', () => switchDrawerTab('consultation'));
 
-  const openDrawer = (tabName) => {
+  const openDrawer = (tabName, enquiryTopic) => {
     if (!consultModal) return;
     // Close mobile navigation drawer if open so modal appears cleanly
     const tmNavEl = document.querySelector('.tm-nav');
@@ -671,6 +671,12 @@ function initThinMargin() {
       document.body.classList.remove('mobile-nav-lock');
     }
     switchDrawerTab(tabName || 'enquiry');
+    if (enquiryTopic) {
+      const drawerSelect = document.getElementById('enquiryServiceTopic');
+      if (drawerSelect) drawerSelect.value = enquiryTopic;
+      const contactSelect = document.getElementById('cEnquiry');
+      if (contactSelect) contactSelect.value = enquiryTopic;
+    }
     consultModal.classList.add('open');
     document.body.style.overflow = 'hidden';
   };
@@ -688,7 +694,8 @@ function initThinMargin() {
     btn.addEventListener('click', (e) => {
       e.preventDefault();
       const targetTab = btn.getAttribute('data-drawer-tab') || (btn.classList.contains('btn-hero-secondary') ? 'consultation' : 'enquiry');
-      openDrawer(targetTab);
+      const enquiryTopic = btn.getAttribute('data-enquiry-topic') || '';
+      openDrawer(targetTab, enquiryTopic);
     });
   });
 
