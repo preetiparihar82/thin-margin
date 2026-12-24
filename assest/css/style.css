@@ -2737,7 +2737,7 @@ div[id] {
 
 .ref-rating-big {
   font-family: var(--font-heading);
-  font-size: 56px;
+  font-size: 58px;
   font-weight: 900;
   line-height: 1;
   color: #0f172a;
@@ -2769,7 +2769,7 @@ div[id] {
 
 .ref-rating-row {
   display: grid;
-  grid-template-columns: 18px 1fr;
+  grid-template-columns: 20px 1fr;
   align-items: center;
   gap: 8px;
 }
@@ -2779,7 +2779,7 @@ div[id] {
   align-items: center;
   justify-content: flex-end;
   font-family: var(--font-number);
-  font-size: 15.5px;
+  font-size: 17.5px;
   font-weight: 900;
   color: #0f172a;
 }
