@@ -1841,6 +1841,12 @@
   gap: 12px;
 }
 
+.process-cta-primary {
+  display: inline-flex !important;
+  visibility: visible !important;
+  opacity: 1 !important;
+}
+
 @media (max-width: 991px) {
   .process-cta-bar {
     flex-direction: column;
