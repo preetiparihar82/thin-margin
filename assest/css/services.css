@@ -613,10 +613,10 @@
   .sector-strip-panel,
   .sector-strip-panel.is-expanded {
     flex: none;
-    height: 110px;
+    height: 145px;
   }
   .sector-strip-panel.is-expanded {
-    height: 260px;
+    height: 310px;
   }
 }
 
