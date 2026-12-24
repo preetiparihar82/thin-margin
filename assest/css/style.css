@@ -2690,6 +2690,89 @@ div[id] {
 /* ==========================================================================
    12. CLIENT TESTIMONIALS (EXACT REFERENCE DESIGN WITH WEBSITE BRAND GRADIENT)
    ========================================================================== */
+/* ==========================================================================
+   5.0 RATING SUMMARY & BREAKDOWN WIDGET (TESTIMONIALS)
+   ========================================================================== */
+.ref-rating-summary-card {
+  max-width: 580px;
+  margin: 0 auto 38px;
+  padding: 24px 32px;
+  border-radius: 20px;
+  background: #ffffff;
+  border: 1px solid #eef2f7;
+  box-shadow: 0 14px 36px rgba(15, 23, 42, 0.05);
+  display: grid;
+  grid-template-columns: auto 1fr;
+  align-items: center;
+  gap: 34px;
+}
+
+.ref-rating-score-box {
+  text-align: center;
+}
+
+.ref-rating-big {
+  font-family: var(--font-heading);
+  font-size: 54px;
+  font-weight: 900;
+  line-height: 1;
+  color: #111827;
+  letter-spacing: -0.03em;
+  margin-bottom: 10px;
+}
+
+.ref-rating-stars {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  color: #eab308;
+  font-size: 16px;
+}
+
+.ref-rating-bars {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.ref-rating-row {
+  display: grid;
+  grid-template-columns: 16px 1fr;
+  align-items: center;
+  gap: 10px;
+}
+
+.ref-rating-num {
+  font-family: var(--font-number);
+  font-size: 14px;
+  font-weight: 800;
+  color: #111827;
+  text-align: right;
+}
+
+.ref-rating-track {
+  height: 14px;
+  border-radius: 999px;
+  background: #0f172a;
+  overflow: hidden;
+  padding: 0;
+}
+
+.ref-rating-fill {
+  height: 100%;
+  border-radius: 999px;
+  background: #cbd5e1;
+  transition: width 0.8s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+@media (max-width: 600px) {
+  .ref-rating-summary-card {
+    grid-template-columns: 1fr;
+    gap: 20px;
+    padding: 20px 22px;
+  }
+}
+
 .tm-testimonials-ref-section {
   position: relative;
   padding: 72px 0 60px;
