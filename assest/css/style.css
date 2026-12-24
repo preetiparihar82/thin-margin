@@ -2695,9 +2695,9 @@ div[id] {
    ========================================================================== */
 .ref-testimonials-split {
   display: grid;
-  grid-template-columns: 320px minmax(0, 1fr);
+  grid-template-columns: 280px minmax(0, 1fr);
   align-items: center;
-  gap: 28px;
+  gap: 22px;
 }
 
 .ref-testimonials-split .ref-carousel-wrapper {
@@ -2979,8 +2979,8 @@ div[id] {
   backdrop-filter: blur(16px);
   -webkit-backdrop-filter: blur(16px);
   border: 1.5px solid rgba(226, 232, 240, 0.85);
-  border-radius: 22px;
-  padding: 42px 34px 38px 34px;
+  border-radius: 20px;
+  padding: 26px 24px 24px 24px;
   box-shadow: 0 10px 30px rgba(15, 23, 42, 0.03), 0 2px 6px rgba(15, 23, 42, 0.02);
   transition: transform 0.4s cubic-bezier(0.34, 1.4, 0.64, 1),
     box-shadow 0.4s cubic-bezier(0.16, 1, 0.3, 1),
@@ -3076,7 +3076,7 @@ div[id] {
 .ref-card-content {
   display: flex;
   align-items: flex-start;
-  gap: 24px;
+  gap: 18px;
   position: relative;
   z-index: 1;
 }
@@ -3161,10 +3161,10 @@ div[id] {
 
 .ref-quote-text {
   font-family: var(--font-body);
-  font-size: 14.5px;
-  line-height: 1.68;
+  font-size: 14.2px;
+  line-height: 1.54;
   color: #334155;
-  margin: 0 0 14px;
+  margin: 0 0 10px;
   font-weight: 450;
 }
 
@@ -3176,7 +3176,7 @@ div[id] {
   gap: 5px;
   color: #f59e0b;
   font-size: 14.5px;
-  margin-top: 8px;
+  margin-top: 4px;
 }
 
 .ref-stars-rating i {
