@@ -45,7 +45,7 @@
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" crossorigin="anonymous" referrerpolicy="no-referrer" />
 
   <!-- Main Stylesheet -->
-  <link rel="stylesheet" href="assest/css/style.css?v=175.0">
+  <link rel="stylesheet" href="assest/css/style.css?v=176.0">
 </head>
 <body class="tm-body">
 
@@ -1003,44 +1003,47 @@
         <div class="ref-header-accent-bar" aria-hidden="true"></div>
       </div>
 
-      <!-- 5.0 Client Rating Summary & Breakdown Widget -->
-      <div class="ref-rating-summary-card reveal-fade-up">
-        <div class="ref-rating-score-box">
-          <div class="ref-rating-big">5.0</div>
-          <div class="ref-rating-stars" aria-label="5 out of 5 stars">
-            <i class="fa-solid fa-star"></i>
-            <i class="fa-solid fa-star"></i>
-            <i class="fa-solid fa-star"></i>
-            <i class="fa-solid fa-star"></i>
-            <i class="fa-solid fa-star"></i>
+      <!-- Split Layout: Left Side 5.0 Rating Card + Right Side Testimonial Carousel -->
+      <div class="ref-testimonials-split">
+        <aside class="ref-rating-summary-card reveal-fade-up">
+          <div class="ref-rating-score-box">
+            <span class="ref-rating-kicker">CLIENT SATISFACTION</span>
+            <div class="ref-rating-big">5.0</div>
+            <div class="ref-rating-stars" aria-label="5 out of 5 stars">
+              <i class="fa-solid fa-star"></i>
+              <i class="fa-solid fa-star"></i>
+              <i class="fa-solid fa-star"></i>
+              <i class="fa-solid fa-star"></i>
+              <i class="fa-solid fa-star"></i>
+            </div>
+            <p class="ref-rating-caption">Rated across Pan-India EPC &amp; Warehouse Audits</p>
           </div>
-        </div>
-        <div class="ref-rating-bars" aria-label="Rating breakdown from 5 stars to 1 star">
-          <div class="ref-rating-row">
-            <span class="ref-rating-num">5</span>
-            <div class="ref-rating-track"><div class="ref-rating-fill" style="width: 86%;"></div></div>
+          <div class="ref-rating-bars" aria-label="Rating breakdown from 5 stars to 1 star">
+            <div class="ref-rating-row">
+              <span class="ref-rating-num">5 <i class="fa-solid fa-star"></i></span>
+              <div class="ref-rating-track"><div class="ref-rating-fill" style="width: 92%;"></div></div>
+            </div>
+            <div class="ref-rating-row">
+              <span class="ref-rating-num">4 <i class="fa-solid fa-star"></i></span>
+              <div class="ref-rating-track"><div class="ref-rating-fill" style="width: 68%;"></div></div>
+            </div>
+            <div class="ref-rating-row">
+              <span class="ref-rating-num">3 <i class="fa-solid fa-star"></i></span>
+              <div class="ref-rating-track"><div class="ref-rating-fill" style="width: 34%;"></div></div>
+            </div>
+            <div class="ref-rating-row">
+              <span class="ref-rating-num">2 <i class="fa-solid fa-star"></i></span>
+              <div class="ref-rating-track"><div class="ref-rating-fill" style="width: 14%;"></div></div>
+            </div>
+            <div class="ref-rating-row">
+              <span class="ref-rating-num">1 <i class="fa-solid fa-star"></i></span>
+              <div class="ref-rating-track"><div class="ref-rating-fill" style="width: 6%;"></div></div>
+            </div>
           </div>
-          <div class="ref-rating-row">
-            <span class="ref-rating-num">4</span>
-            <div class="ref-rating-track"><div class="ref-rating-fill" style="width: 66%;"></div></div>
-          </div>
-          <div class="ref-rating-row">
-            <span class="ref-rating-num">3</span>
-            <div class="ref-rating-track"><div class="ref-rating-fill" style="width: 44%;"></div></div>
-          </div>
-          <div class="ref-rating-row">
-            <span class="ref-rating-num">2</span>
-            <div class="ref-rating-track"><div class="ref-rating-fill" style="width: 17%;"></div></div>
-          </div>
-          <div class="ref-rating-row">
-            <span class="ref-rating-num">1</span>
-            <div class="ref-rating-track"><div class="ref-rating-fill" style="width: 8%;"></div></div>
-          </div>
-        </div>
-      </div>
+        </aside>
 
-      <!-- Testimonial Cards Carousel Stage (2 Cards Visible in One View) -->
-      <div class="ref-carousel-wrapper reveal-fade-up">
+        <!-- Testimonial Cards Carousel Stage (2 Cards Visible in One View) -->
+        <div class="ref-carousel-wrapper reveal-fade-up">
         
         <!-- Track holding cards -->
         <div class="ref-carousel-track" id="refCarouselTrack">
@@ -1307,6 +1310,7 @@
         </div>
 
       </div>
+      </div><!-- /.ref-testimonials-split -->
 
     </div>
   </section>
