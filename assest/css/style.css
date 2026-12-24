@@ -2695,9 +2695,9 @@ div[id] {
    ========================================================================== */
 .ref-testimonials-split {
   display: grid;
-  grid-template-columns: 260px minmax(0, 1fr);
+  grid-template-columns: 320px minmax(0, 1fr);
   align-items: center;
-  gap: 22px;
+  gap: 28px;
 }
 
 .ref-testimonials-split .ref-carousel-wrapper {
@@ -2707,20 +2707,20 @@ div[id] {
 
 .ref-rating-summary-card {
   width: 100%;
-  padding: 18px 18px;
-  border-radius: 18px;
-  background: #ffffff;
-  border: 1px solid rgba(238, 33, 48, 0.14);
-  box-shadow: 0 14px 32px rgba(15, 23, 42, 0.06);
-  display: flex;
-  flex-direction: column;
-  gap: 14px;
+  padding: 8px 4px;
+  background: transparent;
+  border: none;
+  box-shadow: none;
+  display: grid;
+  grid-template-columns: auto 1fr;
+  align-items: center;
+  gap: 20px;
 }
 
 .ref-rating-score-box {
   text-align: center;
-  padding-bottom: 12px;
-  border-bottom: 1px solid #f1f5f9;
+  padding-bottom: 0;
+  border-bottom: none;
 }
 
 .ref-rating-kicker {
@@ -2748,9 +2748,9 @@ div[id] {
 .ref-rating-stars {
   display: inline-flex;
   align-items: center;
-  gap: 5px;
+  gap: 4px;
   color: #f59e0b;
-  font-size: 15px;
+  font-size: 14px;
   margin-bottom: 0;
 }
 
@@ -2764,36 +2764,30 @@ div[id] {
 .ref-rating-bars {
   display: flex;
   flex-direction: column;
-  gap: 9px;
+  gap: 8px;
 }
 
 .ref-rating-row {
   display: grid;
-  grid-template-columns: 28px 1fr;
+  grid-template-columns: 14px 1fr;
   align-items: center;
-  gap: 10px;
+  gap: 8px;
 }
 
 .ref-rating-num {
   display: inline-flex;
   align-items: center;
   justify-content: flex-end;
-  gap: 3px;
   font-family: var(--font-number);
-  font-size: 13px;
+  font-size: 13.5px;
   font-weight: 800;
   color: #0f172a;
 }
 
-.ref-rating-num i {
-  font-size: 10px;
-  color: #f59e0b;
-}
-
 .ref-rating-track {
-  height: 10px;
+  height: 11px;
   border-radius: 999px;
-  background: #f1f5f9;
+  background: rgba(15, 23, 42, 0.08);
   overflow: hidden;
 }
 
@@ -2807,38 +2801,24 @@ div[id] {
 @media (max-width: 1024px) {
   .ref-testimonials-split {
     grid-template-columns: 1fr;
-    gap: 28px;
+    gap: 24px;
   }
 
   .ref-rating-summary-card {
-    max-width: 560px;
+    max-width: 380px;
     margin: 0 auto;
-    display: grid;
-    grid-template-columns: auto 1fr;
-    align-items: center;
-    gap: 26px;
-  }
-
-  .ref-rating-score-box {
-    padding-bottom: 0;
-    padding-right: 22px;
-    border-bottom: none;
-    border-right: 1px solid #f1f5f9;
   }
 }
 
 @media (max-width: 600px) {
   .ref-rating-summary-card {
-    grid-template-columns: 1fr;
-    gap: 18px;
-    padding: 20px;
+    max-width: 100%;
+    gap: 16px;
+    padding: 4px 0;
   }
 
-  .ref-rating-score-box {
-    padding-right: 0;
-    padding-bottom: 14px;
-    border-right: none;
-    border-bottom: 1px solid #f1f5f9;
+  .ref-rating-big {
+    font-size: 44px;
   }
 }
 
