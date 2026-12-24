@@ -2695,9 +2695,9 @@ div[id] {
    ========================================================================== */
 .ref-testimonials-split {
   display: grid;
-  grid-template-columns: 300px minmax(0, 1fr);
+  grid-template-columns: 260px minmax(0, 1fr);
   align-items: center;
-  gap: 28px;
+  gap: 22px;
 }
 
 .ref-testimonials-split .ref-carousel-wrapper {
@@ -2707,19 +2707,19 @@ div[id] {
 
 .ref-rating-summary-card {
   width: 100%;
-  padding: 28px 24px;
-  border-radius: 20px;
+  padding: 18px 18px;
+  border-radius: 18px;
   background: #ffffff;
   border: 1px solid rgba(238, 33, 48, 0.14);
-  box-shadow: 0 16px 38px rgba(15, 23, 42, 0.06);
+  box-shadow: 0 14px 32px rgba(15, 23, 42, 0.06);
   display: flex;
   flex-direction: column;
-  gap: 20px;
+  gap: 14px;
 }
 
 .ref-rating-score-box {
   text-align: center;
-  padding-bottom: 16px;
+  padding-bottom: 12px;
   border-bottom: 1px solid #f1f5f9;
 }
 
@@ -2751,7 +2751,7 @@ div[id] {
   gap: 5px;
   color: #f59e0b;
   font-size: 15px;
-  margin-bottom: 8px;
+  margin-bottom: 0;
 }
 
 .ref-rating-caption {
