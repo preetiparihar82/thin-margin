@@ -2737,20 +2737,20 @@ div[id] {
 
 .ref-rating-big {
   font-family: var(--font-heading);
-  font-size: 58px;
+  font-size: 72px;
   font-weight: 900;
   line-height: 1;
   color: #0f172a;
   letter-spacing: -0.03em;
-  margin-bottom: 8px;
+  margin-bottom: 10px;
 }
 
 .ref-rating-stars {
   display: inline-flex;
   align-items: center;
-  gap: 5px;
+  gap: 6px;
   color: #f59e0b;
-  font-size: 16px;
+  font-size: 19px;
   margin-bottom: 0;
 }
 
@@ -2818,7 +2818,7 @@ div[id] {
   }
 
   .ref-rating-big {
-    font-size: 44px;
+    font-size: 56px;
   }
 }
 
