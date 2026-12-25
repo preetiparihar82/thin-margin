@@ -497,7 +497,7 @@ body.tm-body {
   left: 0;
   width: 100%;
   height: 100%;
-  z-index: 1;
+  z-index: 2;
 }
 
 .sd-unbox-box-svg {
@@ -507,14 +507,21 @@ body.tm-body {
   transform: translateX(-50%);
   width: 236px;
   height: auto;
-  z-index: 3;
+}
+
+.sd-unbox-box-back {
+  z-index: 1;
+}
+
+.sd-unbox-box-front {
+  z-index: 4;
 }
 
 .sd-unbox-bubble {
   position: absolute;
-  z-index: 2;
-  width: 106px;
-  height: 106px;
+  z-index: 3;
+  width: 88px;
+  height: 88px;
   border-radius: 50%;
   background: #ffffff;
   border: none;
@@ -524,21 +531,21 @@ body.tm-body {
   align-items: center;
   justify-content: center;
   text-align: center;
-  padding: 9px 8px;
-  gap: 4px;
+  padding: 7px 6px;
+  gap: 3px;
   animation: sdBubbleFloat 5s ease-in-out infinite;
 }
 
 .sd-unbox-bubble span {
-  font-size: 11px;
+  font-size: 10px;
   font-weight: 700;
-  line-height: 1.15;
+  line-height: 1.12;
   color: #1e2246;
 }
 
 .sd-unbox-bubble svg {
-  width: 46px;
-  height: 46px;
+  width: 44px;
+  height: 44px;
   flex-shrink: 0;
 }
 
@@ -548,26 +555,26 @@ body.tm-body {
 }
 
 .sd-unbox-bubble.b-top-left {
-  top: 32px;
-  left: 84px;
+  top: 34px;
+  left: 98px;
   animation-delay: 0s;
 }
 
 .sd-unbox-bubble.b-top-right {
-  top: 16px;
-  right: 76px;
+  top: 18px;
+  right: 90px;
   animation-delay: 1s;
 }
 
 .sd-unbox-bubble.b-mid-center {
   top: 112px;
-  left: 190px;
+  left: 196px;
   animation-delay: 2s;
 }
 
 .sd-unbox-bubble.b-low-left {
-  top: 190px;
-  left: 104px;
+  top: 192px;
+  left: 118px;
   animation-delay: 1.5s;
 }
 
@@ -596,29 +603,29 @@ body.tm-body {
   }
 
   .sd-unbox-bubble {
-    width: 90px;
-    height: 90px;
-    padding: 7px 6px;
-    gap: 3px;
+    width: 76px;
+    height: 76px;
+    padding: 6px 5px;
+    gap: 2px;
   }
 
   .sd-unbox-bubble span {
-    font-size: 10px;
+    font-size: 9px;
   }
 
   .sd-unbox-bubble svg {
-    width: 38px;
-    height: 38px;
+    width: 36px;
+    height: 36px;
   }
 
   .sd-unbox-bubble i {
     font-size: 18px;
   }
 
-  .sd-unbox-bubble.b-top-left { top: 20px; left: 44px; }
-  .sd-unbox-bubble.b-top-right { top: 10px; right: 36px; }
-  .sd-unbox-bubble.b-mid-center { top: 96px; left: 132px; }
-  .sd-unbox-bubble.b-low-left { top: 152px; left: 48px; }
+  .sd-unbox-bubble.b-top-left { top: 20px; left: 54px; }
+  .sd-unbox-bubble.b-top-right { top: 10px; right: 48px; }
+  .sd-unbox-bubble.b-mid-center { top: 92px; left: 142px; }
+  .sd-unbox-bubble.b-low-left { top: 152px; left: 64px; }
 
   .sd-unbox-box-svg {
     width: 176px;
