@@ -513,8 +513,8 @@ body.tm-body {
 .sd-unbox-bubble {
   position: absolute;
   z-index: 2;
-  width: 94px;
-  height: 94px;
+  width: 106px;
+  height: 106px;
   border-radius: 50%;
   background: #ffffff;
   border: none;
@@ -524,16 +524,22 @@ body.tm-body {
   align-items: center;
   justify-content: center;
   text-align: center;
-  padding: 8px;
-  gap: 5px;
+  padding: 9px 8px;
+  gap: 4px;
   animation: sdBubbleFloat 5s ease-in-out infinite;
 }
 
 .sd-unbox-bubble span {
   font-size: 11px;
   font-weight: 700;
-  line-height: 1.2;
+  line-height: 1.15;
   color: #1e2246;
+}
+
+.sd-unbox-bubble svg {
+  width: 46px;
+  height: 46px;
+  flex-shrink: 0;
 }
 
 .sd-unbox-bubble i {
@@ -542,26 +548,26 @@ body.tm-body {
 }
 
 .sd-unbox-bubble.b-top-left {
-  top: 40px;
-  left: 92px;
+  top: 32px;
+  left: 84px;
   animation-delay: 0s;
 }
 
 .sd-unbox-bubble.b-top-right {
-  top: 22px;
-  right: 84px;
+  top: 16px;
+  right: 76px;
   animation-delay: 1s;
 }
 
 .sd-unbox-bubble.b-mid-center {
-  top: 116px;
-  left: 196px;
+  top: 112px;
+  left: 190px;
   animation-delay: 2s;
 }
 
 .sd-unbox-bubble.b-low-left {
-  top: 196px;
-  left: 112px;
+  top: 190px;
+  left: 104px;
   animation-delay: 1.5s;
 }
 
@@ -590,12 +596,19 @@ body.tm-body {
   }
 
   .sd-unbox-bubble {
-    width: 86px;
-    height: 86px;
+    width: 90px;
+    height: 90px;
+    padding: 7px 6px;
+    gap: 3px;
   }
 
   .sd-unbox-bubble span {
-    font-size: 10.5px;
+    font-size: 10px;
+  }
+
+  .sd-unbox-bubble svg {
+    width: 38px;
+    height: 38px;
   }
 
   .sd-unbox-bubble i {
