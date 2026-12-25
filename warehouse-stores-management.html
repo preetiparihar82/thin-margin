@@ -46,7 +46,7 @@
   <link rel="stylesheet" href="assest/css/style.css?v=183.0">
   <link rel="stylesheet" href="assest/css/about.css?v=113.0">
   <link rel="stylesheet" href="assest/css/services.css?v=48.0">
-  <link rel="stylesheet" href="assest/css/service-detail.css?v=12.0">
+  <link rel="stylesheet" href="assest/css/service-detail.css?v=13.0">
 </head>
 <body class="tm-body about-page-body">
 
@@ -328,15 +328,15 @@
     <div class="tm-container">
       <div class="sd-unbox-grid">
         <div class="sd-unbox-visual" aria-label="Warehouse Management Key Benefits">
-          <!-- Redesigned Wavy Light-Blue & Deep-Navy Plume Rising From Open 3D Red Box -->
+          <!-- Open-Top Billowing Wavy Plume SVG Matching Reference -->
           <svg class="sd-unbox-plume-svg" viewBox="0 0 460 440" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
-            <!-- Soft Light-Blue Outer Wavy Aura -->
-            <path d="M148 342 C92 316, 36 286, 54 232 C68 190, 22 156, 48 102 C72 52, 134 22, 226 24 C324 26, 398 58, 386 122 C376 172, 412 204, 376 254 C346 296, 310 318, 286 342 Z" fill="#bae6fd" opacity="0.78" />
-            <!-- Main Deep-Navy Organic Wavy Plume -->
-            <path d="M160 340 C112 312, 58 282, 74 232 C86 194, 44 162, 68 110 C90 62, 148 36, 228 38 C314 40, 378 70, 368 128 C360 174, 390 202, 358 248 C332 286, 298 312, 274 340 Z" fill="#1e2246" />
+            <!-- Soft Light-Blue Outer Wavy Ribbon -->
+            <path d="M168 352 C142 322, 62 298, 72 252 C80 214, 28 192, 46 144 C62 100, 14 78, 36 22 L416 22 C434 72, 386 98, 404 146 C420 190, 366 218, 378 260 C388 296, 316 322, 286 352 Z" fill="#c7e9fb" />
+            <!-- Main Deep-Navy Billowing Wavy Plume -->
+            <path d="M178 350 C156 320, 82 296, 92 252 C100 214, 52 190, 68 144 C84 100, 42 74, 62 18 L392 18 C408 72, 362 98, 378 146 C394 190, 344 218, 354 258 C364 294, 298 320, 274 350 Z" fill="#1e2246" />
           </svg>
 
-          <!-- Floating White Benefit Circles with Light-Blue Accents -->
+          <!-- Floating White Benefit Circles -->
           <div class="sd-unbox-bubble b-top-left">
             <span>Zero<br>Shrinkage</span>
             <i class="fa-solid fa-shield-halved"></i>
@@ -681,14 +681,19 @@
               ease: 'none',
               scrollTrigger: {
                 trigger: sectionEl,
-                start: 'top 55%',
-                end: 'bottom 15%',
-                scrub: 1,
+                start: 'top 72px',
+                end: () => `+=${getMaxShift() + 180}`,
+                pin: true,
+                pinSpacing: true,
+                scrub: 0.85,
+                anticipatePin: 1,
                 invalidateOnRefresh: true
               }
             }
           );
         });
+
+        window.addEventListener('load', () => ScrollTrigger.refresh());
       }
 
       const cta = document.getElementById('processCtaBanner');
