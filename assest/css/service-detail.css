@@ -2,6 +2,21 @@
    DEDICATED SERVICE DETAIL PAGE STYLES (warehouse-stores-management.html)
    ========================================================================== */
 
+.sd-hero-title {
+  font-size: clamp(32px, 4.4vw, 54px) !important;
+  white-space: nowrap;
+}
+
+.sd-hero-subtitle {
+  max-width: 780px !important;
+}
+
+@media (max-width: 900px) {
+  .sd-hero-title {
+    white-space: normal;
+  }
+}
+
 .sd-overview-section {
   padding: 78px 0;
   background: #ffffff;
