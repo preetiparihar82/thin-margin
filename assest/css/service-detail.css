@@ -262,29 +262,13 @@ body.about-page-body {
   margin-top: 3px;
 }
 
-/* Light White Alternating Photo & Crimson Horizontal Scroll Section (Vishakha Reference) */
+/* Light White Alternating Photo & Crimson Horizontal Scroll Section (Zero Extra Space) */
 .sd-vish-section {
   position: relative;
-  padding: 0;
+  padding: 58px 0 64px;
   background: #ffffff;
   color: #0f172a;
-}
-
-.sd-vish-runway {
-  position: relative;
-  height: 190vh;
-}
-
-.sd-vish-sticky {
-  position: sticky;
-  top: 72px;
-  height: calc(100vh - 72px);
-  display: flex;
-  flex-direction: column;
-  justify-content: center;
-  padding: 20px 0 24px;
   overflow: hidden;
-  background: #ffffff;
 }
 
 .sd-vish-header {
@@ -400,14 +384,8 @@ body.about-page-body {
 }
 
 @media (max-width: 900px) {
-  .sd-vish-runway {
-    height: auto;
-  }
-
-  .sd-vish-sticky {
-    position: static;
-    min-height: auto;
-    padding: 54px 0;
+  .sd-vish-section {
+    padding: 46px 0 52px;
   }
 
   .sd-vish-viewport {
