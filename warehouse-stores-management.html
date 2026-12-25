@@ -46,7 +46,7 @@
   <link rel="stylesheet" href="assest/css/style.css?v=183.0">
   <link rel="stylesheet" href="assest/css/about.css?v=113.0">
   <link rel="stylesheet" href="assest/css/services.css?v=48.0">
-  <link rel="stylesheet" href="assest/css/service-detail.css?v=5.0">
+  <link rel="stylesheet" href="assest/css/service-detail.css?v=6.0">
 </head>
 <body class="tm-body about-page-body">
 
@@ -270,130 +270,59 @@
     </div>
   </section>
 
-  <!-- 5. PINNED HORIZONTAL-SCROLL WAREHOUSE SHOWCASE (SCROLLS SIDEWAYS ON SCROLL) -->
-  <section class="sd-hscroll-section" id="modulesSection">
-    <div class="sd-hscroll-pin-wrap" id="whHorizontalPin">
-      <div class="tm-container">
-        <div class="sd-hscroll-head">
-          <div>
-            <span class="section-kicker-pill" style="background:rgba(229,25,42,0.16);color:#fda4af;border-color:rgba(251,113,133,0.3);">
-              SCROLL TO EXPLORE OPERATIONS <span class="heading-waveform" aria-hidden="true"><span></span><span></span><span></span><span></span><span></span></span>
-            </span>
-            <h2>Warehouse &amp; Store <span class="text-accent">Execution Slides</span></h2>
-          </div>
-          <div class="sd-hscroll-nav" id="whSlideNav">
-            <button type="button" class="sd-hstep-pill is-active" data-slide-idx="0">01 Yard Zoning</button>
-            <button type="button" class="sd-hstep-pill" data-slide-idx="1">02 Inward GRN</button>
-            <button type="button" class="sd-hstep-pill" data-slide-idx="2">03 RFID &amp; ERP</button>
-            <button type="button" class="sd-hstep-pill" data-slide-idx="3">04 FIFO &amp; Issue</button>
-            <button type="button" class="sd-hstep-pill" data-slide-idx="4">05 24/7 Audits</button>
-          </div>
+  <!-- 5. LIGHT ALTERNATING PHOTO & CRIMSON HORIZONTAL-SCROLL SHOWCASE -->
+  <section class="sd-vish-section" id="modulesSection">
+    <div class="tm-container">
+      <div class="sd-vish-header">
+        <h2 class="sd-vish-title">
+          Warehouse Systems
+          <strong>Built for Scale &amp; Control</strong>
+        </h2>
+        <div class="sd-vish-copy">
+          <p>
+            From engineered open laydown yards and covered heavy racking to 24-hour port decantation and live SAP S/4HANA bin sync, we manage every square foot of your store operations with complete accountability.
+          </p>
+          <a href="#contact" class="sd-vish-btn open-consult-modal" data-drawer-tab="enquiry" data-enquiry-topic="Warehouse & Stores Management">
+            <span>KNOW MORE</span>
+            <i class="fa-solid fa-chevron-right"></i>
+          </a>
         </div>
+      </div>
+    </div>
 
-        <div class="sd-hscroll-progress-track">
-          <div class="sd-hscroll-progress-fill" id="whSlideProgress"></div>
+    <div class="sd-vish-viewport" id="whVishViewport">
+      <div class="sd-vish-track" id="whHorizontalTrack">
+        <div class="sd-vish-photo-card">
+          <img src="assest/images/warehouseimgcompany.webp" alt="Covered Heavy Racking and Laydown Yard">
         </div>
+        <article class="sd-vish-red-card">
+          <h3>Yard Zoning &amp; Heavy Racking</h3>
+          <p>Engineered open laydown bays and covered pallet racking separating steel, cable drums, and sensitive electricals with safe crane and forklift aisles.</p>
+        </article>
 
-        <div class="sd-hscroll-viewport">
-          <div class="sd-hscroll-track" id="whHorizontalTrack">
-
-            <!-- Slide 1 -->
-            <article class="sd-hslide-card">
-              <div class="sd-hslide-media">
-                <img src="assest/images/warehouseimgcompany.webp" alt="Yard Zoning and Heavy Racking">
-                <span class="sd-hslide-num-badge">01 / 05</span>
-              </div>
-              <div class="sd-hslide-body">
-                <span class="sd-hslide-kicker">YARD ARCHITECTURE &amp; ZONING</span>
-                <h3>Open Laydown Yards &amp; Heavy Racking</h3>
-                <p>We engineer storage zones tailored to your cargo mix—separating structural steel, transformers, and cable drums in mapped open bays while allocating covered heavy racking for high-value electricals.</p>
-                <ul class="sd-hslide-points">
-                  <li><i class="fa-solid fa-check"></i><span>CAD-mapped open &amp; covered bays</span></li>
-                  <li><i class="fa-solid fa-check"></i><span>Crane &amp; forklift aisle planning</span></li>
-                  <li><i class="fa-solid fa-check"></i><span>Heavy-duty cantilever racking</span></li>
-                  <li><i class="fa-solid fa-check"></i><span>24/7 perimeter gate security</span></li>
-                </ul>
-              </div>
-            </article>
-
-            <!-- Slide 2 -->
-            <article class="sd-hslide-card">
-              <div class="sd-hslide-media">
-                <img src="assest/images/seaport_container_yard.jpg" alt="Port Decantation and Inward GRN Gate Control">
-                <span class="sd-hslide-num-badge">02 / 05</span>
-              </div>
-              <div class="sd-hslide-body">
-                <span class="sd-hslide-kicker">INWARD RECEIVING &amp; QA/QC</span>
-                <h3>24-Hr Decantation &amp; Gate Verification</h3>
-                <p>Every incoming truck and container is checked against POs, packing lists, and MDCC test certificates at the receiving dock—logging shortages or transit damage immediately before entry into live stock.</p>
-                <ul class="sd-hslide-points">
-                  <li><i class="fa-solid fa-check"></i><span>24-hr container de-stuffing</span></li>
-                  <li><i class="fa-solid fa-check"></i><span>MDCC &amp; QA/QC inspection sign-off</span></li>
-                  <li><i class="fa-solid fa-check"></i><span>Instant OS&amp;D discrepancy logs</span></li>
-                  <li><i class="fa-solid fa-check"></i><span>Same-day GRN inward posting</span></li>
-                </ul>
-              </div>
-            </article>
-
-            <!-- Slide 3 -->
-            <article class="sd-hslide-card">
-              <div class="sd-hslide-media">
-                <img src="assest/images/sap_erp_solutions.jpg" alt="RFID Barcode Bin Indexing and SAP Sync">
-                <span class="sd-hslide-num-badge">03 / 05</span>
-              </div>
-              <div class="sd-hslide-body">
-                <span class="sd-hslide-kicker">DIGITAL TRACEABILITY &amp; ERP</span>
-                <h3>RFID, Barcode &amp; Real-Time SAP MIGO Sync</h3>
-                <p>Every pallet, bin, and serialized capital component receives a spatial grid coordinate scanned via handhelds and synchronized directly into SAP S/4HANA, Tally, or your corporate ERP.</p>
-                <ul class="sd-hslide-points">
-                  <li><i class="fa-solid fa-check"></i><span>Sub-meter bin &amp; grid indexing</span></li>
-                  <li><i class="fa-solid fa-check"></i><span>Barcode &amp; RFID handheld scans</span></li>
-                  <li><i class="fa-solid fa-check"></i><span>Live SAP S/4HANA MIGO sync</span></li>
-                  <li><i class="fa-solid fa-check"></i><span>Zero misplaced spares or stock</span></li>
-                </ul>
-              </div>
-            </article>
-
-            <!-- Slide 4 -->
-            <article class="sd-hslide-card">
-              <div class="sd-hslide-media">
-                <img src="assest/images/hero_supply_chain.jpg" alt="FIFO Preservation and Contractor Issue Control">
-                <span class="sd-hslide-num-badge">04 / 05</span>
-              </div>
-              <div class="sd-hslide-body">
-                <span class="sd-hslide-kicker">PRESERVATION &amp; ISSUE GOVERNANCE</span>
-                <h3>FIFO Stacking &amp; Contractor Issue Control</h3>
-                <p>Sensitive switchgear, solar modules, and consumables follow strict FIFO rotation and moisture-safe dunnage, with digital material issue slips tracking contractor consumption and returns.</p>
-                <ul class="sd-hslide-points">
-                  <li><i class="fa-solid fa-check"></i><span>Strict FIFO / FEFO batch rotation</span></li>
-                  <li><i class="fa-solid fa-check"></i><span>Moisture-safe &amp; elevated stacking</span></li>
-                  <li><i class="fa-solid fa-check"></i><span>Digital contractor issue slips</span></li>
-                  <li><i class="fa-solid fa-check"></i><span>Work-order kitting &amp; staging</span></li>
-                </ul>
-              </div>
-            </article>
-
-            <!-- Slide 5 -->
-            <article class="sd-hslide-card">
-              <div class="sd-hslide-media">
-                <img src="assest/img/cta_warehouse_ops.jpg" alt="24/7 Audits and Store Stewardship">
-                <span class="sd-hslide-num-badge">05 / 05</span>
-              </div>
-              <div class="sd-hslide-body">
-                <span class="sd-hslide-kicker">CONTINUOUS AUDITS &amp; CUSTODY</span>
-                <h3>Daily Cycle Counts &amp; 99.98% Accuracy</h3>
-                <p>Our embedded store controllers conduct daily ABC/XYZ cycle counts, RCA/CAPA variance closures, and ISO 45001 safety checks—delivering audit-ready inventory transparency every single day.</p>
-                <ul class="sd-hslide-points">
-                  <li><i class="fa-solid fa-check"></i><span>Daily ABC/XYZ &amp; FSN cycle counts</span></li>
-                  <li><i class="fa-solid fa-check"></i><span>RCA/CAPA variance reconciliation</span></li>
-                  <li><i class="fa-solid fa-check"></i><span>ISO 45001 zero-harm EHS norms</span></li>
-                  <li><i class="fa-solid fa-check"></i><span>Executive stock &amp; aging reports</span></li>
-                </ul>
-              </div>
-            </article>
-
-          </div>
+        <div class="sd-vish-photo-card">
+          <img src="assest/images/seaport_container_yard.jpg" alt="24-Hr Port Decantation and Gate Verification">
         </div>
+        <article class="sd-vish-red-card">
+          <h3>Inward GRN &amp; Gate QA/QC</h3>
+          <p>24-hour container de-stuffing, packing-list &amp; MDCC checks, and instant OS&amp;D damage logging before materials enter live store inventory.</p>
+        </article>
+
+        <div class="sd-vish-photo-card">
+          <img src="assest/images/sap_erp_solutions.jpg" alt="RFID Barcode Bin Indexing and SAP Sync">
+        </div>
+        <article class="sd-vish-red-card">
+          <h3>RFID, Barcode &amp; SAP MIGO Sync</h3>
+          <p>Sub-meter spatial grid indexing and handheld barcode/RFID scans synchronized directly into SAP S/4HANA, Tally, or your corporate ERP.</p>
+        </article>
+
+        <div class="sd-vish-photo-card">
+          <img src="assest/images/hero_supply_chain.jpg" alt="FIFO Preservation and Daily Cycle Audits">
+        </div>
+        <article class="sd-vish-red-card">
+          <h3>FIFO Storage &amp; Daily Audits</h3>
+          <p>Strict FIFO preservation, digital contractor material issue slips, and daily ABC/XYZ cycle counts delivering 99.98% live stock accuracy.</p>
+        </article>
       </div>
     </div>
   </section>
@@ -461,32 +390,22 @@
 
   <!-- 8. SHARED FOOTER -->
   <footer class="tm-footer" id="siteFooter">
-    <div class="footer-bg-ambient" aria-hidden="true"></div>
     <div class="tm-container">
-      <div class="footer-top-grid">
+      <div class="footer-grid-4">
         <div class="footer-brand-col">
           <a href="index.html" class="footer-brand-logo">
             <img src="assest/images/thin_margin_logo_white_tight.png?v=4" alt="Thin Margin Logo" onerror="this.src='assest/images/thin_margin_logo_white.png?v=4'">
           </a>
-          <p class="footer-brand-desc">
-            The Thin Margin provides institutional-grade Material Management, Laydown Yard Stewardship, 24-Hour Port Container Decantation, and Real-Time SAP S/4HANA Reconciliation across India.
+          <p class="footer-desc-text">
+            The Thin Margin provides institutional-grade Material Management, Laydown Yard Stewardship, and Port Demurrage Shields for large-scale infrastructure projects across India and abroad.
           </p>
-          <div class="footer-socials">
-            <a href="https://www.linkedin.com" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn"><i class="fa-brands fa-linkedin-in"></i></a>
-            <a href="https://x.com" target="_blank" rel="noopener noreferrer" aria-label="X Twitter"><i class="fa-brands fa-x-twitter"></i></a>
-            <a href="mailto:info@thethinmargin.com" aria-label="Email Us"><i class="fa-solid fa-envelope"></i></a>
+          <div class="footer-social-row">
+            <a href="https://linkedin.com" target="_blank" rel="noopener noreferrer" class="social-circle linkedin" aria-label="LinkedIn"><i class="fa-brands fa-linkedin-in"></i></a>
+            <a href="https://twitter.com" target="_blank" rel="noopener noreferrer" class="social-circle twitter" aria-label="X / Twitter"><i class="fa-brands fa-x-twitter"></i></a>
+            <a href="https://facebook.com" target="_blank" rel="noopener noreferrer" class="social-circle facebook" aria-label="Facebook"><i class="fa-brands fa-facebook-f"></i></a>
+            <a href="https://instagram.com" target="_blank" rel="noopener noreferrer" class="social-circle instagram" aria-label="Instagram"><i class="fa-brands fa-instagram"></i></a>
+            <a href="https://wa.me/919558035477" target="_blank" rel="noopener noreferrer" class="social-circle whatsapp" aria-label="WhatsApp"><i class="fa-brands fa-whatsapp"></i></a>
           </div>
-        </div>
-
-        <div class="footer-col">
-          <h4 class="footer-title">Navigation</h4>
-          <ul class="footer-links">
-            <li><a href="index.html">Home</a></li>
-            <li><a href="about.html">About Us</a></li>
-            <li><a href="services.html">Services</a></li>
-            <li><a href="index.html#blogs">Blogs</a></li>
-            <li><a href="index.html#career">Join Us</a></li>
-          </ul>
         </div>
 
         <div class="footer-col">
@@ -496,7 +415,18 @@
             <li><a href="services.html#srv-inventory">Material &amp; Inventory Management</a></li>
             <li><a href="services.html#srv-logistics">Logistics &amp; Supply Chain</a></li>
             <li><a href="services.html#srv-sap">SAP / ERP Solutions</a></li>
-            <li><a href="services.html#srv-exim">EXIM &amp; Port Operations</a></li>
+            <li><a href="services.html#srv-digital">Digital &amp; IT Solutions</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-col">
+          <h4 class="footer-title">Navigation</h4>
+          <ul class="footer-links">
+            <li><a href="index.html">Home</a></li>
+            <li><a href="about.html">About Thin Margin</a></li>
+            <li><a href="services.html">Services</a></li>
+            <li><a href="index.html#clients">Our Clients</a></li>
+            <li><a href="index.html#career">Join Us</a></li>
           </ul>
         </div>
 
@@ -508,14 +438,14 @@
           </div>
           <div class="footer-contact-item">
             <i class="fa-solid fa-phone"></i>
-            <a href="tel:+912261234567">+91 22 6123 4567</a>
+            <a href="tel:+919558035477">+91 95580 35477</a> / <a href="tel:+918094002542">+91 80940 02542</a>
           </div>
           <div class="footer-contact-item">
             <i class="fa-solid fa-envelope"></i>
-            <a href="mailto:info@thethinmargin.com">info@thethinmargin.com</a>
+            <a href="mailto:info@thinmargin.in">info@thinmargin.in</a>
           </div>
-          <div class="footer-cta-wrap">
-            <a href="#contact" class="footer-cta-btn open-consult-modal" data-drawer-tab="consultation">
+          <div class="footer-btn-wrap">
+            <a href="#contact" class="footer-cta-btn open-consult-modal">
               <span class="btn-text">SCHEDULE SITE AUDIT</span>
               <span class="btn-circle-badge"><i class="fa-solid fa-arrow-right"></i></span>
             </a>
@@ -523,14 +453,11 @@
         </div>
       </div>
 
-      <div class="footer-bottom-bar">
-        <p class="footer-copyright">
-          &copy; <span id="currentYear">2026</span> The Thin Margin Supply Chain Solutions. All Rights Reserved.
-        </p>
-        <div class="footer-legal-links">
+      <div class="footer-bottom-row">
+        <div>&copy; 2026 <strong>Thin Margin</strong>. All Rights Reserved. Engineered for Capital Infrastructure.</div>
+        <div class="footer-legal">
           <a href="#">Privacy Policy</a>
-          <a href="#">Terms of Service</a>
-          <a href="#">ISO 45001 Compliance</a>
+          <a href="#">Terms of Custody</a>
         </div>
       </div>
     </div>
@@ -667,60 +594,24 @@
   <script src="assest/js/cms-sync.js?v=1.0" defer></script>
   <script>
     (() => {
-      const pinEl = document.getElementById('whHorizontalPin');
+      const sectionEl = document.getElementById('modulesSection');
       const trackEl = document.getElementById('whHorizontalTrack');
-      const progressEl = document.getElementById('whSlideProgress');
-      const navBtns = Array.from(document.querySelectorAll('#whSlideNav .sd-hstep-pill'));
-      const slides = trackEl ? Array.from(trackEl.querySelectorAll('.sd-hslide-card')) : [];
 
-      const updateSlideUi = (ratio) => {
-        const idx = Math.min(slides.length - 1, Math.max(0, Math.round(ratio * (slides.length - 1))));
-        navBtns.forEach((b, i) => b.classList.toggle('is-active', i === idx));
-        if (progressEl) {
-          progressEl.style.width = `${((idx + 1) / slides.length) * 100}%`;
-        }
-      };
-
-      if (pinEl && trackEl && slides.length > 1 && typeof gsap !== 'undefined' && typeof ScrollTrigger !== 'undefined') {
+      if (sectionEl && trackEl && typeof gsap !== 'undefined' && typeof ScrollTrigger !== 'undefined') {
         gsap.registerPlugin(ScrollTrigger);
 
-        let horizontalTrigger = null;
-        const mm = gsap.matchMedia();
+        gsap.matchMedia().add('(min-width: 901px)', () => {
+          const getMaxShift = () => Math.max(0, trackEl.scrollWidth - window.innerWidth + 40);
 
-        mm.add('(min-width: 901px)', () => {
-          const getScrollDist = () => Math.max(0, trackEl.scrollWidth - trackEl.parentElement.clientWidth);
-
-          const tween = gsap.to(trackEl, {
-            x: () => -getScrollDist(),
+          gsap.to(trackEl, {
+            x: () => -getMaxShift(),
             ease: 'none',
             scrollTrigger: {
-              trigger: pinEl,
-              start: 'top top',
-              end: () => `+=${getScrollDist() + 300}`,
-              pin: true,
-              scrub: 0.9,
-              anticipatePin: 1,
-              invalidateOnRefresh: true,
-              onUpdate: (self) => updateSlideUi(self.progress)
-            }
-          });
-          horizontalTrigger = tween.scrollTrigger;
-
-          return () => {
-            horizontalTrigger = null;
-          };
-        });
-
-        navBtns.forEach((btn, idx) => {
-          btn.addEventListener('click', () => {
-            if (window.innerWidth <= 900) {
-              slides[idx]?.scrollIntoView({ behavior: 'smooth', inline: 'start', block: 'nearest' });
-              updateSlideUi(idx / (slides.length - 1));
-              return;
-            }
-            if (horizontalTrigger) {
-              const targetY = horizontalTrigger.start + ((horizontalTrigger.end - horizontalTrigger.start) * (idx / (slides.length - 1)));
-              window.scrollTo({ top: targetY, behavior: 'smooth' });
+              trigger: sectionEl,
+              start: 'top 80%',
+              end: 'bottom 20%',
+              scrub: 1,
+              invalidateOnRefresh: true
             }
           });
         });
