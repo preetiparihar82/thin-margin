@@ -3,7 +3,7 @@
    ========================================================================== */
 
 .sd-hero-title {
-  font-size: clamp(32px, 4.4vw, 54px) !important;
+  font-size: clamp(36px, 5vw, 62px) !important;
   white-space: nowrap;
 }
 
