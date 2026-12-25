@@ -425,7 +425,7 @@ body.tm-body {
 
 /* Unboxed Benefits Section (Open Crimson Box + Floating Benefit Circles) */
 .sd-unbox-section {
-  padding: 0 0 68px;
+  padding: 0 0 34px;
   background: #f8fafc;
   border-top: 1px solid #eef2f7;
   border-bottom: 1px solid #eef2f7;
@@ -580,7 +580,7 @@ body.tm-body {
 
 @media (max-width: 900px) {
   .sd-unbox-section {
-    padding: 0 0 54px;
+    padding: 0 0 32px;
   }
 
   .sd-unbox-copy {
