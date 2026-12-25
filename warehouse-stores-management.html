@@ -46,7 +46,7 @@
   <link rel="stylesheet" href="assest/css/style.css?v=183.0">
   <link rel="stylesheet" href="assest/css/about.css?v=113.0">
   <link rel="stylesheet" href="assest/css/services.css?v=48.0">
-  <link rel="stylesheet" href="assest/css/service-detail.css?v=4.0">
+  <link rel="stylesheet" href="assest/css/service-detail.css?v=5.0">
 </head>
 <body class="tm-body about-page-body">
 
@@ -270,86 +270,129 @@
     </div>
   </section>
 
-  <!-- 5. INTERACTIVE 6 CORE WAREHOUSE MODULES -->
-  <section class="sd-modules-section" id="modulesSection">
-    <div class="tm-container">
-      <div class="section-title-wrap center-align">
-        <span class="section-kicker-pill">CORE SCOPE OF WORK <span class="heading-waveform" aria-hidden="true"><span></span><span></span><span></span><span></span><span></span></span></span>
-        <h2 class="section-heading-large">
-          Inside Our <span class="text-accent">Warehouse &amp; Store</span> Operations
-        </h2>
-        <p class="section-lead-text">
-          Select any operational module below to inspect how we organize, protect, and track every item in your store.
-        </p>
-      </div>
-
-      <div class="sd-modules-layout">
-        <div class="sd-module-tabs" id="sdModuleTabs">
-          <button type="button" class="sd-module-btn is-active" data-mod-idx="0">
-            <span class="sd-mod-num">01</span>
-            <span class="sd-mod-label">
-              <strong>Yard Zoning &amp; Heavy Racking</strong>
-              <small>Open &amp; covered bay architecture</small>
+  <!-- 5. PINNED HORIZONTAL-SCROLL WAREHOUSE SHOWCASE (SCROLLS SIDEWAYS ON SCROLL) -->
+  <section class="sd-hscroll-section" id="modulesSection">
+    <div class="sd-hscroll-pin-wrap" id="whHorizontalPin">
+      <div class="tm-container">
+        <div class="sd-hscroll-head">
+          <div>
+            <span class="section-kicker-pill" style="background:rgba(229,25,42,0.16);color:#fda4af;border-color:rgba(251,113,133,0.3);">
+              SCROLL TO EXPLORE OPERATIONS <span class="heading-waveform" aria-hidden="true"><span></span><span></span><span></span><span></span><span></span></span>
             </span>
-          </button>
-          <button type="button" class="sd-module-btn" data-mod-idx="1">
-            <span class="sd-mod-num">02</span>
-            <span class="sd-mod-label">
-              <strong>Inward GRN &amp; QA/QC Gate Control</strong>
-              <small>MDCC checks &amp; damage logging</small>
-            </span>
-          </button>
-          <button type="button" class="sd-module-btn" data-mod-idx="2">
-            <span class="sd-mod-num">03</span>
-            <span class="sd-mod-label">
-              <strong>RFID, Barcode &amp; Bin Indexing</strong>
-              <small>Sub-meter spatial stock lookup</small>
-            </span>
-          </button>
-          <button type="button" class="sd-module-btn" data-mod-idx="3">
-            <span class="sd-mod-num">04</span>
-            <span class="sd-mod-label">
-              <strong>FIFO / FEFO &amp; Preservation</strong>
-              <small>Weatherproof &amp; fragile care</small>
-            </span>
-          </button>
-          <button type="button" class="sd-module-btn" data-mod-idx="4">
-            <span class="sd-mod-num">05</span>
-            <span class="sd-mod-label">
-              <strong>Contractor Issue &amp; Return Control</strong>
-              <small>Digital slips &amp; reconciliation</small>
-            </span>
-          </button>
-          <button type="button" class="sd-module-btn" data-mod-idx="5">
-            <span class="sd-mod-num">06</span>
-            <span class="sd-mod-label">
-              <strong>Cycle Counts &amp; Live ERP Sync</strong>
-              <small>SAP MIGO, Tally &amp; audit trails</small>
-            </span>
-          </button>
+            <h2>Warehouse &amp; Store <span class="text-accent">Execution Slides</span></h2>
+          </div>
+          <div class="sd-hscroll-nav" id="whSlideNav">
+            <button type="button" class="sd-hstep-pill is-active" data-slide-idx="0">01 Yard Zoning</button>
+            <button type="button" class="sd-hstep-pill" data-slide-idx="1">02 Inward GRN</button>
+            <button type="button" class="sd-hstep-pill" data-slide-idx="2">03 RFID &amp; ERP</button>
+            <button type="button" class="sd-hstep-pill" data-slide-idx="3">04 FIFO &amp; Issue</button>
+            <button type="button" class="sd-hstep-pill" data-slide-idx="4">05 24/7 Audits</button>
+          </div>
         </div>
 
-        <div class="sd-module-detail" id="sdModuleDetail">
-          <div class="sd-detail-top">
-            <div class="sd-detail-icon" id="sdDetailIcon"><i class="fa-solid fa-warehouse"></i></div>
-            <div>
-              <span class="sd-detail-kicker" id="sdDetailKicker">MODULE 01 &bull; YARD ARCHITECTURE</span>
-              <h3 id="sdDetailTitle">Yard Zoning &amp; Heavy Racking</h3>
-            </div>
+        <div class="sd-hscroll-progress-track">
+          <div class="sd-hscroll-progress-fill" id="whSlideProgress"></div>
+        </div>
+
+        <div class="sd-hscroll-viewport">
+          <div class="sd-hscroll-track" id="whHorizontalTrack">
+
+            <!-- Slide 1 -->
+            <article class="sd-hslide-card">
+              <div class="sd-hslide-media">
+                <img src="assest/images/warehouseimgcompany.webp" alt="Yard Zoning and Heavy Racking">
+                <span class="sd-hslide-num-badge">01 / 05</span>
+              </div>
+              <div class="sd-hslide-body">
+                <span class="sd-hslide-kicker">YARD ARCHITECTURE &amp; ZONING</span>
+                <h3>Open Laydown Yards &amp; Heavy Racking</h3>
+                <p>We engineer storage zones tailored to your cargo mix—separating structural steel, transformers, and cable drums in mapped open bays while allocating covered heavy racking for high-value electricals.</p>
+                <ul class="sd-hslide-points">
+                  <li><i class="fa-solid fa-check"></i><span>CAD-mapped open &amp; covered bays</span></li>
+                  <li><i class="fa-solid fa-check"></i><span>Crane &amp; forklift aisle planning</span></li>
+                  <li><i class="fa-solid fa-check"></i><span>Heavy-duty cantilever racking</span></li>
+                  <li><i class="fa-solid fa-check"></i><span>24/7 perimeter gate security</span></li>
+                </ul>
+              </div>
+            </article>
+
+            <!-- Slide 2 -->
+            <article class="sd-hslide-card">
+              <div class="sd-hslide-media">
+                <img src="assest/images/seaport_container_yard.jpg" alt="Port Decantation and Inward GRN Gate Control">
+                <span class="sd-hslide-num-badge">02 / 05</span>
+              </div>
+              <div class="sd-hslide-body">
+                <span class="sd-hslide-kicker">INWARD RECEIVING &amp; QA/QC</span>
+                <h3>24-Hr Decantation &amp; Gate Verification</h3>
+                <p>Every incoming truck and container is checked against POs, packing lists, and MDCC test certificates at the receiving dock—logging shortages or transit damage immediately before entry into live stock.</p>
+                <ul class="sd-hslide-points">
+                  <li><i class="fa-solid fa-check"></i><span>24-hr container de-stuffing</span></li>
+                  <li><i class="fa-solid fa-check"></i><span>MDCC &amp; QA/QC inspection sign-off</span></li>
+                  <li><i class="fa-solid fa-check"></i><span>Instant OS&amp;D discrepancy logs</span></li>
+                  <li><i class="fa-solid fa-check"></i><span>Same-day GRN inward posting</span></li>
+                </ul>
+              </div>
+            </article>
+
+            <!-- Slide 3 -->
+            <article class="sd-hslide-card">
+              <div class="sd-hslide-media">
+                <img src="assest/images/sap_erp_solutions.jpg" alt="RFID Barcode Bin Indexing and SAP Sync">
+                <span class="sd-hslide-num-badge">03 / 05</span>
+              </div>
+              <div class="sd-hslide-body">
+                <span class="sd-hslide-kicker">DIGITAL TRACEABILITY &amp; ERP</span>
+                <h3>RFID, Barcode &amp; Real-Time SAP MIGO Sync</h3>
+                <p>Every pallet, bin, and serialized capital component receives a spatial grid coordinate scanned via handhelds and synchronized directly into SAP S/4HANA, Tally, or your corporate ERP.</p>
+                <ul class="sd-hslide-points">
+                  <li><i class="fa-solid fa-check"></i><span>Sub-meter bin &amp; grid indexing</span></li>
+                  <li><i class="fa-solid fa-check"></i><span>Barcode &amp; RFID handheld scans</span></li>
+                  <li><i class="fa-solid fa-check"></i><span>Live SAP S/4HANA MIGO sync</span></li>
+                  <li><i class="fa-solid fa-check"></i><span>Zero misplaced spares or stock</span></li>
+                </ul>
+              </div>
+            </article>
+
+            <!-- Slide 4 -->
+            <article class="sd-hslide-card">
+              <div class="sd-hslide-media">
+                <img src="assest/images/hero_supply_chain.jpg" alt="FIFO Preservation and Contractor Issue Control">
+                <span class="sd-hslide-num-badge">04 / 05</span>
+              </div>
+              <div class="sd-hslide-body">
+                <span class="sd-hslide-kicker">PRESERVATION &amp; ISSUE GOVERNANCE</span>
+                <h3>FIFO Stacking &amp; Contractor Issue Control</h3>
+                <p>Sensitive switchgear, solar modules, and consumables follow strict FIFO rotation and moisture-safe dunnage, with digital material issue slips tracking contractor consumption and returns.</p>
+                <ul class="sd-hslide-points">
+                  <li><i class="fa-solid fa-check"></i><span>Strict FIFO / FEFO batch rotation</span></li>
+                  <li><i class="fa-solid fa-check"></i><span>Moisture-safe &amp; elevated stacking</span></li>
+                  <li><i class="fa-solid fa-check"></i><span>Digital contractor issue slips</span></li>
+                  <li><i class="fa-solid fa-check"></i><span>Work-order kitting &amp; staging</span></li>
+                </ul>
+              </div>
+            </article>
+
+            <!-- Slide 5 -->
+            <article class="sd-hslide-card">
+              <div class="sd-hslide-media">
+                <img src="assest/img/cta_warehouse_ops.jpg" alt="24/7 Audits and Store Stewardship">
+                <span class="sd-hslide-num-badge">05 / 05</span>
+              </div>
+              <div class="sd-hslide-body">
+                <span class="sd-hslide-kicker">CONTINUOUS AUDITS &amp; CUSTODY</span>
+                <h3>Daily Cycle Counts &amp; 99.98% Accuracy</h3>
+                <p>Our embedded store controllers conduct daily ABC/XYZ cycle counts, RCA/CAPA variance closures, and ISO 45001 safety checks—delivering audit-ready inventory transparency every single day.</p>
+                <ul class="sd-hslide-points">
+                  <li><i class="fa-solid fa-check"></i><span>Daily ABC/XYZ &amp; FSN cycle counts</span></li>
+                  <li><i class="fa-solid fa-check"></i><span>RCA/CAPA variance reconciliation</span></li>
+                  <li><i class="fa-solid fa-check"></i><span>ISO 45001 zero-harm EHS norms</span></li>
+                  <li><i class="fa-solid fa-check"></i><span>Executive stock &amp; aging reports</span></li>
+                </ul>
+              </div>
+            </article>
+
           </div>
-          <p class="sd-detail-desc" id="sdDetailDesc">
-            We design high-efficiency storage layouts tailored to your material mix—separating heavy structural steel, transformers, and cable drums in engineered open laydown bays while allocating covered racking and weatherproof sheds for sensitive electricals and spares.
-          </p>
-          <ul class="sd-detail-checklist" id="sdDetailChecklist">
-            <li><i class="fa-solid fa-check"></i><span>CAD-mapped open &amp; covered storage bays</span></li>
-            <li><i class="fa-solid fa-check"></i><span>Crane &amp; forklift turning-radius planning</span></li>
-            <li><i class="fa-solid fa-check"></i><span>Heavy-duty pallet &amp; cantilever racking</span></li>
-            <li><i class="fa-solid fa-check"></i><span>24/7 perimeter security &amp; gate logs</span></li>
-          </ul>
-          <a href="#contact" class="btn-custom btn-hero-primary open-consult-modal" data-drawer-tab="enquiry" data-enquiry-topic="Warehouse & Stores Management">
-            <span class="btn-text">REQUEST SITE LAYOUT PLAN</span>
-            <span class="btn-circle-badge"><i class="fa-solid fa-arrow-right"></i></span>
-          </a>
         </div>
       </div>
     </div>
@@ -618,106 +661,70 @@
     <i class="fa-brands fa-whatsapp"></i>
   </a>
 
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
   <script src="assest/js/main.js?v=138.0"></script>
   <script src="assest/js/cms-sync.js?v=1.0" defer></script>
   <script>
     (() => {
-      const modulesData = [
-        {
-          icon: 'fa-solid fa-warehouse',
-          kicker: 'MODULE 01 • YARD ARCHITECTURE',
-          title: 'Yard Zoning & Heavy Racking',
-          desc: 'We design high-efficiency storage layouts tailored to your material mix—separating heavy structural steel, transformers, and cable drums in engineered open laydown bays while allocating covered racking and weatherproof sheds for sensitive electricals and spares.',
-          checks: [
-            'CAD-mapped open & covered storage bays',
-            'Crane & forklift turning-radius planning',
-            'Heavy-duty pallet & cantilever racking',
-            '24/7 perimeter security & gate logs'
-          ]
-        },
-        {
-          icon: 'fa-solid fa-clipboard-check',
-          kicker: 'MODULE 02 • INWARD CONTROL',
-          title: 'Inward GRN & QA/QC Gate Control',
-          desc: 'Every incoming truck and container is verified against POs, packing lists, and MDCC test certificates at the gate—logging shortages or transit damage immediately before goods enter live stock.',
-          checks: [
-            '100% physical count & packing list check',
-            'MDCC & QA/QC gate inspection sign-off',
-            'Instant OS&D damage discrepancy reporting',
-            'Same-day GRN & inward register posting'
-          ]
-        },
-        {
-          icon: 'fa-solid fa-barcode',
-          kicker: 'MODULE 03 • DIGITAL TRACEABILITY',
-          title: 'RFID, Barcode & Bin Indexing',
-          desc: 'We assign unique bay, rack, and bin coordinates to every SKU, pallet, and serial-numbered capital asset using barcode/RFID handhelds so your supervisors can locate any item in seconds.',
-          checks: [
-            'Sub-meter laydown grid coordinates',
-            'Barcode & RFID asset tagging',
-            'Handheld scan-in / scan-out workflows',
-            'Zero misplaced equipment or spares'
-          ]
-        },
-        {
-          icon: 'fa-solid fa-boxes-stacked',
-          kicker: 'MODULE 04 • ASSET PRESERVATION',
-          title: 'FIFO / FEFO & Preservation',
-          desc: 'Sensitive inverters, switchgear, and consumables are protected against moisture, dust, and shelf-life expiry through strict FIFO/FEFO rotation and scheduled preservation checklists.',
-          checks: [
-            'FIFO / FEFO batch & expiry rotation',
-            'Moisture-safe & elevated dunnage stacking',
-            'Rotating shaft & transformer preservation',
-            'Weatherproof tarpaulin & shed audits'
-          ]
-        },
-        {
-          icon: 'fa-solid fa-dolly',
-          kicker: 'MODULE 05 • ISSUE GOVERNANCE',
-          title: 'Contractor Issue & Return Control',
-          desc: 'Material issues to erection contractors or production lines happen strictly against approved digital requisitions—tracking free-issue balances and scrap/return reconciliation daily.',
-          checks: [
-            'Authorized digital material issue slips',
-            'Contractor-wise free-issue ledger',
-            'Surplus & scrap return reconciliation',
-            'Kitting & work-order pre-staging'
-          ]
-        },
-        {
-          icon: 'fa-solid fa-network-wired',
-          kicker: 'MODULE 06 • ERP & AUDIT SYNC',
-          title: 'Cycle Counts & Live ERP Sync',
-          desc: 'Our store controllers run daily ABC/XYZ cycle counts and post real-time MIGO/GRN and issue entries directly inside SAP S/4HANA, Tally, or your ERP with 99.98% stock accuracy.',
-          checks: [
-            'Daily ABC/XYZ & FSN cycle-count audits',
-            'Real-time SAP S/4HANA MIGO/GRN sync',
-            'RCA/CAPA closure for any variance',
-            'Executive stock & aging dashboards'
-          ]
+      const pinEl = document.getElementById('whHorizontalPin');
+      const trackEl = document.getElementById('whHorizontalTrack');
+      const progressEl = document.getElementById('whSlideProgress');
+      const navBtns = Array.from(document.querySelectorAll('#whSlideNav .sd-hstep-pill'));
+      const slides = trackEl ? Array.from(trackEl.querySelectorAll('.sd-hslide-card')) : [];
+
+      const updateSlideUi = (ratio) => {
+        const idx = Math.min(slides.length - 1, Math.max(0, Math.round(ratio * (slides.length - 1))));
+        navBtns.forEach((b, i) => b.classList.toggle('is-active', i === idx));
+        if (progressEl) {
+          progressEl.style.width = `${((idx + 1) / slides.length) * 100}%`;
         }
-      ];
+      };
 
-      const btns = Array.from(document.querySelectorAll('#sdModuleTabs .sd-module-btn'));
-      const iconEl = document.getElementById('sdDetailIcon');
-      const kickerEl = document.getElementById('sdDetailKicker');
-      const titleEl = document.getElementById('sdDetailTitle');
-      const descEl = document.getElementById('sdDetailDesc');
-      const listEl = document.getElementById('sdDetailChecklist');
+      if (pinEl && trackEl && slides.length > 1 && typeof gsap !== 'undefined' && typeof ScrollTrigger !== 'undefined') {
+        gsap.registerPlugin(ScrollTrigger);
 
-      btns.forEach((btn) => {
-        btn.addEventListener('click', () => {
-          const idx = Number(btn.dataset.modIdx || 0);
-          const d = modulesData[idx];
-          if (!d) return;
-          btns.forEach((b) => b.classList.remove('is-active'));
-          btn.classList.add('is-active');
-          if (iconEl) iconEl.innerHTML = `<i class="${d.icon}"></i>`;
-          if (kickerEl) kickerEl.textContent = d.kicker;
-          if (titleEl) titleEl.textContent = d.title;
-          if (descEl) descEl.textContent = d.desc;
-          if (listEl) listEl.innerHTML = d.checks.map((c) => `<li><i class="fa-solid fa-check"></i><span>${c}</span></li>`).join('');
+        let horizontalTrigger = null;
+        const mm = gsap.matchMedia();
+
+        mm.add('(min-width: 901px)', () => {
+          const getScrollDist = () => Math.max(0, trackEl.scrollWidth - trackEl.parentElement.clientWidth);
+
+          const tween = gsap.to(trackEl, {
+            x: () => -getScrollDist(),
+            ease: 'none',
+            scrollTrigger: {
+              trigger: pinEl,
+              start: 'top top',
+              end: () => `+=${getScrollDist() + 300}`,
+              pin: true,
+              scrub: 0.9,
+              anticipatePin: 1,
+              invalidateOnRefresh: true,
+              onUpdate: (self) => updateSlideUi(self.progress)
+            }
+          });
+          horizontalTrigger = tween.scrollTrigger;
+
+          return () => {
+            horizontalTrigger = null;
+          };
         });
-      });
+
+        navBtns.forEach((btn, idx) => {
+          btn.addEventListener('click', () => {
+            if (window.innerWidth <= 900) {
+              slides[idx]?.scrollIntoView({ behavior: 'smooth', inline: 'start', block: 'nearest' });
+              updateSlideUi(idx / (slides.length - 1));
+              return;
+            }
+            if (horizontalTrigger) {
+              const targetY = horizontalTrigger.start + ((horizontalTrigger.end - horizontalTrigger.start) * (idx / (slides.length - 1)));
+              window.scrollTo({ top: targetY, behavior: 'smooth' });
+            }
+          });
+        });
+      }
 
       const cta = document.getElementById('processCtaBanner');
       if (cta) {

@@ -283,6 +283,222 @@
   margin-top: 3px;
 }
 
+/* Pinned Horizontal-Scroll Warehouse Slideshow (GSAP ScrollTrigger) */
+.sd-hscroll-section {
+  position: relative;
+  background: linear-gradient(180deg, #0f172a 0%, #111827 100%);
+  color: #ffffff;
+  overflow: hidden;
+  border-top: 1px solid rgba(255, 255, 255, 0.08);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.sd-hscroll-pin-wrap {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding: 46px 0 42px;
+}
+
+.sd-hscroll-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 18px;
+  margin-bottom: 26px;
+}
+
+.sd-hscroll-head h2 {
+  font-family: var(--font-heading);
+  font-size: clamp(26px, 3vw, 38px);
+  font-weight: 800;
+  color: #ffffff;
+  margin: 10px 0 0;
+  line-height: 1.15;
+}
+
+.sd-hscroll-nav {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.sd-hstep-pill {
+  padding: 7px 13px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.07);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  color: #cbd5e1;
+  font-family: var(--font-number);
+  font-size: 12px;
+  font-weight: 800;
+  cursor: pointer;
+  transition: background 0.25s ease, border-color 0.25s ease, color 0.25s ease;
+}
+
+.sd-hstep-pill.is-active {
+  background: #e5192a;
+  border-color: #e5192a;
+  color: #ffffff;
+}
+
+.sd-hscroll-progress-track {
+  width: 100%;
+  height: 3px;
+  background: rgba(255, 255, 255, 0.10);
+  border-radius: 999px;
+  margin-bottom: 28px;
+  overflow: hidden;
+}
+
+.sd-hscroll-progress-fill {
+  height: 100%;
+  width: 20%;
+  background: linear-gradient(90deg, #fb7185 0%, #e5192a 100%);
+  border-radius: 999px;
+  transition: width 0.2s ease-out;
+}
+
+.sd-hscroll-viewport {
+  width: 100%;
+  overflow: hidden;
+}
+
+.sd-hscroll-track {
+  display: flex;
+  gap: 28px;
+  will-change: transform;
+}
+
+.sd-hslide-card {
+  flex: 0 0 calc(100% - 0px);
+  display: grid;
+  grid-template-columns: 1.05fr 0.95fr;
+  gap: 34px;
+  align-items: center;
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid rgba(255, 255, 255, 0.10);
+  border-radius: 24px;
+  padding: 28px;
+  backdrop-filter: blur(10px);
+}
+
+.sd-hslide-media {
+  position: relative;
+  border-radius: 18px;
+  overflow: hidden;
+  height: 390px;
+}
+
+.sd-hslide-media img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.sd-hslide-num-badge {
+  position: absolute;
+  top: 16px;
+  left: 16px;
+  padding: 6px 14px;
+  border-radius: 999px;
+  background: rgba(15, 23, 42, 0.86);
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  color: #fda4af;
+  font-family: var(--font-number);
+  font-size: 12px;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+}
+
+.sd-hslide-body h3 {
+  font-family: var(--font-heading);
+  font-size: clamp(22px, 2.4vw, 30px);
+  font-weight: 800;
+  color: #ffffff;
+  margin: 10px 0 12px;
+  line-height: 1.2;
+}
+
+.sd-hslide-kicker {
+  display: inline-block;
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 0.11em;
+  text-transform: uppercase;
+  color: #fb7185;
+}
+
+.sd-hslide-body p {
+  font-size: 15.5px;
+  line-height: 1.7;
+  color: #cbd5e1;
+  margin: 0 0 18px;
+}
+
+.sd-hslide-points {
+  list-style: none;
+  padding: 0;
+  margin: 0 0 22px;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px 14px;
+}
+
+.sd-hslide-points li {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 13.5px;
+  font-weight: 600;
+  color: #f1f5f9;
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid rgba(255, 255, 255, 0.09);
+  padding: 9px 12px;
+  border-radius: 10px;
+}
+
+.sd-hslide-points li i {
+  color: #fb7185;
+}
+
+@media (max-width: 900px) {
+  .sd-hscroll-pin-wrap {
+    min-height: auto;
+    padding: 54px 0;
+  }
+
+  .sd-hscroll-viewport {
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    -webkit-overflow-scrolling: touch;
+  }
+
+  .sd-hscroll-track {
+    gap: 16px;
+  }
+
+  .sd-hslide-card {
+    flex: 0 0 92%;
+    scroll-snap-align: start;
+    grid-template-columns: 1fr;
+    gap: 18px;
+    padding: 18px;
+  }
+
+  .sd-hslide-media {
+    height: 220px;
+  }
+
+  .sd-hslide-points {
+    grid-template-columns: 1fr;
+  }
+}
+
 /* Storage Infrastructure Matrix */
 .sd-infra-section {
   padding: 80px 0;
