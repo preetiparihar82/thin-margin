@@ -2,6 +2,12 @@
    DEDICATED SERVICE DETAIL PAGE STYLES (warehouse-stores-management.html)
    ========================================================================== */
 
+html,
+body.about-page-body {
+  overflow-x: clip;
+  max-width: 100%;
+}
+
 .sd-hero-title {
   font-size: clamp(36px, 5vw, 62px) !important;
   white-space: nowrap;
@@ -319,20 +325,14 @@
 
 .sd-vish-viewport {
   width: 100%;
-  overflow-x: auto;
-  overflow-y: visible;
-  scrollbar-width: none;
-  -ms-overflow-style: none;
-  padding: 6px 0 10px;
-}
-
-.sd-vish-viewport::-webkit-scrollbar {
-  display: none;
+  max-width: 100vw;
+  overflow: hidden;
+  padding: 6px 0 12px;
 }
 
 .sd-vish-track {
   display: flex;
-  gap: 20px;
+  gap: 24px;
   width: max-content;
   padding-left: max(20px, calc((100vw - 1240px) / 2));
   padding-right: 40px;
@@ -341,9 +341,9 @@
 
 .sd-vish-photo-card,
 .sd-vish-red-card {
-  flex: 0 0 320px;
-  height: 330px;
-  border-radius: 14px;
+  flex: 0 0 380px;
+  height: 390px;
+  border-radius: 16px;
   overflow: hidden;
 }
 
@@ -366,7 +366,7 @@
 .sd-vish-red-card {
   background: linear-gradient(155deg, #e5192a 0%, #c81e2b 100%);
   color: #ffffff;
-  padding: 34px 28px;
+  padding: 40px 32px;
   display: flex;
   flex-direction: column;
   justify-content: flex-start;
@@ -380,23 +380,29 @@
 
 .sd-vish-red-card h3 {
   font-family: var(--font-heading);
-  font-size: 22px;
+  font-size: 24px;
   font-weight: 800;
   color: #ffffff;
-  margin: 0 0 14px;
+  margin: 0 0 16px;
   line-height: 1.28;
 }
 
 .sd-vish-red-card p {
-  font-size: 14.5px;
-  line-height: 1.65;
-  color: rgba(255, 255, 255, 0.92);
+  font-size: 15.5px;
+  line-height: 1.68;
+  color: rgba(255, 255, 255, 0.94);
   margin: 0;
 }
 
 @media (max-width: 900px) {
   .sd-vish-section {
     padding: 54px 0;
+  }
+
+  .sd-vish-viewport {
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    -webkit-overflow-scrolling: touch;
   }
 
   .sd-vish-header {
@@ -408,13 +414,14 @@
   .sd-vish-track {
     padding-left: 20px;
     padding-right: 20px;
-    gap: 14px;
+    gap: 16px;
   }
 
   .sd-vish-photo-card,
   .sd-vish-red-card {
-    flex: 0 0 270px;
-    height: 285px;
+    flex: 0 0 300px;
+    height: 315px;
+    scroll-snap-align: start;
   }
 
   .sd-vish-red-card {
