@@ -425,7 +425,7 @@ body.tm-body {
 
 /* Unboxed Benefits Section (Open Crimson Box + Floating Benefit Circles) */
 .sd-unbox-section {
-  padding: 76px 0;
+  padding: 0 0 68px;
   background: #f8fafc;
   border-top: 1px solid #eef2f7;
   border-bottom: 1px solid #eef2f7;
@@ -435,7 +435,11 @@ body.tm-body {
   display: grid;
   grid-template-columns: 0.95fr 1.05fr;
   gap: 44px;
-  align-items: center;
+  align-items: start;
+}
+
+.sd-unbox-copy {
+  padding-top: 64px;
 }
 
 .sd-unbox-copy h2 {
@@ -508,55 +512,55 @@ body.tm-body {
 .sd-unbox-bubble {
   position: absolute;
   z-index: 2;
-  width: 112px;
-  height: 112px;
+  width: 94px;
+  height: 94px;
   border-radius: 50%;
   background: #ffffff;
   border: none;
-  box-shadow: 0 12px 26px rgba(15, 23, 42, 0.16);
+  box-shadow: 0 10px 24px rgba(15, 23, 42, 0.16);
   display: flex;
   flex-direction: column;
   align-items: center;
   justify-content: center;
   text-align: center;
-  padding: 10px;
-  gap: 6px;
+  padding: 8px;
+  gap: 5px;
   animation: sdBubbleFloat 5s ease-in-out infinite;
 }
 
 .sd-unbox-bubble span {
-  font-size: 12px;
+  font-size: 11px;
   font-weight: 700;
   line-height: 1.2;
   color: #1e2246;
 }
 
 .sd-unbox-bubble i {
-  font-size: 23px;
+  font-size: 20px;
   color: #1e2246;
 }
 
 .sd-unbox-bubble.b-top-left {
-  top: 42px;
-  left: 84px;
+  top: 40px;
+  left: 92px;
   animation-delay: 0s;
 }
 
 .sd-unbox-bubble.b-top-right {
   top: 22px;
-  right: 76px;
+  right: 84px;
   animation-delay: 1s;
 }
 
 .sd-unbox-bubble.b-mid-center {
   top: 116px;
-  left: 192px;
+  left: 196px;
   animation-delay: 2s;
 }
 
 .sd-unbox-bubble.b-low-left {
   top: 196px;
-  left: 108px;
+  left: 112px;
   animation-delay: 1.5s;
 }
 
@@ -567,7 +571,11 @@ body.tm-body {
 
 @media (max-width: 900px) {
   .sd-unbox-section {
-    padding: 54px 0;
+    padding: 0 0 54px;
+  }
+
+  .sd-unbox-copy {
+    padding-top: 8px;
   }
 
   .sd-unbox-grid {
