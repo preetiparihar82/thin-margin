@@ -596,6 +596,37 @@
       if (sectionEl && trackEl && typeof gsap !== 'undefined' && typeof ScrollTrigger !== 'undefined') {
         gsap.registerPlugin(ScrollTrigger);
 
+        // 1. Staggered Entrance Animation for Header & Cards on Scroll
+        gsap.from('.sd-vish-header > *', {
+          y: 28,
+          opacity: 0,
+          duration: 0.65,
+          stagger: 0.12,
+          ease: 'power3.out',
+          clearProps: 'transform,opacity',
+          scrollTrigger: {
+            trigger: sectionEl,
+            start: 'top 84%',
+            once: true
+          }
+        });
+
+        gsap.from('#whHorizontalTrack > *', {
+          y: 36,
+          opacity: 0,
+          scale: 0.96,
+          duration: 0.6,
+          stagger: 0.08,
+          ease: 'power3.out',
+          clearProps: 'transform,opacity',
+          scrollTrigger: {
+            trigger: trackEl,
+            start: 'top 88%',
+            once: true
+          }
+        });
+
+        // 2. Smooth Horizontal Track Glide + Photo Parallax on Vertical Scroll
         gsap.matchMedia().add('(min-width: 901px)', () => {
           const getMaxShift = () => Math.max(0, trackEl.scrollWidth - window.innerWidth + 40);
 
@@ -604,12 +635,27 @@
             ease: 'none',
             scrollTrigger: {
               trigger: sectionEl,
-              start: 'top 80%',
-              end: 'bottom 20%',
-              scrub: 1,
+              start: 'top 85%',
+              end: 'bottom 15%',
+              scrub: 1.2,
               invalidateOnRefresh: true
             }
           });
+
+          gsap.fromTo('.sd-vish-photo-card img',
+            { scale: 1.09, xPercent: -4 },
+            {
+              scale: 1.02,
+              xPercent: 4,
+              ease: 'none',
+              scrollTrigger: {
+                trigger: sectionEl,
+                start: 'top 85%',
+                end: 'bottom 15%',
+                scrub: 1.2
+              }
+            }
+          );
         });
       }
 
