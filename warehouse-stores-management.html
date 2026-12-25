@@ -297,7 +297,7 @@
         </article>
 
         <div class="sd-vish-photo-card">
-          <img src="assest/images/seaport_container_yard.jpg" alt="24-Hr Port Decantation and Gate Verification">
+          <img src="assest/images/port_container_decantation.jpg" alt="24-Hr Port Decantation and Gate Verification">
         </div>
         <article class="sd-vish-red-card">
           <h3>Inward GRN &amp; Gate QA/QC</h3>
@@ -626,33 +626,36 @@
           }
         });
 
-        // 2. Smooth Horizontal Track Glide + Photo Parallax on Vertical Scroll
+        // 2. Keep Slide 1 at x:0 until section is comfortably in view, then glide smoothly sideways
         gsap.matchMedia().add('(min-width: 901px)', () => {
           const getMaxShift = () => Math.max(0, trackEl.scrollWidth - window.innerWidth + 40);
 
-          gsap.to(trackEl, {
-            x: () => -getMaxShift(),
-            ease: 'none',
-            scrollTrigger: {
-              trigger: sectionEl,
-              start: 'top 85%',
-              end: 'bottom 15%',
-              scrub: 1.2,
-              invalidateOnRefresh: true
-            }
-          });
-
-          gsap.fromTo('.sd-vish-photo-card img',
-            { scale: 1.09, xPercent: -4 },
+          gsap.fromTo(trackEl,
+            { x: 0 },
             {
-              scale: 1.02,
-              xPercent: 4,
+              x: () => -getMaxShift(),
               ease: 'none',
               scrollTrigger: {
                 trigger: sectionEl,
-                start: 'top 85%',
-                end: 'bottom 15%',
-                scrub: 1.2
+                start: 'top 24%',
+                end: 'bottom 8%',
+                scrub: 1.1,
+                invalidateOnRefresh: true
+              }
+            }
+          );
+
+          gsap.fromTo('.sd-vish-photo-card img',
+            { scale: 1.07, xPercent: -3 },
+            {
+              scale: 1.01,
+              xPercent: 3,
+              ease: 'none',
+              scrollTrigger: {
+                trigger: sectionEl,
+                start: 'top 24%',
+                end: 'bottom 8%',
+                scrub: 1.1
               }
             }
           );
