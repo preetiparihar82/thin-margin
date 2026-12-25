@@ -136,10 +136,10 @@
 }
 
 .about-hero-subtitle {
-  font-size: clamp(14.5px, 2vw, 16.5px);
-  line-height: 1.64;
-  color: rgba(255, 255, 255, 0.84);
-  max-width: 620px;
+  font-size: clamp(15.5px, 2vw, 18px);
+  line-height: 1.66;
+  color: rgba(255, 255, 255, 0.88);
+  max-width: 720px;
   margin: 0 auto;
 }
 
