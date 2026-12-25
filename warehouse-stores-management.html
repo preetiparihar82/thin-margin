@@ -46,7 +46,7 @@
   <link rel="stylesheet" href="assest/css/style.css?v=183.0">
   <link rel="stylesheet" href="assest/css/about.css?v=113.0">
   <link rel="stylesheet" href="assest/css/services.css?v=48.0">
-  <link rel="stylesheet" href="assest/css/service-detail.css?v=18.0">
+  <link rel="stylesheet" href="assest/css/service-detail.css?v=19.0">
 </head>
 <body class="tm-body about-page-body">
 
@@ -350,10 +350,22 @@
 
           <!-- Open-Top Billowing Wavy Plume SVG Emerging From Inside Box (0px Top Gap) -->
           <svg class="sd-unbox-plume-svg" viewBox="0 0 440 440" preserveAspectRatio="none" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+            <defs>
+              <linearGradient id="sdPlumeSkyGrad" x1="20%" y1="0%" x2="80%" y2="100%">
+                <stop offset="0%" stop-color="#dcf2fe" />
+                <stop offset="55%" stop-color="#bce4fb" />
+                <stop offset="100%" stop-color="#8fd2f7" />
+              </linearGradient>
+              <linearGradient id="sdPlumeNavyGrad" x1="15%" y1="0%" x2="85%" y2="100%">
+                <stop offset="0%" stop-color="#2b3372" />
+                <stop offset="48%" stop-color="#1e2246" />
+                <stop offset="100%" stop-color="#0f1330" />
+              </linearGradient>
+            </defs>
             <!-- Soft Light-Blue Outer Wavy Ribbon -->
-            <path d="M174 366 C146 334, 62 304, 72 254 C80 214, 26 192, 44 144 C60 100, 14 64, 34 0 L402 0 C420 58, 372 98, 390 146 C406 190, 352 218, 364 260 C374 298, 294 334, 266 366 L246 380 L194 380 Z" fill="#c7e9fb" />
-            <!-- Main Deep-Navy Billowing Wavy Plume Funneling Into Box -->
-            <path d="M196 378 C176 342, 82 304, 92 254 C100 214, 50 190, 66 144 C82 100, 40 62, 58 0 L378 0 C394 58, 348 98, 364 146 C380 190, 330 218, 340 258 C348 302, 264 342, 244 378 Z" fill="#1e2246" />
+            <path class="sd-unbox-plume-ribbon" d="M174 366 C146 334, 62 304, 72 254 C80 214, 26 192, 44 144 C60 100, 14 64, 34 0 L402 0 C420 58, 372 98, 390 146 C406 190, 352 218, 364 260 C374 298, 294 334, 266 366 L246 380 L194 380 Z" fill="url(#sdPlumeSkyGrad)" />
+            <!-- Main Deep-Navy Gradient Billowing Wavy Plume Funneling Into Box -->
+            <path class="sd-unbox-plume-core" d="M196 378 C176 342, 82 304, 92 254 C100 214, 50 190, 66 144 C82 100, 40 62, 58 0 L378 0 C394 58, 348 98, 364 146 C380 190, 330 218, 340 258 C348 302, 264 342, 244 378 Z" fill="url(#sdPlumeNavyGrad)" />
           </svg>
 
           <!-- Smaller Floating White Benefit Circles with Bold Large Duo-Tone SVG Icons -->
