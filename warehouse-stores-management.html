@@ -46,7 +46,7 @@
   <link rel="stylesheet" href="assest/css/style.css?v=183.0">
   <link rel="stylesheet" href="assest/css/about.css?v=113.0">
   <link rel="stylesheet" href="assest/css/services.css?v=48.0">
-  <link rel="stylesheet" href="assest/css/service-detail.css?v=25.0">
+  <link rel="stylesheet" href="assest/css/service-detail.css?v=26.0">
 </head>
 <body class="tm-body about-page-body">
 
@@ -222,13 +222,55 @@
     </div>
   </section>
 
-  <!-- 4. EXECUTIVE OVERVIEW & KEY METRICS -->
+  <!-- 4. EXECUTIVE OVERVIEW & INDIAN OPERATIONS MOTION REEL -->
   <section class="sd-overview-section">
     <div class="tm-container">
       <div class="sd-overview-grid">
+        <div class="sd-overview-media">
+          <div class="sd-ops-reel" id="sdOpsReel" aria-label="Indian Warehouse and Laydown Yard Operations Reel">
+            <div class="sd-ops-slide is-active" data-caption="Live ERP &amp; Bin-Level Stock Audits">
+              <img src="assest/images/hero_indian_erp_tablet.jpg" alt="Indian warehouse supervisor conducting live ERP tablet audit">
+            </div>
+            <div class="sd-ops-slide" data-caption="100+ Acre EPC Laydown Yard Stewardship">
+              <img src="assest/images/hero_indian_yard_team.jpg" alt="Indian engineering and yard custody team inspecting project laydown yard">
+            </div>
+            <div class="sd-ops-slide" data-caption="24-Hr Port Container De-stuffing &amp; Gate QC">
+              <img src="assest/images/port_container_decantation.jpg" alt="Indian port logistics crew handling container decantation">
+            </div>
+            <div class="sd-ops-slide" data-caption="Trained On-Site Storekeepers &amp; MHE Crew">
+              <img src="assest/img/cta_warehouse_ops.jpg" alt="Indian warehouse operations team managing inventory racks">
+            </div>
+
+            <div class="sd-ops-scrim" aria-hidden="true"></div>
+
+            <div class="sd-ops-top-badge">
+              <span class="sd-reel-dot" aria-hidden="true"></span>
+              <span>PAN-INDIA ON-SITE OPS</span>
+            </div>
+
+            <div class="sd-ops-bottom-bar">
+              <div class="sd-ops-caption" id="sdOpsCaption">Live ERP &amp; Bin-Level Stock Audits</div>
+              <div class="sd-ops-dots" role="tablist" aria-label="Select operations scene">
+                <button type="button" class="sd-ops-dot is-active" data-slide="0" aria-label="Scene 1"></button>
+                <button type="button" class="sd-ops-dot" data-slide="1" aria-label="Scene 2"></button>
+                <button type="button" class="sd-ops-dot" data-slide="2" aria-label="Scene 3"></button>
+                <button type="button" class="sd-ops-dot" data-slide="3" aria-label="Scene 4"></button>
+              </div>
+            </div>
+          </div>
+
+          <div class="sd-reel-float-card">
+            <div class="sd-reel-float-icon"><i class="fa-solid fa-shield-halved"></i></div>
+            <div>
+              <strong>Zero-LTI Custody</strong>
+              <span>Trained Indian Store &amp; MHE Teams</span>
+            </div>
+          </div>
+        </div>
+
         <div class="sd-overview-copy">
           <span class="section-kicker-pill">INSTITUTIONAL CUSTODY <span class="heading-waveform" aria-hidden="true"><span></span><span></span><span></span><span></span><span></span></span></span>
-          <h2>Your Third-Party Store &amp; Laydown Yard Partner</h2>
+          <h2>Your Third-Party Store &amp; <span class="text-accent">Laydown Yard Partner</span></h2>
           <p>
             Whether managing a 100+ acre utility-scale solar or wind laydown yard, a manufacturing plant's raw-material store, or a regional distribution warehouse, unorganized storage leads to stockouts, misplaced capital equipment, and costly project delays.
           </p>
@@ -239,28 +281,33 @@
           <div class="sd-cap-strip">
             <div class="sd-cap-pill">
               <span class="sd-cap-icon"><i class="fa-solid fa-warehouse"></i></span>
-              <span>Zone-Indexed Open &amp; Covered Bays</span>
+              <div class="sd-cap-text">
+                <strong>Zone-Indexed Bays</strong>
+                <small>Open yards &amp; covered racking</small>
+              </div>
             </div>
             <div class="sd-cap-pill">
               <span class="sd-cap-icon"><i class="fa-solid fa-barcode"></i></span>
-              <span>RFID &amp; Barcode Bin Tracking</span>
+              <div class="sd-cap-text">
+                <strong>RFID &amp; Barcode Tracking</strong>
+                <small>Sub-meter bin traceability</small>
+              </div>
             </div>
             <div class="sd-cap-pill">
               <span class="sd-cap-icon"><i class="fa-solid fa-clipboard-check"></i></span>
-              <span>FIFO Preservation &amp; Gate QA/QC</span>
+              <div class="sd-cap-text">
+                <strong>FIFO &amp; Gate QA/QC</strong>
+                <small>MDCC &amp; OS&amp;D damage checks</small>
+              </div>
             </div>
             <div class="sd-cap-pill">
               <span class="sd-cap-icon"><i class="fa-solid fa-network-wired"></i></span>
-              <span>Live SAP / ERP Stock Sync</span>
+              <div class="sd-cap-text">
+                <strong>Live SAP / ERP Sync</strong>
+                <small>Real-time MIGO &amp; GRN feeds</small>
+              </div>
             </div>
           </div>
-        </div>
-
-        <div class="sd-overview-media">
-          <video autoplay muted loop playsinline poster="assest/images/warehouseimgcompany.webp" aria-label="Warehouse and Stores Management Operations Video">
-            <source src="assest/images/working%20in%20managemnet.mp4" type="video/mp4">
-            <source src="assest/images/warehousevid.mp4" type="video/mp4">
-          </video>
         </div>
       </div>
     </div>
@@ -831,6 +878,33 @@
           const r = cta.getBoundingClientRect();
           cta.style.setProperty('--cta-mx', `${e.clientX - r.left}px`);
           cta.style.setProperty('--cta-my', `${e.clientY - r.top}px`);
+        });
+      }
+
+      // Indian Operations Motion Reel Auto-Cycle & Scene Switcher
+      const reel = document.getElementById('sdOpsReel');
+      if (reel) {
+        const slides = Array.from(reel.querySelectorAll('.sd-ops-slide'));
+        const dots = Array.from(reel.querySelectorAll('.sd-ops-dot'));
+        const captionEl = document.getElementById('sdOpsCaption');
+        let idx = 0;
+
+        const showSlide = (nextIdx) => {
+          idx = (nextIdx + slides.length) % slides.length;
+          slides.forEach((s, i) => s.classList.toggle('is-active', i === idx));
+          dots.forEach((d, i) => d.classList.toggle('is-active', i === idx));
+          if (captionEl && slides[idx]) {
+            captionEl.textContent = slides[idx].getAttribute('data-caption') || '';
+          }
+        };
+
+        let timer = setInterval(() => showSlide(idx + 1), 4200);
+        dots.forEach((dot, i) => {
+          dot.addEventListener('click', () => {
+            showSlide(i);
+            clearInterval(timer);
+            timer = setInterval(() => showSlide(idx + 1), 4200);
+          });
         });
       }
     })();
