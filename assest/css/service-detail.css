@@ -1223,6 +1223,131 @@ body.tm-body {
   }
 }
 
+/* Row-Wise Split Showcase with Scroll-Parting Animation */
+.inv-rows-section {
+  padding: 68px 0 76px;
+  background: #ffffff;
+  overflow-x: clip;
+}
+
+.inv-rows-header {
+  margin-bottom: 42px;
+}
+
+.inv-rows-header h2 {
+  font-family: var(--font-heading);
+  font-size: clamp(28px, 3.2vw, 40px);
+  font-weight: 800;
+  color: #0f172a;
+  margin: 12px 0 0;
+  line-height: 1.18;
+}
+
+.inv-rows-stack {
+  display: flex;
+  flex-direction: column;
+  gap: 32px;
+}
+
+.inv-split-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 24px;
+  align-items: stretch;
+}
+
+.inv-row-text-card {
+  position: relative;
+  z-index: 2;
+  background: #f4f4f6;
+  border-radius: 14px;
+  padding: 52px 48px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: flex-start;
+  box-shadow: 0 12px 32px rgba(15, 23, 42, 0.05);
+}
+
+.inv-row-text-card h3 {
+  font-family: var(--font-heading);
+  font-size: clamp(24px, 2.5vw, 33px);
+  font-weight: 800;
+  color: #0f172a;
+  line-height: 1.2;
+  margin: 0 0 16px;
+}
+
+.inv-row-text-card p {
+  font-size: 16.8px;
+  line-height: 1.72;
+  color: #475569;
+  margin: 0 0 26px;
+}
+
+.inv-row-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  padding: 12px 24px;
+  border-radius: 4px;
+  background: #dc2626;
+  color: #ffffff;
+  font-size: 12px;
+  font-weight: 800;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  text-decoration: none;
+  transition: background 0.25s ease, transform 0.25s ease;
+}
+
+.inv-row-btn:hover {
+  background: #b91c1c;
+  color: #ffffff;
+  transform: translateY(-2px);
+}
+
+.inv-row-media-card {
+  position: relative;
+  z-index: 1;
+  border-radius: 14px;
+  overflow: hidden;
+  min-height: 390px;
+  background: #0f172a;
+  box-shadow: 0 14px 36px rgba(15, 23, 42, 0.08);
+}
+
+.inv-row-media-card img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+@media (max-width: 900px) {
+  .inv-rows-section {
+    padding: 48px 0 56px;
+  }
+
+  .inv-split-row {
+    grid-template-columns: 1fr;
+    gap: 16px;
+  }
+
+  .inv-split-row.is-reverse .inv-row-media-card {
+    order: 2;
+  }
+
+  .inv-row-text-card {
+    padding: 32px 24px;
+  }
+
+  .inv-row-media-card {
+    min-height: 270px;
+    height: 270px;
+  }
+}
+
 .sd-infra-vec svg {
   width: 100%;
   height: 100%;
