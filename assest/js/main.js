@@ -816,19 +816,22 @@ function initThinMargin() {
       document.body.classList.toggle('mobile-nav-lock', isOpen);
     });
 
-    // Close on mobile link click
+    // Close on mobile link click (or toggle dropdown ONLY when arrow is tapped)
     const navLinks = tmNav.querySelectorAll('.nav-link, .dropdown-item');
     navLinks.forEach((link) => {
       link.addEventListener('click', (e) => {
-        // If it is the Services dropdown trigger on mobile, toggle dropdown accordion instead of closing
         const parentDropdown = link.closest('.has-dropdown');
         if (parentDropdown && link.classList.contains('nav-link') && window.innerWidth <= 1050) {
-          e.preventDefault();
-          parentDropdown.classList.toggle('dropdown-open');
-          return;
+          const rect = link.getBoundingClientRect();
+          const hitArrow = e.target.closest('.fa-chevron-down, .nav-dropdown-arrow') || (e.clientX && e.clientX >= rect.right - 56);
+          if (hitArrow) {
+            e.preventDefault();
+            parentDropdown.classList.toggle('dropdown-open');
+            return;
+          }
         }
 
-        // Otherwise close menu
+        // Otherwise close menu and follow link (e.g. Services text -> services.html)
         tmNav.classList.remove('is-open');
         mobileToggle.classList.remove('is-active');
         document.body.classList.remove('mobile-nav-lock');
