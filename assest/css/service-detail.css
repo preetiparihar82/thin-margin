@@ -993,18 +993,15 @@ body.tm-body {
 .sd-infra-row {
   display: flex;
   align-items: center;
-  gap: 20px;
-  padding: 10px 14px;
-  margin-left: -14px;
-  border-radius: 14px;
+  gap: 24px;
+  padding: 6px 0;
   cursor: pointer;
-  transition: background 0.25s ease, transform 0.25s ease;
+  transition: transform 0.25s ease, opacity 0.25s ease;
 }
 
 .sd-infra-row:hover,
 .sd-infra-row.is-active {
-  background: rgba(255, 255, 255, 0.1);
-  transform: translateX(4px);
+  transform: translateX(6px);
 }
 
 .sd-infra-vec {
