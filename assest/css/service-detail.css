@@ -840,79 +840,260 @@ body.tm-body {
   }
 }
 
-/* Storage Infrastructure Matrix */
+/* Storage Infrastructure 50/50 Split Showcase */
 .sd-infra-section {
-  padding: 80px 0;
+  padding: 0;
   background: #ffffff;
   border-bottom: 1px solid #eef2f7;
 }
 
-.sd-infra-grid {
-  margin-top: 40px;
+.sd-infra-split {
   display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
-  gap: 20px;
+  grid-template-columns: 1fr 1fr;
+  min-height: 600px;
 }
 
-.sd-infra-card {
-  padding: 26px 22px;
-  border-radius: 18px;
-  background: #ffffff;
-  border: 1px solid #e2e8f0;
-  box-shadow: 0 10px 28px rgba(15, 23, 42, 0.04);
-  transition: transform 0.3s ease, border-color 0.3s ease, box-shadow 0.3s ease;
+.sd-infra-photo-pane {
+  position: relative;
+  overflow: hidden;
+  min-height: 560px;
+  background: #0f172a;
 }
 
-.sd-infra-card:hover {
-  transform: translateY(-5px);
-  border-color: rgba(229, 25, 42, 0.35);
-  box-shadow: 0 18px 36px rgba(229, 25, 42, 0.08);
+.sd-infra-photo-pane img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
 }
 
-.sd-infra-icon {
-  width: 46px;
-  height: 46px;
-  border-radius: 12px;
-  background: #fff1f2;
+.sd-infra-photo-tint {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg, rgba(15, 23, 42, 0.12) 0%, rgba(15, 23, 42, 0.28) 100%);
+  pointer-events: none;
+}
+
+.sd-map-pin {
+  position: absolute;
+  transform: translate(-50%, -100%);
+  background: transparent;
+  border: none;
+  padding: 0;
+  cursor: pointer;
+  z-index: 3;
+  transition: transform 0.25s ease;
+}
+
+.sd-map-pin i {
+  font-size: 34px;
   color: #e5192a;
+  filter: drop-shadow(0 4px 10px rgba(0, 0, 0, 0.45));
+  transition: transform 0.25s ease, color 0.25s ease;
+}
+
+.sd-map-pin.is-active i,
+.sd-map-pin:hover i {
+  transform: scale(1.22);
+  color: #ff2e3f;
+}
+
+.sd-pin-tip {
+  position: absolute;
+  left: 50%;
+  bottom: calc(100% + 6px);
+  transform: translateX(-50%) translateY(4px);
+  white-space: nowrap;
+  padding: 5px 11px;
+  border-radius: 6px;
+  background: #0f172a;
+  color: #ffffff;
+  font-size: 11.5px;
+  font-weight: 700;
+  opacity: 0;
+  pointer-events: none;
+  box-shadow: 0 6px 16px rgba(0, 0, 0, 0.28);
+  transition: opacity 0.2s ease, transform 0.2s ease;
+}
+
+.sd-map-pin.is-active .sd-pin-tip,
+.sd-map-pin:hover .sd-pin-tip {
+  opacity: 1;
+  transform: translateX(-50%) translateY(0);
+}
+
+.sd-infra-red-pane {
+  position: relative;
+  background: linear-gradient(145deg, #d9262c 0%, #c81e24 100%);
+  color: #ffffff;
+  padding: 64px 56px;
   display: flex;
   align-items: center;
-  justify-content: center;
-  font-size: 19px;
-  margin-bottom: 16px;
+  overflow: hidden;
 }
 
-.sd-infra-card h4 {
-  font-family: var(--font-heading);
-  font-size: 17.5px;
+.sd-infra-red-pane::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: repeating-linear-gradient(
+    -35deg,
+    rgba(255, 255, 255, 0.03) 0px,
+    rgba(255, 255, 255, 0.03) 70px,
+    transparent 70px,
+    transparent 140px
+  );
+  pointer-events: none;
+}
+
+.sd-infra-red-inner {
+  position: relative;
+  z-index: 2;
+  max-width: 540px;
+  width: 100%;
+}
+
+.sd-infra-kicker {
+  display: inline-block;
+  font-size: 11.5px;
   font-weight: 800;
-  color: #0f172a;
-  margin: 0 0 8px;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: rgba(255, 255, 255, 0.85);
+  margin-bottom: 10px;
 }
 
-.sd-infra-card p {
-  font-size: 15.8px;
-  line-height: 1.68;
-  color: #475569;
+.sd-infra-red-inner h2 {
+  font-family: var(--font-heading);
+  font-size: clamp(26px, 2.8vw, 36px);
+  font-weight: 800;
+  color: #ffffff;
+  line-height: 1.2;
+  margin: 0 0 30px;
+}
+
+.sd-infra-list {
+  display: flex;
+  flex-direction: column;
+  gap: 22px;
+}
+
+.sd-infra-row {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  padding: 10px 14px;
+  margin-left: -14px;
+  border-radius: 14px;
+  cursor: pointer;
+  transition: background 0.25s ease, transform 0.25s ease;
+}
+
+.sd-infra-row:hover,
+.sd-infra-row.is-active {
+  background: rgba(255, 255, 255, 0.1);
+  transform: translateX(4px);
+}
+
+.sd-infra-vec {
+  width: 56px;
+  height: 56px;
+  flex-shrink: 0;
+}
+
+.sd-infra-vec svg {
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
+.sd-infra-row-copy h4 {
+  font-family: var(--font-heading);
+  font-size: 18.5px;
+  font-weight: 700;
+  color: #ffffff;
+  margin: 0 0 4px;
+}
+
+.sd-infra-row-copy p {
+  font-size: 15px;
+  line-height: 1.58;
+  color: rgba(255, 255, 255, 0.9);
   margin: 0;
+}
+
+.sd-infra-cta-wrap {
+  margin-top: 32px;
+}
+
+.sd-infra-white-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  padding: 13px 24px;
+  border-radius: 4px;
+  background: #ffffff;
+  color: #c81e24;
+  font-size: 12.5px;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  text-decoration: none;
+  box-shadow: 0 10px 24px rgba(0, 0, 0, 0.16);
+  transition: transform 0.25s ease, box-shadow 0.25s ease;
+}
+
+.sd-infra-white-btn:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 14px 28px rgba(0, 0, 0, 0.22);
+  color: #b91c1c;
 }
 
 @media (max-width: 1024px) {
   .sd-overview-grid,
-  .sd-modules-layout {
+  .sd-modules-layout,
+  .sd-infra-split {
     grid-template-columns: 1fr;
   }
 
-  .sd-infra-grid {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
+  .sd-infra-photo-pane {
+    min-height: 340px;
+    height: 340px;
+  }
+
+  .sd-infra-red-pane {
+    padding: 46px 28px;
   }
 }
 
 @media (max-width: 640px) {
   .sd-overview-section,
-  .sd-modules-section,
-  .sd-infra-section {
+  .sd-modules-section {
     padding: 46px 0;
+  }
+
+  .sd-infra-section {
+    padding: 0;
+  }
+
+  .sd-infra-photo-pane {
+    min-height: 270px;
+    height: 270px;
+  }
+
+  .sd-infra-red-pane {
+    padding: 36px 20px;
+  }
+
+  .sd-infra-row {
+    gap: 14px;
+    padding: 8px 10px;
+    margin-left: -10px;
+  }
+
+  .sd-infra-vec {
+    width: 48px;
+    height: 48px;
   }
 
   .sd-ops-reel {
@@ -920,7 +1101,6 @@ body.tm-body {
   }
 
   .sd-detail-checklist,
-  .sd-infra-grid,
   .sd-cap-strip {
     grid-template-columns: 1fr;
   }

@@ -46,7 +46,7 @@
   <link rel="stylesheet" href="assest/css/style.css?v=183.0">
   <link rel="stylesheet" href="assest/css/about.css?v=113.0">
   <link rel="stylesheet" href="assest/css/services.css?v=48.0">
-  <link rel="stylesheet" href="assest/css/service-detail.css?v=29.0">
+  <link rel="stylesheet" href="assest/css/service-detail.css?v=30.0">
 </head>
 <body class="tm-body about-page-body">
 
@@ -481,37 +481,111 @@
     </div>
   </section>
 
-  <!-- 6. STORAGE INFRASTRUCTURE TYPES -->
-  <section class="sd-infra-section">
-    <div class="tm-container">
-      <div class="section-title-wrap center-align">
-        <span class="section-kicker-pill">FACILITY ENVIRONMENTS <span class="heading-waveform" aria-hidden="true"><span></span><span></span><span></span><span></span><span></span></span></span>
-        <h2 class="section-heading-large">
-          Facilities We <span class="text-accent">Manage Daily</span>
-        </h2>
+  <!-- 6. STORAGE INFRASTRUCTURE TYPES (50/50 SPLIT WITH SITE PINS & WHITE LINE-ART SVG VECTORS) -->
+  <section class="sd-infra-section" id="facilityEnvironmentsSection">
+    <div class="sd-infra-split">
+      <!-- Left: Full-Bleed Facility Photo with Interactive Red Location Pins -->
+      <div class="sd-infra-photo-pane">
+        <img src="assest/images/hero_indian_yard_team.jpg" alt="Thin Margin Managed Facility Environments Across India" loading="lazy">
+        <div class="sd-infra-photo-tint" aria-hidden="true"></div>
+        <button type="button" class="sd-map-pin is-active" data-pin="0" style="top: 26%; left: 22%;" aria-label="Covered Plant Stores">
+          <i class="fa-solid fa-location-dot"></i>
+          <span class="sd-pin-tip">Covered Plant Stores</span>
+        </button>
+        <button type="button" class="sd-map-pin" data-pin="1" style="top: 42%; left: 48%;" aria-label="Open EPC Laydown Yards">
+          <i class="fa-solid fa-location-dot"></i>
+          <span class="sd-pin-tip">Open EPC Laydown Yards</span>
+        </button>
+        <button type="button" class="sd-map-pin" data-pin="2" style="top: 64%; left: 32%;" aria-label="Off-Dock Port Yards">
+          <i class="fa-solid fa-location-dot"></i>
+          <span class="sd-pin-tip">Off-Dock Port Yards</span>
+        </button>
+        <button type="button" class="sd-map-pin" data-pin="3" style="top: 56%; left: 72%;" aria-label="Tool Cribs &amp; Kitting Bays">
+          <i class="fa-solid fa-location-dot"></i>
+          <span class="sd-pin-tip">Tool Cribs &amp; Kitting Bays</span>
+        </button>
       </div>
 
-      <div class="sd-infra-grid">
-        <article class="sd-infra-card">
-          <div class="sd-infra-icon"><i class="fa-solid fa-industry"></i></div>
-          <h4>Covered Plant Stores</h4>
-          <p>Structured shelving, bin cards, and MRO spare-part control for factories and manufacturing units.</p>
-        </article>
-        <article class="sd-infra-card">
-          <div class="sd-infra-icon"><i class="fa-solid fa-solar-panel"></i></div>
-          <h4>Open EPC Laydown Yards</h4>
-          <p>100+ acre grid-indexed yards for solar modules, wind towers, pipes, and heavy capital equipment.</p>
-        </article>
-        <article class="sd-infra-card">
-          <div class="sd-infra-icon"><i class="fa-solid fa-anchor"></i></div>
-          <h4>Off-Dock Port Yards</h4>
-          <p>Rapid 24-hour container de-stuffing and staging near Mundra, Kandla, and Nhava Sheva ports.</p>
-        </article>
-        <article class="sd-infra-card">
-          <div class="sd-infra-icon"><i class="fa-solid fa-screwdriver-wrench"></i></div>
-          <h4>Tool Cribs &amp; Kitting Bays</h4>
-          <p>Daily tool calibration tracking, PPE issuance, and pre-staged contractor work-order kits.</p>
-        </article>
+      <!-- Right: Crimson Editorial Panel with White Line-Art Circular Vector Icons -->
+      <div class="sd-infra-red-pane">
+        <div class="sd-infra-red-inner">
+          <span class="sd-infra-kicker">FACILITY ENVIRONMENTS</span>
+          <h2>Facilities We Manage Daily Across Pan-India Sites</h2>
+
+          <div class="sd-infra-list">
+            <div class="sd-infra-row is-active" data-pin="0">
+              <div class="sd-infra-vec" aria-hidden="true">
+                <svg viewBox="0 0 56 56" fill="none">
+                  <circle cx="28" cy="28" r="24" stroke="rgba(255,255,255,0.72)" stroke-width="1.25" />
+                  <circle cx="28" cy="4" r="2.2" fill="#ffffff" />
+                  <circle cx="28" cy="52" r="2.2" fill="#ffffff" />
+                  <path d="M15 39V25L28 17L41 25V39H15Z" stroke="#ffffff" stroke-width="1.4" stroke-linejoin="round" />
+                  <path d="M21 39V29H35V39M21 34H35M28 29V39" stroke="#ffffff" stroke-width="1.3" stroke-linecap="round" />
+                </svg>
+              </div>
+              <div class="sd-infra-row-copy">
+                <h4>Covered Plant Stores</h4>
+                <p>Structured shelving, bin cards, and MRO spare-part control for factories and manufacturing units.</p>
+              </div>
+            </div>
+
+            <div class="sd-infra-row" data-pin="1">
+              <div class="sd-infra-vec" aria-hidden="true">
+                <svg viewBox="0 0 56 56" fill="none">
+                  <circle cx="28" cy="28" r="24" stroke="rgba(255,255,255,0.72)" stroke-width="1.25" />
+                  <circle cx="11" cy="11" r="2" fill="#ffffff" />
+                  <circle cx="45" cy="45" r="2" fill="#ffffff" />
+                  <polygon points="15,24 28,17 41,24 28,31" stroke="#ffffff" stroke-width="1.4" stroke-linejoin="round" />
+                  <path d="M15 30L28 37L41 30M15 36L28 43L41 36" stroke="#ffffff" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round" />
+                </svg>
+              </div>
+              <div class="sd-infra-row-copy">
+                <h4>Open EPC Laydown Yards</h4>
+                <p>100+ acre grid-indexed yards for solar modules, wind towers, pipes, and heavy capital equipment.</p>
+              </div>
+            </div>
+
+            <div class="sd-infra-row" data-pin="2">
+              <div class="sd-infra-vec" aria-hidden="true">
+                <svg viewBox="0 0 56 56" fill="none">
+                  <circle cx="28" cy="28" r="24" stroke="rgba(255,255,255,0.72)" stroke-width="1.25" />
+                  <circle cx="4" cy="28" r="2.2" fill="#ffffff" />
+                  <circle cx="52" cy="28" r="2.2" fill="#ffffff" />
+                  <rect x="16" y="21" width="24" height="14" rx="1.5" stroke="#ffffff" stroke-width="1.4" />
+                  <path d="M21 21V35M26 21V35M31 21V35M36 21V35M14 39C18 37 22 41 28 39C34 37 38 41 42 39" stroke="#ffffff" stroke-width="1.3" stroke-linecap="round" />
+                  <path d="M28 14V21M22 17H34" stroke="#ffffff" stroke-width="1.3" stroke-linecap="round" />
+                </svg>
+              </div>
+              <div class="sd-infra-row-copy">
+                <h4>Off-Dock Port Yards</h4>
+                <p>Rapid 24-hour container de-stuffing and staging near Mundra, Kandla, and Nhava Sheva ports.</p>
+              </div>
+            </div>
+
+            <div class="sd-infra-row" data-pin="3">
+              <div class="sd-infra-vec" aria-hidden="true">
+                <svg viewBox="0 0 56 56" fill="none">
+                  <circle cx="28" cy="28" r="24" stroke="rgba(255,255,255,0.72)" stroke-width="1.25" />
+                  <circle cx="45" cy="11" r="2" fill="#ffffff" />
+                  <circle cx="11" cy="45" r="2" fill="#ffffff" />
+                  <path d="M33.5 18.5C30.5 18.5 28 21 28 24C28 24.8 28.2 25.5 28.5 26.2L19 35.7L21.3 38L30.8 28.5C31.5 28.8 32.2 29 33 29C36 29 38.5 26.5 38.5 23.5C38.5 22.8 38.3 22.1 38 21.5L34.5 25L32 22.5L35.5 19C34.9 18.7 34.2 18.5 33.5 18.5Z" stroke="#ffffff" stroke-width="1.4" stroke-linejoin="round" />
+                  <path d="M18 19L24 25M32 33L38 39" stroke="#ffffff" stroke-width="1.35" stroke-linecap="round" />
+                </svg>
+              </div>
+              <div class="sd-infra-row-copy">
+                <h4>Tool Cribs &amp; Kitting Bays</h4>
+                <p>Daily tool calibration tracking, PPE issuance, and pre-staged contractor work-order kits.</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="sd-infra-cta-wrap">
+            <a href="#contact" class="sd-infra-white-btn open-consult-modal" data-drawer-tab="consultation" data-enquiry-topic="Warehouse & Stores Management">
+              <span>REQUEST SITE AUDIT</span>
+              <i class="fa-solid fa-chevron-right"></i>
+            </a>
+          </div>
+        </div>
       </div>
     </div>
   </section>
@@ -855,23 +929,22 @@
         });
 
         unboxTl.from('.sd-unbox-plume-svg', {
-          scaleY: 0.15,
-          transformOrigin: 'bottom center',
+          clipPath: 'inset(100% 0% 0% 0%)',
           opacity: 0,
-          duration: 0.72,
+          duration: 0.9,
           ease: 'power3.out',
-          clearProps: 'transform,opacity'
-        }, '-=0.28');
+          clearProps: 'clipPath,opacity'
+        }, '-=0.25');
 
-        unboxTl.from('.sd-unbox-bubble', {
-          y: 80,
-          scale: 0.45,
+        unboxTl.from(['.sd-unbox-bubble.b-low-right', '.sd-unbox-bubble.b-low-left', '.sd-unbox-bubble.b-mid-center', '.sd-unbox-bubble.b-top-left', '.sd-unbox-bubble.b-top-right'], {
+          y: 120,
+          scale: 0.35,
           opacity: 0,
-          duration: 0.58,
-          stagger: { each: 0.11, from: 'end' },
-          ease: 'back.out(1.55)',
+          duration: 0.62,
+          stagger: 0.12,
+          ease: 'back.out(1.6)',
           clearProps: 'transform,opacity'
-        }, '-=0.38');
+        }, '-=0.55');
 
         unboxTl.from('.sd-unbox-copy > *', {
           x: 24,
@@ -891,20 +964,32 @@
           clearProps: 'transform,opacity'
         }, '-=0.3');
 
-        // Facility Environments Cards Scroll Entrance
-        gsap.from('.sd-infra-card', {
-          y: 26,
+        // Facility Environments Split Section Animation & Pin Sync
+        gsap.from('.sd-infra-row', {
+          x: 28,
           opacity: 0,
           duration: 0.55,
           stagger: 0.1,
           ease: 'power3.out',
           clearProps: 'transform,opacity',
           scrollTrigger: {
-            trigger: '.sd-infra-section',
-            start: 'top 82%',
+            trigger: '#facilityEnvironmentsSection',
+            start: 'top 80%',
             once: true
           }
         });
+
+        const infraSection = document.getElementById('facilityEnvironmentsSection');
+        if (infraSection) {
+          const pins = infraSection.querySelectorAll('.sd-map-pin');
+          const rows = infraSection.querySelectorAll('.sd-infra-row');
+          const activatePin = (idx) => {
+            pins.forEach((p, i) => p.classList.toggle('is-active', i === idx));
+            rows.forEach((r, i) => r.classList.toggle('is-active', i === idx));
+          };
+          rows.forEach((r, i) => r.addEventListener('mouseenter', () => activatePin(i)));
+          pins.forEach((p, i) => p.addEventListener('click', () => activatePin(i)));
+        }
       }
 
       const cta = document.getElementById('processCtaBanner');
