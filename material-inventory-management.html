@@ -46,7 +46,7 @@
   <link rel="stylesheet" href="assest/css/style.css?v=184.0">
   <link rel="stylesheet" href="assest/css/about.css?v=114.0">
   <link rel="stylesheet" href="assest/css/services.css?v=49.0">
-  <link rel="stylesheet" href="assest/css/service-detail.css?v=41.0">
+  <link rel="stylesheet" href="assest/css/service-detail.css?v=42.0">
 </head>
 <body class="tm-body about-page-body">
 
@@ -238,55 +238,51 @@
       </div>
 
       <div class="inv-workbench-grid">
-        <div class="inv-pillar-list" role="tablist" aria-label="Inventory Control Pillars">
-          <button type="button" class="inv-pillar-btn is-active" data-pillar="0" role="tab" aria-selected="true">
+        <div class="inv-pillar-list">
+          <article class="inv-pillar-card">
             <span class="inv-pillar-icon"><i class="fa-solid fa-layer-group"></i></span>
             <div class="inv-pillar-copy">
               <strong>ABC / XYZ &amp; FSN Stratification</strong>
               <p>Velocity and criticality zoning separating high-value Class-A items from slow-moving and non-moving spares.</p>
             </div>
-            <span class="inv-pillar-arrow"><i class="fa-solid fa-chevron-right"></i></span>
-          </button>
+          </article>
 
-          <button type="button" class="inv-pillar-btn" data-pillar="1" role="tab" aria-selected="false">
+          <article class="inv-pillar-card">
             <span class="inv-pillar-icon"><i class="fa-solid fa-file-invoice"></i></span>
             <div class="inv-pillar-copy">
               <strong>Free-Issue Material (FIM) Ledgers</strong>
               <p>Contractor-wise material issue tracking against installed BOM with wastage tolerance checks before billing.</p>
             </div>
-            <span class="inv-pillar-arrow"><i class="fa-solid fa-chevron-right"></i></span>
-          </button>
+          </article>
 
-          <button type="button" class="inv-pillar-btn" data-pillar="2" role="tab" aria-selected="false">
+          <article class="inv-pillar-card">
             <span class="inv-pillar-icon"><i class="fa-solid fa-magnifying-glass-chart"></i></span>
             <div class="inv-pillar-copy">
               <strong>Perpetual Daily Cycle Audits</strong>
               <p>Blind physical bin counts reconciled daily against SAP/ERP book stock with immediate RCA and CAPA sign-offs.</p>
             </div>
-            <span class="inv-pillar-arrow"><i class="fa-solid fa-chevron-right"></i></span>
-          </button>
+          </article>
 
-          <button type="button" class="inv-pillar-btn" data-pillar="3" role="tab" aria-selected="false">
+          <article class="inv-pillar-card">
             <span class="inv-pillar-icon"><i class="fa-solid fa-recycle"></i></span>
             <div class="inv-pillar-copy">
               <strong>Surplus, Off-Cut &amp; Scrap Control</strong>
               <p>Weighbridge-verified scrap accounting, cable-drum return tracking, and reusable surplus redeployment across sites.</p>
             </div>
-            <span class="inv-pillar-arrow"><i class="fa-solid fa-chevron-right"></i></span>
-          </button>
+          </article>
         </div>
 
         <div class="inv-stage-card" id="invStageCard">
           <div class="inv-stage-media">
-            <img src="assest/images/hero_indian_erp_tablet.jpg" alt="Indian inventory specialist conducting live ERP cycle audit" id="invStageImg">
+            <img src="assest/images/hero_indian_erp_tablet.jpg" alt="Indian inventory specialist conducting live ERP cycle audit">
           </div>
           <div class="inv-stage-body">
-            <span class="inv-stage-tag" id="invStageTag">PILLAR 01 &bull; STOCK STRATIFICATION</span>
-            <h3 id="invStageTitle">ABC / XYZ &amp; FSN Stratification</h3>
-            <ul class="inv-stage-points" id="invStagePoints">
-              <li><i class="fa-solid fa-circle-check"></i><span>Class-A high-value SKU tagging &amp; dedicated bin security</span></li>
-              <li><i class="fa-solid fa-circle-check"></i><span>FSN aging alerts to flag slow &amp; non-moving spares early</span></li>
-              <li><i class="fa-solid fa-circle-check"></i><span>Automated Min-Max safety stock &amp; reorder triggers</span></li>
+            <span class="inv-stage-tag">ZERO-VARIANCE INVENTORY GOVERNANCE</span>
+            <h3>Unified Stock &amp; Reconciliation Control</h3>
+            <ul class="inv-stage-points">
+              <li><i class="fa-solid fa-circle-check"></i><span>ABC / XYZ &amp; FSN classification with automated Min-Max triggers</span></li>
+              <li><i class="fa-solid fa-circle-check"></i><span>Contractor Free-Issue Material (FIM) &amp; BOM variance ledgers</span></li>
+              <li><i class="fa-solid fa-circle-check"></i><span>Daily perpetual cycle counts &amp; weighbridge-verified scrap control</span></li>
             </ul>
             <a href="#contact" class="btn-custom open-consult-modal" data-drawer-tab="consultation" data-enquiry-topic="Material &amp; Inventory Management">
               <span class="btn-text">BOOK INVENTORY AUDIT</span>
@@ -889,7 +885,7 @@
           clearProps: 'transform,opacity'
         }, '-=0.35');
 
-        invTl.from('.inv-pillar-btn', {
+        invTl.from('.inv-pillar-card', {
           x: -24,
           opacity: 0,
           duration: 0.48,
@@ -1066,67 +1062,6 @@
         });
       }
 
-      // Interactive Inventory Workbench Pillar Switcher (Click Only, Common Stage Image)
-      const pillarBtns = document.querySelectorAll('.inv-pillar-btn');
-      const stageTag = document.getElementById('invStageTag');
-      const stageTitle = document.getElementById('invStageTitle');
-      const stagePoints = document.getElementById('invStagePoints');
-      if (pillarBtns.length && stageTitle && stagePoints) {
-        const pillars = [
-          {
-            tag: 'PILLAR 01 \u2022 STOCK STRATIFICATION',
-            title: 'ABC / XYZ & FSN Stratification',
-            points: [
-              'Class-A high-value SKU tagging & dedicated bin security',
-              'FSN aging alerts to flag slow & non-moving spares early',
-              'Automated Min-Max safety stock & reorder triggers'
-            ]
-          },
-          {
-            tag: 'PILLAR 02 \u2022 CONTRACTOR LEDGERS',
-            title: 'Free-Issue Material (FIM) Ledgers',
-            points: [
-              'Digital contractor issue slips linked to WBS & work orders',
-              'Actual erection vs. issued BOM variance reconciliation',
-              'Wastage tolerance clearance before progressive billing'
-            ]
-          },
-          {
-            tag: 'PILLAR 03 \u2022 CYCLE AUDITING',
-            title: 'Perpetual Daily Cycle Audits',
-            points: [
-              'Daily blind physical counts across A, B, and C class bins',
-              'Instant book-vs-physical sync in SAP S/4HANA & Tally',
-              'Same-day RCA & CAPA variance closure with audit trail'
-            ]
-          },
-          {
-            tag: 'PILLAR 04 \u2022 SALVAGE GOVERNANCE',
-            title: 'Surplus, Off-Cut & Scrap Control',
-            points: [
-              'Segregated scrap, cable-drum & off-cut recovery yards',
-              'Weighbridge-verified disposal logs & buyer reconciliation',
-              'Inter-site surplus redeployment to cut new capex spend'
-            ]
-          }
-        ];
-
-        const activatePillar = (i) => {
-          const data = pillars[i];
-          if (!data) return;
-          pillarBtns.forEach((b, idx) => {
-            b.classList.toggle('is-active', idx === i);
-            b.setAttribute('aria-selected', idx === i ? 'true' : 'false');
-          });
-          if (stageTag) stageTag.textContent = data.tag;
-          stageTitle.textContent = data.title;
-          stagePoints.innerHTML = data.points.map(pt => `<li><i class="fa-solid fa-circle-check"></i><span>${pt}</span></li>`).join('');
-        };
-
-        pillarBtns.forEach((btn, i) => {
-          btn.addEventListener('click', () => activatePillar(i));
-        });
-      }
     })();
   </script>
 </body>
