@@ -850,13 +850,13 @@ body.tm-body {
 .sd-infra-split {
   display: grid;
   grid-template-columns: 1fr 1fr;
-  min-height: 600px;
+  min-height: 510px;
 }
 
 .sd-infra-photo-pane {
   position: relative;
   overflow: hidden;
-  min-height: 560px;
+  min-height: 490px;
   background: #0f172a;
 }
 
@@ -926,7 +926,7 @@ body.tm-body {
   position: relative;
   background: linear-gradient(145deg, #d9262c 0%, #c81e24 100%);
   color: #ffffff;
-  padding: 64px 56px;
+  padding: 44px 48px;
   display: flex;
   align-items: center;
   overflow: hidden;
@@ -963,17 +963,17 @@ body.tm-body {
 
 .sd-infra-red-inner h2 {
   font-family: var(--font-heading);
-  font-size: clamp(26px, 2.8vw, 36px);
+  font-size: clamp(24px, 2.6vw, 34px);
   font-weight: 800;
   color: #ffffff;
   line-height: 1.2;
-  margin: 0 0 30px;
+  margin: 0 0 22px;
 }
 
 .sd-infra-list {
   display: flex;
   flex-direction: column;
-  gap: 22px;
+  gap: 16px;
 }
 
 .sd-infra-row {
@@ -1018,15 +1018,15 @@ body.tm-body {
 }
 
 .sd-infra-cta-wrap {
-  margin-top: 32px;
+  margin-top: 24px;
 }
 
 .sd-infra-white-btn {
   display: inline-flex;
   align-items: center;
-  gap: 10px;
-  padding: 13px 24px;
-  border-radius: 4px;
+  gap: 14px;
+  padding: 8px 8px 8px 24px;
+  border-radius: 999px;
   background: #ffffff;
   color: #c81e24;
   font-size: 12.5px;
@@ -1038,10 +1038,27 @@ body.tm-body {
   transition: transform 0.25s ease, box-shadow 0.25s ease;
 }
 
+.sd-infra-btn-circle {
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  background: #e5192a;
+  color: #ffffff;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 13px;
+  transition: transform 0.25s ease;
+}
+
 .sd-infra-white-btn:hover {
   transform: translateY(-2px);
   box-shadow: 0 14px 28px rgba(0, 0, 0, 0.22);
   color: #b91c1c;
+}
+
+.sd-infra-white-btn:hover .sd-infra-btn-circle {
+  transform: translateX(3px);
 }
 
 @media (max-width: 1024px) {
