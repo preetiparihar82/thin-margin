@@ -938,7 +938,7 @@
           clearProps: 'transform,opacity'
         }, '-=0.3');
 
-        // Facility Environments Split Section Smooth Entrance Animation
+        // Facility Environments Split Section Smooth Wipe & Slide Animation
         const infraTl = gsap.timeline({
           scrollTrigger: {
             trigger: '#facilityEnvironmentsSection',
@@ -948,11 +948,11 @@
         });
 
         infraTl.from('.sd-infra-photo-pane img', {
-          scale: 1.08,
+          clipPath: 'inset(0% 100% 0% 0%)',
           opacity: 0,
           duration: 0.85,
           ease: 'power3.out',
-          clearProps: 'transform,opacity'
+          clearProps: 'clipPath,opacity'
         });
 
         infraTl.from(['.sd-infra-kicker', '.sd-infra-red-inner h2'], {
@@ -965,9 +965,9 @@
         }, '-=0.65');
 
         infraTl.from('.sd-infra-tm-watermark', {
-          scale: 0.9,
+          x: 32,
           opacity: 0,
-          duration: 0.8,
+          duration: 0.75,
           ease: 'power2.out',
           clearProps: 'transform,opacity'
         }, '-=0.5');
@@ -982,16 +982,15 @@
         }, '-=0.55');
 
         infraTl.from('.sd-infra-vec', {
-          scale: 0.7,
-          rotate: -8,
+          x: -16,
           opacity: 0,
-          duration: 0.5,
+          duration: 0.48,
           stagger: 0.11,
-          ease: 'back.out(1.5)',
+          ease: 'power2.out',
           clearProps: 'transform,opacity'
         }, '<');
 
-        // CTA Banner Smooth Entrance Animation When Displayed
+        // CTA Banner Smooth Wipe & Directional Slide Animation
         const ctaTl = gsap.timeline({
           scrollTrigger: {
             trigger: '#processCtaBanner',
@@ -1001,37 +1000,36 @@
         });
 
         ctaTl.from('#processCtaBanner', {
-          y: 36,
-          scale: 0.97,
+          clipPath: 'inset(0% 100% 0% 0%)',
           opacity: 0,
-          duration: 0.72,
-          ease: 'power3.out',
-          clearProps: 'transform,opacity'
+          duration: 0.82,
+          ease: 'power3.inOut',
+          clearProps: 'clipPath,opacity'
         });
 
         ctaTl.from('.process-cta-bg-img', {
-          scale: 1.08,
-          duration: 1.1,
-          ease: 'power2.out',
-          clearProps: 'transform'
-        }, '<');
+          x: 28,
+          opacity: 0,
+          duration: 0.85,
+          ease: 'power3.out',
+          clearProps: 'transform,opacity'
+        }, '-=0.55');
 
         ctaTl.from('.process-cta-content > *', {
-          y: 20,
+          x: -24,
           opacity: 0,
-          duration: 0.5,
-          stagger: 0.09,
-          ease: 'power2.out',
+          duration: 0.52,
+          stagger: 0.08,
+          ease: 'power3.out',
           clearProps: 'transform,opacity'
-        }, '-=0.5');
+        }, '-=0.55');
 
         ctaTl.from('.process-cta-perks span', {
           y: 12,
-          scale: 0.92,
           opacity: 0,
-          duration: 0.42,
+          duration: 0.4,
           stagger: 0.08,
-          ease: 'back.out(1.4)',
+          ease: 'power2.out',
           clearProps: 'transform,opacity'
         }, '-=0.35');
       }
