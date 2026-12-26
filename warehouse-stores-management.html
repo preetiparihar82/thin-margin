@@ -825,6 +825,41 @@
 
         window.addEventListener('load', () => ScrollTrigger.refresh());
 
+        // Overview Section Scroll Entrance
+        const overviewTl = gsap.timeline({
+          scrollTrigger: {
+            trigger: '.sd-overview-section',
+            start: 'top 82%',
+            once: true
+          }
+        });
+
+        overviewTl.from('.sd-overview-media', {
+          x: -30,
+          opacity: 0,
+          duration: 0.65,
+          ease: 'power3.out',
+          clearProps: 'transform,opacity'
+        });
+
+        overviewTl.from('.sd-overview-copy > *', {
+          y: 22,
+          opacity: 0,
+          duration: 0.55,
+          stagger: 0.08,
+          ease: 'power2.out',
+          clearProps: 'transform,opacity'
+        }, '-=0.45');
+
+        overviewTl.from('.sd-cap-pill', {
+          y: 18,
+          opacity: 0,
+          duration: 0.45,
+          stagger: 0.07,
+          ease: 'power2.out',
+          clearProps: 'transform,opacity'
+        }, '-=0.25');
+
         // Unboxed Benefits Scroll-Triggered Entrance Animation
         const unboxTl = gsap.timeline({
           scrollTrigger: {
@@ -835,32 +870,33 @@
         });
 
         unboxTl.from('.sd-unbox-box-svg', {
-          y: 28,
-          scale: 0.9,
+          xPercent: -50,
+          y: 30,
+          scale: 0.88,
           opacity: 0,
           duration: 0.55,
-          ease: 'back.out(1.4)',
+          ease: 'back.out(1.5)',
           clearProps: 'transform,opacity'
         });
 
         unboxTl.from('.sd-unbox-plume-svg', {
-          scaleY: 0.35,
+          scaleY: 0.15,
           transformOrigin: 'bottom center',
           opacity: 0,
-          duration: 0.65,
+          duration: 0.72,
           ease: 'power3.out',
           clearProps: 'transform,opacity'
-        }, '-=0.3');
+        }, '-=0.28');
 
         unboxTl.from('.sd-unbox-bubble', {
-          y: 54,
-          scale: 0.55,
+          y: 80,
+          scale: 0.45,
           opacity: 0,
-          duration: 0.55,
-          stagger: 0.12,
-          ease: 'back.out(1.5)',
+          duration: 0.58,
+          stagger: { each: 0.11, from: 'end' },
+          ease: 'back.out(1.55)',
           clearProps: 'transform,opacity'
-        }, '-=0.35');
+        }, '-=0.38');
 
         unboxTl.from('.sd-unbox-copy > *', {
           x: 24,
@@ -870,6 +906,30 @@
           ease: 'power2.out',
           clearProps: 'transform,opacity'
         }, '-=0.55');
+
+        unboxTl.from('.sd-unbox-list li', {
+          x: 18,
+          opacity: 0,
+          duration: 0.42,
+          stagger: 0.07,
+          ease: 'power2.out',
+          clearProps: 'transform,opacity'
+        }, '-=0.3');
+
+        // Facility Environments Cards Scroll Entrance
+        gsap.from('.sd-infra-card', {
+          y: 26,
+          opacity: 0,
+          duration: 0.55,
+          stagger: 0.1,
+          ease: 'power3.out',
+          clearProps: 'transform,opacity',
+          scrollTrigger: {
+            trigger: '.sd-infra-section',
+            start: 'top 82%',
+            once: true
+          }
+        });
       }
 
       const cta = document.getElementById('processCtaBanner');
