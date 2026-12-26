@@ -946,10 +946,22 @@ body.tm-body {
   pointer-events: none;
 }
 
+.sd-infra-tm-watermark {
+  position: absolute;
+  right: -46px;
+  bottom: -36px;
+  width: 420px;
+  height: auto;
+  opacity: 0.11;
+  filter: brightness(0) invert(1);
+  pointer-events: none;
+  z-index: 1;
+}
+
 .sd-infra-red-inner {
   position: relative;
   z-index: 2;
-  max-width: 540px;
+  max-width: 560px;
   width: 100%;
 }
 
@@ -996,8 +1008,8 @@ body.tm-body {
 }
 
 .sd-infra-vec {
-  width: 56px;
-  height: 56px;
+  width: 66px;
+  height: 66px;
   flex-shrink: 0;
 }
 
