@@ -16,6 +16,8 @@ body.tm-body {
 
 .sd-hero-subtitle {
   max-width: 780px !important;
+  font-size: 19px !important;
+  line-height: 1.72 !important;
 }
 
 @media (max-width: 900px) {
@@ -47,8 +49,8 @@ body.tm-body {
 }
 
 .sd-overview-copy p {
-  font-size: 16px;
-  line-height: 1.72;
+  font-size: 17.5px;
+  line-height: 1.76;
   color: #475569;
   margin: 0 0 14px;
 }
@@ -103,14 +105,13 @@ body.tm-body {
 
 .sd-cap-text small {
   display: block;
-  font-size: 12px;
+  font-size: 13.5px;
   color: #64748b;
   margin-top: 2px;
 }
 
 .sd-overview-media {
   position: relative;
-  padding-bottom: 18px;
 }
 
 .sd-ops-reel {
@@ -478,8 +479,8 @@ body.tm-body {
 }
 
 .sd-vish-copy p {
-  font-size: 15.5px;
-  line-height: 1.68;
+  font-size: 17.2px;
+  line-height: 1.72;
   color: #475569;
   margin: 0 0 18px;
 }
@@ -560,8 +561,8 @@ body.tm-body {
 }
 
 .sd-vish-red-card p {
-  font-size: 15.5px;
-  line-height: 1.68;
+  font-size: 16.8px;
+  line-height: 1.7;
   color: rgba(255, 255, 255, 0.94);
   margin: 0;
 }
@@ -634,8 +635,8 @@ body.tm-body {
 }
 
 .sd-unbox-copy p {
-  font-size: 16px;
-  line-height: 1.72;
+  font-size: 17.5px;
+  line-height: 1.75;
   color: #475569;
   margin: 0 0 22px;
 }
@@ -653,8 +654,8 @@ body.tm-body {
   display: flex;
   align-items: flex-start;
   gap: 11px;
-  font-size: 14.8px;
-  line-height: 1.55;
+  font-size: 16px;
+  line-height: 1.6;
   color: #334155;
 }
 
@@ -874,8 +875,8 @@ body.tm-body {
 }
 
 .sd-infra-card p {
-  font-size: 14.2px;
-  line-height: 1.62;
+  font-size: 15.8px;
+  line-height: 1.68;
   color: #475569;
   margin: 0;
 }

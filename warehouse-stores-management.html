@@ -46,7 +46,7 @@
   <link rel="stylesheet" href="assest/css/style.css?v=183.0">
   <link rel="stylesheet" href="assest/css/about.css?v=113.0">
   <link rel="stylesheet" href="assest/css/services.css?v=48.0">
-  <link rel="stylesheet" href="assest/css/service-detail.css?v=27.0">
+  <link rel="stylesheet" href="assest/css/service-detail.css?v=28.0">
 </head>
 <body class="tm-body about-page-body">
 
@@ -228,42 +228,17 @@
       <div class="sd-overview-grid">
         <div class="sd-overview-media">
           <div class="sd-ops-reel" id="sdOpsReel" aria-label="Indian Warehouse and Laydown Yard Operations Reel">
-            <div class="sd-ops-slide is-active" data-caption="Live ERP &amp; Bin-Level Stock Audits">
+            <div class="sd-ops-slide is-active">
               <img src="assest/images/hero_indian_erp_tablet.jpg" alt="Indian warehouse supervisor conducting live ERP tablet audit">
             </div>
-            <div class="sd-ops-slide" data-caption="100+ Acre EPC Laydown Yard Stewardship">
+            <div class="sd-ops-slide">
               <img src="assest/images/hero_indian_yard_team.jpg" alt="Indian engineering and yard custody team inspecting project laydown yard">
             </div>
-            <div class="sd-ops-slide" data-caption="24-Hr Port Container De-stuffing &amp; Gate QC">
+            <div class="sd-ops-slide">
               <img src="assest/images/port_container_decantation.jpg" alt="Indian port logistics crew handling container decantation">
             </div>
-            <div class="sd-ops-slide" data-caption="Trained On-Site Storekeepers &amp; MHE Crew">
+            <div class="sd-ops-slide">
               <img src="assest/img/cta_warehouse_ops.jpg" alt="Indian warehouse operations team managing inventory racks">
-            </div>
-
-            <div class="sd-ops-scrim" aria-hidden="true"></div>
-
-            <div class="sd-ops-top-badge">
-              <span class="sd-reel-dot" aria-hidden="true"></span>
-              <span>PAN-INDIA ON-SITE OPS</span>
-            </div>
-
-            <div class="sd-ops-bottom-bar">
-              <div class="sd-ops-caption" id="sdOpsCaption">Live ERP &amp; Bin-Level Stock Audits</div>
-              <div class="sd-ops-dots" role="tablist" aria-label="Select operations scene">
-                <button type="button" class="sd-ops-dot is-active" data-slide="0" aria-label="Scene 1"></button>
-                <button type="button" class="sd-ops-dot" data-slide="1" aria-label="Scene 2"></button>
-                <button type="button" class="sd-ops-dot" data-slide="2" aria-label="Scene 3"></button>
-                <button type="button" class="sd-ops-dot" data-slide="3" aria-label="Scene 4"></button>
-              </div>
-            </div>
-          </div>
-
-          <div class="sd-reel-float-card">
-            <div class="sd-reel-float-icon"><i class="fa-solid fa-shield-halved"></i></div>
-            <div>
-              <strong>Zero-LTI Custody</strong>
-              <span>Trained Indian Store &amp; MHE Teams</span>
             </div>
           </div>
         </div>
@@ -941,31 +916,16 @@
         });
       }
 
-      // Indian Operations Motion Reel Auto-Cycle & Scene Switcher
+      // Indian Operations Motion Reel Auto-Cycle
       const reel = document.getElementById('sdOpsReel');
       if (reel) {
         const slides = Array.from(reel.querySelectorAll('.sd-ops-slide'));
-        const dots = Array.from(reel.querySelectorAll('.sd-ops-dot'));
-        const captionEl = document.getElementById('sdOpsCaption');
         let idx = 0;
 
-        const showSlide = (nextIdx) => {
-          idx = (nextIdx + slides.length) % slides.length;
+        setInterval(() => {
+          idx = (idx + 1) % slides.length;
           slides.forEach((s, i) => s.classList.toggle('is-active', i === idx));
-          dots.forEach((d, i) => d.classList.toggle('is-active', i === idx));
-          if (captionEl && slides[idx]) {
-            captionEl.textContent = slides[idx].getAttribute('data-caption') || '';
-          }
-        };
-
-        let timer = setInterval(() => showSlide(idx + 1), 4200);
-        dots.forEach((dot, i) => {
-          dot.addEventListener('click', () => {
-            showSlide(i);
-            clearInterval(timer);
-            timer = setInterval(() => showSlide(idx + 1), 4200);
-          });
-        });
+        }, 4200);
       }
     })();
   </script>
