@@ -553,17 +553,17 @@ body.tm-body {
 
 .sd-vish-red-card h3 {
   font-family: var(--font-heading);
-  font-size: 24px;
+  font-size: 26px;
   font-weight: 800;
   color: #ffffff;
   margin: 0 0 16px;
-  line-height: 1.28;
+  line-height: 1.26;
 }
 
 .sd-vish-red-card p {
-  font-size: 16.8px;
-  line-height: 1.7;
-  color: rgba(255, 255, 255, 0.94);
+  font-size: 18px;
+  line-height: 1.72;
+  color: rgba(255, 255, 255, 0.95);
   margin: 0;
 }
 
@@ -576,6 +576,11 @@ body.tm-body {
     overflow-x: auto;
     scroll-snap-type: x mandatory;
     -webkit-overflow-scrolling: touch;
+    scrollbar-width: none;
+  }
+
+  .sd-vish-viewport::-webkit-scrollbar {
+    display: none;
   }
 
   .sd-vish-header {
@@ -593,16 +598,27 @@ body.tm-body {
   .sd-vish-photo-card,
   .sd-vish-red-card {
     flex: 0 0 300px;
-    height: 315px;
+    height: auto;
+    min-height: 315px;
     scroll-snap-align: start;
   }
 
+  .sd-vish-photo-card {
+    height: 315px;
+  }
+
   .sd-vish-red-card {
-    padding: 24px 20px;
+    padding: 28px 22px;
   }
 
   .sd-vish-red-card h3 {
-    font-size: 19px;
+    font-size: 21px;
+    margin-bottom: 12px;
+  }
+
+  .sd-vish-red-card p {
+    font-size: 16px;
+    line-height: 1.65;
   }
 }
 
@@ -896,12 +912,11 @@ body.tm-body {
   .sd-overview-section,
   .sd-modules-section,
   .sd-infra-section {
-    padding: 52px 0;
+    padding: 46px 0;
   }
 
-  .sd-overview-media img,
-  .sd-overview-media video {
-    height: 260px;
+  .sd-ops-reel {
+    height: 270px;
   }
 
   .sd-detail-checklist,
@@ -913,4 +928,68 @@ body.tm-body {
   .sd-module-detail {
     padding: 24px 18px;
   }
+}
+
+@media (max-width: 480px) {
+  .sd-hero-subtitle {
+    font-size: 16.5px !important;
+    line-height: 1.65 !important;
+  }
+
+  .sd-overview-copy p,
+  .sd-unbox-copy p,
+  .sd-vish-copy p {
+    font-size: 16px;
+  }
+
+  .sd-vish-photo-card,
+  .sd-vish-red-card {
+    flex: 0 0 278px;
+    min-height: 295px;
+  }
+
+  .sd-vish-photo-card {
+    height: 295px;
+  }
+
+  .sd-vish-red-card {
+    padding: 24px 20px;
+  }
+
+  .sd-vish-red-card h3 {
+    font-size: 19.5px;
+  }
+
+  .sd-vish-red-card p {
+    font-size: 15.5px;
+  }
+
+  .sd-unbox-visual {
+    max-width: 316px;
+    height: 336px;
+  }
+
+  .sd-unbox-box-svg {
+    width: 160px;
+  }
+
+  .sd-unbox-bubble {
+    width: 68px;
+    height: 68px;
+  }
+
+  .sd-unbox-bubble span {
+    font-size: 8.2px;
+  }
+
+  .sd-unbox-bubble svg {
+    width: 30px;
+    height: 30px;
+  }
+
+  .sd-unbox-bubble.b-top-left { top: 14px; left: 46px; }
+  .sd-unbox-bubble.b-top-right { top: 8px; right: 48px; }
+  .sd-unbox-bubble.b-mid-center { top: 88px; right: 56px; left: auto; }
+  .sd-unbox-bubble.b-low-left { top: 96px; left: 52px; }
+  .sd-unbox-bubble.b-low-right { top: 164px; left: 124px; }
 }
