@@ -645,7 +645,7 @@ body.tm-body {
 }
 
 .sd-unbox-copy {
-  padding-top: 64px;
+  padding-top: 38px;
 }
 
 .sd-unbox-copy h2 {
@@ -1225,7 +1225,7 @@ body.tm-body {
 
 /* Row-Wise Split Showcase with Scroll-Parting Animation */
 .inv-rows-section {
-  padding: 68px 0 76px;
+  padding: 68px 0 46px;
   background: #ffffff;
   overflow-x: clip;
 }
