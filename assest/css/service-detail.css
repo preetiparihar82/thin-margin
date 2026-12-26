@@ -1059,17 +1059,15 @@ body.tm-body {
 }
 
 .inv-pillar-card {
-  display: flex;
-  align-items: flex-start;
-  gap: 16px;
+  display: block;
   width: 100%;
-  padding: 20px 22px;
-  border-radius: 16px;
+  padding: 18px 22px;
+  border-radius: 14px;
   background: #ffffff;
   border: 1px solid #e2e8f0;
   border-left: 3px solid #e5192a;
   text-align: left;
-  box-shadow: 0 6px 20px rgba(15, 23, 42, 0.04);
+  box-shadow: 0 6px 18px rgba(15, 23, 42, 0.04);
   transition: transform 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease;
 }
 
