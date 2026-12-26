@@ -382,7 +382,7 @@
 }
 
 .srv-card-desc {
-  font-size: 14.4px;
+  font-size: 16.2px;
   line-height: 1.62;
   color: #475569;
   margin: 0 0 12px;
@@ -600,7 +600,7 @@
 }
 
 .sector-strip-caption p {
-  font-size: 15px;
+  font-size: 16.8px;
   color: rgba(255, 255, 255, 0.86);
   margin: 0;
 }
@@ -889,7 +889,7 @@
 .ct-deck-card p {
   position: relative;
   z-index: 2;
-  font-size: 14.8px;
+  font-size: 16.5px;
   line-height: 1.62;
   color: #475569;
   margin: 0 0 14px;
@@ -1406,7 +1406,7 @@
 }
 
 .ct-console-desc {
-  font-size: 14px;
+  font-size: 16px;
   line-height: 1.65;
   color: #475569;
   margin: 0 0 22px;
@@ -1662,14 +1662,14 @@
 }
 
 .proc-card-body p {
-  font-size: 14.8px;
+  font-size: 16.8px;
   line-height: 1.64;
   color: #475569;
   margin: 0 0 10px;
 }
 
 .proc-card-body .proc-card-sub {
-  font-size: 14.2px;
+  font-size: 16px;
   color: #64748b;
   margin-bottom: 16px;
 }
@@ -1799,7 +1799,7 @@
 }
 
 .process-cta-bar p {
-  font-size: 15.2px;
+  font-size: 17px;
   color: #cbd5e1;
   margin: 0 0 16px;
   line-height: 1.55;
@@ -1873,7 +1873,7 @@
 }
 
 .sla-step-card p {
-  font-size: 13.5px;
+  font-size: 15.5px;
   line-height: 1.62;
   color: #475569;
   margin: 0;
@@ -2014,7 +2014,7 @@
 }
 
 .srv-modal-desc {
-  font-size: 15.8px;
+  font-size: 17.2px;
   line-height: 1.74;
   color: #334155;
   margin: 0 0 20px;

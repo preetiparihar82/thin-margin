@@ -246,7 +246,7 @@
 }
 
 .about-support-item p {
-  font-size: 14.6px;
+  font-size: 16.5px;
   line-height: 1.58;
   color: #475569;
   margin: 0;
@@ -606,7 +606,7 @@
 }
 
 .commitment-card-body p {
-  font-size: 14.2px;
+  font-size: 16px;
   line-height: 1.66;
   color: #475569;
   margin: 0;
@@ -1205,7 +1205,7 @@
 }
 
 .dna-node-card p {
-  font-size: 14.4px;
+  font-size: 16px;
   line-height: 1.68;
   color: #475569;
   margin: 0;
@@ -1330,7 +1330,7 @@
 }
 
 .who-story-content p {
-  font-size: 15.2px;
+  font-size: 17.5px;
   line-height: 1.75;
   color: var(--color-text);
   margin-bottom: 16px;
@@ -1548,7 +1548,7 @@
 }
 
 .roadmap-step-desc {
-  font-size: 15px;
+  font-size: 16.8px;
   line-height: 1.72;
   color: #475569;
   margin: 0;
@@ -2019,7 +2019,7 @@
 }
 
 .why-stack-card p {
-  font-size: 13.8px;
+  font-size: 15.5px;
   line-height: 1.58;
   color: #475569;
   margin: 0;
@@ -2309,7 +2309,7 @@
 }
 
 .team-card-bio {
-  font-size: 13.8px;
+  font-size: 15.5px;
   line-height: 1.65;
   color: #64748b;
   margin: 0 0 20px;
