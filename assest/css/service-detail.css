@@ -668,8 +668,8 @@ body.tm-body {
 .sd-unbox-visual {
   position: relative;
   width: 100%;
-  max-width: 440px;
-  height: 440px;
+  max-width: 460px;
+  height: 456px;
   margin: 0 auto;
 }
 
@@ -680,6 +680,8 @@ body.tm-body {
   width: 100%;
   height: 100%;
   z-index: 2;
+  transform-origin: 50% 0%;
+  animation: sdPlumeBreath 6s ease-in-out infinite;
 }
 
 .sd-unbox-box-svg {
@@ -687,7 +689,7 @@ body.tm-body {
   left: 50%;
   bottom: 0;
   transform: translateX(-50%);
-  width: 228px;
+  width: 238px;
   height: auto;
 }
 
@@ -702,31 +704,37 @@ body.tm-body {
 .sd-unbox-bubble {
   position: absolute;
   z-index: 3;
-  width: 86px;
-  height: 86px;
+  width: 92px;
+  height: 92px;
   border-radius: 50%;
   background: #ffffff;
   border: none;
-  box-shadow: 0 6px 18px rgba(15, 23, 42, 0.14);
+  box-shadow: 0 8px 20px rgba(15, 23, 42, 0.16);
   display: flex;
   flex-direction: column;
   align-items: center;
   justify-content: center;
   text-align: center;
-  padding: 7px 5px;
+  padding: 7px 6px;
   gap: 3px;
+  transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.28s ease;
+}
+
+.sd-unbox-bubble:hover {
+  transform: translateY(-5px) scale(1.06);
+  box-shadow: 0 14px 30px rgba(15, 23, 42, 0.26);
 }
 
 .sd-unbox-bubble span {
-  font-size: 9.8px;
+  font-size: 10.2px;
   font-weight: 600;
   line-height: 1.12;
   color: #2c436e;
 }
 
 .sd-unbox-bubble svg {
-  width: 40px;
-  height: 40px;
+  width: 42px;
+  height: 42px;
   flex-shrink: 0;
 }
 
@@ -737,27 +745,32 @@ body.tm-body {
 
 .sd-unbox-bubble.b-top-left {
   top: 24px;
-  left: 78px;
+  left: 86px;
 }
 
 .sd-unbox-bubble.b-top-right {
   top: 16px;
-  right: 82px;
+  right: 88px;
 }
 
 .sd-unbox-bubble.b-mid-center {
-  top: 124px;
-  right: 94px;
+  top: 126px;
+  right: 106px;
 }
 
 .sd-unbox-bubble.b-low-left {
   top: 136px;
-  left: 86px;
+  left: 98px;
 }
 
 .sd-unbox-bubble.b-low-right {
-  top: 218px;
-  left: 174px;
+  top: 224px;
+  left: 184px;
+}
+
+@keyframes sdPlumeBreath {
+  0%, 100% { transform: scaleX(1); }
+  50% { transform: scaleX(1.016); }
 }
 
 @media (max-width: 900px) {
@@ -775,35 +788,35 @@ body.tm-body {
   }
 
   .sd-unbox-visual {
-    max-width: 340px;
-    height: 360px;
+    max-width: 350px;
+    height: 370px;
   }
 
   .sd-unbox-bubble {
-    width: 72px;
-    height: 72px;
+    width: 76px;
+    height: 76px;
     padding: 5px 4px;
     gap: 2px;
   }
 
   .sd-unbox-bubble span {
-    font-size: 8.6px;
+    font-size: 9px;
   }
 
   .sd-unbox-bubble svg {
-    width: 33px;
-    height: 33px;
+    width: 35px;
+    height: 35px;
   }
 
   .sd-unbox-bubble i {
     font-size: 16px;
   }
 
-  .sd-unbox-bubble.b-top-left { top: 16px; left: 48px; }
-  .sd-unbox-bubble.b-top-right { top: 10px; right: 50px; }
-  .sd-unbox-bubble.b-mid-center { top: 98px; right: 58px; left: auto; }
-  .sd-unbox-bubble.b-low-left { top: 108px; left: 54px; }
-  .sd-unbox-bubble.b-low-right { top: 178px; left: 132px; }
+  .sd-unbox-bubble.b-top-left { top: 16px; left: 52px; }
+  .sd-unbox-bubble.b-top-right { top: 10px; right: 54px; }
+  .sd-unbox-bubble.b-mid-center { top: 98px; right: 64px; left: auto; }
+  .sd-unbox-bubble.b-low-left { top: 106px; left: 60px; }
+  .sd-unbox-bubble.b-low-right { top: 180px; left: 137px; }
 
   .sd-unbox-box-svg {
     width: 176px;
