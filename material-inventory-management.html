@@ -46,7 +46,7 @@
   <link rel="stylesheet" href="assest/css/style.css?v=184.0">
   <link rel="stylesheet" href="assest/css/about.css?v=114.0">
   <link rel="stylesheet" href="assest/css/services.css?v=49.0">
-  <link rel="stylesheet" href="assest/css/service-detail.css?v=40.0">
+  <link rel="stylesheet" href="assest/css/service-detail.css?v=41.0">
 </head>
 <body class="tm-body about-page-body">
 
@@ -232,10 +232,7 @@
         </div>
         <div class="inv-header-right">
           <p>
-            Across multi-crore EPC projects and high-throughput manufacturing plants, untracked Free-Issue Material (FIM), uncalibrated BOM consumption, and delayed manual registers silently erode project margins and stall erection schedules.
-          </p>
-          <p>
-            Thin Margin embeds dedicated inventory analysts, cycle-count auditors, and digital reconciliation workflows into your operation—executing ABC/XYZ &amp; FSN stratification, contractor FIM ledgers, and daily RCA/CAPA variance closures in real time.
+            Eliminate untracked Free-Issue Material (FIM), BOM variances, and manual register errors. Our on-site analysts run ABC/XYZ stratification, contractor FIM ledgers, and daily cycle-count audits in real time.
           </p>
         </div>
       </div>
@@ -281,7 +278,7 @@
 
         <div class="inv-stage-card" id="invStageCard">
           <div class="inv-stage-media">
-            <img src="assest/images/hero_indian_warehouse.jpg" alt="Indian inventory team conducting ABC XYZ stratification" id="invStageImg">
+            <img src="assest/images/hero_indian_erp_tablet.jpg" alt="Indian inventory specialist conducting live ERP cycle audit" id="invStageImg">
           </div>
           <div class="inv-stage-body">
             <span class="inv-stage-tag" id="invStageTag">PILLAR 01 &bull; STOCK STRATIFICATION</span>
@@ -1069,17 +1066,14 @@
         });
       }
 
-      // Interactive Inventory Workbench Pillar Switcher
+      // Interactive Inventory Workbench Pillar Switcher (Click Only, Common Stage Image)
       const pillarBtns = document.querySelectorAll('.inv-pillar-btn');
-      const stageImg = document.getElementById('invStageImg');
       const stageTag = document.getElementById('invStageTag');
       const stageTitle = document.getElementById('invStageTitle');
       const stagePoints = document.getElementById('invStagePoints');
-      if (pillarBtns.length && stageImg && stageTitle && stagePoints) {
+      if (pillarBtns.length && stageTitle && stagePoints) {
         const pillars = [
           {
-            img: 'assest/images/hero_indian_warehouse.jpg',
-            alt: 'Indian inventory team conducting ABC XYZ stratification',
             tag: 'PILLAR 01 \u2022 STOCK STRATIFICATION',
             title: 'ABC / XYZ & FSN Stratification',
             points: [
@@ -1089,8 +1083,6 @@
             ]
           },
           {
-            img: 'assest/images/Asset-Management-System.jpg',
-            alt: 'Free-Issue Material Control and BOM Reconciliation',
             tag: 'PILLAR 02 \u2022 CONTRACTOR LEDGERS',
             title: 'Free-Issue Material (FIM) Ledgers',
             points: [
@@ -1100,8 +1092,6 @@
             ]
           },
           {
-            img: 'assest/images/hero_indian_erp_tablet.jpg',
-            alt: 'Indian warehouse supervisor running daily cycle audits on tablet',
             tag: 'PILLAR 03 \u2022 CYCLE AUDITING',
             title: 'Perpetual Daily Cycle Audits',
             points: [
@@ -1111,8 +1101,6 @@
             ]
           },
           {
-            img: 'assest/img/cta_warehouse_ops.jpg',
-            alt: 'Indian warehouse operations team managing surplus and scrap recovery',
             tag: 'PILLAR 04 \u2022 SALVAGE GOVERNANCE',
             title: 'Surplus, Off-Cut & Scrap Control',
             points: [
@@ -1130,8 +1118,6 @@
             b.classList.toggle('is-active', idx === i);
             b.setAttribute('aria-selected', idx === i ? 'true' : 'false');
           });
-          stageImg.src = data.img;
-          stageImg.alt = data.alt;
           if (stageTag) stageTag.textContent = data.tag;
           stageTitle.textContent = data.title;
           stagePoints.innerHTML = data.points.map(pt => `<li><i class="fa-solid fa-circle-check"></i><span>${pt}</span></li>`).join('');
@@ -1139,7 +1125,6 @@
 
         pillarBtns.forEach((btn, i) => {
           btn.addEventListener('click', () => activatePillar(i));
-          btn.addEventListener('mouseenter', () => activatePillar(i));
         });
       }
     })();

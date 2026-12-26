@@ -1021,8 +1021,8 @@ body.tm-body {
   display: grid;
   grid-template-columns: 0.92fr 1.08fr;
   gap: 44px;
-  align-items: start;
-  margin-bottom: 42px;
+  align-items: center;
+  margin-bottom: 36px;
 }
 
 .inv-header-left h2 {
@@ -1204,6 +1204,10 @@ body.tm-body {
   font-size: 15px;
   margin-top: 3px;
   flex-shrink: 0;
+}
+
+.inv-stage-body .btn-custom {
+  align-self: flex-start;
 }
 
 @media (max-width: 960px) {
