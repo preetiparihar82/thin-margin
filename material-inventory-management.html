@@ -46,7 +46,7 @@
   <link rel="stylesheet" href="assest/css/style.css?v=184.0">
   <link rel="stylesheet" href="assest/css/about.css?v=114.0">
   <link rel="stylesheet" href="assest/css/services.css?v=49.0">
-  <link rel="stylesheet" href="assest/css/service-detail.css?v=45.0">
+  <link rel="stylesheet" href="assest/css/service-detail.css?v=46.0">
 </head>
 <body class="tm-body about-page-body">
 
@@ -295,7 +295,7 @@
     <div class="tm-container">
       <div class="inv-rows-header">
         <span class="section-kicker-pill">INVENTORY SYSTEMS <span class="heading-waveform" aria-hidden="true"><span></span><span></span><span></span><span></span><span></span></span></span>
-        <h2>Built for <span class="text-accent">Zero Variance</span></h2>
+        <h2>Inventory Control Systems <span class="text-accent">Built for Zero Variance</span></h2>
       </div>
 
       <div class="inv-rows-stack">
@@ -306,9 +306,6 @@
             <p>
               Daily blind physical counts across high-value Class-A bins paired with immediate root-cause analysis and CAPA sign-offs—keeping SAP S/4HANA book stock synchronized with physical racks every day.
             </p>
-            <a href="#contact" class="inv-row-btn open-consult-modal" data-drawer-tab="consultation" data-enquiry-topic="Material &amp; Inventory Management">
-              EXPLORE MORE <i class="fa-solid fa-chevron-right"></i>
-            </a>
           </div>
           <div class="inv-row-media-card">
             <img src="assest/images/hero_indian_erp_tablet.jpg" alt="Indian inventory specialist conducting perpetual cycle counts">
@@ -325,9 +322,6 @@
             <p>
               Strict contractor-wise issue tracking, erection return reconciliation, and wastage tolerance checks against approved Bills of Materials before progressive billing approvals are cleared.
             </p>
-            <a href="#contact" class="inv-row-btn open-consult-modal" data-drawer-tab="consultation" data-enquiry-topic="Material &amp; Inventory Management">
-              EXPLORE MORE <i class="fa-solid fa-chevron-right"></i>
-            </a>
           </div>
         </div>
 
@@ -338,9 +332,6 @@
             <p>
               Dynamic stock classification by consumption velocity and project criticality with automated reorder triggers and FSN aging alerts to prevent both stockouts and dead working capital.
             </p>
-            <a href="#contact" class="inv-row-btn open-consult-modal" data-drawer-tab="consultation" data-enquiry-topic="Material &amp; Inventory Management">
-              EXPLORE MORE <i class="fa-solid fa-chevron-right"></i>
-            </a>
           </div>
           <div class="inv-row-media-card">
             <img src="assest/images/Asset-Management-System.jpg" alt="ABC XYZ classification and automated inventory replenishment">
@@ -357,9 +348,6 @@
             <p>
               Pre-staged work-order material kits paired with weighbridge-verified excess, off-cut, and cable-drum segregation for maximum project salvage value and inter-site redeployment.
             </p>
-            <a href="#contact" class="inv-row-btn open-consult-modal" data-drawer-tab="consultation" data-enquiry-topic="Material &amp; Inventory Management">
-              EXPLORE MORE <i class="fa-solid fa-chevron-right"></i>
-            </a>
           </div>
         </div>
       </div>
@@ -853,7 +841,7 @@
           }
         });
 
-        // Scroll-Triggered Overlap-to-Split Parting Animation for Each Row
+        // Smooth In-View Parting Reveal Animation for Each Row
         gsap.matchMedia().add('(min-width: 901px)', () => {
           document.querySelectorAll('.inv-split-row').forEach((row) => {
             const textCard = row.querySelector('.inv-row-text-card');
@@ -861,32 +849,23 @@
             const isReverse = row.classList.contains('is-reverse');
             if (!textCard || !mediaCard) return;
 
-            gsap.fromTo(textCard,
-              { x: isReverse ? -120 : 120 },
-              {
-                x: 0,
-                ease: 'power2.out',
-                scrollTrigger: {
-                  trigger: row,
-                  start: 'top 90%',
-                  end: 'top 42%',
-                  scrub: 0.75
-                }
+            const rowTl = gsap.timeline({
+              scrollTrigger: {
+                trigger: row,
+                start: 'top 84%',
+                once: true
               }
+            });
+
+            rowTl.fromTo(textCard,
+              { x: isReverse ? -140 : 140, opacity: 0.15 },
+              { x: 0, opacity: 1, duration: 0.78, ease: 'power3.out', clearProps: 'transform,opacity' }
             );
 
-            gsap.fromTo(mediaCard,
-              { x: isReverse ? 120 : -120 },
-              {
-                x: 0,
-                ease: 'power2.out',
-                scrollTrigger: {
-                  trigger: row,
-                  start: 'top 90%',
-                  end: 'top 42%',
-                  scrub: 0.75
-                }
-              }
+            rowTl.fromTo(mediaCard,
+              { x: isReverse ? 140 : -140, opacity: 0.15 },
+              { x: 0, opacity: 1, duration: 0.78, ease: 'power3.out', clearProps: 'transform,opacity' },
+              '<'
             );
           });
         });
