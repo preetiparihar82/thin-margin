@@ -1008,6 +1008,224 @@ body.tm-body {
   transform: scale(1.08);
 }
 
+/* ==========================================================================
+   MATERIAL & INVENTORY WORKBENCH SECTION (material-inventory-management.html)
+   ========================================================================== */
+.inv-workbench-section {
+  padding: 64px 0 72px;
+  background: linear-gradient(180deg, #ffffff 0%, #f8fafc 100%);
+  border-bottom: 1px solid #eef2f7;
+}
+
+.inv-header-split {
+  display: grid;
+  grid-template-columns: 0.92fr 1.08fr;
+  gap: 44px;
+  align-items: start;
+  margin-bottom: 42px;
+}
+
+.inv-header-left h2 {
+  font-family: var(--font-heading);
+  font-size: clamp(28px, 3vw, 38px);
+  font-weight: 800;
+  color: #0f172a;
+  line-height: 1.18;
+  margin: 12px 0 0;
+}
+
+.inv-header-right p {
+  font-size: 17.5px;
+  line-height: 1.76;
+  color: #475569;
+  margin: 0 0 14px;
+}
+
+.inv-header-right p:last-child {
+  margin-bottom: 0;
+}
+
+.inv-workbench-grid {
+  display: grid;
+  grid-template-columns: 1.06fr 0.94fr;
+  gap: 32px;
+  align-items: stretch;
+}
+
+.inv-pillar-list {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.inv-pillar-btn {
+  display: flex;
+  align-items: flex-start;
+  gap: 16px;
+  width: 100%;
+  padding: 20px 22px;
+  border-radius: 16px;
+  background: #ffffff;
+  border: 1px solid #e2e8f0;
+  border-left: 4px solid transparent;
+  text-align: left;
+  cursor: pointer;
+  box-shadow: 0 6px 20px rgba(15, 23, 42, 0.04);
+  transition: transform 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease, background 0.25s ease;
+}
+
+.inv-pillar-btn:hover,
+.inv-pillar-btn.is-active {
+  border-color: rgba(229, 25, 42, 0.3);
+  border-left-color: #e5192a;
+  background: #fff9fa;
+  box-shadow: 0 14px 30px rgba(229, 25, 42, 0.08);
+  transform: translateX(4px);
+}
+
+.inv-pillar-icon {
+  width: 44px;
+  height: 44px;
+  border-radius: 12px;
+  background: #fff1f2;
+  color: #e5192a;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 18px;
+  flex-shrink: 0;
+  transition: background 0.25s ease, color 0.25s ease;
+}
+
+.inv-pillar-btn.is-active .inv-pillar-icon {
+  background: #e5192a;
+  color: #ffffff;
+}
+
+.inv-pillar-copy {
+  flex: 1;
+}
+
+.inv-pillar-copy strong {
+  display: block;
+  font-family: var(--font-heading);
+  font-size: 17px;
+  font-weight: 800;
+  color: #0f172a;
+  margin-bottom: 5px;
+}
+
+.inv-pillar-copy p {
+  font-size: 15px;
+  line-height: 1.62;
+  color: #475569;
+  margin: 0;
+}
+
+.inv-pillar-arrow {
+  color: #94a3b8;
+  font-size: 13px;
+  margin-top: 6px;
+  transition: transform 0.25s ease, color 0.25s ease;
+}
+
+.inv-pillar-btn.is-active .inv-pillar-arrow {
+  color: #e5192a;
+  transform: translateX(3px);
+}
+
+.inv-stage-card {
+  display: flex;
+  flex-direction: column;
+  border-radius: 20px;
+  overflow: hidden;
+  background: #ffffff;
+  border: 1px solid #e2e8f0;
+  box-shadow: 0 22px 48px rgba(15, 23, 42, 0.08);
+}
+
+.inv-stage-media {
+  height: 265px;
+  overflow: hidden;
+  background: #0f172a;
+}
+
+.inv-stage-media img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.inv-stage-body {
+  padding: 26px 28px 28px;
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+}
+
+.inv-stage-tag {
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: #e5192a;
+  margin-bottom: 8px;
+}
+
+.inv-stage-body h3 {
+  font-family: var(--font-heading);
+  font-size: 22px;
+  font-weight: 800;
+  color: #0f172a;
+  margin: 0 0 14px;
+}
+
+.inv-stage-points {
+  list-style: none;
+  padding: 0;
+  margin: 0 0 22px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.inv-stage-points li {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  font-size: 15.5px;
+  line-height: 1.55;
+  color: #334155;
+}
+
+.inv-stage-points li i {
+  color: #e5192a;
+  font-size: 15px;
+  margin-top: 3px;
+  flex-shrink: 0;
+}
+
+@media (max-width: 960px) {
+  .inv-workbench-section {
+    padding: 46px 0 54px;
+  }
+
+  .inv-header-split,
+  .inv-workbench-grid {
+    grid-template-columns: 1fr;
+    gap: 24px;
+  }
+
+  .inv-header-right p {
+    font-size: 16px;
+  }
+
+  .inv-stage-media {
+    height: 230px;
+  }
+}
+
 .sd-infra-vec svg {
   width: 100%;
   height: 100%;

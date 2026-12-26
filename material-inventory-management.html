@@ -46,7 +46,7 @@
   <link rel="stylesheet" href="assest/css/style.css?v=184.0">
   <link rel="stylesheet" href="assest/css/about.css?v=114.0">
   <link rel="stylesheet" href="assest/css/services.css?v=49.0">
-  <link rel="stylesheet" href="assest/css/service-detail.css?v=39.0">
+  <link rel="stylesheet" href="assest/css/service-detail.css?v=40.0">
 </head>
 <body class="tm-body about-page-body">
 
@@ -222,57 +222,79 @@
     </div>
   </section>
 
-  <!-- 4. EXECUTIVE OVERVIEW & INDIAN INVENTORY OPERATIONS VIDEO -->
-  <section class="sd-overview-section">
+  <!-- 4. INTERACTIVE INVENTORY RECONCILIATION WORKBENCH -->
+  <section class="inv-workbench-section" id="invWorkbenchSection">
     <div class="tm-container">
-      <div class="sd-overview-grid">
-        <div class="sd-overview-media">
-          <div class="sd-ops-reel" id="sdOpsReel" aria-label="Material and Inventory Operations Video">
-            <video autoplay muted loop playsinline poster="assest/images/hero_indian_erp_tablet.jpg" aria-label="Material and Inventory Management Operations Video">
-              <source src="assest/images/warehousevid.mp4" type="video/mp4">
-            </video>
-          </div>
-        </div>
-
-        <div class="sd-overview-copy">
+      <div class="inv-header-split">
+        <div class="inv-header-left">
           <span class="section-kicker-pill">ZERO-VARIANCE CUSTODY <span class="heading-waveform" aria-hidden="true"><span></span><span></span><span></span><span></span><span></span></span></span>
           <h2>Eliminate Stock Leakage &amp; <span class="text-accent">Reconciliation Blind Spots</span></h2>
+        </div>
+        <div class="inv-header-right">
           <p>
             Across multi-crore EPC projects and high-throughput manufacturing plants, untracked Free-Issue Material (FIM), uncalibrated BOM consumption, and delayed manual registers silently erode project margins and stall erection schedules.
           </p>
           <p>
             Thin Margin embeds dedicated inventory analysts, cycle-count auditors, and digital reconciliation workflows into your operation—executing ABC/XYZ &amp; FSN stratification, contractor FIM ledgers, and daily RCA/CAPA variance closures in real time.
           </p>
+        </div>
+      </div>
 
-          <div class="sd-cap-strip">
-            <div class="sd-cap-pill">
-              <span class="sd-cap-icon"><i class="fa-solid fa-layer-group"></i></span>
-              <div class="sd-cap-text">
-                <strong>ABC / XYZ &amp; FSN Control</strong>
-                <small>Criticality &amp; velocity zoning</small>
-              </div>
+      <div class="inv-workbench-grid">
+        <div class="inv-pillar-list" role="tablist" aria-label="Inventory Control Pillars">
+          <button type="button" class="inv-pillar-btn is-active" data-pillar="0" role="tab" aria-selected="true">
+            <span class="inv-pillar-icon"><i class="fa-solid fa-layer-group"></i></span>
+            <div class="inv-pillar-copy">
+              <strong>ABC / XYZ &amp; FSN Stratification</strong>
+              <p>Velocity and criticality zoning separating high-value Class-A items from slow-moving and non-moving spares.</p>
             </div>
-            <div class="sd-cap-pill">
-              <span class="sd-cap-icon"><i class="fa-solid fa-file-invoice"></i></span>
-              <div class="sd-cap-text">
-                <strong>Contractor FIM Ledgers</strong>
-                <small>Issue vs. BOM reconciliation</small>
-              </div>
+            <span class="inv-pillar-arrow"><i class="fa-solid fa-chevron-right"></i></span>
+          </button>
+
+          <button type="button" class="inv-pillar-btn" data-pillar="1" role="tab" aria-selected="false">
+            <span class="inv-pillar-icon"><i class="fa-solid fa-file-invoice"></i></span>
+            <div class="inv-pillar-copy">
+              <strong>Free-Issue Material (FIM) Ledgers</strong>
+              <p>Contractor-wise material issue tracking against installed BOM with wastage tolerance checks before billing.</p>
             </div>
-            <div class="sd-cap-pill">
-              <span class="sd-cap-icon"><i class="fa-solid fa-magnifying-glass-chart"></i></span>
-              <div class="sd-cap-text">
-                <strong>Perpetual Cycle Audits</strong>
-                <small>Daily physical vs. book sync</small>
-              </div>
+            <span class="inv-pillar-arrow"><i class="fa-solid fa-chevron-right"></i></span>
+          </button>
+
+          <button type="button" class="inv-pillar-btn" data-pillar="2" role="tab" aria-selected="false">
+            <span class="inv-pillar-icon"><i class="fa-solid fa-magnifying-glass-chart"></i></span>
+            <div class="inv-pillar-copy">
+              <strong>Perpetual Daily Cycle Audits</strong>
+              <p>Blind physical bin counts reconciled daily against SAP/ERP book stock with immediate RCA and CAPA sign-offs.</p>
             </div>
-            <div class="sd-cap-pill">
-              <span class="sd-cap-icon"><i class="fa-solid fa-recycle"></i></span>
-              <div class="sd-cap-text">
-                <strong>Scrap &amp; Surplus Recovery</strong>
-                <small>Salvage audit &amp; write-off guard</small>
-              </div>
+            <span class="inv-pillar-arrow"><i class="fa-solid fa-chevron-right"></i></span>
+          </button>
+
+          <button type="button" class="inv-pillar-btn" data-pillar="3" role="tab" aria-selected="false">
+            <span class="inv-pillar-icon"><i class="fa-solid fa-recycle"></i></span>
+            <div class="inv-pillar-copy">
+              <strong>Surplus, Off-Cut &amp; Scrap Control</strong>
+              <p>Weighbridge-verified scrap accounting, cable-drum return tracking, and reusable surplus redeployment across sites.</p>
             </div>
+            <span class="inv-pillar-arrow"><i class="fa-solid fa-chevron-right"></i></span>
+          </button>
+        </div>
+
+        <div class="inv-stage-card" id="invStageCard">
+          <div class="inv-stage-media">
+            <img src="assest/images/hero_indian_warehouse.jpg" alt="Indian inventory team conducting ABC XYZ stratification" id="invStageImg">
+          </div>
+          <div class="inv-stage-body">
+            <span class="inv-stage-tag" id="invStageTag">PILLAR 01 &bull; STOCK STRATIFICATION</span>
+            <h3 id="invStageTitle">ABC / XYZ &amp; FSN Stratification</h3>
+            <ul class="inv-stage-points" id="invStagePoints">
+              <li><i class="fa-solid fa-circle-check"></i><span>Class-A high-value SKU tagging &amp; dedicated bin security</span></li>
+              <li><i class="fa-solid fa-circle-check"></i><span>FSN aging alerts to flag slow &amp; non-moving spares early</span></li>
+              <li><i class="fa-solid fa-circle-check"></i><span>Automated Min-Max safety stock &amp; reorder triggers</span></li>
+            </ul>
+            <a href="#contact" class="btn-custom open-consult-modal" data-drawer-tab="consultation" data-enquiry-topic="Material &amp; Inventory Management">
+              <span class="btn-text">BOOK INVENTORY AUDIT</span>
+              <span class="btn-circle-badge"><i class="fa-solid fa-arrow-right"></i></span>
+            </a>
           </div>
         </div>
       </div>
@@ -843,40 +865,49 @@
 
         window.addEventListener('load', () => ScrollTrigger.refresh());
 
-        // Overview Section Scroll Entrance
-        const overviewTl = gsap.timeline({
+        // Inventory Workbench Section Scroll Entrance
+        const invTl = gsap.timeline({
           scrollTrigger: {
-            trigger: '.sd-overview-section',
+            trigger: '#invWorkbenchSection',
             start: 'top 82%',
             once: true
           }
         });
 
-        overviewTl.from('.sd-overview-media', {
-          x: -30,
-          opacity: 0,
-          duration: 0.65,
-          ease: 'power3.out',
-          clearProps: 'transform,opacity'
-        });
-
-        overviewTl.from('.sd-overview-copy > *', {
+        invTl.from('.inv-header-left > *', {
           y: 22,
           opacity: 0,
           duration: 0.55,
           stagger: 0.08,
-          ease: 'power2.out',
+          ease: 'power3.out',
           clearProps: 'transform,opacity'
-        }, '-=0.45');
+        });
 
-        overviewTl.from('.sd-cap-pill', {
+        invTl.from('.inv-header-right p', {
           y: 18,
           opacity: 0,
-          duration: 0.45,
-          stagger: 0.07,
+          duration: 0.5,
+          stagger: 0.09,
           ease: 'power2.out',
           clearProps: 'transform,opacity'
-        }, '-=0.25');
+        }, '-=0.35');
+
+        invTl.from('.inv-pillar-btn', {
+          x: -24,
+          opacity: 0,
+          duration: 0.48,
+          stagger: 0.08,
+          ease: 'power2.out',
+          clearProps: 'transform,opacity'
+        }, '-=0.3');
+
+        invTl.from('#invStageCard', {
+          x: 26,
+          opacity: 0,
+          duration: 0.58,
+          ease: 'power3.out',
+          clearProps: 'transform,opacity'
+        }, '-=0.45');
 
         // Unboxed Benefits Scroll-Triggered Entrance Animation
         const unboxTl = gsap.timeline({
@@ -1038,16 +1069,78 @@
         });
       }
 
-      // Indian Operations Motion Reel Auto-Cycle
-      const reel = document.getElementById('sdOpsReel');
-      if (reel) {
-        const slides = Array.from(reel.querySelectorAll('.sd-ops-slide'));
-        let idx = 0;
+      // Interactive Inventory Workbench Pillar Switcher
+      const pillarBtns = document.querySelectorAll('.inv-pillar-btn');
+      const stageImg = document.getElementById('invStageImg');
+      const stageTag = document.getElementById('invStageTag');
+      const stageTitle = document.getElementById('invStageTitle');
+      const stagePoints = document.getElementById('invStagePoints');
+      if (pillarBtns.length && stageImg && stageTitle && stagePoints) {
+        const pillars = [
+          {
+            img: 'assest/images/hero_indian_warehouse.jpg',
+            alt: 'Indian inventory team conducting ABC XYZ stratification',
+            tag: 'PILLAR 01 \u2022 STOCK STRATIFICATION',
+            title: 'ABC / XYZ & FSN Stratification',
+            points: [
+              'Class-A high-value SKU tagging & dedicated bin security',
+              'FSN aging alerts to flag slow & non-moving spares early',
+              'Automated Min-Max safety stock & reorder triggers'
+            ]
+          },
+          {
+            img: 'assest/images/Asset-Management-System.jpg',
+            alt: 'Free-Issue Material Control and BOM Reconciliation',
+            tag: 'PILLAR 02 \u2022 CONTRACTOR LEDGERS',
+            title: 'Free-Issue Material (FIM) Ledgers',
+            points: [
+              'Digital contractor issue slips linked to WBS & work orders',
+              'Actual erection vs. issued BOM variance reconciliation',
+              'Wastage tolerance clearance before progressive billing'
+            ]
+          },
+          {
+            img: 'assest/images/hero_indian_erp_tablet.jpg',
+            alt: 'Indian warehouse supervisor running daily cycle audits on tablet',
+            tag: 'PILLAR 03 \u2022 CYCLE AUDITING',
+            title: 'Perpetual Daily Cycle Audits',
+            points: [
+              'Daily blind physical counts across A, B, and C class bins',
+              'Instant book-vs-physical sync in SAP S/4HANA & Tally',
+              'Same-day RCA & CAPA variance closure with audit trail'
+            ]
+          },
+          {
+            img: 'assest/img/cta_warehouse_ops.jpg',
+            alt: 'Indian warehouse operations team managing surplus and scrap recovery',
+            tag: 'PILLAR 04 \u2022 SALVAGE GOVERNANCE',
+            title: 'Surplus, Off-Cut & Scrap Control',
+            points: [
+              'Segregated scrap, cable-drum & off-cut recovery yards',
+              'Weighbridge-verified disposal logs & buyer reconciliation',
+              'Inter-site surplus redeployment to cut new capex spend'
+            ]
+          }
+        ];
 
-        setInterval(() => {
-          idx = (idx + 1) % slides.length;
-          slides.forEach((s, i) => s.classList.toggle('is-active', i === idx));
-        }, 4200);
+        const activatePillar = (i) => {
+          const data = pillars[i];
+          if (!data) return;
+          pillarBtns.forEach((b, idx) => {
+            b.classList.toggle('is-active', idx === i);
+            b.setAttribute('aria-selected', idx === i ? 'true' : 'false');
+          });
+          stageImg.src = data.img;
+          stageImg.alt = data.alt;
+          if (stageTag) stageTag.textContent = data.tag;
+          stageTitle.textContent = data.title;
+          stagePoints.innerHTML = data.points.map(pt => `<li><i class="fa-solid fa-circle-check"></i><span>${pt}</span></li>`).join('');
+        };
+
+        pillarBtns.forEach((btn, i) => {
+          btn.addEventListener('click', () => activatePillar(i));
+          btn.addEventListener('mouseenter', () => activatePillar(i));
+        });
       }
     })();
   </script>
