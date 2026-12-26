@@ -1055,11 +1055,16 @@ body.tm-body {
 .inv-pillar-list {
   display: flex;
   flex-direction: column;
+  justify-content: space-between;
   gap: 14px;
+  height: 100%;
 }
 
 .inv-pillar-card {
-  display: block;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  flex: 1;
   width: 100%;
   padding: 18px 22px;
   border-radius: 14px;
@@ -1133,7 +1138,7 @@ body.tm-body {
 }
 
 .inv-stage-media {
-  height: 265px;
+  height: 245px;
   overflow: hidden;
   background: #0f172a;
 }
