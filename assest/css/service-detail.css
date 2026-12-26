@@ -932,20 +932,6 @@ body.tm-body {
   overflow: hidden;
 }
 
-.sd-infra-red-pane::before {
-  content: "";
-  position: absolute;
-  inset: 0;
-  background: repeating-linear-gradient(
-    -35deg,
-    rgba(255, 255, 255, 0.03) 0px,
-    rgba(255, 255, 255, 0.03) 70px,
-    transparent 70px,
-    transparent 140px
-  );
-  pointer-events: none;
-}
-
 .sd-infra-tm-watermark {
   position: absolute;
   right: -46px;
@@ -1005,8 +991,8 @@ body.tm-body {
 }
 
 .sd-infra-vec {
-  width: 66px;
-  height: 66px;
+  width: 84px;
+  height: 84px;
   flex-shrink: 0;
 }
 
@@ -1101,8 +1087,8 @@ body.tm-body {
   }
 
   .sd-infra-vec {
-    width: 48px;
-    height: 48px;
+    width: 60px;
+    height: 60px;
   }
 
   .sd-ops-reel {
