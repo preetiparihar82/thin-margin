@@ -841,40 +841,26 @@
           }
         });
 
-        // In-View Slide-Out-From-Behind-Text-Card Animation for Each Row
+        // Scroll-Scrubbed Slide-Out-From-Behind-Text-Card Interaction for Each Row
         gsap.matchMedia().add('(min-width: 901px)', () => {
           document.querySelectorAll('.inv-split-row').forEach((row) => {
-            const textCard = row.querySelector('.inv-row-text-card');
             const mediaCard = row.querySelector('.inv-row-media-card');
             const isReverse = row.classList.contains('is-reverse');
-            if (!textCard || !mediaCard) return;
+            if (!mediaCard) return;
 
-            const rowTl = gsap.timeline({
-              scrollTrigger: {
-                trigger: row,
-                start: 'center 84%',
-                once: true
-              }
-            });
-
-            rowTl.fromTo(mediaCard,
+            gsap.fromTo(mediaCard,
               { xPercent: isReverse ? 104 : -104 },
               {
                 xPercent: 0,
-                duration: 0.95,
-                ease: 'power3.out',
-                clearProps: 'transform'
+                ease: 'none',
+                scrollTrigger: {
+                  trigger: row,
+                  start: 'top 85%',
+                  end: 'top 48%',
+                  scrub: 0.65
+                }
               }
             );
-
-            rowTl.from(textCard.querySelectorAll('h3, p'), {
-              y: 16,
-              opacity: 0,
-              duration: 0.55,
-              stagger: 0.1,
-              ease: 'power2.out',
-              clearProps: 'transform,opacity'
-            }, '-=0.75');
           });
         });
 
