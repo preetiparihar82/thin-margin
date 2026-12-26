@@ -850,13 +850,13 @@ body.tm-body {
 .sd-infra-split {
   display: grid;
   grid-template-columns: 1fr 1fr;
-  min-height: 510px;
+  min-height: 440px;
 }
 
 .sd-infra-photo-pane {
   position: relative;
   overflow: hidden;
-  min-height: 490px;
+  min-height: 430px;
   background: #0f172a;
 }
 
@@ -926,7 +926,7 @@ body.tm-body {
   position: relative;
   background: linear-gradient(145deg, #d9262c 0%, #c81e24 100%);
   color: #ffffff;
-  padding: 44px 48px;
+  padding: 34px 44px;
   display: flex;
   align-items: center;
   overflow: hidden;
@@ -963,17 +963,17 @@ body.tm-body {
 
 .sd-infra-red-inner h2 {
   font-family: var(--font-heading);
-  font-size: clamp(24px, 2.6vw, 34px);
+  font-size: clamp(23px, 2.4vw, 32px);
   font-weight: 800;
   color: #ffffff;
-  line-height: 1.2;
-  margin: 0 0 22px;
+  line-height: 1.18;
+  margin: 0 0 16px;
 }
 
 .sd-infra-list {
   display: flex;
   flex-direction: column;
-  gap: 16px;
+  gap: 12px;
 }
 
 .sd-infra-row {
@@ -991,8 +991,8 @@ body.tm-body {
 }
 
 .sd-infra-vec {
-  width: 84px;
-  height: 84px;
+  width: 72px;
+  height: 72px;
   flex-shrink: 0;
 }
 
@@ -1018,7 +1018,7 @@ body.tm-body {
 }
 
 .sd-infra-cta-wrap {
-  margin-top: 24px;
+  margin-top: 18px;
 }
 
 .sd-infra-white-btn {
