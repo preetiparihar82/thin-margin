@@ -1001,6 +1001,11 @@ body.tm-body {
   width: 64px;
   height: 64px;
   flex-shrink: 0;
+  transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.sd-infra-row:hover .sd-infra-vec {
+  transform: scale(1.08);
 }
 
 .sd-infra-vec svg {

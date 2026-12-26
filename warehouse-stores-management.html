@@ -46,7 +46,7 @@
   <link rel="stylesheet" href="assest/css/style.css?v=184.0">
   <link rel="stylesheet" href="assest/css/about.css?v=114.0">
   <link rel="stylesheet" href="assest/css/services.css?v=49.0">
-  <link rel="stylesheet" href="assest/css/service-detail.css?v=38.0">
+  <link rel="stylesheet" href="assest/css/service-detail.css?v=39.0">
 </head>
 <body class="tm-body about-page-body">
 
@@ -938,14 +938,8 @@
           clearProps: 'transform,opacity'
         }, '-=0.3');
 
-        // Facility Environments Split Section Animation & Pin Sync
-        gsap.from('.sd-infra-row', {
-          x: 28,
-          opacity: 0,
-          duration: 0.55,
-          stagger: 0.1,
-          ease: 'power3.out',
-          clearProps: 'transform,opacity',
+        // Facility Environments Split Section Smooth Entrance Animation
+        const infraTl = gsap.timeline({
           scrollTrigger: {
             trigger: '#facilityEnvironmentsSection',
             start: 'top 80%',
@@ -953,17 +947,93 @@
           }
         });
 
-        const infraSection = document.getElementById('facilityEnvironmentsSection');
-        if (infraSection) {
-          const pins = infraSection.querySelectorAll('.sd-map-pin');
-          const rows = infraSection.querySelectorAll('.sd-infra-row');
-          const activatePin = (idx) => {
-            pins.forEach((p, i) => p.classList.toggle('is-active', i === idx));
-            rows.forEach((r, i) => r.classList.toggle('is-active', i === idx));
-          };
-          rows.forEach((r, i) => r.addEventListener('mouseenter', () => activatePin(i)));
-          pins.forEach((p, i) => p.addEventListener('click', () => activatePin(i)));
-        }
+        infraTl.from('.sd-infra-photo-pane img', {
+          scale: 1.08,
+          opacity: 0,
+          duration: 0.85,
+          ease: 'power3.out',
+          clearProps: 'transform,opacity'
+        });
+
+        infraTl.from(['.sd-infra-kicker', '.sd-infra-red-inner h2'], {
+          y: 22,
+          opacity: 0,
+          duration: 0.55,
+          stagger: 0.1,
+          ease: 'power3.out',
+          clearProps: 'transform,opacity'
+        }, '-=0.65');
+
+        infraTl.from('.sd-infra-tm-watermark', {
+          scale: 0.9,
+          opacity: 0,
+          duration: 0.8,
+          ease: 'power2.out',
+          clearProps: 'transform,opacity'
+        }, '-=0.5');
+
+        infraTl.from('.sd-infra-row', {
+          x: 32,
+          opacity: 0,
+          duration: 0.55,
+          stagger: 0.11,
+          ease: 'power3.out',
+          clearProps: 'transform,opacity'
+        }, '-=0.55');
+
+        infraTl.from('.sd-infra-vec', {
+          scale: 0.7,
+          rotate: -8,
+          opacity: 0,
+          duration: 0.5,
+          stagger: 0.11,
+          ease: 'back.out(1.5)',
+          clearProps: 'transform,opacity'
+        }, '<');
+
+        // CTA Banner Smooth Entrance Animation When Displayed
+        const ctaTl = gsap.timeline({
+          scrollTrigger: {
+            trigger: '#processCtaBanner',
+            start: 'top 85%',
+            once: true
+          }
+        });
+
+        ctaTl.from('#processCtaBanner', {
+          y: 36,
+          scale: 0.97,
+          opacity: 0,
+          duration: 0.72,
+          ease: 'power3.out',
+          clearProps: 'transform,opacity'
+        });
+
+        ctaTl.from('.process-cta-bg-img', {
+          scale: 1.08,
+          duration: 1.1,
+          ease: 'power2.out',
+          clearProps: 'transform'
+        }, '<');
+
+        ctaTl.from('.process-cta-content > *', {
+          y: 20,
+          opacity: 0,
+          duration: 0.5,
+          stagger: 0.09,
+          ease: 'power2.out',
+          clearProps: 'transform,opacity'
+        }, '-=0.5');
+
+        ctaTl.from('.process-cta-perks span', {
+          y: 12,
+          scale: 0.92,
+          opacity: 0,
+          duration: 0.42,
+          stagger: 0.08,
+          ease: 'back.out(1.4)',
+          clearProps: 'transform,opacity'
+        }, '-=0.35');
       }
 
       const cta = document.getElementById('processCtaBanner');
