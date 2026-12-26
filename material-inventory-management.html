@@ -295,7 +295,7 @@
     <div class="tm-container">
       <div class="inv-rows-header">
         <span class="section-kicker-pill">INVENTORY SYSTEMS <span class="heading-waveform" aria-hidden="true"><span></span><span></span><span></span><span></span><span></span></span></span>
-        <h2>Inventory Control Systems <span class="text-accent">Built for Zero Variance</span></h2>
+        <h2>Inventory Control Systems<br><span class="text-accent">Built for Zero Variance</span></h2>
       </div>
 
       <div class="inv-rows-stack">
@@ -841,31 +841,32 @@
           }
         });
 
-        // Smooth In-View Parting Reveal Animation for Each Row
+        // In-View Side Image Reveal Animation Behind Text Card for Each Row
         gsap.matchMedia().add('(min-width: 901px)', () => {
           document.querySelectorAll('.inv-split-row').forEach((row) => {
-            const textCard = row.querySelector('.inv-row-text-card');
             const mediaCard = row.querySelector('.inv-row-media-card');
             const isReverse = row.classList.contains('is-reverse');
-            if (!textCard || !mediaCard) return;
+            if (!mediaCard) return;
 
-            const rowTl = gsap.timeline({
-              scrollTrigger: {
-                trigger: row,
-                start: 'top 84%',
-                once: true
+            gsap.fromTo(mediaCard,
+              {
+                x: isReverse ? 220 : -220,
+                clipPath: isReverse ? 'inset(0% 0% 0% 100%)' : 'inset(0% 100% 0% 0%)',
+                opacity: 0
+              },
+              {
+                x: 0,
+                clipPath: 'inset(0% 0% 0% 0%)',
+                opacity: 1,
+                duration: 0.88,
+                ease: 'power3.out',
+                clearProps: 'transform,clipPath,opacity',
+                scrollTrigger: {
+                  trigger: row,
+                  start: 'top 76%',
+                  once: true
+                }
               }
-            });
-
-            rowTl.fromTo(textCard,
-              { x: isReverse ? -140 : 140, opacity: 0.15 },
-              { x: 0, opacity: 1, duration: 0.78, ease: 'power3.out', clearProps: 'transform,opacity' }
-            );
-
-            rowTl.fromTo(mediaCard,
-              { x: isReverse ? 140 : -140, opacity: 0.15 },
-              { x: 0, opacity: 1, duration: 0.78, ease: 'power3.out', clearProps: 'transform,opacity' },
-              '<'
             );
           });
         });
