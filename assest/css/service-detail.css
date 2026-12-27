@@ -1579,11 +1579,28 @@ body.rz-dig-body {
   letter-spacing: -0.02em !important;
   font-style: normal !important;
   text-transform: none;
+  color: #ffffff !important;
+  -webkit-text-fill-color: #ffffff !important;
+  text-shadow: 0 4px 20px rgba(0, 0, 0, 0.45);
 }
 
 .rz-wave-hero .sd-hero-title .hero-word {
   font-family: 'Montserrat', sans-serif !important;
   font-weight: 800 !important;
+  color: #ffffff !important;
+  -webkit-text-fill-color: #ffffff !important;
+}
+
+.rz-wave-hero .sd-hero-title .hero-word.text-accent {
+  color: #ff3b46 !important;
+  -webkit-text-fill-color: #ff3b46 !important;
+}
+
+.rz-wave-hero .sd-hero-subtitle {
+  color: #f8fafc !important;
+  opacity: 1 !important;
+  font-weight: 500;
+  text-shadow: 0 2px 12px rgba(0, 0, 0, 0.45);
 }
 
 .rz-wave-hero .about-hero-photo {
@@ -1608,6 +1625,10 @@ body.rz-dig-body {
   padding: 20px 0 64px;
   background: #ffffff;
   overflow: visible;
+}
+
+.rz-sheet-section .tm-container {
+  max-width: 1260px;
 }
 
 body.rz-dig-body .rz-vision-section,
@@ -1645,7 +1666,7 @@ body.rz-dig-body #siteFooter {
 
 .rz-sheet-header {
   text-align: center;
-  max-width: 760px;
+  max-width: 860px;
   margin: 0 auto 48px;
 }
 
@@ -1660,7 +1681,7 @@ body.rz-dig-body #siteFooter {
 .rz-sheet-header p {
   font-size: 16px;
   line-height: 1.7;
-  color: #475569;
+  color: #334155;
   margin: 0;
 }
 

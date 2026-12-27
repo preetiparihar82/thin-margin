@@ -64,7 +64,7 @@
   <link rel="stylesheet" href="assest/css/style.css?v=185.0">
   <link rel="stylesheet" href="assest/css/about.css?v=114.0">
   <link rel="stylesheet" href="assest/css/services.css?v=49.0">
-  <link rel="stylesheet" href="assest/css/service-detail.css?v=56.0">
+  <link rel="stylesheet" href="assest/css/service-detail.css?v=57.0">
 </head>
 <body class="tm-body about-page-body rz-dig-body">
 
@@ -240,7 +240,7 @@
     </svg>
     <div class="tm-container">
       <div class="rz-sheet-card">
-        <div class="rz-sheet-pill">Digital &amp; IT</div>
+        <div class="rz-sheet-pill">Digital &amp; IT Services</div>
 
         <div class="rz-sheet-header">
           <h2>Make your website grow your digital presence, <span class="text-accent">while we handle your business pages.</span></h2>
@@ -641,10 +641,23 @@
         });
 
         // Floating Sheet & Sticky Sidebar Entrance
-        gsap.from(['.rz-sheet-pill', '.rz-sheet-header > *'], {
-          y: 24,
+        gsap.from('.rz-sheet-card', {
+          y: 32,
           opacity: 0,
-          duration: 0.58,
+          duration: 0.65,
+          ease: 'power3.out',
+          clearProps: 'transform,opacity',
+          scrollTrigger: {
+            trigger: '#digServicesSheet',
+            start: 'top 86%',
+            once: true
+          }
+        });
+
+        gsap.from(['.rz-sheet-pill', '.rz-sheet-header > *'], {
+          y: 20,
+          opacity: 0,
+          duration: 0.55,
           stagger: 0.09,
           ease: 'power3.out',
           clearProps: 'transform,opacity',
