@@ -1939,8 +1939,8 @@ body.rz-dig-body #siteFooter {
   }
 }
 
-/* Section 6: Visual Digital Growth Showcase */
-.rz-visual-section {
+/* Section 6: Interactive Expanding Visual Showcase */
+.rz-exp-section {
   position: relative;
   z-index: 5;
   padding: 72px 0 28px;
@@ -1950,7 +1950,7 @@ body.rz-dig-body #siteFooter {
 .rz-impact-head {
   text-align: center;
   max-width: 760px;
-  margin: 0 auto 40px;
+  margin: 0 auto 38px;
 }
 
 .rz-impact-head h2 {
@@ -1968,99 +1968,151 @@ body.rz-dig-body #siteFooter {
   margin: 0;
 }
 
-.rz-visual-grid {
-  display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 24px;
+.rz-exp-grid {
+  display: flex;
+  gap: 16px;
+  height: 430px;
 }
 
-.rz-visual-card {
-  background: #ffffff;
+.rz-exp-card {
+  position: relative;
+  flex: 1;
+  min-width: 0;
   border-radius: 26px;
   overflow: hidden;
-  border: 1px solid #e2e8f0;
-  box-shadow: 0 16px 40px rgba(15, 23, 42, 0.06);
-  transition: transform 0.28s ease, box-shadow 0.28s ease;
+  cursor: pointer;
+  box-shadow: 0 16px 40px rgba(15, 23, 42, 0.08);
+  transition: flex 0.55s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.35s ease;
 }
 
-.rz-visual-card:hover {
-  transform: translateY(-5px);
-  box-shadow: 0 24px 52px rgba(15, 23, 42, 0.11);
+.rz-exp-card.is-active {
+  flex: 2.75;
+  box-shadow: 0 24px 56px rgba(15, 23, 42, 0.16);
 }
 
-.rz-visual-thumb {
-  position: relative;
-  height: 235px;
-  overflow: hidden;
-}
-
-.rz-visual-thumb img {
+.rz-exp-card img {
+  position: absolute;
+  inset: 0;
   width: 100%;
   height: 100%;
   object-fit: cover;
   display: block;
-  transition: transform 0.45s ease;
+  transition: transform 0.6s ease;
 }
 
-.rz-visual-card:hover .rz-visual-thumb img {
-  transform: scale(1.04);
+.rz-exp-card.is-active img {
+  transform: scale(1.03);
 }
 
-.rz-visual-badge {
+.rz-exp-overlay {
   position: absolute;
-  left: 14px;
-  bottom: 14px;
+  inset: 0;
+  background: linear-gradient(180deg, rgba(15, 23, 42, 0.08) 0%, rgba(15, 23, 42, 0.48) 52%, rgba(15, 23, 42, 0.9) 100%);
+  transition: opacity 0.35s ease;
+}
+
+.rz-exp-content {
+  position: relative;
+  z-index: 2;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  padding: 26px 24px;
+  color: #ffffff;
+}
+
+.rz-exp-num {
+  display: inline-block;
+  align-self: flex-start;
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  color: #ffffff;
+  background: #e31c25;
+  padding: 5px 12px;
+  border-radius: 999px;
+  margin-bottom: 10px;
+}
+
+.rz-exp-content h3 {
+  font-size: 20px;
+  font-weight: 800;
+  color: #ffffff;
+  margin: 0;
+  line-height: 1.25;
+}
+
+.rz-exp-content p {
+  font-size: 14.5px;
+  line-height: 1.6;
+  color: #e2e8f0;
+  margin: 10px 0 16px;
+  max-height: 0;
+  opacity: 0;
+  overflow: hidden;
+  transition: max-height 0.4s ease, opacity 0.35s ease, margin 0.35s ease;
+}
+
+.rz-exp-card.is-active .rz-exp-content p {
+  max-height: 110px;
+  opacity: 1;
+}
+
+.rz-exp-cta {
   display: inline-flex;
   align-items: center;
-  gap: 7px;
-  padding: 7px 14px;
+  gap: 8px;
+  align-self: flex-start;
+  padding: 10px 18px;
   border-radius: 999px;
-  background: rgba(255, 255, 255, 0.94);
-  backdrop-filter: blur(8px);
+  background: #ffffff;
   color: #0f172a;
-  font-size: 12px;
+  font-size: 13px;
   font-weight: 700;
-  box-shadow: 0 8px 20px rgba(15, 23, 42, 0.14);
+  text-decoration: none;
+  max-height: 0;
+  opacity: 0;
+  overflow: hidden;
+  pointer-events: none;
+  transition: opacity 0.35s ease, transform 0.25s ease, background 0.22s ease, color 0.22s ease;
 }
 
-.rz-visual-badge i {
-  color: #e31c25;
+.rz-exp-card.is-active .rz-exp-cta {
+  max-height: 46px;
+  opacity: 1;
+  pointer-events: auto;
 }
 
-.rz-visual-body {
-  padding: 24px 22px 26px;
-}
-
-.rz-visual-body h3 {
-  font-size: 19px;
-  font-weight: 800;
-  color: #0f172a;
-  margin: 0 0 8px;
-}
-
-.rz-visual-body p {
-  font-size: 14.8px;
-  line-height: 1.65;
-  color: #475569;
-  margin: 0;
+.rz-exp-cta:hover {
+  background: #e31c25;
+  color: #ffffff;
+  transform: translateX(3px);
 }
 
 @media (max-width: 960px) {
-  .rz-visual-grid {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
+  .rz-exp-grid {
+    flex-direction: column;
+    height: auto;
+  }
+
+  .rz-exp-card {
+    flex: none;
+    min-height: 120px;
+  }
+
+  .rz-exp-card.is-active {
+    flex: none;
+    min-height: 290px;
   }
 }
 
 @media (max-width: 640px) {
-  .rz-visual-section {
+  .rz-exp-section {
     padding: 52px 0 20px;
   }
 
-  .rz-visual-grid {
-    grid-template-columns: 1fr;
-  }
-
-  .rz-visual-thumb {
-    height: 210px;
+  .rz-exp-card.is-active {
+    min-height: 270px;
   }
 }
