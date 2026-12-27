@@ -46,7 +46,7 @@
   <link rel="stylesheet" href="assest/css/style.css?v=184.0">
   <link rel="stylesheet" href="assest/css/about.css?v=114.0">
   <link rel="stylesheet" href="assest/css/services.css?v=49.0">
-  <link rel="stylesheet" href="assest/css/service-detail.css?v=47.0">
+  <link rel="stylesheet" href="assest/css/service-detail.css?v=48.0">
 </head>
 <body class="tm-body about-page-body">
 
@@ -1046,6 +1046,37 @@
           idx = (idx + 1) % slides.length;
           slides.forEach((s, i) => s.classList.toggle('is-active', i === idx));
         }, 4200);
+      }
+      // Mobile Auto-Slide + Manual Swipe for Warehouse Systems Cards
+      const vishViewport = document.querySelector('#modulesSection .sd-vish-viewport');
+      const vishCards = vishViewport ? Array.from(vishViewport.querySelectorAll('.sd-vish-photo-card, .sd-vish-red-card')) : [];
+      if (vishViewport && vishCards.length > 1) {
+        let mobileSlideIdx = 0;
+        let autoTimer = null;
+        let resumeTimer = null;
+
+        const slideNextMobile = () => {
+          if (window.innerWidth > 900) return;
+          mobileSlideIdx = (mobileSlideIdx + 1) % vishCards.length;
+          const targetCard = vishCards[mobileSlideIdx];
+          const padLeft = window.innerWidth <= 480 ? 20 : 22;
+          vishViewport.scrollTo({ left: Math.max(0, targetCard.offsetLeft - padLeft), behavior: 'smooth' });
+        };
+
+        const startMobileAuto = () => {
+          clearInterval(autoTimer);
+          autoTimer = setInterval(slideNextMobile, 3600);
+        };
+
+        const pauseMobileAuto = () => {
+          clearInterval(autoTimer);
+          clearTimeout(resumeTimer);
+          resumeTimer = setTimeout(startMobileAuto, 4200);
+        };
+
+        startMobileAuto();
+        vishViewport.addEventListener('touchstart', pauseMobileAuto, { passive: true });
+        vishViewport.addEventListener('pointerdown', pauseMobileAuto, { passive: true });
       }
     })();
   </script>
