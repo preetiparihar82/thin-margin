@@ -4963,7 +4963,7 @@ div[id] {
 .tm-footer {
   position: relative;
   background: linear-gradient(rgba(10, 14, 22, 0.91), rgba(7, 10, 16, 0.95)),
-    url('../images/footer_maritime_logistics_bg.jpg') center bottom / cover no-repeat;
+    url('../images/footer_maritime_logistics_bg.webp') center bottom / cover no-repeat;
   color: #c4cdd8;
   padding: 85px 0 0;
   border-top: 1px solid rgba(255, 255, 255, 0.1);
@@ -6977,4 +6977,71 @@ div[id] {
 
 .tm-icon-curtain.is-curtain-done {
   display: none;
+}
+
+/* Privacy-First Analytics Consent Banner */
+.tm-consent-banner {
+  position: fixed;
+  left: 20px;
+  bottom: 20px;
+  z-index: 1200;
+  max-width: 380px;
+  background: #ffffff;
+  color: #1e293b;
+  border: 1px solid #e2e8f0;
+  border-radius: 16px;
+  padding: 16px 18px;
+  box-shadow: 0 18px 42px rgba(15, 23, 42, 0.16);
+}
+
+.tm-consent-banner p {
+  font-size: 13px;
+  line-height: 1.55;
+  color: #475569;
+  margin: 0 0 12px;
+}
+
+.tm-consent-actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.tm-consent-btn {
+  border-radius: 999px;
+  padding: 7px 14px;
+  font-size: 12px;
+  font-weight: 700;
+  cursor: pointer;
+  border: 1px solid transparent;
+  transition: transform 0.2s ease, background 0.2s ease;
+}
+
+.tm-consent-accept {
+  background: #e5192a;
+  color: #ffffff;
+}
+
+.tm-consent-accept:hover {
+  background: #c81423;
+}
+
+.tm-consent-decline {
+  background: #f1f5f9;
+  color: #334155;
+  border-color: #cbd5e1;
+}
+
+.tm-consent-decline:hover {
+  background: #e2e8f0;
+}
+
+@media (max-width: 600px) {
+  .tm-consent-banner {
+    left: 14px;
+    right: 84px;
+    bottom: 16px;
+    max-width: none;
+  }
 }

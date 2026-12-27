@@ -1433,6 +1433,73 @@ function initThinMargin() {
   });
 
   document.querySelectorAll('.btn-nav-cta .btn-text, .btn-custom .btn-text').forEach(applyTextRoll);
+
+  // ==========================================================================
+  // 10. PRIVACY-FIRST GOOGLE ANALYTICS 4 (CONSENT MODE V2)
+  // ==========================================================================
+  const GA4_MEASUREMENT_ID = window.TM_GA4_ID || 'G-XXXXXXXXXX';
+  const CONSENT_KEY = 'tm_analytics_consent_v1';
+
+  window.dataLayer = window.dataLayer || [];
+  function gtag() { window.dataLayer.push(arguments); }
+  window.gtag = window.gtag || gtag;
+
+  gtag('consent', 'default', {
+    analytics_storage: 'denied',
+    ad_storage: 'denied',
+    ad_user_data: 'denied',
+    ad_personalization: 'denied',
+    wait_for_update: 500
+  });
+
+  const loadGA4Script = () => {
+    if (!GA4_MEASUREMENT_ID || GA4_MEASUREMENT_ID === 'G-XXXXXXXXXX') return;
+    if (document.querySelector('script[data-tm-ga4]')) return;
+    const s = document.createElement('script');
+    s.async = true;
+    s.src = `https://www.googletagmanager.com/gtag/js?id=${encodeURIComponent(GA4_MEASUREMENT_ID)}`;
+    s.setAttribute('data-tm-ga4', 'true');
+    document.head.appendChild(s);
+    gtag('js', new Date());
+    gtag('config', GA4_MEASUREMENT_ID, { anonymize_ip: true });
+  };
+
+  const applyConsentChoice = (choice) => {
+    const granted = choice === 'granted';
+    gtag('consent', 'update', {
+      analytics_storage: granted ? 'granted' : 'denied',
+      ad_storage: 'denied',
+      ad_user_data: 'denied',
+      ad_personalization: 'denied'
+    });
+    if (granted) loadGA4Script();
+  };
+
+  const savedConsent = localStorage.getItem(CONSENT_KEY);
+  if (savedConsent === 'granted' || savedConsent === 'denied') {
+    applyConsentChoice(savedConsent);
+  } else if (!document.getElementById('tmConsentBanner')) {
+    const banner = document.createElement('aside');
+    banner.id = 'tmConsentBanner';
+    banner.className = 'tm-consent-banner';
+    banner.setAttribute('aria-label', 'Cookie and analytics consent');
+    banner.innerHTML = `
+      <p>We use privacy-safe analytics to improve site performance and service enquiries. Essential functionality works without tracking.</p>
+      <div class="tm-consent-actions">
+        <button type="button" class="tm-consent-btn tm-consent-accept" data-consent="granted">Accept Analytics</button>
+        <button type="button" class="tm-consent-btn tm-consent-decline" data-consent="denied">Essential Only</button>
+      </div>
+    `;
+    document.body.appendChild(banner);
+    banner.querySelectorAll('button[data-consent]').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const val = btn.getAttribute('data-consent');
+        localStorage.setItem(CONSENT_KEY, val);
+        applyConsentChoice(val);
+        banner.remove();
+      });
+    });
+  }
 }
 
 if (document.readyState === 'loading') {

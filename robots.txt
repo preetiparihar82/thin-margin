@@ -3,5 +3,7 @@ Allow: /
 Disallow: /admin.html
 Disallow: /api/
 Disallow: /data/
+Disallow: /scratch/
+Disallow: /test_
 
 Sitemap: https://thethinmargin.com/sitemap.xml
