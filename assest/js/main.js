@@ -1286,6 +1286,15 @@ function initThinMargin() {
   // Hero Load (Slow Smooth Small -> Big) & Silky Scroll-Out Shrink Animation
   const heroSectionEl = document.querySelector('.tm-hero');
   if (heroSectionEl && typeof gsap !== 'undefined') {
+    const resetHeroToFull = () => {
+      gsap.set(heroSectionEl, {
+        scale: 1,
+        borderRadius: '0px',
+        y: 0,
+        boxShadow: '0 0 0 rgba(15, 23, 42, 0)'
+      });
+    };
+
     const setupHeroScrollShrink = () => {
       if (typeof ScrollTrigger === 'undefined') return;
       gsap.registerPlugin(ScrollTrigger);
@@ -1298,14 +1307,19 @@ function initThinMargin() {
           y: 28,
           boxShadow: '0 28px 70px rgba(15, 23, 42, 0.22)',
           ease: 'none',
+          immediateRender: false,
           scrollTrigger: {
-            trigger: heroSectionEl,
+            trigger: document.documentElement,
             start: 'top top',
-            end: 'bottom top',
-            scrub: 1.4
+            end: '+=520',
+            scrub: 0.45,
+            invalidateOnRefresh: true,
+            onLeaveBack: resetHeroToFull
           }
         }
       );
+
+      if (window.scrollY <= 4) resetHeroToFull();
     };
 
     if (window.scrollY < 40) {
@@ -1317,7 +1331,7 @@ function initThinMargin() {
           borderRadius: '0px',
           y: 0,
           opacity: 1,
-          duration: 1.6,
+          duration: 1.4,
           ease: 'power2.out',
           onComplete: setupHeroScrollShrink
         }
