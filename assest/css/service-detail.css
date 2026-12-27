@@ -1632,9 +1632,11 @@ body.rz-dig-body #siteFooter {
 
 body.rz-dig-body .services-sla-section {
   border-top: none !important;
+  box-shadow: none !important;
   background: #ffffff;
   padding: 28px 0 64px !important;
-  margin-top: -2px;
+  margin-top: 0;
+  z-index: 4;
 }
 
 .rz-sheet-card {
@@ -1962,6 +1964,7 @@ body.rz-dig-body .services-sla-section {
   width: 100%;
   height: 78px;
   display: block;
+  z-index: 6;
   pointer-events: none;
 }
 
@@ -2013,7 +2016,8 @@ body.rz-dig-body .services-sla-section {
   flex: 1;
 }
 
-.rz-exp-card img {
+.rz-exp-card img,
+.rz-exp-svg-bg {
   position: absolute;
   inset: 0;
   width: 100%;
@@ -2024,7 +2028,9 @@ body.rz-dig-body .services-sla-section {
 }
 
 .rz-exp-card.is-active img,
-#rzExpGrid .rz-exp-card:hover img {
+.rz-exp-card.is-active .rz-exp-svg-bg,
+#rzExpGrid .rz-exp-card:hover img,
+#rzExpGrid .rz-exp-card:hover .rz-exp-svg-bg {
   transform: scale(1.04);
 }
 
