@@ -1565,9 +1565,11 @@ body.rz-dig-body {
   position: sticky;
   top: 72px;
   z-index: 1;
-  min-height: 385px;
-  padding: 76px 0 96px;
+  min-height: 315px;
+  padding: 64px 0 94px;
   border-bottom: none !important;
+  display: flex;
+  align-items: center;
 }
 
 .rz-wave-hero .sd-hero-title {
@@ -1887,8 +1889,8 @@ body.rz-dig-body #siteFooter {
 @media (max-width: 640px) {
   .rz-wave-hero {
     top: 64px;
-    min-height: 315px;
-    padding: 56px 0 74px;
+    min-height: 270px;
+    padding: 50px 0 76px;
   }
 
   .rz-sheet-section {
