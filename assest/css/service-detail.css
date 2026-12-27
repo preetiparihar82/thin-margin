@@ -1845,25 +1845,26 @@ body.rz-dig-body .services-sla-section {
 
 .rz-blob-bg {
   position: absolute;
-  inset: 24px 12px 10px 8px;
-  background: linear-gradient(135deg, rgba(227, 28, 37, 0.08) 0%, #eef2f7 55%, rgba(59, 130, 246, 0.09) 100%);
+  inset: 20px 10px 8px 6px;
+  background: linear-gradient(135deg, rgba(227, 28, 37, 0.1) 0%, #eef2f7 52%, rgba(59, 130, 246, 0.11) 100%);
   border-radius: 44% 56% 62% 38% / 44% 38% 62% 56%;
   z-index: 0;
-  animation: rzBlobMorph 9s ease-in-out infinite alternate;
+  animation: rzBlobMorph 8s ease-in-out infinite;
+  will-change: border-radius, transform;
 }
 
 @keyframes rzBlobMorph {
-  0% {
+  0%, 100% {
     border-radius: 44% 56% 62% 38% / 44% 38% 62% 56%;
     transform: translate3d(0, 0, 0) rotate(0deg) scale(1);
   }
-  50% {
-    border-radius: 58% 42% 46% 54% / 36% 58% 42% 64%;
-    transform: translate3d(8px, -10px, 0) rotate(3deg) scale(1.03);
+  33% {
+    border-radius: 64% 36% 42% 58% / 34% 62% 38% 66%;
+    transform: translate3d(10px, -12px, 0) rotate(4deg) scale(1.04);
   }
-  100% {
-    border-radius: 40% 60% 54% 46% / 56% 42% 58% 44%;
-    transform: translate3d(-6px, 8px, 0) rotate(-3deg) scale(0.99);
+  66% {
+    border-radius: 36% 64% 56% 44% / 60% 34% 66% 40%;
+    transform: translate3d(-10px, 10px, 0) rotate(-4deg) scale(0.98);
   }
 }
 
