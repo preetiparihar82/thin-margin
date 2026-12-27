@@ -1047,36 +1047,38 @@
           slides.forEach((s, i) => s.classList.toggle('is-active', i === idx));
         }, 4200);
       }
-      // Mobile Auto-Slide + Manual Swipe for Warehouse Systems Cards
+      // Mobile Auto-Slide (Slow 6.2s) + Permanent Stop on Manual User Scroll/Swipe
       const vishViewport = document.querySelector('#modulesSection .sd-vish-viewport');
       const vishCards = vishViewport ? Array.from(vishViewport.querySelectorAll('.sd-vish-photo-card, .sd-vish-red-card')) : [];
       if (vishViewport && vishCards.length > 1) {
         let mobileSlideIdx = 0;
         let autoTimer = null;
-        let resumeTimer = null;
+        let isProgrammaticScroll = false;
+        let manualScrollTaken = false;
 
         const slideNextMobile = () => {
-          if (window.innerWidth > 900) return;
+          if (window.innerWidth > 900 || manualScrollTaken) return;
           mobileSlideIdx = (mobileSlideIdx + 1) % vishCards.length;
           const targetCard = vishCards[mobileSlideIdx];
           const padLeft = window.innerWidth <= 480 ? 20 : 22;
+          isProgrammaticScroll = true;
           vishViewport.scrollTo({ left: Math.max(0, targetCard.offsetLeft - padLeft), behavior: 'smooth' });
+          setTimeout(() => { isProgrammaticScroll = false; }, 900);
         };
 
-        const startMobileAuto = () => {
+        autoTimer = setInterval(slideNextMobile, 6200);
+
+        const stopAutoOnManual = () => {
+          manualScrollTaken = true;
           clearInterval(autoTimer);
-          autoTimer = setInterval(slideNextMobile, 3600);
         };
 
-        const pauseMobileAuto = () => {
-          clearInterval(autoTimer);
-          clearTimeout(resumeTimer);
-          resumeTimer = setTimeout(startMobileAuto, 4200);
-        };
-
-        startMobileAuto();
-        vishViewport.addEventListener('touchstart', pauseMobileAuto, { passive: true });
-        vishViewport.addEventListener('pointerdown', pauseMobileAuto, { passive: true });
+        vishViewport.addEventListener('touchstart', stopAutoOnManual, { passive: true });
+        vishViewport.addEventListener('pointerdown', stopAutoOnManual, { passive: true });
+        vishViewport.addEventListener('wheel', stopAutoOnManual, { passive: true });
+        vishViewport.addEventListener('scroll', () => {
+          if (!isProgrammaticScroll) stopAutoOnManual();
+        }, { passive: true });
       }
     })();
   </script>

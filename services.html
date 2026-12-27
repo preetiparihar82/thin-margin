@@ -44,7 +44,7 @@
   <!-- Shared & Services Stylesheets -->
   <link rel="stylesheet" href="assest/css/style.css?v=174.0">
   <link rel="stylesheet" href="assest/css/about.css?v=114.0">
-  <link rel="stylesheet" href="assest/css/services.css?v=49.0">
+  <link rel="stylesheet" href="assest/css/services.css?v=50.0">
 </head>
 <body class="tm-body">
 
@@ -1171,19 +1171,117 @@
         }
       ];
 
-      // 1. Dynamic Category Filter + Live Keyword Search
+      // 1. Dynamic Category Filter + Smart Multi-Word & Semantic Search
       const filterBtns = document.querySelectorAll('.srv-filter-btn');
-      const cards = document.querySelectorAll('.srv-listing-card');
+      const gridEl = document.getElementById('servicesGrid') || document.querySelector('.services-listing-grid');
+      const cards = Array.from(document.querySelectorAll('.srv-listing-card'));
       const searchInput = document.getElementById('servicesSearchInput');
       let currentFilter = 'all';
 
-      const applyDirectoryFilter = () => {
-        const query = (searchInput ? searchInput.value : '').trim().toLowerCase();
-        cards.forEach((card) => {
-          const catMatch = currentFilter === 'all' || card.getAttribute('data-cat') === currentFilter;
-          const textMatch = !query || card.textContent.toLowerCase().includes(query);
-          card.classList.toggle('is-hidden', !(catMatch && textMatch));
+      const semanticMap = {
+        0: 'warehouse store stores godown shed laydown yard solar wind bess renewable park racking pallet bay fifo rfid barcode sap migo grn inventory custody',
+        1: 'material inventory stock reconciliation variance shrinkage audit count cycle abc xyz fsn fim free issue bom kitting surplus scrap salvage',
+        2: 'logistics supply chain transport truck trailer fleet odc heavy cargo freight dispatch transit gps eway pod port decantation demurrage',
+        3: 'procurement material handling crane forklift hydra mhe rigging lifting vendor expediting qa qc quality mdcc osd breakage damage',
+        4: 'sap erp s4hana ecc oracle tally migo grn wms ewm wm cost center wbs mis dashboard rf scanner barcode sync',
+        5: 'ehs safety compliance iso 45001 zero harm lti ppe toolbox tbt hira ptw permit fire hazard esic pf audit training',
+        6: 'asset facility management preservation maintenance oem security gate rgp nrgp 5s housekeeping monsoon drainage calibration tool crib',
+        7: 'exim port operations customs bonded import export cfs icd mundra kandla jnpt hazira container destuffing bill of entry demurrage detention',
+        8: 'digital it solutions software web portal app mobile android api automation dashboard power bi control tower rfid barcode'
+      };
+
+      const synonymGroups = [
+        ['warehouse', 'store', 'stores', 'godown', 'yard', 'laydown', 'racking', 'bay', 'shed'],
+        ['inventory', 'stock', 'material', 'sku', 'audit', 'count', 'variance', 'shrinkage', 'fim', 'bom'],
+        ['logistics', 'transport', 'truck', 'fleet', 'dispatch', 'transit', 'freight', 'odc', 'delivery', 'shipping'],
+        ['port', 'customs', 'exim', 'import', 'export', 'container', 'cfs', 'icd', 'demurrage', 'detention', 'mundra', 'kandla', 'jnpt'],
+        ['crane', 'rigging', 'forklift', 'mhe', 'handling', 'lifting', 'vendor', 'procurement', 'qa', 'qc', 'mdcc'],
+        ['sap', 'erp', 'tally', 'oracle', 'migo', 'grn', 'wms', 'ewm', 'software', 'digital', 'portal', 'app', 'automation', 'it', 'web'],
+        ['safety', 'ehs', 'ppe', 'iso', 'lti', 'compliance', 'fire', 'hazard', 'training'],
+        ['asset', 'facility', 'security', 'maintenance', 'preservation', 'housekeeping', '5s', 'gate'],
+        ['solar', 'wind', 'renewable', 'bess', 'epc', 'power', 'infra', 'plant']
+      ];
+
+      const expandToken = (tok) => {
+        const expanded = new Set([tok]);
+        synonymGroups.forEach((grp) => {
+          if (grp.some((w) => w.includes(tok) || tok.includes(w))) {
+            grp.forEach((w) => expanded.add(w));
+          }
         });
+        return Array.from(expanded);
+      };
+
+      const getCardCorpus = (card) => {
+        const idx = parseInt(card.getAttribute('data-srv-idx') || '-1', 10);
+        const item = servicesCatalog[idx];
+        const title = (card.querySelector('h3')?.textContent || '').toLowerCase();
+        const extra = item ? `${item.cat} ${item.desc} ${item.sla} ${item.deliverables.join(' ')}`.toLowerCase() : '';
+        const sem = semanticMap[idx] || '';
+        return {
+          idx,
+          title,
+          full: `${card.textContent.toLowerCase()} ${extra} ${sem}`
+        };
+      };
+
+      let emptyMsgEl = document.getElementById('servicesEmptyState');
+      if (!emptyMsgEl && gridEl) {
+        emptyMsgEl = document.createElement('div');
+        emptyMsgEl.id = 'servicesEmptyState';
+        emptyMsgEl.className = 'services-empty-state';
+        emptyMsgEl.style.display = 'none';
+        emptyMsgEl.innerHTML = '<i class="fa-solid fa-magnifying-glass"></i><h4>No matching services found</h4><p>Try searching by capability (e.g. SAP, RFID, Customs, Crane, Safety, Portal) or clear your search.</p>';
+        gridEl.parentNode.insertBefore(emptyMsgEl, gridEl.nextSibling);
+      }
+
+      const applyDirectoryFilter = () => {
+        const rawQuery = (searchInput ? searchInput.value : '').trim().toLowerCase();
+        const tokens = rawQuery.split(/\s+/).filter(Boolean);
+        let visibleCount = 0;
+
+        const scored = cards.map((card) => {
+          const catMatch = currentFilter === 'all' || card.getAttribute('data-cat') === currentFilter;
+          if (!tokens.length) {
+            return { card, match: catMatch, score: parseInt(card.getAttribute('data-srv-idx') || '0', 10) };
+          }
+          const corpus = getCardCorpus(card);
+          let score = 0;
+          const allTokensMatch = tokens.every((tok) => {
+            if (corpus.title.includes(tok)) {
+              score += 10;
+              return true;
+            }
+            if (corpus.full.includes(tok)) {
+              score += 5;
+              return true;
+            }
+            const syns = expandToken(tok);
+            if (syns.some((s) => corpus.full.includes(s))) {
+              score += 2;
+              return true;
+            }
+            return false;
+          });
+          return { card, match: catMatch && allTokensMatch, score };
+        });
+
+        if (tokens.length && gridEl) {
+          scored.sort((a, b) => (b.match - a.match) || (b.score - a.score));
+          scored.forEach((item) => gridEl.appendChild(item.card));
+        } else if (gridEl) {
+          scored.sort((a, b) => parseInt(a.card.getAttribute('data-srv-idx') || '0', 10) - parseInt(b.card.getAttribute('data-srv-idx') || '0', 10));
+          scored.forEach((item) => gridEl.appendChild(item.card));
+        }
+
+        scored.forEach(({ card, match }) => {
+          card.classList.toggle('is-hidden', !match);
+          if (match) visibleCount += 1;
+        });
+
+        if (emptyMsgEl) {
+          emptyMsgEl.style.display = visibleCount === 0 ? 'block' : 'none';
+        }
       };
 
       filterBtns.forEach((btn) => {
