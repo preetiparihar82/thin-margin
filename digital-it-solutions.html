@@ -64,7 +64,7 @@
   <link rel="stylesheet" href="assest/css/style.css?v=185.0">
   <link rel="stylesheet" href="assest/css/about.css?v=114.0">
   <link rel="stylesheet" href="assest/css/services.css?v=49.0">
-  <link rel="stylesheet" href="assest/css/service-detail.css?v=67.0">
+  <link rel="stylesheet" href="assest/css/service-detail.css?v=68.0">
 </head>
 <body class="tm-body about-page-body rz-dig-body">
 
@@ -321,10 +321,10 @@
       <div class="rz-vision-visual">
         <div class="rz-blob-bg" aria-hidden="true"></div>
         <div class="rz-overlap-top">
-          <img src="assest/images/why_choose_us_hd.webp" alt="Modern Digital Strategy &amp; Web Engineering" loading="lazy" decoding="async">
+          <img src="assest/images/digital_seo_analytics.webp" alt="Digital Growth Analytics &amp; SEO Strategy" loading="lazy" decoding="async">
         </div>
         <div class="rz-overlap-bottom">
-          <img src="assest/images/Integration_vector image.webp" alt="Connected Business Growth &amp; SEO Systems" loading="lazy" decoding="async">
+          <img src="assest/images/digital_portals_it.webp" alt="Custom Web Engineering &amp; Digital Portals" loading="lazy" decoding="async">
         </div>
       </div>
     </div>
@@ -873,37 +873,35 @@
         window.addEventListener('load', () => ScrollTrigger.refresh());
       }
 
-      // Interactive Expanding Gallery (Click, Hover, Keyboard + Gentle Auto-Cycle until Interaction)
+      // Interactive Expanding Gallery (Auto-Cycles Smoothly, Pauses Only While Hovering)
+      const expGrid = document.getElementById('rzExpGrid');
       const expCards = Array.from(document.querySelectorAll('#rzExpGrid .rz-exp-card'));
-      if (expCards.length) {
+      if (expGrid && expCards.length) {
         let expIdx = 0;
-        let expUserActive = false;
+        let isHoveringGrid = false;
 
         const activateExpCard = (idx) => {
           expIdx = idx;
           expCards.forEach((c, i) => c.classList.toggle('is-active', i === idx));
         };
 
-        const expTimer = setInterval(() => {
-          if (expUserActive) return;
+        setInterval(() => {
+          if (isHoveringGrid) return;
           activateExpCard((expIdx + 1) % expCards.length);
-        }, 4600);
+        }, 3800);
+
+        expGrid.addEventListener('mouseenter', () => { isHoveringGrid = true; });
+        expGrid.addEventListener('mouseleave', () => { isHoveringGrid = false; });
 
         expCards.forEach((card, idx) => {
           card.addEventListener('mouseenter', () => {
-            expUserActive = true;
-            clearInterval(expTimer);
             activateExpCard(idx);
           });
           card.addEventListener('click', (e) => {
             if (e.target.closest('.rz-exp-cta')) return;
-            expUserActive = true;
-            clearInterval(expTimer);
             activateExpCard(idx);
           });
           card.addEventListener('focus', () => {
-            expUserActive = true;
-            clearInterval(expTimer);
             activateExpCard(idx);
           });
         });
