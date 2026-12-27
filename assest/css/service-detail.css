@@ -2047,16 +2047,18 @@ body.rz-dig-body #siteFooter {
   font-size: 14.5px;
   line-height: 1.6;
   color: #e2e8f0;
-  margin: 10px 0 16px;
+  margin: 0;
   max-height: 0;
   opacity: 0;
   overflow: hidden;
-  transition: max-height 0.4s ease, opacity 0.35s ease, margin 0.35s ease;
+  transition: max-height 0.25s ease, opacity 0.18s ease, margin 0.25s ease;
 }
 
 .rz-exp-card.is-active .rz-exp-content p {
+  margin: 10px 0 16px;
   max-height: 110px;
   opacity: 1;
+  transition: max-height 0.4s ease 0.12s, opacity 0.32s ease 0.16s, margin 0.35s ease 0.12s;
 }
 
 .rz-exp-cta {
@@ -2075,13 +2077,29 @@ body.rz-dig-body #siteFooter {
   opacity: 0;
   overflow: hidden;
   pointer-events: none;
-  transition: opacity 0.35s ease, transform 0.25s ease, background 0.22s ease, color 0.22s ease;
+  transition: opacity 0.18s ease, transform 0.25s ease, background 0.22s ease, color 0.22s ease;
 }
 
 .rz-exp-card.is-active .rz-exp-cta {
   max-height: 46px;
   opacity: 1;
   pointer-events: auto;
+  transition: opacity 0.32s ease 0.2s, transform 0.25s ease, background 0.22s ease, color 0.22s ease;
+}
+
+.rz-exp-bar {
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  height: 4px;
+  width: 0;
+  background: #e31c25;
+  z-index: 3;
+}
+
+.rz-exp-card.is-active .rz-exp-bar {
+  width: 100%;
+  transition: width 4.6s linear;
 }
 
 .rz-exp-cta:hover {
