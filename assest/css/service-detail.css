@@ -1562,31 +1562,43 @@ body.rz-dig-body {
 }
 
 .rz-wave-hero {
+  position: sticky;
+  top: 72px;
+  z-index: 1;
+  min-height: 440px;
+  padding: 96px 0 118px;
   border-bottom: none !important;
 }
 
 .rz-wave-hero .about-hero-photo {
-  background-attachment: fixed;
-  background-position: center top;
+  background-position: center center;
   background-size: cover;
 }
 
 .rz-hero-wave {
   position: absolute;
   left: 0;
-  bottom: -2px;
+  top: -56px;
   width: 100%;
   height: 58px;
   display: block;
-  z-index: 4;
+  z-index: 6;
   pointer-events: none;
 }
 
 .rz-sheet-section {
   position: relative;
-  padding: 36px 0 64px;
+  z-index: 5;
+  padding: 20px 0 64px;
   background: #ffffff;
   overflow: visible;
+}
+
+body.rz-dig-body .rz-vision-section,
+body.rz-dig-body .services-sla-section,
+body.rz-dig-body #siteFooter {
+  position: relative;
+  z-index: 5;
 }
 
 .rz-sheet-card {
@@ -1859,8 +1871,14 @@ body.rz-dig-body {
 }
 
 @media (max-width: 640px) {
+  .rz-wave-hero {
+    top: 64px;
+    min-height: 360px;
+    padding: 72px 0 92px;
+  }
+
   .rz-sheet-section {
-    padding: 28px 0 44px;
+    padding: 16px 0 44px;
   }
 
   .rz-sheet-card {
