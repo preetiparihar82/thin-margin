@@ -1622,7 +1622,7 @@ body.rz-dig-body {
 .rz-sheet-section {
   position: relative;
   z-index: 5;
-  padding: 20px 0 64px;
+  padding: 48px 0 64px;
   background: #ffffff;
   overflow: visible;
 }
@@ -1915,7 +1915,7 @@ body.rz-dig-body #siteFooter {
   }
 
   .rz-sheet-section {
-    padding: 16px 0 44px;
+    padding: 36px 0 44px;
   }
 
   .rz-sheet-card {
