@@ -1039,6 +1039,27 @@ div[id] {
   color: #1e293b;
 }
 
+.dropdown-item.is-active {
+  background: rgba(238, 33, 48, 0.065) !important;
+  border: 1px solid rgba(238, 33, 48, 0.18);
+}
+
+.dropdown-item.is-active i {
+  background: var(--color-accent) !important;
+  color: #ffffff !important;
+  border-color: var(--color-accent) !important;
+  box-shadow: 0 6px 14px rgba(238, 33, 48, 0.25) !important;
+}
+
+.dropdown-item.is-active .dropdown-title {
+  color: var(--color-accent) !important;
+}
+
+.dropdown-item.is-active .dropdown-sub {
+  color: #1e293b;
+  font-weight: 500;
+}
+
 .header-actions {
   display: flex;
   align-items: center;

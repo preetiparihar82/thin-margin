@@ -1434,6 +1434,25 @@ function initThinMargin() {
 
   document.querySelectorAll('.btn-nav-cta .btn-text, .btn-custom .btn-text').forEach(applyTextRoll);
 
+  // Active Page Highlight in Navbar & Services Dropdown
+  const currentPageFile = (window.location.pathname.split('/').pop() || 'index.html').toLowerCase();
+  document.querySelectorAll('.tm-dropdown-panel .dropdown-item').forEach((item) => {
+    const hrefFile = (item.getAttribute('href') || '').split('#')[0].split('/').pop().toLowerCase();
+    if (hrefFile && hrefFile === currentPageFile) {
+      item.classList.add('is-active');
+      item.setAttribute('aria-current', 'page');
+      const parentNav = item.closest('.has-dropdown')?.querySelector(':scope > .nav-link');
+      if (parentNav) parentNav.classList.add('active');
+    }
+  });
+  document.querySelectorAll('.tm-nav > .nav-list > .nav-item > .nav-link').forEach((link) => {
+    const hrefFile = (link.getAttribute('href') || '').split('#')[0].split('/').pop().toLowerCase();
+    if (hrefFile && hrefFile === currentPageFile) {
+      link.classList.add('active');
+      link.setAttribute('aria-current', 'page');
+    }
+  });
+
   // ==========================================================================
   // 10. PRIVACY-FIRST GOOGLE ANALYTICS 4 (CONSENT MODE V2)
   // ==========================================================================
