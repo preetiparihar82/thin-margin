@@ -64,7 +64,7 @@
   <link rel="stylesheet" href="assest/css/style.css?v=185.0">
   <link rel="stylesheet" href="assest/css/about.css?v=114.0">
   <link rel="stylesheet" href="assest/css/services.css?v=49.0">
-  <link rel="stylesheet" href="assest/css/service-detail.css?v=65.0">
+  <link rel="stylesheet" href="assest/css/service-detail.css?v=66.0">
 </head>
 <body class="tm-body about-page-body rz-dig-body">
 
@@ -321,10 +321,10 @@
       <div class="rz-vision-visual">
         <div class="rz-blob-bg" aria-hidden="true"></div>
         <div class="rz-overlap-top">
-          <img src="assest/images/digital_web_design_studio.webp" alt="Modern Web Design &amp; Digital Team" loading="lazy" decoding="async">
+          <img src="assest/images/why_choose_us_hd.webp" alt="Modern Digital Strategy &amp; Web Engineering" loading="lazy" decoding="async">
         </div>
         <div class="rz-overlap-bottom">
-          <img src="assest/images/digital_social_seo_growth.webp" alt="Business Growth &amp; Social Page Analytics" loading="lazy" decoding="async">
+          <img src="assest/images/Integration_vector image.webp" alt="Connected Business Growth &amp; SEO Systems" loading="lazy" decoding="async">
         </div>
       </div>
     </div>
@@ -764,113 +764,97 @@
           }
         });
 
-        // Smooth Reveal for Each Scrolling Service Story Block & Image
+        // Smooth Reveal for Each Scrolling Service Story Block & Image (Always Visible)
         streamBlocks.forEach((block) => {
           const media = block.querySelector('.rz-stream-media');
           const tl = gsap.timeline({
             scrollTrigger: {
               trigger: block,
-              start: 'top 82%',
+              start: 'top 95%',
               once: true
             }
           });
 
           tl.from(block.querySelectorAll('h3, p'), {
-            y: 20,
-            opacity: 0,
-            duration: 0.5,
-            stagger: 0.08,
+            y: 18,
+            duration: 0.45,
+            stagger: 0.07,
             ease: 'power3.out',
-            clearProps: 'transform,opacity'
+            clearProps: 'transform'
           });
 
           if (media) {
             tl.from(media, {
-              clipPath: 'inset(0% 0% 100% 0% round 24px)',
-              opacity: 0,
-              duration: 0.72,
+              y: 22,
+              duration: 0.55,
               ease: 'power3.out',
-              clearProps: 'clipPath,opacity'
-            }, '-=0.3');
+              clearProps: 'transform'
+            }, '-=0.25');
           }
         });
 
-        // Asymmetric Vision Split + Overlapping Photos
+        // Asymmetric Vision Split + Overlapping Photos (Always Visible)
         const visionTl = gsap.timeline({
           scrollTrigger: {
             trigger: '#digVisionSection',
-            start: 'top 82%',
+            start: 'top 95%',
             once: true
           }
         });
 
         visionTl.from('.rz-vision-copy > *', {
-          x: -24,
-          opacity: 0,
-          duration: 0.55,
-          stagger: 0.08,
+          x: -20,
+          duration: 0.5,
+          stagger: 0.07,
           ease: 'power3.out',
-          clearProps: 'transform,opacity'
+          clearProps: 'transform'
         });
 
         visionTl.from('.rz-overlap-top', {
-          x: 24,
-          opacity: 0,
-          duration: 0.6,
+          x: 20,
+          duration: 0.55,
           ease: 'power3.out',
-          clearProps: 'transform,opacity'
-        }, '-=0.45');
+          clearProps: 'transform'
+        }, '-=0.4');
 
         visionTl.from('.rz-overlap-bottom', {
-          y: 24,
-          opacity: 0,
-          duration: 0.6,
+          y: 20,
+          duration: 0.55,
           ease: 'power3.out',
-          clearProps: 'transform,opacity'
+          clearProps: 'transform'
         }, '-=0.35');
 
-        // CTA Banner Smooth Wipe & Directional Slide Animation
+        // CTA Banner Directional Slide Animation (Always Visible — Never Clipped at 0)
         const ctaTl = gsap.timeline({
           scrollTrigger: {
             trigger: '#processCtaBanner',
-            start: 'top 85%',
+            start: 'top 96%',
             once: true
           }
         });
 
         ctaTl.from('#processCtaBanner', {
-          clipPath: 'inset(0% 100% 0% 0%)',
-          opacity: 0,
-          duration: 0.82,
-          ease: 'power3.inOut',
-          clearProps: 'clipPath,opacity'
+          y: 24,
+          duration: 0.58,
+          ease: 'power3.out',
+          clearProps: 'transform'
         });
 
-        ctaTl.from('.process-cta-bg-img', {
-          x: 28,
-          opacity: 0,
-          duration: 0.85,
-          ease: 'power3.out',
-          clearProps: 'transform,opacity'
-        }, '-=0.55');
-
         ctaTl.from('.process-cta-content > *', {
-          x: -24,
-          opacity: 0,
-          duration: 0.52,
-          stagger: 0.08,
+          x: -18,
+          duration: 0.45,
+          stagger: 0.06,
           ease: 'power3.out',
-          clearProps: 'transform,opacity'
-        }, '-=0.55');
+          clearProps: 'transform'
+        }, '-=0.35');
 
         ctaTl.from('.process-cta-perks span', {
-          y: 12,
-          opacity: 0,
-          duration: 0.4,
-          stagger: 0.08,
+          y: 10,
+          duration: 0.35,
+          stagger: 0.06,
           ease: 'power2.out',
-          clearProps: 'transform,opacity'
-        }, '-=0.35');
+          clearProps: 'transform'
+        }, '-=0.25');
 
         // Interactive Expanding Cards Entrance
         gsap.from('#rzExpGrid .rz-exp-card', {

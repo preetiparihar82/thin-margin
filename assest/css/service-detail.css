@@ -1630,6 +1630,13 @@ body.rz-dig-body #siteFooter {
   z-index: 5;
 }
 
+body.rz-dig-body .services-sla-section {
+  border-top: none !important;
+  background: #ffffff;
+  padding: 28px 0 64px !important;
+  margin-top: -2px;
+}
+
 .rz-sheet-card {
   position: relative;
   background: #ffffff;
