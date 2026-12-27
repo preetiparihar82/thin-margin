@@ -1943,16 +1943,17 @@ body.rz-dig-body #siteFooter {
 .rz-exp-section {
   position: relative;
   z-index: 5;
-  padding: 72px 0 92px;
-  background: #f8fafc;
+  padding: 72px 0 112px;
+  background: #eef2f7;
+  border: none !important;
 }
 
 .rz-bottom-wave {
   position: absolute;
   left: 0;
-  bottom: -1px;
+  bottom: -2px;
   width: 100%;
-  height: 58px;
+  height: 78px;
   display: block;
   pointer-events: none;
 }
@@ -1995,9 +1996,14 @@ body.rz-dig-body #siteFooter {
   transition: flex 0.55s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.35s ease;
 }
 
-.rz-exp-card.is-active {
+.rz-exp-card.is-active,
+#rzExpGrid .rz-exp-card:hover {
   flex: 2.75;
   box-shadow: 0 24px 56px rgba(15, 23, 42, 0.16);
+}
+
+#rzExpGrid:hover .rz-exp-card:not(:hover) {
+  flex: 1;
 }
 
 .rz-exp-card img {
@@ -2010,8 +2016,9 @@ body.rz-dig-body #siteFooter {
   transition: transform 0.6s ease;
 }
 
-.rz-exp-card.is-active img {
-  transform: scale(1.03);
+.rz-exp-card.is-active img,
+#rzExpGrid .rz-exp-card:hover img {
+  transform: scale(1.04);
 }
 
 .rz-exp-overlay {
@@ -2064,11 +2071,19 @@ body.rz-dig-body #siteFooter {
   transition: max-height 0.25s ease, opacity 0.18s ease, margin 0.25s ease;
 }
 
-.rz-exp-card.is-active .rz-exp-content p {
+.rz-exp-card.is-active .rz-exp-content p,
+#rzExpGrid .rz-exp-card:hover .rz-exp-content p {
   margin: 10px 0 16px;
   max-height: 110px;
   opacity: 1;
   transition: max-height 0.4s ease 0.12s, opacity 0.32s ease 0.16s, margin 0.35s ease 0.12s;
+}
+
+#rzExpGrid:hover .rz-exp-card:not(:hover) .rz-exp-content p {
+  margin: 0;
+  max-height: 0;
+  opacity: 0;
+  transition: max-height 0.2s ease, opacity 0.15s ease, margin 0.2s ease;
 }
 
 .rz-exp-cta {
@@ -2090,26 +2105,19 @@ body.rz-dig-body #siteFooter {
   transition: opacity 0.18s ease, transform 0.25s ease, background 0.22s ease, color 0.22s ease;
 }
 
-.rz-exp-card.is-active .rz-exp-cta {
+.rz-exp-card.is-active .rz-exp-cta,
+#rzExpGrid .rz-exp-card:hover .rz-exp-cta {
   max-height: 46px;
   opacity: 1;
   pointer-events: auto;
   transition: opacity 0.32s ease 0.2s, transform 0.25s ease, background 0.22s ease, color 0.22s ease;
 }
 
-.rz-exp-bar {
-  position: absolute;
-  left: 0;
-  bottom: 0;
-  height: 4px;
-  width: 0;
-  background: #e31c25;
-  z-index: 3;
-}
-
-.rz-exp-card.is-active .rz-exp-bar {
-  width: 100%;
-  transition: width 4.6s linear;
+#rzExpGrid:hover .rz-exp-card:not(:hover) .rz-exp-cta {
+  max-height: 0;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.15s ease;
 }
 
 .rz-exp-cta:hover {
