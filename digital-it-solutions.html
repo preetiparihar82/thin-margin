@@ -772,55 +772,51 @@
 
         // Floating Sheet & Sticky Sidebar Entrance
         gsap.from('.rz-sheet-card', {
-          y: 32,
-          opacity: 0,
-          duration: 0.65,
+          y: 24,
+          duration: 0.55,
           ease: 'power3.out',
-          clearProps: 'transform,opacity',
+          clearProps: 'transform',
           scrollTrigger: {
             trigger: '#digServicesSheet',
-            start: 'top 86%',
+            start: 'top 95%',
             once: true
           }
         });
 
         gsap.from(['.rz-sheet-pill', '.rz-sheet-header > *'], {
-          y: 20,
-          opacity: 0,
-          duration: 0.55,
-          stagger: 0.09,
+          y: 16,
+          duration: 0.5,
+          stagger: 0.08,
           ease: 'power3.out',
-          clearProps: 'transform,opacity',
+          clearProps: 'transform',
           scrollTrigger: {
             trigger: '#digServicesSheet',
-            start: 'top 84%',
+            start: 'top 95%',
             once: true
           }
         });
 
         gsap.from('.rz-sticky-box', {
-          x: 26,
-          opacity: 0,
-          duration: 0.6,
+          x: 20,
+          duration: 0.55,
           ease: 'power3.out',
-          clearProps: 'transform,opacity',
+          clearProps: 'transform',
           scrollTrigger: {
             trigger: '#digServicesSheet',
-            start: 'top 76%',
+            start: 'top 92%',
             once: true
           }
         });
 
         gsap.from('.rz-sticky-links li', {
-          x: 16,
-          opacity: 0,
-          duration: 0.42,
-          stagger: 0.07,
+          x: 12,
+          duration: 0.4,
+          stagger: 0.06,
           ease: 'power2.out',
-          clearProps: 'transform,opacity',
+          clearProps: 'transform',
           scrollTrigger: {
             trigger: '#digServicesSheet',
-            start: 'top 74%',
+            start: 'top 92%',
             once: true
           }
         });
@@ -933,17 +929,16 @@
           clearProps: 'transform,opacity'
         }, '-=0.35');
 
-        // Dynamic Impact Section Entrance
+        // Dynamic Impact Section Entrance (Always Visible, Smooth Slide)
         gsap.from('#digImpactSection .rz-impact-head > *, #digImpactSection .rz-impact-pills, #digImpactSection .rz-impact-stage', {
-          y: 26,
-          opacity: 0,
-          duration: 0.55,
-          stagger: 0.1,
+          y: 20,
+          duration: 0.5,
+          stagger: 0.08,
           ease: 'power3.out',
-          clearProps: 'transform,opacity',
+          clearProps: 'transform',
           scrollTrigger: {
             trigger: '#digImpactSection',
-            start: 'top 82%',
+            start: 'top 95%',
             once: true
           }
         });
@@ -951,7 +946,7 @@
         window.addEventListener('load', () => ScrollTrigger.refresh());
       }
 
-      // Interactive Dynamic Impact Switcher (Auto-Cycles until User Interacts)
+      // Interactive Dynamic Impact Switcher (Auto-Cycles until User Interacts + Animates Bars)
       const impactPills = Array.from(document.querySelectorAll('.rz-impact-pill'));
       const impactPanels = Array.from(document.querySelectorAll('.rz-impact-panel'));
       if (impactPills.length && impactPanels.length) {
@@ -967,7 +962,18 @@
             p.setAttribute('aria-selected', active ? 'true' : 'false');
           });
           impactPanels.forEach((panel) => {
-            panel.classList.toggle('is-active', panel.dataset.impactPanel === key);
+            const isMatch = panel.dataset.impactPanel === key;
+            panel.classList.toggle('is-active', isMatch);
+            if (isMatch) {
+              panel.querySelectorAll('.rz-progress-fill').forEach((bar) => {
+                const targetW = bar.dataset.w || bar.style.width;
+                bar.dataset.w = targetW;
+                bar.style.width = '0%';
+                requestAnimationFrame(() => {
+                  requestAnimationFrame(() => { bar.style.width = targetW; });
+                });
+              });
+            }
           });
         };
 
