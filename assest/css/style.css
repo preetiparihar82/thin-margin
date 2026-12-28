@@ -8074,3 +8074,280 @@ div[id] {
     min-width: 100%;
   }
 }
+
+/* Modern Inline Career Application Section (join-us.html) */
+.join-form-section {
+  padding: 68px 0 36px;
+  background: linear-gradient(180deg, #ffffff 0%, #f8fafc 100%);
+  scroll-margin-top: 90px;
+}
+
+.join-form-shell {
+  display: grid;
+  grid-template-columns: 0.92fr 1.08fr;
+  gap: 0;
+  border-radius: 26px;
+  overflow: hidden;
+  box-shadow: 0 28px 64px rgba(11, 19, 36, 0.14);
+  border: 1px solid #e2e8f0;
+  background: #ffffff;
+}
+
+.join-form-aside {
+  background: linear-gradient(145deg, #0b1324 0%, #13203b 65%, #1d1527 100%);
+  color: #ffffff;
+  padding: 42px 36px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  position: relative;
+}
+
+.join-form-aside::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 4px;
+  background: linear-gradient(90deg, #e5192a, #ff5b69, #e5192a);
+}
+
+.join-aside-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  align-self: flex-start;
+  background: rgba(229, 25, 42, 0.18);
+  border: 1px solid rgba(229, 25, 42, 0.42);
+  color: #ff6b78;
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  padding: 7px 14px;
+  border-radius: 999px;
+  margin-bottom: 18px;
+}
+
+.join-form-aside h2 {
+  font-size: clamp(24px, 2.5vw, 32px);
+  font-weight: 800;
+  line-height: 1.24;
+  color: #ffffff;
+  margin: 0 0 14px;
+}
+
+.join-aside-desc {
+  font-size: 14.5px;
+  line-height: 1.68;
+  color: #cbd5e1;
+  margin: 0 0 26px;
+}
+
+.join-process-steps {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  margin-bottom: 28px;
+}
+
+.join-process-step {
+  display: flex;
+  align-items: flex-start;
+  gap: 14px;
+  background: rgba(255, 255, 255, 0.045);
+  border: 1px solid rgba(255, 255, 255, 0.09);
+  border-radius: 14px;
+  padding: 14px 16px;
+}
+
+.join-step-num {
+  width: 34px;
+  height: 34px;
+  border-radius: 10px;
+  background: #e5192a;
+  color: #ffffff;
+  font-size: 12.5px;
+  font-weight: 800;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.join-process-step strong {
+  display: block;
+  font-size: 14.5px;
+  font-weight: 700;
+  color: #ffffff;
+  margin-bottom: 3px;
+}
+
+.join-process-step span {
+  display: block;
+  font-size: 13px;
+  color: #94a3b8;
+  line-height: 1.45;
+}
+
+.join-hr-direct {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.join-hr-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 15px;
+  border-radius: 12px;
+  background: rgba(255, 255, 255, 0.08);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  color: #ffffff;
+  font-size: 13px;
+  font-weight: 600;
+  text-decoration: none;
+  transition: background 0.2s ease, transform 0.2s ease;
+}
+
+.join-hr-chip:hover {
+  background: rgba(255, 255, 255, 0.16);
+  transform: translateY(-2px);
+}
+
+.join-hr-chip.is-wa i {
+  color: #25D366;
+}
+
+.join-form-card {
+  padding: 40px 38px;
+  background: #ffffff;
+  transition: box-shadow 0.35s ease;
+}
+
+.join-form-card.is-highlighted {
+  box-shadow: inset 0 0 0 2px #e5192a;
+}
+
+.join-form-card-head h3 {
+  font-size: 23px;
+  font-weight: 800;
+  color: #0f172a;
+  margin: 0 0 6px;
+}
+
+.join-form-card-head p {
+  font-size: 13.5px;
+  color: #64748b;
+  margin: 0 0 24px;
+}
+
+.join-modern-form {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.join-form-row {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+}
+
+.join-field label {
+  display: block;
+  font-size: 12.5px;
+  font-weight: 700;
+  color: #1e293b;
+  margin-bottom: 7px;
+}
+
+.join-input-wrap {
+  position: relative;
+  display: flex;
+  align-items: center;
+}
+
+.join-input-wrap i {
+  position: absolute;
+  left: 14px;
+  color: #94a3b8;
+  font-size: 13.5px;
+  pointer-events: none;
+}
+
+.join-input-wrap input,
+.join-input-wrap select {
+  width: 100%;
+  padding: 12px 14px 12px 39px;
+  border-radius: 12px;
+  border: 1.5px solid #e2e8f0;
+  background: #f8fafc;
+  font-size: 14px;
+  color: #0f172a;
+  outline: none;
+  transition: border-color 0.2s ease, background 0.2s ease, box-shadow 0.2s ease;
+}
+
+.join-field textarea {
+  width: 100%;
+  padding: 12px 14px;
+  border-radius: 12px;
+  border: 1.5px solid #e2e8f0;
+  background: #f8fafc;
+  font-size: 14px;
+  color: #0f172a;
+  font-family: inherit;
+  outline: none;
+  resize: vertical;
+  transition: border-color 0.2s ease, background 0.2s ease, box-shadow 0.2s ease;
+}
+
+.join-input-wrap input:focus,
+.join-input-wrap select:focus,
+.join-field textarea:focus {
+  border-color: #e5192a;
+  background: #ffffff;
+  box-shadow: 0 0 0 4px rgba(229, 25, 42, 0.08);
+}
+
+.join-submit-modern-btn {
+  appearance: none;
+  border: none;
+  border-radius: 14px;
+  padding: 15px 24px;
+  background: linear-gradient(135deg, #e5192a 0%, #c81020 100%);
+  color: #ffffff;
+  font-size: 14.5px;
+  font-weight: 800;
+  letter-spacing: 0.04em;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  cursor: pointer;
+  box-shadow: 0 14px 30px rgba(229, 25, 42, 0.28);
+  transition: transform 0.22s ease, box-shadow 0.22s ease;
+}
+
+.join-submit-modern-btn:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 18px 36px rgba(229, 25, 42, 0.36);
+}
+
+@media (max-width: 991px) {
+  .join-form-shell {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 640px) {
+  .join-form-row {
+    grid-template-columns: 1fr;
+  }
+  .join-form-aside,
+  .join-form-card {
+    padding: 28px 22px;
+  }
+}
