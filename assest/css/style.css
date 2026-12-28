@@ -7491,14 +7491,15 @@ div[id] {
    DEDICATED JOIN US PAGE STYLES (join-us.html)
    ========================================================================== */
 .join-culture-section {
-  padding: 68px 0 54px;
-  background: #ffffff;
+  padding: 72px 0 64px;
+  background: radial-gradient(circle at 88% 18%, rgba(229, 25, 42, 0.055), transparent 42%), #ffffff;
+  position: relative;
 }
 
 .join-culture-grid {
   display: grid;
-  grid-template-columns: 1.12fr 0.88fr;
-  gap: 44px;
+  grid-template-columns: 1.08fr 0.92fr;
+  gap: 50px;
   align-items: center;
 }
 
@@ -7506,71 +7507,156 @@ div[id] {
   font-size: 16.5px;
   line-height: 1.72;
   color: #475569;
-  margin: 14px 0 24px;
+  margin: 14px 0 26px;
 }
 
 .join-stat-pills {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 14px;
+  gap: 0;
+  background: linear-gradient(135deg, #0b1324 0%, #13203b 65%, #1d1527 100%);
+  border-radius: 18px;
+  padding: 8px;
+  box-shadow: 0 18px 40px rgba(11, 19, 36, 0.14);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  position: relative;
+  overflow: hidden;
+}
+
+.join-stat-pills::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 3px;
+  background: linear-gradient(90deg, #e5192a, #ff5b69, #e5192a);
 }
 
 .join-stat-pill {
-  background: #f8fafc;
-  border: 1px solid #e2e8f0;
-  border-radius: 14px;
-  padding: 14px 16px;
+  display: flex;
+  align-items: center;
+  gap: 11px;
+  padding: 14px 14px;
+  position: relative;
+}
+
+.join-stat-pill:not(:last-child)::after {
+  content: '';
+  position: absolute;
+  right: 0;
+  top: 22%;
+  bottom: 22%;
+  width: 1px;
+  background: rgba(255, 255, 255, 0.12);
+}
+
+.join-stat-ico {
+  width: 36px;
+  height: 36px;
+  border-radius: 10px;
+  background: rgba(229, 25, 42, 0.18);
+  border: 1px solid rgba(229, 25, 42, 0.36);
+  color: #ff5b69;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 14px;
+  flex-shrink: 0;
 }
 
 .join-stat-pill strong {
   display: block;
-  font-size: 19px;
+  font-size: 17.5px;
   font-weight: 800;
-  color: #e5192a;
-  margin-bottom: 3px;
+  color: #ffffff;
+  line-height: 1.15;
+  margin-bottom: 2px;
 }
 
 .join-stat-pill span {
-  font-size: 12.5px;
+  display: block;
+  font-size: 12px;
   font-weight: 600;
-  color: #334155;
+  color: #cbd5e1;
 }
 
-.join-outline-btn {
-  appearance: none;
-  border: 1.5px solid #cbd5e1;
-  background: #ffffff;
-  color: #0f172a;
-  font-size: 14px;
-  font-weight: 700;
-  padding: 13px 22px;
-  border-radius: 999px;
+.join-culture-actions {
+  margin-top: 28px;
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  flex-wrap: wrap;
+}
+
+.join-ready-chip {
   display: inline-flex;
   align-items: center;
-  gap: 9px;
-  cursor: pointer;
-  transition: all 0.22s ease;
+  gap: 8px;
+  font-size: 13.5px;
+  font-weight: 700;
+  color: #334155;
+  background: #f8fafc;
+  border: 1px solid #e2e8f0;
+  padding: 10px 16px;
+  border-radius: 999px;
 }
 
-.join-outline-btn:hover {
-  border-color: #e5192a;
-  color: #e5192a;
-  transform: translateY(-2px);
+.join-ready-chip i {
+  color: #10b981;
+}
+
+.join-culture-visual {
+  position: relative;
+  padding: 12px 12px 0 0;
+}
+
+.join-visual-backdrop {
+  position: absolute;
+  top: 0;
+  right: 0;
+  bottom: 18px;
+  left: 22px;
+  border-radius: 24px;
+  background: linear-gradient(135deg, rgba(229, 25, 42, 0.14), rgba(11, 19, 36, 0.12));
+  border: 1px solid rgba(229, 25, 42, 0.16);
 }
 
 .join-visual-card {
   position: relative;
   border-radius: 22px;
   overflow: hidden;
-  box-shadow: 0 24px 54px rgba(15, 23, 42, 0.14);
+  box-shadow: 0 26px 56px rgba(11, 19, 36, 0.18);
   border: 1px solid #e2e8f0;
+  background: #0b1324;
 }
 
 .join-visual-card img {
   width: 100%;
-  height: 390px;
+  height: 410px;
   object-fit: cover;
   display: block;
+}
+
+.join-visual-top-pill {
+  position: absolute;
+  top: 16px;
+  right: 16px;
+  background: rgba(255, 255, 255, 0.94);
+  backdrop-filter: blur(8px);
+  color: #0f172a;
+  font-size: 12.5px;
+  font-weight: 800;
+  padding: 8px 14px;
+  border-radius: 999px;
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  box-shadow: 0 10px 24px rgba(15, 23, 42, 0.16);
+}
+
+.join-visual-top-pill i {
+  color: #e5192a;
 }
 
 .join-visual-badge {
@@ -7579,9 +7665,9 @@ div[id] {
   right: 18px;
   bottom: 18px;
   background: rgba(11, 19, 36, 0.9);
-  backdrop-filter: blur(8px);
+  backdrop-filter: blur(10px);
   color: #ffffff;
-  padding: 12px 16px;
+  padding: 13px 18px;
   border-radius: 14px;
   font-size: 13px;
   font-weight: 700;
