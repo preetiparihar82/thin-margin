@@ -7514,11 +7514,11 @@ div[id] {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: 0;
-  background: linear-gradient(135deg, #0b1324 0%, #13203b 65%, #1d1527 100%);
+  background: linear-gradient(180deg, #ffffff 0%, #f8fafc 100%);
   border-radius: 18px;
-  padding: 8px;
-  box-shadow: 0 18px 40px rgba(11, 19, 36, 0.14);
-  border: 1px solid rgba(255, 255, 255, 0.08);
+  padding: 6px;
+  box-shadow: 0 14px 34px rgba(15, 23, 42, 0.06);
+  border: 1px solid #e2e8f0;
   position: relative;
   overflow: hidden;
 }
@@ -7536,8 +7536,8 @@ div[id] {
 .join-stat-pill {
   display: flex;
   align-items: center;
-  gap: 11px;
-  padding: 14px 14px;
+  gap: 12px;
+  padding: 15px 14px;
   position: relative;
 }
 
@@ -7548,20 +7548,21 @@ div[id] {
   top: 22%;
   bottom: 22%;
   width: 1px;
-  background: rgba(255, 255, 255, 0.12);
+  background: #e2e8f0;
 }
 
-.join-stat-ico {
-  width: 36px;
-  height: 36px;
-  border-radius: 10px;
-  background: rgba(229, 25, 42, 0.18);
-  border: 1px solid rgba(229, 25, 42, 0.36);
-  color: #ff5b69;
+.join-stat-pill .join-stat-ico {
+  width: 40px;
+  height: 40px;
+  border-radius: 11px;
+  background: rgba(229, 25, 42, 0.09);
+  border: 1px solid rgba(229, 25, 42, 0.18);
+  color: #e5192a;
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  font-size: 14px;
+  font-size: 16px;
+  line-height: 1;
   flex-shrink: 0;
 }
 
@@ -7569,16 +7570,16 @@ div[id] {
   display: block;
   font-size: 17.5px;
   font-weight: 800;
-  color: #ffffff;
+  color: #0f172a;
   line-height: 1.15;
   margin-bottom: 2px;
 }
 
-.join-stat-pill span {
+.join-stat-pill > div > span {
   display: block;
   font-size: 12px;
   font-weight: 600;
-  color: #cbd5e1;
+  color: #64748b;
 }
 
 .join-culture-actions {
