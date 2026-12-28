@@ -7844,18 +7844,16 @@ div[id] {
   align-items: flex-start;
   gap: 18px;
   background: #ffffff;
-  border: 1px solid #e2e8f0;
-  border-left: 4px solid #e5192a;
-  border-radius: 18px;
-  padding: 24px 24px;
-  box-shadow: 0 10px 26px rgba(15, 23, 42, 0.04);
-  transition: transform 0.22s ease, box-shadow 0.22s ease, border-color 0.22s ease;
+  border: 1px solid #eef2f6;
+  border-radius: 20px;
+  padding: 26px 24px;
+  box-shadow: 0 12px 28px rgba(15, 23, 42, 0.04);
+  transition: transform 0.22s ease, box-shadow 0.22s ease;
 }
 
 .join-benefit-card:hover {
   transform: translateY(-3px);
-  border-color: rgba(229, 25, 42, 0.45);
-  box-shadow: 0 18px 38px rgba(15, 23, 42, 0.08);
+  box-shadow: 0 18px 36px rgba(15, 23, 42, 0.075);
 }
 
 .join-benefit-icon {
@@ -8206,29 +8204,46 @@ div[id] {
   gap: 0;
   border-radius: 26px;
   overflow: hidden;
-  box-shadow: 0 28px 64px rgba(11, 19, 36, 0.14);
-  border: 1px solid #e2e8f0;
+  box-shadow: 0 22px 52px rgba(11, 19, 36, 0.09);
+  border: none;
   background: #ffffff;
 }
 
 .join-form-aside {
-  background: linear-gradient(145deg, #0b1324 0%, #13203b 65%, #1d1527 100%);
+  background: linear-gradient(145deg, #0b1324 0%, #13203b 65%, #191d32 100%);
   color: #ffffff;
   padding: 42px 36px;
   display: flex;
   flex-direction: column;
   justify-content: space-between;
   position: relative;
+  overflow: hidden;
 }
 
 .join-form-aside::before {
   content: '';
   position: absolute;
-  top: 0;
-  left: 0;
-  right: 0;
-  height: 4px;
-  background: linear-gradient(90deg, #e5192a, #ff5b69, #e5192a);
+  inset: 0;
+  background-image: radial-gradient(rgba(255, 255, 255, 0.085) 1px, transparent 1px);
+  background-size: 22px 22px;
+  pointer-events: none;
+}
+
+.join-form-aside::after {
+  content: '';
+  position: absolute;
+  width: 260px;
+  height: 260px;
+  right: -95px;
+  bottom: -95px;
+  border-radius: 50%;
+  border: 28px solid rgba(229, 25, 42, 0.09);
+  pointer-events: none;
+}
+
+.join-form-aside > * {
+  position: relative;
+  z-index: 1;
 }
 
 .join-aside-pill {
@@ -8342,11 +8357,6 @@ div[id] {
 .join-form-card {
   padding: 40px 38px;
   background: #ffffff;
-  transition: box-shadow 0.35s ease;
-}
-
-.join-form-card.is-highlighted {
-  box-shadow: inset 0 0 0 2px #e5192a;
 }
 
 .join-form-card-head h3 {
@@ -8399,36 +8409,35 @@ div[id] {
 .join-input-wrap input,
 .join-input-wrap select {
   width: 100%;
-  padding: 12px 14px 12px 39px;
+  padding: 13px 14px 13px 39px;
   border-radius: 12px;
-  border: 1.5px solid #e2e8f0;
-  background: #f8fafc;
+  border: none;
+  background: #f1f5f9;
   font-size: 14px;
   color: #0f172a;
   outline: none;
-  transition: border-color 0.2s ease, background 0.2s ease, box-shadow 0.2s ease;
+  transition: background 0.2s ease;
 }
 
 .join-field textarea {
   width: 100%;
-  padding: 12px 14px;
+  padding: 13px 14px;
   border-radius: 12px;
-  border: 1.5px solid #e2e8f0;
-  background: #f8fafc;
+  border: none;
+  background: #f1f5f9;
   font-size: 14px;
   color: #0f172a;
   font-family: inherit;
   outline: none;
   resize: vertical;
-  transition: border-color 0.2s ease, background 0.2s ease, box-shadow 0.2s ease;
+  transition: background 0.2s ease;
 }
 
 .join-input-wrap input:focus,
 .join-input-wrap select:focus,
 .join-field textarea:focus {
-  border-color: #e5192a;
-  background: #ffffff;
-  box-shadow: 0 0 0 4px rgba(229, 25, 42, 0.08);
+  background: #e9eff6;
+  box-shadow: none;
 }
 
 .join-submit-modern-btn {
@@ -8436,7 +8445,7 @@ div[id] {
   border: none;
   border-radius: 14px;
   padding: 15px 24px;
-  background: linear-gradient(135deg, #e5192a 0%, #c81020 100%);
+  background: #e5192a;
   color: #ffffff;
   font-size: 14.5px;
   font-weight: 800;
@@ -8446,13 +8455,14 @@ div[id] {
   justify-content: center;
   gap: 10px;
   cursor: pointer;
-  box-shadow: 0 14px 30px rgba(229, 25, 42, 0.28);
-  transition: transform 0.22s ease, box-shadow 0.22s ease;
+  box-shadow: none;
+  transition: background 0.2s ease, transform 0.2s ease;
 }
 
 .join-submit-modern-btn:hover {
-  transform: translateY(-2px);
-  box-shadow: 0 18px 36px rgba(229, 25, 42, 0.36);
+  background: #c81020;
+  transform: translateY(-1px);
+  box-shadow: none;
 }
 
 @media (max-width: 991px) {
