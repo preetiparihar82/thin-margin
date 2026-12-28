@@ -1572,6 +1572,16 @@ body.rz-dig-body {
   align-items: center;
 }
 
+.rz-wave-hero .about-hero-overlay {
+  background: rgba(11, 17, 32, 0.56);
+}
+
+.rz-wave-hero .about-hero-inner {
+  position: relative;
+  z-index: 3;
+  opacity: 1 !important;
+}
+
 .rz-wave-hero .sd-hero-title {
   color: #ffffff !important;
   -webkit-text-fill-color: #ffffff !important;

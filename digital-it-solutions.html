@@ -64,7 +64,7 @@
   <link rel="stylesheet" href="assest/css/style.css?v=185.0">
   <link rel="stylesheet" href="assest/css/about.css?v=114.0">
   <link rel="stylesheet" href="assest/css/services.css?v=49.0">
-  <link rel="stylesheet" href="assest/css/service-detail.css?v=69.0">
+  <link rel="stylesheet" href="assest/css/service-detail.css?v=70.0">
 </head>
 <body class="tm-body about-page-body rz-dig-body">
 
@@ -700,18 +700,6 @@
           ease: 'power3.out',
           clearProps: 'transform,opacity'
         }, '-=0.25');
-
-        gsap.to('.rz-wave-hero .about-hero-inner', {
-          y: -26,
-          opacity: 0.25,
-          ease: 'none',
-          scrollTrigger: {
-            trigger: '#digServicesSheet',
-            start: 'top 90%',
-            end: 'top 25%',
-            scrub: true
-          }
-        });
 
         // Floating Sheet & Sticky Sidebar Entrance
         gsap.from('.rz-sheet-card', {
