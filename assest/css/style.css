@@ -7590,33 +7590,20 @@ div[id] {
 
 .join-culture-visual {
   position: relative;
-  padding: 12px 12px 0 0;
-}
-
-.join-visual-backdrop {
-  position: absolute;
-  top: 0;
-  right: 0;
-  bottom: 18px;
-  left: 22px;
-  border-radius: 24px;
-  background: linear-gradient(135deg, rgba(229, 25, 42, 0.14), rgba(11, 19, 36, 0.12));
-  border: 1px solid rgba(229, 25, 42, 0.16);
 }
 
 .join-visual-card {
   position: relative;
   border-radius: 22px;
   overflow: hidden;
-  box-shadow: 0 26px 56px rgba(11, 19, 36, 0.18);
-  border: 1px solid #e2e8f0;
-  background: #0b1324;
+  box-shadow: 0 22px 48px rgba(11, 19, 36, 0.14);
 }
 
 .join-visual-card img {
   width: 100%;
   height: 410px;
   object-fit: cover;
+  object-position: center top;
   display: block;
 }
 
