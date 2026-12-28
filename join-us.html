@@ -46,7 +46,7 @@
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" crossorigin="anonymous" referrerpolicy="no-referrer" />
 
   <!-- Shared Stylesheets -->
-  <link rel="stylesheet" href="assest/css/style.css?v=193.0">
+  <link rel="stylesheet" href="assest/css/style.css?v=194.0">
   <link rel="stylesheet" href="assest/css/about.css?v=114.0">
   <link rel="stylesheet" href="assest/css/services.css?v=49.0">
   <link rel="stylesheet" href="assest/css/service-detail.css?v=47.0">
@@ -261,35 +261,68 @@
     </div>
   </section>
 
-  <!-- 5. EMPLOYEE BENEFITS & GROWTH -->
+  <!-- 5. EMPLOYEE BENEFITS & WORK FLEXIBILITY -->
   <section class="join-benefits-section">
     <div class="tm-container">
       <div class="clients-page-head">
         <span class="section-kicker-pill">WHY BUILD WITH THIN MARGIN</span>
-        <h2>Benefits &amp; Career Growth</h2>
-        <p>We invest in our ground teams with complete statutory protection, modern digital tools, and rapid upward mobility.</p>
+        <h2>Benefits &amp; Work Flexibility</h2>
+        <p>We back our ground teams with full statutory protection, flexible site rotations, modern digital tools, and clear leadership pathways.</p>
       </div>
 
       <div class="join-benefits-grid">
         <div class="join-benefit-card">
-          <div class="join-benefit-icon"><i class="fa-solid fa-shield-halved"></i></div>
+          <div class="join-benefit-top">
+            <div class="join-benefit-icon"><i class="fa-solid fa-shield-halved"></i></div>
+            <span class="join-benefit-pill">PROTECTION</span>
+          </div>
           <h4>100% Statutory &amp; Medical Cover</h4>
-          <p>Full PF, ESIC, group accident insurance, and timely monthly payroll across every project site in India.</p>
+          <p>Full PF, ESIC, group accident insurance, and guaranteed on-time monthly payroll across every project site in India.</p>
         </div>
+
         <div class="join-benefit-card">
-          <div class="join-benefit-icon"><i class="fa-solid fa-house-chimney"></i></div>
-          <h4>Site Accommodation &amp; Allowances</h4>
-          <p>Clean site housing, travel reimbursement, and location hardship allowances for remote EPC project corridors.</p>
+          <div class="join-benefit-top">
+            <div class="join-benefit-icon"><i class="fa-solid fa-calendar-check"></i></div>
+            <span class="join-benefit-pill">FLEXIBILITY</span>
+          </div>
+          <h4>Structured Shift &amp; Leave Rosters</h4>
+          <p>Predictable shift handovers, planned home-leave rotation cycles, and balanced schedules for long-duration site deployments.</p>
         </div>
+
         <div class="join-benefit-card">
-          <div class="join-benefit-icon"><i class="fa-solid fa-laptop-code"></i></div>
-          <h4>SAP S/4HANA &amp; RFID Upskilling</h4>
-          <p>Structured on-floor training in SAP MM transactions, handheld RFID scanners, and audit reporting standards.</p>
+          <div class="join-benefit-top">
+            <div class="join-benefit-icon"><i class="fa-solid fa-house-chimney"></i></div>
+            <span class="join-benefit-pill">SITE SUPPORT</span>
+          </div>
+          <h4>Accommodation &amp; Travel Allowances</h4>
+          <p>Clean site housing, travel reimbursements, and remote-corridor allowances so you can focus on execution from day one.</p>
         </div>
+
         <div class="join-benefit-card">
-          <div class="join-benefit-icon"><i class="fa-solid fa-arrow-trend-up"></i></div>
+          <div class="join-benefit-top">
+            <div class="join-benefit-icon"><i class="fa-solid fa-laptop-code"></i></div>
+            <span class="join-benefit-pill">UPSKILLING</span>
+          </div>
+          <h4>SAP S/4HANA &amp; RFID Certification</h4>
+          <p>Hands-on floor training in live SAP MM transactions, handheld RFID scanning, and institutional audit reporting.</p>
+        </div>
+
+        <div class="join-benefit-card">
+          <div class="join-benefit-top">
+            <div class="join-benefit-icon"><i class="fa-solid fa-route"></i></div>
+            <span class="join-benefit-pill">MOBILITY</span>
+          </div>
+          <h4>Pan-India Transfer Flexibility</h4>
+          <p>Smooth relocation and project-transfer options across 18+ states as you grow or prefer regions closer to home.</p>
+        </div>
+
+        <div class="join-benefit-card">
+          <div class="join-benefit-top">
+            <div class="join-benefit-icon"><i class="fa-solid fa-arrow-trend-up"></i></div>
+            <span class="join-benefit-pill">GROWTH</span>
+          </div>
           <h4>Fast-Track to Site Leadership</h4>
-          <p>Merit-based promotions from Floor Storekeeper to Cluster Warehouse Lead and Regional Operations Manager.</p>
+          <p>Merit-driven promotions from Floor Executive to Cluster Warehouse Lead and Regional Operations Manager.</p>
         </div>
       </div>
     </div>
@@ -375,18 +408,20 @@
                 </div>
               </div>
               <div class="join-field">
-                <label for="candRole">Role / Area You Can Add Value In *</label>
+                <label for="candRole">Position / Role Applying For *</label>
                 <div class="join-input-wrap">
                   <i class="fa-solid fa-briefcase"></i>
-                  <input type="text" id="candRole" name="role" list="tmRoleSuggestions" required placeholder="e.g., Storekeeper, SAP MM, Rigging, EXIM">
-                  <datalist id="tmRoleSuggestions">
-                    <option value="Storekeeper & Inventory Controller">
-                    <option value="SAP S/4HANA & MM Floor Executive">
-                    <option value="Certified Rigging & MHE Supervisor">
-                    <option value="Scrap & Salvage Yard Auditor">
-                    <option value="Port & CFS Demurrage Coordinator">
-                    <option value="Site EHS & Compliance Officer">
-                  </datalist>
+                  <select id="candRole" name="role" required>
+                    <option value="" disabled selected>Select position / role...</option>
+                    <option value="Storekeeper & Inventory Controller">Storekeeper &amp; Inventory Controller</option>
+                    <option value="SAP S/4HANA & MM Floor Executive">SAP S/4HANA &amp; MM Floor Executive</option>
+                    <option value="Certified Rigging & MHE Supervisor">Certified Rigging &amp; MHE Supervisor</option>
+                    <option value="Scrap & Salvage Yard Auditor">Scrap &amp; Salvage Yard Auditor</option>
+                    <option value="Port & CFS Demurrage Coordinator">Port &amp; CFS Demurrage Coordinator</option>
+                    <option value="Site EHS & Compliance Officer">Site EHS &amp; Compliance Officer</option>
+                    <option value="Warehouse & Laydown Manager">Warehouse &amp; Laydown Manager</option>
+                    <option value="Other / General Operations">Other / General Operations</option>
+                  </select>
                 </div>
               </div>
             </div>
