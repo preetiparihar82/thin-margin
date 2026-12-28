@@ -46,7 +46,7 @@
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" crossorigin="anonymous" referrerpolicy="no-referrer" />
 
   <!-- Shared Stylesheets -->
-  <link rel="stylesheet" href="assest/css/style.css?v=190.0">
+  <link rel="stylesheet" href="assest/css/style.css?v=191.0">
   <link rel="stylesheet" href="assest/css/about.css?v=114.0">
   <link rel="stylesheet" href="assest/css/services.css?v=49.0">
   <link rel="stylesheet" href="assest/css/service-detail.css?v=47.0">
@@ -526,31 +526,22 @@
               </div>
             </div>
 
-            <div class="join-form-row">
-              <div class="join-field">
-                <label for="candNotice">Notice Period *</label>
-                <div class="join-input-wrap">
-                  <i class="fa-solid fa-calendar-day"></i>
-                  <select id="candNotice" name="notice_period" required>
-                    <option value="Immediate Joiner">Immediate Joiner</option>
-                    <option value="15 Days">15 Days</option>
-                    <option value="30 Days">30 Days</option>
-                    <option value="60+ Days">60+ Days</option>
-                  </select>
+            <div class="join-field">
+              <label for="candResumeFile">Upload Resume / CV (PDF, DOC, DOCX &bull; Max 5 MB) *</label>
+              <label class="join-resume-dropzone" id="resumeDropzone" for="candResumeFile">
+                <input type="file" id="candResumeFile" name="resume_file" accept=".pdf,.doc,.docx,application/pdf,application/msword,application/vnd.openxmlformats-officedocument.wordprocessingml.document" required hidden>
+                <div class="join-resume-icon"><i class="fa-solid fa-cloud-arrow-up"></i></div>
+                <div class="join-resume-copy">
+                  <strong id="resumeFileName">Click to browse your Resume / CV</strong>
+                  <span id="resumeFileMeta">PDF, DOC, or DOCX &bull; Maximum 5 MB</span>
                 </div>
-              </div>
-              <div class="join-field">
-                <label for="candResumeUrl">Resume / LinkedIn Link (Optional)</label>
-                <div class="join-input-wrap">
-                  <i class="fa-solid fa-link"></i>
-                  <input type="url" id="candResumeUrl" name="resume_url" placeholder="https://drive.google.com/... or LinkedIn">
-                </div>
-              </div>
+                <span class="join-resume-browse-btn">Browse File</span>
+              </label>
             </div>
 
             <div class="join-field">
-              <label for="candSummary">Key Skills &amp; Site Experience *</label>
-              <textarea id="candSummary" name="message" rows="3" required placeholder="Briefly share your SAP MM, warehouse custody, rigging, or port operations experience..."></textarea>
+              <label for="candSummary">Notice Period &amp; Key Skills *</label>
+              <textarea id="candSummary" name="message" rows="2" required placeholder="e.g., Immediate joiner | 4 yrs SAP MM, GRN/MIGO &amp; EPC store custody..."></textarea>
             </div>
 
             <button type="submit" class="join-submit-modern-btn">
@@ -844,18 +835,64 @@
         });
       });
 
+      const resumeInput = document.getElementById('candResumeFile');
+      const resumeDropzone = document.getElementById('resumeDropzone');
+      const resumeNameEl = document.getElementById('resumeFileName');
+      const resumeMetaEl = document.getElementById('resumeFileMeta');
+
+      const updateResumeUI = (file) => {
+        if (!file) {
+          resumeDropzone?.classList.remove('has-file');
+          if (resumeNameEl) resumeNameEl.textContent = 'Click to browse your Resume / CV';
+          if (resumeMetaEl) resumeMetaEl.textContent = 'PDF, DOC, or DOCX • Maximum 5 MB';
+          return;
+        }
+        const kb = Math.max(1, Math.round(file.size / 1024));
+        const sizeLabel = kb >= 1024 ? (kb / 1024).toFixed(1) + ' MB' : kb + ' KB';
+        resumeDropzone?.classList.add('has-file');
+        if (resumeNameEl) resumeNameEl.textContent = file.name;
+        if (resumeMetaEl) resumeMetaEl.textContent = `Selected • ${sizeLabel}`;
+      };
+
+      if (resumeInput && resumeDropzone) {
+        resumeInput.addEventListener('change', () => updateResumeUI(resumeInput.files[0]));
+        ['dragenter', 'dragover'].forEach((ev) => {
+          resumeDropzone.addEventListener(ev, (e) => {
+            e.preventDefault();
+            resumeDropzone.classList.add('is-dragover');
+          });
+        });
+        ['dragleave', 'drop'].forEach((ev) => {
+          resumeDropzone.addEventListener(ev, (e) => {
+            e.preventDefault();
+            resumeDropzone.classList.remove('is-dragover');
+          });
+        });
+        resumeDropzone.addEventListener('drop', (e) => {
+          const files = e.dataTransfer?.files;
+          if (files && files.length) {
+            resumeInput.files = files;
+            updateResumeUI(files[0]);
+          }
+        });
+      }
+
       form.addEventListener('submit', async (e) => {
         e.preventDefault();
-        const notice = document.getElementById('candNotice')?.value || '';
-        const resumeUrl = document.getElementById('candResumeUrl')?.value.trim() || '';
+        const file = resumeInput?.files?.[0];
+        if (file && file.size > 5 * 1024 * 1024) {
+          statusEl.textContent = 'Please upload a resume smaller than 5 MB.';
+          statusEl.className = 'career-form-status is-error';
+          return;
+        }
         const payload = {
           formType: 'Career Application',
           name: document.getElementById('candName').value.trim(),
           email: document.getElementById('candEmail').value.trim(),
           phone: document.getElementById('candPhone').value.trim(),
           serviceTopic: roleSelect.value,
-          company: `${document.getElementById('candLocation').value.trim()} | ${document.getElementById('candExp').value.trim()} | Notice: ${notice}`,
-          message: `${document.getElementById('candSummary').value.trim()}${resumeUrl ? ' | Resume: ' + resumeUrl : ''}`
+          company: `${document.getElementById('candLocation').value.trim()} | ${document.getElementById('candExp').value.trim()}`,
+          message: `${document.getElementById('candSummary').value.trim()}${file ? ' | Resume Attached: ' + file.name : ''}`
         };
         try {
           await fetch('api/submit-lead.php', {
@@ -864,9 +901,10 @@
             body: JSON.stringify(payload)
           }).catch(() => null);
         } catch (_) {}
-        statusEl.textContent = 'Thank you! Your application for ' + payload.serviceTopic + ' has been received. Our HR team will contact you within 48 hours.';
+        statusEl.textContent = 'Thank you! Your application' + (file ? ' (' + file.name + ')' : '') + ' for ' + payload.serviceTopic + ' has been received. Our HR team will contact you within 48 hours.';
         statusEl.className = 'career-form-status is-success';
         form.reset();
+        updateResumeUI(null);
       });
 
       if (typeof gsap !== 'undefined' && typeof ScrollTrigger !== 'undefined') {
