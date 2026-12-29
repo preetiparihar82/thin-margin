@@ -426,13 +426,6 @@ function initThinMargin() {
     const rollFn = initCounterRoller(el);
     if (rollFn) {
       rollerInstances.push(rollFn);
-      // Interactive re-roll on hovering over the parent counter box
-      const parentBox = el.closest('.counter-box');
-      if (parentBox) {
-        parentBox.addEventListener('mouseenter', () => {
-          rollFn(1300);
-        });
-      }
     }
   });
 

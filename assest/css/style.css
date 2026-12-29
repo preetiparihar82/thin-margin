@@ -1498,16 +1498,15 @@ div[id] {
 .upfronts-counters-row {
   display: grid;
   grid-template-columns: repeat(4, 1fr);
-  border: 1px solid rgba(238, 33, 48, 0.2);
-  border-radius: 8px;
+  border: 1px solid #e2e8f0;
+  border-radius: 10px;
   background: #ffffff;
-  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.04), 0 0 22px rgba(238, 33, 48, 0.14);
+  box-shadow: 0 8px 24px rgba(15, 23, 42, 0.05);
   overflow: hidden;
-  transition: box-shadow 0.28s ease;
 }
 
 .upfronts-counters-row:hover {
-  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.05), 0 0 22px rgba(238, 33, 48, 0.14);
+  box-shadow: 0 8px 24px rgba(15, 23, 42, 0.05);
 }
 
 .counter-box {
@@ -1517,15 +1516,8 @@ div[id] {
   flex-direction: column;
   align-items: center;
   justify-content: center;
-  cursor: pointer;
-  transition: transform 0.28s cubic-bezier(0.16, 1, 0.3, 1), background-color 0.25s ease;
   position: relative;
   z-index: 1;
-}
-
-.counter-box:hover {
-  transform: translateY(-3px);
-  z-index: 2;
 }
 
 /* Box 1: Solid Red Box (#ee2130) */
@@ -1577,23 +1569,6 @@ div[id] {
   margin-top: 8px;
 }
 
-.counter-label-text {
-  transition: letter-spacing 0.3s ease, transform 0.3s ease;
-}
-
-.counter-box:hover .counter-label-text {
-  letter-spacing: 1.5px;
-  transform: translateY(-1px);
-}
-
-.counter-sub-info {
-  transition: transform 0.3s ease;
-}
-
-.counter-box:hover .counter-sub-info {
-  transform: translateY(-1px);
-}
-
 .counter-number-val {
   font-family: var(--font-number) !important;
   font-size: clamp(2.4rem, 3.6vw, 3.2rem);
@@ -1601,7 +1576,6 @@ div[id] {
   color: var(--color-dark);
   line-height: 1.18;
   margin-bottom: 5px;
-  transition: transform 0.3s cubic-bezier(0.16, 1, 0.3, 1), color 0.25s ease;
   display: inline-flex;
   align-items: baseline;
   justify-content: center;
@@ -1609,10 +1583,6 @@ div[id] {
   overflow: hidden;
   height: 1.18em;
   vertical-align: middle;
-}
-
-.counter-box:hover .counter-number-val {
-  transform: scale(1.04);
 }
 
 /* 3D Rotating Odometer / Amount Slider Engine */
@@ -4183,7 +4153,7 @@ div[id] {
    ========================================================================== */
 .tm-faq-section {
   position: relative;
-  padding: 95px 0 105px;
+  padding: 72px 0 56px;
   background-color: #ffffff;
   border-top: 1px solid var(--color-border);
 }
@@ -4283,11 +4253,11 @@ div[id] {
 }
 
 .faq-content-collapse.active {
-  max-height: 250px;
+  max-height: 600px;
 }
 
 .faq-content-inner {
-  padding: 0 24px 22px 64px;
+  padding: 0 24px 24px 64px;
 }
 
 .faq-content-inner p {
@@ -4299,7 +4269,7 @@ div[id] {
 
 @media (max-width: 992px) {
   .faq-content-inner {
-    padding-left: 24px;
+    padding: 0 20px 24px 20px;
   }
 }
 
@@ -4621,17 +4591,20 @@ div[id] {
 /* Integrated Map Frame (Increased Height for Maximum Geographic Clarity) */
 .talk-compact-map {
   width: 100%;
-  height: 155px;
+  height: 168px;
   border-radius: 10px;
   overflow: hidden;
   border: 1.5px solid rgba(255, 255, 255, 0.35);
   box-shadow: 0 4px 16px rgba(0, 0, 0, 0.18);
   margin-top: 2px;
+  position: relative;
 }
 
 .talk-compact-map iframe {
-  width: 100%;
-  height: 100%;
+  width: 100% !important;
+  height: 100% !important;
+  min-width: 100%;
+  min-height: 100%;
   border: 0;
   display: block;
 }
@@ -4985,7 +4958,7 @@ div[id] {
   position: relative;
   background: linear-gradient(180deg, #f8fafc 0%, #f1f5f9 100%);
   color: #475569;
-  padding: 78px 0 0;
+  padding: 58px 0 0;
   border-top: 1px solid #e2e8f0;
   overflow: hidden;
 }
@@ -5211,7 +5184,7 @@ div[id] {
 
 .footer-bottom-row {
   border-top: 1px solid #e2e8f0;
-  padding: 22px 0;
+  padding: 22px 0 32px;
   display: flex;
   align-items: center;
   justify-content: space-between;
@@ -6539,7 +6512,7 @@ div[id] {
   }
 
   .talk-compact-map {
-    height: 135px;
+    height: 185px;
   }
 
   .service-card {
