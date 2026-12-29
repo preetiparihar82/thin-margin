@@ -8690,35 +8690,47 @@ div[id] {
 .industry-numbers-grid {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 18px;
+  gap: 14px;
 }
 
 .industry-num-card {
   background: #f8fafc;
   border: 1px solid #e2e8f0;
-  border-radius: 18px;
-  padding: 24px 22px;
+  border-radius: 14px;
+  padding: 18px 18px;
   display: flex;
   flex-direction: column;
-  gap: 12px;
-  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+  gap: 8px;
+  opacity: 0;
+  transform: translateY(18px);
+  transition: opacity 0.55s cubic-bezier(0.16, 1, 0.3, 1),
+              transform 0.55s cubic-bezier(0.16, 1, 0.3, 1),
+              border-color 0.25s ease,
+              box-shadow 0.25s ease;
 }
 
-.industry-num-card:hover {
-  border-color: rgba(229, 25, 42, 0.35);
-  box-shadow: 0 14px 30px rgba(15, 23, 42, 0.06);
+.industry-num-card.is-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.industry-num-card.is-visible:hover {
+  transform: translateY(-4px);
+  border-color: rgba(229, 25, 42, 0.4);
+  box-shadow: 0 12px 26px rgba(15, 23, 42, 0.06);
 }
 
 .industry-num-icon {
-  width: 50px;
-  height: 50px;
-  border-radius: 14px;
-  background: #fef2f2;
-  border: 1px solid rgba(229, 25, 42, 0.14);
+  width: auto;
+  height: auto;
+  background: transparent;
+  border: none;
+  padding: 0;
   color: #e5192a;
   display: inline-flex;
   align-items: center;
-  justify-content: center;
+  justify-content: flex-start;
+  margin-bottom: 2px;
 }
 
 .industry-num-icon svg {
@@ -8730,7 +8742,7 @@ div[id] {
 .industry-num-card strong {
   display: block;
   font-family: var(--font-heading);
-  font-size: clamp(28px, 2.6vw, 36px);
+  font-size: clamp(24px, 2.2vw, 31px);
   font-weight: 900;
   color: #0f172a;
   line-height: 1.05;
@@ -8738,7 +8750,7 @@ div[id] {
 
 .industry-num-card span {
   display: block;
-  font-size: 13.5px;
+  font-size: 13px;
   font-weight: 600;
   color: #475569;
   line-height: 1.45;
