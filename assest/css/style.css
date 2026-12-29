@@ -8394,16 +8394,48 @@ div[id] {
 @media (max-width: 991px) {
   .join-form-shell {
     grid-template-columns: 1fr;
+    max-width: 100%;
+  }
+  .join-form-aside,
+  .join-form-card,
+  .join-field,
+  .join-input-wrap {
+    min-width: 0;
+    max-width: 100%;
+    box-sizing: border-box;
   }
 }
 
 @media (max-width: 640px) {
+  .join-form-section {
+    padding: 44px 0 28px;
+  }
+  .join-form-section .tm-container {
+    padding: 0 14px;
+  }
+  .join-form-shell {
+    border-radius: 18px;
+  }
   .join-form-row {
     grid-template-columns: 1fr;
   }
   .join-form-aside,
   .join-form-card {
-    padding: 28px 22px;
+    padding: 24px 18px;
+  }
+  .join-form-aside h2 {
+    font-size: 22px;
+  }
+  .join-process-step {
+    padding: 12px;
+    gap: 12px;
+  }
+  .join-input-wrap input,
+  .join-input-wrap select,
+  .join-field textarea {
+    max-width: 100%;
+    min-width: 0;
+    box-sizing: border-box;
   }
 }
 
