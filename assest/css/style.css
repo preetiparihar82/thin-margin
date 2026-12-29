@@ -3331,18 +3331,25 @@ div[id] {
   transform: none !important;
 }
 
+.partners-mobile-break {
+  display: none;
+}
+
 @media (max-width: 640px) {
+  .partners-mobile-break {
+    display: block;
+  }
   .partners-marquee-track {
     grid-template-columns: 1fr;
-    gap: 20px;
+    gap: 32px;
   }
   .partner-marquee-item {
-    height: 64px;
+    height: 68px;
     padding: 0 12px;
   }
   .partner-marquee-item img {
-    height: 52px;
-    max-width: 210px;
+    height: 54px;
+    max-width: 215px;
   }
 }
 
