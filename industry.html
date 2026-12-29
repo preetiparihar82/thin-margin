@@ -23,7 +23,7 @@
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" crossorigin="anonymous" referrerpolicy="no-referrer" />
 
   <!-- Shared Stylesheets -->
-  <link rel="stylesheet" href="assest/css/style.css?v=233.0">
+  <link rel="stylesheet" href="assest/css/style.css?v=235.0">
   <link rel="stylesheet" href="assest/css/about.css?v=116.0">
   <link rel="stylesheet" href="assest/css/services.css?v=49.0">
   <link rel="stylesheet" href="assest/css/service-detail.css?v=47.0">
@@ -259,6 +259,10 @@
         </div>
         <div class="industry-intro-media">
           <img id="industryIntroImg" src="assest/images/hero_indian_warehouse.webp" alt="Thin Margin Industry Operations" loading="lazy" decoding="async">
+          <div class="industry-intro-caption">
+            <span>24/7 Floor Custody &amp; SAP Sync</span>
+            <span>ISO 45001 Certified</span>
+          </div>
         </div>
       </div>
     </div>
@@ -272,7 +276,7 @@
         <h2>Tailored Service Solutions</h2>
         <p id="industrySolutionsSub">End-to-end stores stewardship, SAP S/4HANA integration, port decantation, and compliant salvage built for high-temperature industrial continuity.</p>
       </div>
-      <div class="industry-accordion-list" id="industryAccordionList"></div>
+      <div class="industry-solutions-bento" id="industryAccordionList"></div>
     </div>
   </section>
 
@@ -311,8 +315,8 @@
     <div class="tm-container">
       <div class="industry-closing-flex">
         <h3 id="industryClosingText">End-to-end steel plant logistics — Turnkey MRO Stores, SAP Reconciliation, and Port Decantation for Reliable Performance, Extended Asset Life, and Operational Excellence.</h3>
-        <a href="contact.html" class="btn-custom" style="padding: 9px 10px 9px 20px; font-size: 12.5px; gap: 12px; flex-shrink: 0;">
-          <span class="btn-text">SCHEDULE SITE AUDIT</span>
+        <a href="#consultation" class="btn-custom open-consult-modal" data-drawer-tab="consultation" style="padding: 9px 10px 9px 20px; font-size: 12.5px; gap: 12px; flex-shrink: 0;">
+          <span class="btn-text">FREE CONSULTATION</span>
           <span class="btn-circle-badge" style="width: 30px; height: 30px; font-size: 12px;"><i class="fa-solid fa-arrow-right"></i></span>
         </a>
       </div>
@@ -819,40 +823,20 @@
         <span class="industry-unit-chip"><i class="fa-solid fa-check"></i> ${esc(u)}</span>
       `).join('');
 
-      // Tailored Service Solutions Accordion
+      // Tailored Service Solutions 2x2 Bento Grid
       const accWrap = document.getElementById('industryAccordionList');
       accWrap.innerHTML = data.solutions.map((sol, idx) => `
-        <div class="industry-acc-item ${idx === 0 ? 'is-open' : ''}">
-          <button type="button" class="industry-acc-trigger" aria-expanded="${idx === 0 ? 'true' : 'false'}">
-            <div class="industry-acc-title-wrap">
-              <span class="industry-acc-num">0${idx + 1}</span>
-              <h4>${esc(sol.title)}</h4>
-            </div>
-            <i class="fa-solid fa-chevron-down industry-acc-icon"></i>
-          </button>
-          <div class="industry-acc-panel">
-            <p style="margin:0;">${esc(sol.desc)}</p>
-            <ul class="industry-acc-bullets">
-              ${sol.bullets.map((b) => `<li><i class="fa-solid fa-circle-check"></i> ${esc(b)}</li>`).join('')}
-            </ul>
+        <article class="industry-sol-card">
+          <div class="industry-sol-top">
+            <span class="industry-acc-num">0${idx + 1}</span>
+            <h4>${esc(sol.title)}</h4>
           </div>
-        </div>
+          <p class="industry-sol-desc">${esc(sol.desc)}</p>
+          <ul class="industry-acc-bullets">
+            ${sol.bullets.map((b) => `<li><i class="fa-solid fa-circle-check"></i> ${esc(b)}</li>`).join('')}
+          </ul>
+        </article>
       `).join('');
-
-      accWrap.querySelectorAll('.industry-acc-trigger').forEach((btn) => {
-        btn.addEventListener('click', () => {
-          const item = btn.closest('.industry-acc-item');
-          const wasOpen = item.classList.contains('is-open');
-          accWrap.querySelectorAll('.industry-acc-item').forEach((el) => {
-            el.classList.remove('is-open');
-            el.querySelector('.industry-acc-trigger')?.setAttribute('aria-expanded', 'false');
-          });
-          if (!wasOpen) {
-            item.classList.add('is-open');
-            btn.setAttribute('aria-expanded', 'true');
-          }
-        });
-      });
 
       // Our Numbers
       document.getElementById('industryNumbersGrid').innerHTML = data.numbers.map((n) => `
