@@ -23,7 +23,7 @@
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" crossorigin="anonymous" referrerpolicy="no-referrer" />
 
   <!-- Shared Stylesheets -->
-  <link rel="stylesheet" href="assest/css/style.css?v=231.0">
+  <link rel="stylesheet" href="assest/css/style.css?v=232.0">
   <link rel="stylesheet" href="assest/css/about.css?v=116.0">
   <link rel="stylesheet" href="assest/css/services.css?v=49.0">
   <link rel="stylesheet" href="assest/css/service-detail.css?v=47.0">
@@ -179,15 +179,8 @@
     <div class="tm-container">
 
       <div class="blog-detail-topbar">
-        <nav class="blog-detail-breadcrumb" aria-label="Breadcrumb">
-          <a href="index.html">Home</a>
-          <span aria-hidden="true">/</span>
-          <a href="blogs.html">Blogs &amp; Insights</a>
-          <span aria-hidden="true">/</span>
-          <span id="detailBreadcrumbCat">Operational Insight</span>
-        </nav>
         <a href="blogs.html" class="blogs-admin-link" style="padding:7px 14px;font-size:12.5px;">
-          <i class="fa-solid fa-arrow-left"></i> Back to All Insights
+          <i class="fa-solid fa-arrow-left"></i> Back to Blogs
         </a>
       </div>
 
@@ -510,7 +503,7 @@
           image: 'assest/images/port_container_decantation.webp',
           title: 'Closing the Free-Issue Material (FIM) Loop with EPC Subcontractors',
           snippet: 'Real-time contractor consumption tracking against Bill of Materials (BOM) norms to stop pilferage and excess drawdowns.',
-          content: 'Free-Issue Material issued to civil and electrical subcontractors frequently suffers from uncalibrated wastage and reconciliation disputes at project closeout.\n\nThin Margin maintains contractor-wise digital FIM ledgers linked to WBS work orders, enforcing return-of-surplus gates before progressive billing clearance.'
+          content: 'Free-Issue Material issued to civil, mechanical, and electrical subcontractors frequently suffers from uncalibrated wastage, unrecorded site transfers, and reconciliation disputes during progressive billing and project closeout.\n\nThin Margin deploys dedicated store controllers at every laydown gate to maintain contractor-wise digital FIM ledgers linked directly to SAP WBS work orders and approved Bill of Materials (BOM) norms.\n\nBefore any subcontractor billing cycle is certified, physical return-of-surplus, offcut recovery, and variance sign-offs are enforced—eliminating invisible material leakage and protecting capital project margins.'
         },
         {
           id: 'rigging-safety',
@@ -548,7 +541,6 @@
           metaDesc.setAttribute('content', post.seoDescription || post.snippet);
         }
 
-        document.getElementById('detailBreadcrumbCat').textContent = post.category || 'Operational Insight';
         document.getElementById('detailCat').textContent = post.category || 'Supply Chain';
         document.getElementById('detailTitle').textContent = post.title || '';
         document.getElementById('detailMeta').innerHTML = `

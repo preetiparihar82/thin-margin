@@ -8206,46 +8206,27 @@ div[id] {
    BLOG DETAIL PAGE & RANDOM RECOMMENDATIONS
    ========================================================================== */
 .blog-detail-section {
-  padding: 46px 0 64px;
-  background: #f8fafc;
+  padding: 36px 0 64px;
+  background: #ffffff;
 }
 
 .blog-detail-topbar {
   display: flex;
   align-items: center;
-  justify-content: space-between;
+  justify-content: flex-start;
   gap: 14px;
   flex-wrap: wrap;
-  margin-bottom: 24px;
-}
-
-.blog-detail-breadcrumb {
-  display: flex;
-  align-items: center;
-  gap: 10px;
-  flex-wrap: wrap;
-  font-size: 13px;
-  font-weight: 600;
-  color: #64748b;
-}
-
-.blog-detail-breadcrumb a {
-  color: #0f172a;
-  text-decoration: none;
-}
-
-.blog-detail-breadcrumb a:hover {
-  color: #e5192a;
+  margin-bottom: 22px;
 }
 
 .blog-detail-article {
-  background: #ffffff;
-  border: 1px solid #e2e8f0;
-  border-radius: 22px;
-  padding: 36px 40px;
-  box-shadow: 0 18px 44px rgba(15, 23, 42, 0.06);
-  max-width: 960px;
-  margin: 0 auto 54px;
+  background: transparent;
+  border: none;
+  border-radius: 0;
+  padding: 0;
+  box-shadow: none;
+  max-width: 100%;
+  margin: 0 0 54px;
 }
 
 .blog-detail-header {
@@ -8254,9 +8235,9 @@ div[id] {
 
 .blog-detail-title {
   font-family: var(--font-heading);
-  font-size: clamp(24px, 2.8vw, 36px);
+  font-size: clamp(26px, 3vw, 40px);
   font-weight: 800;
-  line-height: 1.24;
+  line-height: 1.22;
   color: #0f172a;
   margin: 10px 0 12px;
 }
@@ -8273,33 +8254,33 @@ div[id] {
 
 .blog-detail-cover {
   width: 100%;
-  max-height: 440px;
+  max-height: 480px;
   object-fit: cover;
   border-radius: 16px;
-  margin-bottom: 26px;
+  margin-bottom: 28px;
   display: block;
 }
 
 .blog-detail-lead {
-  font-size: 17px;
-  line-height: 1.7;
+  font-size: 18px;
+  line-height: 1.72;
   font-weight: 600;
-  color: #1e293b;
-  padding: 16px 20px;
-  background: #f8fafc;
+  color: #0f172a;
+  padding: 12px 0 12px 18px;
+  background: transparent;
   border-left: 4px solid #e5192a;
-  border-radius: 0 12px 12px 0;
+  border-radius: 0;
   margin: 0 0 24px;
 }
 
 .blog-detail-body {
-  font-size: 16px;
-  line-height: 1.82;
+  font-size: 16.5px;
+  line-height: 1.85;
   color: #334155;
 }
 
 .blog-detail-body p {
-  margin: 0 0 18px;
+  margin: 0 0 20px;
 }
 
 .blog-detail-footer-bar {
