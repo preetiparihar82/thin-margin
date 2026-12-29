@@ -18,12 +18,12 @@ $clean = function ($key, $default = '') use ($data) {
     return strip_tags($val);
 };
 
-$formType = $clean('form_type', 'Enquiry');
+$formType = $clean('form_type') ?: $clean('formType', 'Enquiry');
 $name = $clean('name') ?: $clean('full_name');
 $email = filter_var($clean('email') ?: $clean('email_id'), FILTER_SANITIZE_EMAIL);
 $phone = $clean('phone') ?: ($clean('phone_number') ?: $clean('mobile_number'));
 $company = $clean('company_name') ?: $clean('company');
-$serviceTopic = $clean('service_enquiry') ?: ($clean('service') ?: $clean('enquiry'));
+$serviceTopic = $clean('service_enquiry') ?: ($clean('serviceTopic') ?: ($clean('service') ?: $clean('enquiry')));
 $meetingDate = $clean('meeting_date') ?: $clean('preferred_date');
 $meetingTime = $clean('meeting_time') ?: $clean('preferred_time');
 $message = $clean('message') ?: $clean('query_points');
@@ -42,7 +42,7 @@ if (!is_dir($dataDir)) {
 
 $configFile = $dataDir . DIRECTORY_SEPARATOR . 'site-config.json';
 $config = file_exists($configFile) ? json_decode(file_get_contents($configFile), true) : [];
-$recipient = !empty($config['leadRecipientEmail']) ? $config['leadRecipientEmail'] : 'info@thethinmargin.com';
+$recipient = !empty($config['leadRecipientEmail']) ? $config['leadRecipientEmail'] : 'info@thinmargin.in';
 $brandName = !empty($config['brandName']) ? $config['brandName'] : 'Thin Margin';
 
 $lead = [
@@ -117,7 +117,7 @@ $htmlBody = "<!DOCTYPE html><html><body style=\"font-family:Arial,sans-serif;bac
 $headers = [
     'MIME-Version: 1.0',
     'Content-type: text/html; charset=UTF-8',
-    "From: $brandName Website <noreply@thethinmargin.com>",
+    "From: $brandName Website <info@thinmargin.in>",
     "Reply-To: $name <$email>"
 ];
 
