@@ -4732,7 +4732,8 @@ div[id] {
 }
 
 /* Dropdown Select with Clean Custom Chevron */
-.talk-form-field .standard-select {
+.talk-form-field .standard-select,
+.talk-form-field select {
   width: 100%;
   padding: 12px 38px 12px 15px;
   font-size: 14.5px;
@@ -4748,7 +4749,8 @@ div[id] {
   transition: border-color 0.2s ease, box-shadow 0.2s ease, background 0.2s ease;
 }
 
-.talk-form-field .standard-select:focus {
+.talk-form-field .standard-select:focus,
+.talk-form-field select:focus {
   background-color: #ffffff;
   border-color: #b82232;
   box-shadow: 0 0 0 3px rgba(184, 34, 50, 0.12);
