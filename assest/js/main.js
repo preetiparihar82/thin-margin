@@ -1411,3 +1411,117 @@ if (document.readyState === 'loading') {
 } else {
   initThinMargin();
 }
+
+// ==========================================================================
+// BUSINESS EMAIL PORTAL LOGIN MODAL (.js-open-mail-login)
+// ==========================================================================
+document.addEventListener('DOMContentLoaded', () => {
+  const triggers = document.querySelectorAll('.js-open-mail-login');
+  if (!triggers.length) return;
+
+  let backdrop = document.getElementById('tmMailLoginModal');
+  if (!backdrop) {
+    backdrop = document.createElement('div');
+    backdrop.id = 'tmMailLoginModal';
+    backdrop.className = 'tm-mail-modal-backdrop';
+    backdrop.setAttribute('aria-hidden', 'true');
+    backdrop.innerHTML = `
+      <div class="tm-mail-modal-card" role="dialog" aria-modal="true" aria-labelledby="tmMailModalTitle">
+        <div class="tm-mail-modal-head">
+          <div>
+            <span class="section-kicker-pill" style="margin-bottom:4px;">EMPLOYEE &amp; OPERATIONS PORTAL</span>
+            <h3 id="tmMailModalTitle">Business Mail Login</h3>
+            <p>Sign in with your Thin Margin business email ID.</p>
+          </div>
+          <button type="button" class="side-drawer-close" id="tmCloseMailModal" aria-label="Close mail login">
+            <i class="fa-solid fa-xmark"></i>
+          </button>
+        </div>
+        <form class="tm-mail-form" id="tmBusinessMailForm">
+          <div class="tm-mail-field">
+            <label for="tmBizEmail">Business Email ID *</label>
+            <div class="tm-mail-input-wrap">
+              <i class="fa-solid fa-envelope"></i>
+              <input type="email" id="tmBizEmail" required placeholder="name@thinmargin.in">
+            </div>
+          </div>
+          <div class="tm-mail-field">
+            <label for="tmBizPass">Password *</label>
+            <div class="tm-mail-input-wrap">
+              <i class="fa-solid fa-lock"></i>
+              <input type="password" id="tmBizPass" required placeholder="Enter your mail password">
+            </div>
+          </div>
+          <div class="tm-mail-field">
+            <label for="tmBizPortal">Webmail Portal</label>
+            <div class="tm-mail-input-wrap">
+              <i class="fa-solid fa-globe"></i>
+              <select id="tmBizPortal">
+                <option value="https://mail.hostinger.com/">Hostinger Webmail (thinmargin.in)</option>
+                <option value="https://webmail.thinmargin.in/">Thin Margin Webmail</option>
+                <option value="https://thethinmargin.com:2096/">cPanel Webmail (:2096)</option>
+              </select>
+            </div>
+          </div>
+          <button type="submit" class="tm-mail-submit-btn">
+            <span>SIGN IN TO BUSINESS MAIL</span>
+            <i class="fa-solid fa-arrow-right-to-bracket"></i>
+          </button>
+          <p class="tm-mail-status" id="tmMailStatus" aria-live="polite"></p>
+        </form>
+      </div>
+    `;
+    document.body.appendChild(backdrop);
+  }
+
+  const emailInput = document.getElementById('tmBizEmail');
+  const passInput = document.getElementById('tmBizPass');
+  const portalSelect = document.getElementById('tmBizPortal');
+  const statusEl = document.getElementById('tmMailStatus');
+  const closeBtn = document.getElementById('tmCloseMailModal');
+  const form = document.getElementById('tmBusinessMailForm');
+
+  const savedEmail = localStorage.getItem('tm_biz_email');
+  if (savedEmail && emailInput) emailInput.value = savedEmail;
+
+  const openMailModal = () => {
+    statusEl.textContent = '';
+    statusEl.className = 'tm-mail-status';
+    backdrop.classList.add('is-open');
+    backdrop.setAttribute('aria-hidden', 'false');
+    document.body.style.overflow = 'hidden';
+    setTimeout(() => emailInput?.focus(), 100);
+  };
+
+  const closeMailModal = () => {
+    backdrop.classList.remove('is-open');
+    backdrop.setAttribute('aria-hidden', 'true');
+    document.body.style.overflow = '';
+  };
+
+  triggers.forEach((btn) => btn.addEventListener('click', openMailModal));
+  closeBtn?.addEventListener('click', closeMailModal);
+  backdrop.addEventListener('click', (e) => {
+    if (e.target === backdrop) closeMailModal();
+  });
+
+  form?.addEventListener('submit', (e) => {
+    e.preventDefault();
+    const mail = (emailInput?.value || '').trim();
+    const pass = (passInput?.value || '').trim();
+    if (!mail || !mail.includes('@') || !pass) {
+      statusEl.textContent = 'Please enter a valid business email ID and password.';
+      statusEl.className = 'tm-mail-status is-error';
+      return;
+    }
+    localStorage.setItem('tm_biz_email', mail);
+    const portalBase = portalSelect?.value || 'https://mail.hostinger.com/';
+    const targetUrl = portalBase.includes('hostinger')
+      ? `${portalBase}?email=${encodeURIComponent(mail)}`
+      : `${portalBase}?_user=${encodeURIComponent(mail)}`;
+    statusEl.textContent = `Opening webmail for ${mail}...`;
+    statusEl.className = 'tm-mail-status';
+    window.open(targetUrl, '_blank', 'noopener,noreferrer');
+    setTimeout(closeMailModal, 900);
+  });
+});

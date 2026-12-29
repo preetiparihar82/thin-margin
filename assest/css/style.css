@@ -8700,3 +8700,159 @@ div[id] {
     padding: 28px 22px;
   }
 }
+
+/* ==========================================================================
+   BUSINESS MAIL LOGIN BUTTON & MODAL (.nav-user-login-btn)
+   ========================================================================== */
+.nav-user-login-btn {
+  appearance: none;
+  width: 42px;
+  height: 42px;
+  border-radius: 50%;
+  border: 1.5px solid #e2e8f0;
+  background: #ffffff;
+  color: #0f172a;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 16px;
+  cursor: pointer;
+  flex-shrink: 0;
+  transition: border-color 0.2s ease, color 0.2s ease, background 0.2s ease, transform 0.2s ease;
+}
+
+.nav-user-login-btn:hover {
+  border-color: #e5192a;
+  color: #e5192a;
+  background: #fff5f6;
+  transform: translateY(-1px);
+}
+
+.tm-mail-modal-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 10020;
+  background: rgba(11, 19, 36, 0.72);
+  backdrop-filter: blur(6px);
+  display: none;
+  align-items: center;
+  justify-content: center;
+  padding: 18px;
+}
+
+.tm-mail-modal-backdrop.is-open {
+  display: flex;
+}
+
+.tm-mail-modal-card {
+  width: 100%;
+  max-width: 440px;
+  background: #ffffff;
+  border-radius: 22px;
+  padding: 28px 28px 26px;
+  box-shadow: 0 28px 64px rgba(11, 19, 36, 0.32);
+  position: relative;
+}
+
+.tm-mail-modal-head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 18px;
+}
+
+.tm-mail-modal-head h3 {
+  margin: 6px 0 4px;
+  font-size: 21px;
+  font-weight: 800;
+  color: #0f172a;
+}
+
+.tm-mail-modal-head p {
+  margin: 0;
+  font-size: 13.5px;
+  color: #64748b;
+}
+
+.tm-mail-form {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.tm-mail-field label {
+  display: block;
+  font-size: 12.5px;
+  font-weight: 700;
+  color: #1e293b;
+  margin-bottom: 6px;
+}
+
+.tm-mail-input-wrap {
+  position: relative;
+  display: flex;
+  align-items: center;
+}
+
+.tm-mail-input-wrap i {
+  position: absolute;
+  left: 14px;
+  color: #94a3b8;
+  font-size: 13.5px;
+  pointer-events: none;
+}
+
+.tm-mail-input-wrap input,
+.tm-mail-input-wrap select {
+  width: 100%;
+  padding: 12px 14px 12px 39px;
+  border-radius: 12px;
+  border: 1.5px solid #e2e8f0;
+  background: #f8fafc;
+  font-size: 14px;
+  color: #0f172a;
+  outline: none;
+  box-sizing: border-box;
+  transition: border-color 0.2s ease, background 0.2s ease;
+}
+
+.tm-mail-input-wrap input:focus,
+.tm-mail-input-wrap select:focus {
+  border-color: #e5192a;
+  background: #ffffff;
+}
+
+.tm-mail-submit-btn {
+  appearance: none;
+  border: none;
+  border-radius: 12px;
+  padding: 14px 20px;
+  background: #e5192a;
+  color: #ffffff;
+  font-size: 14px;
+  font-weight: 800;
+  letter-spacing: 0.03em;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 9px;
+  cursor: pointer;
+  margin-top: 4px;
+  transition: background 0.2s ease;
+}
+
+.tm-mail-submit-btn:hover {
+  background: #c81020;
+}
+
+.tm-mail-status {
+  margin: 4px 0 0;
+  font-size: 13px;
+  font-weight: 600;
+  color: #047857;
+}
+
+.tm-mail-status.is-error {
+  color: #b91c1c;
+}
