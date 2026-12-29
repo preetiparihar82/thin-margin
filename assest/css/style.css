@@ -4484,15 +4484,15 @@ div[id] {
 
 .talk-info-title {
   font-family: var(--font-heading);
-  font-size: 25px;
+  font-size: 28px;
   font-weight: 800;
   color: #ffffff;
-  margin: 0 0 2px;
+  margin: 0 0 4px;
   letter-spacing: -0.3px;
 }
 
 .talk-info-sub {
-  font-size: 12.5px;
+  font-size: 14.5px;
   color: rgba(255, 255, 255, 0.92);
   margin: 0;
   font-weight: 500;
@@ -4572,28 +4572,43 @@ div[id] {
   flex-direction: column;
 }
 
+.talk-info-icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 38px;
+  height: 38px;
+  border-radius: 10px;
+  background: rgba(255, 255, 255, 0.14);
+  color: #ffffff;
+  font-size: 16px;
+  flex-shrink: 0;
+  margin-top: 2px;
+}
+
 .talk-item-label {
   font-family: var(--font-heading);
-  font-size: 10px;
+  font-size: 11.5px;
   font-weight: 800;
   letter-spacing: 1.2px;
   text-transform: uppercase;
-  color: rgba(255, 255, 255, 0.9);
-  margin-bottom: 1px;
+  color: rgba(255, 255, 255, 0.92);
+  margin-bottom: 2px;
 }
 
 .talk-item-value {
-  font-size: 12.5px;
+  font-size: 15px;
   font-weight: 700;
   color: #ffffff;
-  line-height: 1.3;
+  line-height: 1.35;
+  text-decoration: none;
 }
 
 .talk-item-sub {
-  font-size: 10.5px;
-  color: rgba(255, 255, 255, 0.82);
-  margin-top: 1px;
-  line-height: 1.3;
+  font-size: 13px;
+  color: rgba(255, 255, 255, 0.86);
+  margin-top: 2px;
+  line-height: 1.35;
 }
 
 /* Integrated Map Frame (Increased Height for Maximum Geographic Clarity) */
