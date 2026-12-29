@@ -10,6 +10,9 @@ body.tm-body {
 }
 
 .sd-hero-title {
+  font-family: var(--font-heading) !important;
+  font-weight: 700 !important;
+  letter-spacing: -0.01em !important;
   font-size: clamp(36px, 5vw, 62px) !important;
   white-space: nowrap;
 }
