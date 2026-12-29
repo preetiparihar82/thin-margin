@@ -8020,19 +8020,65 @@ div[id] {
   font-size: 13.5px;
 }
 
+.blogs-search-box {
+  position: relative;
+  display: flex;
+  align-items: center;
+  flex: 1;
+  max-width: 440px;
+}
+
+.blogs-search-box i.fa-magnifying-glass {
+  position: absolute;
+  left: 15px;
+  color: #64748b;
+  font-size: 13.5px;
+  pointer-events: none;
+}
+
 .blogs-search-box input {
-  padding: 10px 16px 10px 38px;
+  width: 100%;
+  padding: 10px 38px 10px 40px;
   border-radius: 999px;
   border: 1px solid #cbd5e1;
   background: #ffffff;
   font-size: 13.5px;
-  min-width: 240px;
+  color: #0f172a;
   outline: none;
-  transition: border-color 0.2s ease;
+  box-shadow: 0 4px 14px rgba(15, 23, 42, 0.04);
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
 }
 
 .blogs-search-box input:focus {
   border-color: #e5192a;
+  box-shadow: 0 6px 18px rgba(229, 25, 42, 0.1);
+}
+
+.blogs-search-clear {
+  position: absolute;
+  right: 10px;
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  border: none;
+  background: #e2e8f0;
+  color: #334155;
+  display: none;
+  align-items: center;
+  justify-content: center;
+  font-size: 11px;
+  cursor: pointer;
+}
+
+.blogs-search-clear.is-visible {
+  display: inline-flex;
+}
+
+.blogs-search-status {
+  font-size: 12.5px;
+  font-weight: 600;
+  color: #64748b;
+  white-space: nowrap;
 }
 
 .blog-featured-card {
@@ -8101,7 +8147,23 @@ div[id] {
   font-size: 15px;
   line-height: 1.68;
   color: #cbd5e1;
-  margin: 0 0 24px;
+  margin: 0 0 22px;
+}
+
+.blog-featured-body .js-read-featured {
+  align-self: flex-start;
+  width: fit-content;
+  min-width: 0;
+  padding: 7px 8px 7px 16px;
+  font-size: 11.5px;
+  letter-spacing: 0.05em;
+  gap: 10px;
+}
+
+.blog-featured-body .js-read-featured .btn-circle-badge {
+  width: 26px;
+  height: 26px;
+  font-size: 11px;
 }
 
 .blogs-page-grid {

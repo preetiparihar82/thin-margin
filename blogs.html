@@ -46,7 +46,7 @@
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" crossorigin="anonymous" referrerpolicy="no-referrer" />
 
   <!-- Shared Stylesheets -->
-  <link rel="stylesheet" href="assest/css/style.css?v=229.0">
+  <link rel="stylesheet" href="assest/css/style.css?v=230.0">
   <link rel="stylesheet" href="assest/css/about.css?v=116.0">
   <link rel="stylesheet" href="assest/css/services.css?v=49.0">
   <link rel="stylesheet" href="assest/css/service-detail.css?v=47.0">
@@ -221,8 +221,18 @@
   <section class="blogs-page-section">
     <div class="tm-container">
 
-      <!-- Toolbar: Compact Admin CMS Action -->
-      <div class="blogs-toolbar" style="justify-content:flex-end;margin-bottom:20px;">
+      <!-- Toolbar: Semantic Search Bar + Compact Admin CMS Button -->
+      <div class="blogs-toolbar" style="justify-content:space-between;align-items:center;gap:14px;flex-wrap:wrap;margin-bottom:22px;">
+        <div style="display:flex;align-items:center;gap:12px;flex:1;min-width:260px;flex-wrap:wrap;">
+          <div class="blogs-search-box">
+            <i class="fa-solid fa-magnifying-glass"></i>
+            <input type="search" id="blogSearchInput" placeholder="Search insights (e.g. port detention, SAP MIGO, solar yard, scrap)..." aria-label="Semantic search blog articles">
+            <button type="button" id="blogSearchClear" class="blogs-search-clear" aria-label="Clear search">
+              <i class="fa-solid fa-xmark"></i>
+            </button>
+          </div>
+          <span id="blogSearchStatus" class="blogs-search-status"></span>
+        </div>
         <a href="admin.html" class="blogs-admin-link" style="padding:7px 14px;font-size:12.5px;"><i class="fa-solid fa-sliders"></i> Admin CMS</a>
       </div>
 
@@ -610,13 +620,104 @@
 
       const esc = (s) => String(s || '').replace(/[&<>"']/g, (m) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[m]));
 
-      const renderPosts = () => {
-        const q = searchTerm.toLowerCase().trim();
-        const filtered = activePosts.filter((p) => {
-          const catMatch = activeCat === 'all' || (p.category || '').toLowerCase().includes(activeCat.toLowerCase());
-          const qMatch = !q || (p.title + ' ' + p.snippet + ' ' + p.category).toLowerCase().includes(q);
-          return catMatch && qMatch;
+      // Lightweight domain semantic & synonym expansion for operational supply-chain queries
+      const semanticClusters = [
+        ['port', 'demurrage', 'detention', 'mundra', 'kandla', 'jnpt', 'cfs', 'customs', 'shipping', 'container', 'decantation', 'bonded', 'vessel', 'dock'],
+        ['laydown', 'yard', 'solar', 'wind', 'geotag', 'geotagging', 'gps', 'spatial', 'bay', 'dunnage', 'erection', 'khavda', 'bikaner', 'corridor', 'grid', 'fifo'],
+        ['sap', 's4hana', 's/4hana', 'erp', 'migo', 'audit', 'variance', 'reconciliation', 'receipt', 'weighbridge', 'digital', 'twin', 'fim', 'bom', 'subcontractor', 'wbs', 'ledger'],
+        ['scrap', 'salvage', 'recovery', 'auction', 'recycler', 'copper', 'steel', 'waste', 'pcb', 'revenue', 'segregation'],
+        ['ehs', 'safety', 'iso', '45001', 'lti', 'rigging', 'crane', 'mhe', 'lifting', 'sling', 'transformer', 'turbine', 'bess', 'banksman'],
+        ['warehouse', 'store', 'inventory', 'material', 'manpower', 'storage', 'stock', 'pallet', 'barcode', 'rfid']
+      ];
+
+      const normalizeToken = (t) => t.toLowerCase().replace(/[^a-z0-9/]+/g, '').replace(/(ing|ed|s)$/i, '');
+
+      const expandSemanticTokens = (query) => {
+        const rawTokens = query.toLowerCase().split(/\s+/).map((w) => w.trim()).filter((w) => w.length >= 2);
+        const expanded = [];
+        rawTokens.forEach((raw) => {
+          const norm = normalizeToken(raw);
+          const related = new Set([raw, norm]);
+          semanticClusters.forEach((cluster) => {
+            if (cluster.some((term) => term === raw || term === norm || (norm.length >= 3 && term.includes(norm)))) {
+              cluster.forEach((term) => related.add(term));
+            }
+          });
+          expanded.push({ raw, norm, related: Array.from(related) });
         });
+        return expanded;
+      };
+
+      const scorePost = (post, tokenGroups) => {
+        const title = (post.title || '').toLowerCase();
+        const cat = (post.category || '').toLowerCase();
+        const snippet = (post.snippet || '').toLowerCase();
+        const content = (post.content || '').toLowerCase();
+        const meta = `${post.author || ''} ${post.dateBadge || ''}`.toLowerCase();
+        const fullText = `${title} ${cat} ${snippet} ${content} ${meta}`;
+
+        let totalScore = 0;
+        let matchedGroups = 0;
+
+        tokenGroups.forEach((grp) => {
+          let groupScore = 0;
+          // Exact token hits get highest weight
+          if (title.includes(grp.raw) || (grp.norm.length >= 3 && title.includes(grp.norm))) groupScore += 10;
+          if (cat.includes(grp.raw) || (grp.norm.length >= 3 && cat.includes(grp.norm))) groupScore += 8;
+          if (snippet.includes(grp.raw) || (grp.norm.length >= 3 && snippet.includes(grp.norm))) groupScore += 6;
+          if (content.includes(grp.raw) || (grp.norm.length >= 3 && content.includes(grp.norm))) groupScore += 4;
+          if (meta.includes(grp.raw)) groupScore += 2;
+
+          // Semantic synonym hits
+          if (groupScore === 0) {
+            for (const syn of grp.related) {
+              if (syn.length < 3) continue;
+              if (title.includes(syn)) groupScore += 4;
+              else if (cat.includes(syn)) groupScore += 3;
+              else if (fullText.includes(syn)) groupScore += 2;
+            }
+          }
+
+          if (groupScore > 0) matchedGroups += 1;
+          totalScore += groupScore;
+        });
+
+        // Require all query terms/concepts to match when multi-word query has <= 3 words, else majority
+        const minGroups = tokenGroups.length <= 2 ? tokenGroups.length : Math.ceil(tokenGroups.length * 0.6);
+        return matchedGroups >= minGroups ? totalScore : 0;
+      };
+
+      const searchInput = document.getElementById('blogSearchInput');
+      const searchClearBtn = document.getElementById('blogSearchClear');
+      const searchStatusEl = document.getElementById('blogSearchStatus');
+      const featuredCardEl = document.getElementById('featuredBlogCard');
+
+      const renderPosts = () => {
+        const q = searchTerm.trim();
+        let filtered = activePosts.filter((p) =>
+          activeCat === 'all' || (p.category || '').toLowerCase().includes(activeCat.toLowerCase())
+        );
+
+        if (q) {
+          const tokenGroups = expandSemanticTokens(q);
+          filtered = filtered
+            .map((p) => ({ post: p, score: scorePost(p, tokenGroups) }))
+            .filter((item) => item.score > 0)
+            .sort((a, b) => b.score - a.score)
+            .map((item) => item.post);
+        }
+
+        if (featuredCardEl) {
+          featuredCardEl.style.display = q ? 'none' : '';
+        }
+        if (searchClearBtn) {
+          searchClearBtn.classList.toggle('is-visible', q.length > 0);
+        }
+        if (searchStatusEl) {
+          searchStatusEl.textContent = q
+            ? `${filtered.length} semantic ${filtered.length === 1 ? 'match' : 'matches'}`
+            : `${filtered.length} insights`;
+        }
 
         grid.innerHTML = filtered.length
           ? filtered.map((p) => `
@@ -637,7 +738,7 @@
                 </div>
               </article>
             `).join('')
-          : '<div class="blogs-empty-state">No insights match your filter. Try clearing the search or selecting <strong>All Insights</strong>.</div>';
+          : '<div class="blogs-empty-state">No insights match your search. Try terms like <strong>port detention</strong>, <strong>solar yard</strong>, <strong>SAP MIGO</strong>, or <strong>scrap</strong>.</div>';
 
         grid.querySelectorAll('.js-blog-open, .blog-card').forEach((el) => {
           el.addEventListener('click', (ev) => {
@@ -649,6 +750,20 @@
           });
         });
       };
+
+      searchInput?.addEventListener('input', (e) => {
+        searchTerm = e.target.value;
+        renderPosts();
+      });
+
+      searchClearBtn?.addEventListener('click', () => {
+        searchTerm = '';
+        if (searchInput) {
+          searchInput.value = '';
+          searchInput.focus();
+        }
+        renderPosts();
+      });
 
       document.querySelector('.js-read-featured')?.addEventListener('click', () => {
         openArticle(activePosts[0] || defaultPosts[0]);
