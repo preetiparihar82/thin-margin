@@ -23,7 +23,7 @@
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" crossorigin="anonymous" referrerpolicy="no-referrer" />
 
   <!-- Shared Stylesheets -->
-  <link rel="stylesheet" href="assest/css/style.css?v=235.0">
+  <link rel="stylesheet" href="assest/css/style.css?v=236.0">
   <link rel="stylesheet" href="assest/css/about.css?v=116.0">
   <link rel="stylesheet" href="assest/css/services.css?v=49.0">
   <link rel="stylesheet" href="assest/css/service-detail.css?v=47.0">
@@ -250,13 +250,6 @@
   <section class="industry-intro-section">
     <div class="tm-container">
       <div class="industry-intro-grid">
-        <div class="industry-intro-copy">
-          <span class="industry-intro-kicker" id="industryIntroKicker">SECTOR OVERVIEW</span>
-          <h2 id="industryIntroHeading">Precision Material &amp; MRO Custody for Integrated Steel Plants</h2>
-          <p id="industryIntroP1"></p>
-          <p id="industryIntroP2"></p>
-          <div class="industry-units-chips" id="industryUnitsChips"></div>
-        </div>
         <div class="industry-intro-media">
           <img id="industryIntroImg" src="assest/images/hero_indian_warehouse.webp" alt="Thin Margin Industry Operations" loading="lazy" decoding="async">
           <div class="industry-intro-caption">
@@ -264,27 +257,34 @@
             <span>ISO 45001 Certified</span>
           </div>
         </div>
+        <div class="industry-intro-copy">
+          <span class="industry-intro-kicker" id="industryIntroKicker">SECTOR OVERVIEW</span>
+          <h2 id="industryIntroHeading">Precision Material &amp; MRO Custody for Integrated Steel Plants</h2>
+          <p id="industryIntroP1"></p>
+          <p id="industryIntroP2"></p>
+          <div class="industry-units-matrix" id="industryUnitsChips"></div>
+        </div>
       </div>
     </div>
   </section>
 
-  <!-- 5. TAILORED SERVICE SOLUTIONS (ACCORDION) -->
+  <!-- 5. TAILORED SERVICE SOLUTIONS (INTERACTIVE SPLIT-STAGE) -->
   <section class="industry-solutions-section">
     <div class="tm-container">
       <div class="industry-section-head">
-        <span class="industry-intro-kicker">OPERATIONAL SCOPE</span>
+        <span class="industry-intro-kicker" style="color: #fda4af;">OPERATIONAL SCOPE</span>
         <h2>Tailored Service Solutions</h2>
-        <p id="industrySolutionsSub">End-to-end stores stewardship, SAP S/4HANA integration, port decantation, and compliant salvage built for high-temperature industrial continuity.</p>
+        <p id="industrySolutionsSub">End-to-end stores stewardship, SAP S/4HANA integration, port decantation, and compliant salvage built for industrial continuity.</p>
       </div>
-      <div class="industry-solutions-bento" id="industryAccordionList"></div>
+      <div class="industry-stage-grid" id="industryAccordionList"></div>
     </div>
   </section>
 
-  <!-- 6. OUR NUMBERS (MILESTONES BAND) -->
+  <!-- 6. OUR NUMBERS (MINIMAL ARCHITECTURAL GRID) -->
   <section class="industry-numbers-section">
     <div class="tm-container">
       <div class="industry-numbers-head">
-        <span class="industry-intro-kicker" style="color: #fda4af;">OUR NUMBERS</span>
+        <span class="industry-intro-kicker">OUR NUMBERS</span>
         <h2>Commitment Measured in Every Milestone.</h2>
         <p id="industryNumbersSub">Auditable SLA execution across heavy industrial plants, ports, and capital laydown yards.</p>
       </div>
@@ -551,8 +551,8 @@
         'aluminium-non-ferrous': {
           title: 'Aluminium & Non-Ferrous',
           tagline: 'Precision Potline Stores, Anode Yard Custody & SAP S/4HANA Reconciliation',
-          heroBg: 'assest/images/sector_infra_new.webp',
-          introImg: 'assest/images/hero_indian_warehouse.webp',
+          heroBg: 'assest/images/industries/aluminium_smelter.jpg',
+          introImg: 'assest/images/industries/aluminium_smelter.jpg',
           introHeading: 'Zero-Variance Material Stewardship for Smelters & Refineries',
           introP1: 'Supporting primary aluminium smelters, alumina refineries, and copper/zinc complexes across India, Thin Margin delivers high-discipline warehouse operations, critical MRO spares kitting, and real-time SAP MM/S4HANA inventory synchronization.',
           introP2: 'Our floor teams manage high-value potline consumables, carbon anodes, alumina handling spares, and imported smelter equipment with strict FIFO preservation, barcode serialization, and zero-slippage shutdown staging.',
@@ -633,8 +633,8 @@
         'iron-steel': {
           title: 'Iron & Steel',
           tagline: 'Forging Our Operational Legacy With Unyielding Custody',
-          heroBg: 'assest/images/sector_infra_new.webp',
-          introImg: 'assest/images/hero_indian_yard_team.webp',
+          heroBg: 'assest/images/industries/iron_steel.jpg',
+          introImg: 'assest/images/industries/iron_steel.jpg',
           introHeading: 'End-to-End Material & Laydown Stewardship for Integrated Steel Plants',
           introP1: 'Serving major integrated steel manufacturers across India, Thin Margin combines deep ground-operations expertise, SAP S/4HANA integration, heavy MHE rigging supervision, and disciplined safety governance to eliminate inventory leakage across massive plant footprints.',
           introP2: 'Our operational scope spans Blast Furnaces & Stoves, Reheating Furnaces, Coke Ovens & CDQ Units, Pellet & Sintering Plants, Lime Calcination Plants, Submerged Arc Furnaces, Electric Arc Furnaces, and rolling mill yards.',
@@ -674,8 +674,8 @@
         'oil-gas-hydrocarbon': {
           title: 'Oil & Gas / Hydrocarbon',
           tagline: 'ATEX-Compliant HAZMAT Stores, Refinery Turnarounds & Port Custody',
-          heroBg: 'assest/images/sector_oilgas_new.webp',
-          introImg: 'assest/images/port_container_decantation.webp',
+          heroBg: 'assest/images/industries/oil_gas.jpg',
+          introImg: 'assest/images/industries/oil_gas.jpg',
           introHeading: 'High-Compliance Material & Pipeyard Governance for Refineries & Petrochemicals',
           introP1: 'Refineries, LNG terminals, and petrochemical complexes demand zero-compromise traceability for high-alloy piping, pressure vessels, catalysts, and hazardous chemicals under strict PESO and ISO 45001 norms.',
           introP2: 'Thin Margin manages bonded port clearance, heat-number/MTC traceability in SAP, climate-controlled catalyst storage, and rapid turnaround kitting across western and eastern hydrocarbon corridors.',
@@ -757,7 +757,7 @@
           title: 'Engineered Composites',
           tagline: 'Climate-Controlled Resin, Carbon/Glass Fiber & Blade Laydown Custody',
           heroBg: 'assest/images/sector_wind_new.webp',
-          introImg: 'assest/images/hero_indian_erp_tablet.webp',
+          introImg: 'assest/images/sector_wind_new.webp',
           introHeading: 'Cold-Chain & Clean-Room Material Custody for Wind Blades & Advanced Composites',
           introP1: 'Engineered composites—from wind turbine blades and nacelles to aerospace/industrial FRP structures—require strict temperature-controlled storage, FEFO resin shelf-life enforcement, and zero-distortion heavy laydown.',
           introP2: 'Thin Margin delivers cold-room inventory governance, barcode batch traceability, specialized blade cradle yard logistics, and ISO-compliant composite waste handling.',
@@ -820,23 +820,52 @@
       document.getElementById('industryIntroImg').src = data.introImg;
       document.getElementById('industryIntroImg').alt = `${data.title} Operations`;
       document.getElementById('industryUnitsChips').innerHTML = data.units.map((u) => `
-        <span class="industry-unit-chip"><i class="fa-solid fa-check"></i> ${esc(u)}</span>
+        <span class="industry-unit-row"><i class="fa-solid fa-check"></i> ${esc(u)}</span>
       `).join('');
 
-      // Tailored Service Solutions 2x2 Bento Grid
-      const accWrap = document.getElementById('industryAccordionList');
-      accWrap.innerHTML = data.solutions.map((sol, idx) => `
-        <article class="industry-sol-card">
-          <div class="industry-sol-top">
-            <span class="industry-acc-num">0${idx + 1}</span>
-            <h4>${esc(sol.title)}</h4>
+      // Tailored Service Solutions Interactive Split-Stage
+      const stageWrap = document.getElementById('industryAccordionList');
+      const renderStagePanel = (idx) => {
+        const sol = data.solutions[idx] || data.solutions[0];
+        return `
+          <div>
+            <span class="industry-stage-kicker">CAPABILITY 0${idx + 1} OF 0${data.solutions.length}</span>
+            <h3>${esc(sol.title)}</h3>
+            <p>${esc(sol.desc)}</p>
           </div>
-          <p class="industry-sol-desc">${esc(sol.desc)}</p>
           <ul class="industry-acc-bullets">
             ${sol.bullets.map((b) => `<li><i class="fa-solid fa-circle-check"></i> ${esc(b)}</li>`).join('')}
           </ul>
-        </article>
-      `).join('');
+        `;
+      };
+
+      stageWrap.innerHTML = `
+        <div class="industry-stage-tabs" role="tablist">
+          ${data.solutions.map((sol, idx) => `
+            <button type="button" class="industry-stage-tab ${idx === 0 ? 'is-active' : ''}" data-sol-idx="${idx}" role="tab" aria-selected="${idx === 0 ? 'true' : 'false'}">
+              <div class="industry-stage-tab-left">
+                <span class="industry-stage-num">0${idx + 1}</span>
+                <h4>${esc(sol.title)}</h4>
+              </div>
+              <i class="fa-solid fa-arrow-right"></i>
+            </button>
+          `).join('')}
+        </div>
+        <div class="industry-stage-panel" id="industryStagePanel">
+          ${renderStagePanel(0)}
+        </div>
+      `;
+
+      stageWrap.querySelectorAll('.industry-stage-tab').forEach((tab) => {
+        tab.addEventListener('click', () => {
+          const idx = Number(tab.dataset.solIdx || 0);
+          stageWrap.querySelectorAll('.industry-stage-tab').forEach((t) => {
+            t.classList.toggle('is-active', t === tab);
+            t.setAttribute('aria-selected', t === tab ? 'true' : 'false');
+          });
+          document.getElementById('industryStagePanel').innerHTML = renderStagePanel(idx);
+        });
+      });
 
       // Our Numbers
       document.getElementById('industryNumbersGrid').innerHTML = data.numbers.map((n) => `
