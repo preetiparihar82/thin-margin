@@ -619,31 +619,18 @@
 .about-approach-section {
   position: relative;
   padding: 64px 0;
-  background: radial-gradient(circle at 12% 18%, rgba(238, 33, 48, 0.05) 0%, transparent 44%),
-    radial-gradient(circle at 88% 82%, rgba(15, 23, 42, 0.05) 0%, transparent 46%),
-    #f8fafc;
+  background: #f8fafc;
   border-top: 1px solid #eef2f7;
   border-bottom: 1px solid #eef2f7;
   overflow: hidden;
 }
 
 .approach-bg-glow {
-  position: absolute;
-  width: 480px;
-  height: 480px;
-  top: -160px;
-  right: -120px;
-  border-radius: 50%;
-  background: radial-gradient(circle, rgba(238, 33, 48, 0.09) 0%, transparent 70%);
-  pointer-events: none;
+  display: none;
 }
 
 .approach-bg-glow-2 {
-  top: auto;
-  right: auto;
-  bottom: -160px;
-  left: -120px;
-  background: radial-gradient(circle, rgba(15, 23, 42, 0.06) 0%, transparent 70%);
+  display: none;
 }
 
 /* Open Editorial Z-Flow (No Cards / No Square Grid) */
@@ -1071,12 +1058,7 @@
 }
 
 .dna-aurora-sweep {
-  position: absolute;
-  inset: -25%;
-  background: radial-gradient(circle at 30% 40%, rgba(238, 33, 48, 0.11) 0%, transparent 42%),
-    radial-gradient(circle at 72% 65%, rgba(15, 23, 42, 0.07) 0%, transparent 46%);
-  animation: dnaAuroraDrift 14s ease-in-out infinite alternate;
-  pointer-events: none;
+  display: none;
 }
 
 @keyframes dnaAuroraDrift {
@@ -1395,9 +1377,7 @@
 /* 6. OUR CORE PRIORITY - SCROLL-SCRUBBED SERPENTINE ROADMAP */
 .about-roadmap-section {
   padding: 84px 0 890px;
-  background:
-    radial-gradient(ellipse at 18% 86%, rgba(254, 226, 226, 0.14) 0%, rgba(241, 245, 249, 0.36) 36%, transparent 66%),
-    radial-gradient(ellipse at 82% 86%, rgba(226, 232, 240, 0.38) 0%, rgba(254, 226, 226, 0.10) 36%, #ffffff 70%);
+  background: #ffffff;
   color: #0f172a;
   overflow-x: clip;
   position: relative;
@@ -1405,16 +1385,7 @@
 }
 
 .about-roadmap-section::before {
-  content: '';
-  position: absolute;
-  inset: auto 0 0 0;
-  height: 780px;
-  background-image: radial-gradient(rgba(15, 23, 42, 0.085) 1.15px, transparent 1.15px);
-  background-size: 24px 24px;
-  mask-image: radial-gradient(ellipse at 50% 62%, black 22%, transparent 72%);
-  -webkit-mask-image: radial-gradient(ellipse at 50% 62%, black 22%, transparent 72%);
-  pointer-events: none;
-  z-index: 0;
+  display: none;
 }
 
 .roadmap-ribbon-stage {

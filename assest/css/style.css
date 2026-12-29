@@ -5005,7 +5005,7 @@ div[id] {
    ========================================================================== */
 .tm-footer {
   position: relative;
-  background: linear-gradient(180deg, #fdf4f5 0%, #f8fafc 55%, #f1f5f9 100%);
+  background: linear-gradient(180deg, #f8fafc 0%, #f1f5f9 100%);
   color: #475569;
   padding: 58px 0 0;
   border-top: none;
@@ -5018,8 +5018,8 @@ div[id] {
   top: 0;
   left: 6%;
   right: 6%;
-  height: 2px;
-  background: linear-gradient(90deg, transparent 0%, rgba(229, 25, 42, 0.2) 22%, rgba(229, 25, 42, 0.55) 50%, rgba(229, 25, 42, 0.2) 78%, transparent 100%);
+  height: 1.5px;
+  background: linear-gradient(90deg, transparent 0%, rgba(15, 23, 42, 0.12) 24%, rgba(15, 23, 42, 0.22) 50%, rgba(15, 23, 42, 0.12) 76%, transparent 100%);
   pointer-events: none;
 }
 
