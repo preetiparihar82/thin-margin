@@ -8479,11 +8479,13 @@ div[id] {
   letter-spacing: 0.08em;
 }
 
-/* Split-Stage Interactive Showcase (No Top Red Line) */
+/* Split-Stage Interactive Showcase (Clean Light Theme) */
 .industry-solutions-section {
   padding: 72px 0;
-  background: #0b1324;
-  color: #ffffff;
+  background: #f8fafc;
+  color: #0f172a;
+  border-top: 1px solid #e2e8f0;
+  border-bottom: 1px solid #e2e8f0;
 }
 
 .industry-section-head {
@@ -8495,14 +8497,14 @@ div[id] {
   font-family: var(--font-heading);
   font-size: clamp(26px, 2.6vw, 36px);
   font-weight: 800;
-  color: #ffffff;
+  color: #0f172a;
   margin: 8px 0 10px;
 }
 
 .industry-section-head p {
   font-size: 16px;
   line-height: 1.72;
-  color: #cbd5e1;
+  color: #475569;
   margin: 0;
 }
 
@@ -8522,8 +8524,8 @@ div[id] {
 .industry-stage-tab {
   width: 100%;
   appearance: none;
-  border: 1px solid rgba(255, 255, 255, 0.12);
-  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid #e2e8f0;
+  background: #ffffff;
   border-radius: 16px;
   padding: 18px 20px;
   display: flex;
@@ -8532,18 +8534,20 @@ div[id] {
   gap: 14px;
   text-align: left;
   cursor: pointer;
-  color: #e2e8f0;
-  transition: background-color 0.2s ease, border-color 0.2s ease;
+  color: #334155;
+  transition: background-color 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
 }
 
 .industry-stage-tab:hover {
-  background: rgba(255, 255, 255, 0.08);
+  border-color: #cbd5e1;
+  box-shadow: 0 8px 20px rgba(15, 23, 42, 0.04);
 }
 
 .industry-stage-tab.is-active {
   background: #ffffff;
-  border-color: #ffffff;
+  border-color: #e5192a;
   color: #0f172a;
+  box-shadow: 0 12px 28px rgba(229, 25, 42, 0.08);
 }
 
 .industry-stage-tab-left {
@@ -8556,8 +8560,8 @@ div[id] {
   width: 36px;
   height: 36px;
   border-radius: 10px;
-  background: rgba(229, 25, 42, 0.18);
-  color: #fda4af;
+  background: #f1f5f9;
+  color: #475569;
   font-family: var(--font-heading);
   font-size: 13px;
   font-weight: 800;
@@ -8584,13 +8588,14 @@ div[id] {
 .industry-stage-panel {
   background: #ffffff;
   color: #0f172a;
+  border: 1px solid #e2e8f0;
   border-radius: 22px;
   padding: 34px 34px 30px;
   display: flex;
   flex-direction: column;
   justify-content: space-between;
   gap: 20px;
-  box-shadow: 0 24px 54px rgba(0, 0, 0, 0.26);
+  box-shadow: 0 18px 42px rgba(15, 23, 42, 0.06);
 }
 
 .industry-stage-kicker {
@@ -8642,22 +8647,22 @@ div[id] {
   font-size: 12px;
 }
 
-/* Minimalist Architectural Hairline Numbers Band */
+/* Executive KPI Grid (Clean Light Business Cards) */
 .industry-numbers-section {
   padding: 72px 0;
-  background: #f8fafc;
+  background: #ffffff;
   border-bottom: 1px solid #e2e8f0;
 }
 
 .industry-numbers-head {
   text-align: center;
-  max-width: 680px;
+  max-width: 780px;
   margin: 0 auto 42px;
 }
 
 .industry-numbers-head h2 {
   font-family: var(--font-heading);
-  font-size: clamp(26px, 2.6vw, 36px);
+  font-size: clamp(26px, 2.6vw, 34px);
   font-weight: 800;
   color: #0f172a;
   margin: 8px 0 8px;
@@ -8672,27 +8677,27 @@ div[id] {
 .industry-numbers-grid {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 1px;
-  background: #e2e8f0;
-  border: 1px solid #e2e8f0;
-  border-radius: 20px;
-  overflow: hidden;
+  gap: 20px;
 }
 
 .industry-num-card {
-  background: #ffffff;
-  padding: 32px 28px;
-  text-align: left;
+  background: #f8fafc;
+  border: 1px solid #e2e8f0;
+  border-radius: 18px;
+  padding: 28px 26px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 10px;
 }
 
 .industry-num-card strong {
   display: block;
   font-family: var(--font-heading);
-  font-size: clamp(32px, 3.2vw, 44px);
+  font-size: clamp(32px, 3vw, 42px);
   font-weight: 900;
   color: #0f172a;
   line-height: 1.05;
-  margin-bottom: 10px;
 }
 
 .industry-num-card span {
