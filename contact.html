@@ -260,12 +260,12 @@
         <div class="talk-form-pane">
           <div class="talk-form-header">
             <div class="talk-form-title-row">
-              <h3>Send Us a Message</h3>
+              <h3 class="talk-form-title">Send Us a Message</h3>
             </div>
-            <p>All enquiries are delivered directly to <strong>info@thinmargin.in</strong>.</p>
+            <p class="talk-form-sub">All enquiries are delivered directly to <strong>info@thinmargin.in</strong></p>
           </div>
 
-          <form class="talk-contact-form" id="contactSectionForm">
+          <form class="talk-main-form" id="contactSectionForm">
             <div class="talk-form-field">
               <input type="text" id="cName" name="name" required placeholder="Your Full Name *">
             </div>
@@ -294,21 +294,28 @@
               </select>
             </div>
             <div class="talk-form-field">
-              <textarea id="cMsg" name="message" rows="3" required placeholder="Tell us about your project site, timeline, or enquiry..."></textarea>
+              <textarea id="cMessage" name="message" rows="3" required placeholder="Tell us about your project site, timeline, or enquiry..."></textarea>
             </div>
 
-            <label class="talk-consent-label">
-              <input type="checkbox" required checked>
-              <span>I hereby consent to receive operational communications, subject to the <a href="terms-and-conditions.html">Terms &amp; Conditions</a> and <a href="privacy-policy.html">Privacy Policy</a>.</span>
-            </label>
+            <div class="talk-consent-row">
+              <input type="checkbox" id="cConsent" name="consent" required checked>
+              <label for="cConsent" class="talk-consent-text">
+                I hereby consent to receive operational communications, subject to the <a href="terms-and-conditions.html">Terms &amp; Conditions</a> and <a href="privacy-policy.html">Privacy Policy</a>.
+              </label>
+            </div>
 
             <div class="talk-action-row">
-              <button type="submit" class="airplane-submit-btn" id="contactSubmitBtn">
+              <div class="talk-form-status" id="contactSectionStatus" aria-live="polite"></div>
+
+              <button type="submit" class="airplane-submit-btn" id="airplaneSubmitBtn" aria-label="Submit inquiry">
                 <span class="btn-text">Submit Message</span>
-                <span class="plane-icon"><i class="fa-solid fa-paper-plane"></i></span>
+                <span class="airplane-flight-track" aria-hidden="true">
+                  <i class="fa-solid fa-paper-plane airplane-icon"></i>
+                  <span class="airplane-contrail"></span>
+                  <span class="airplane-smoke"></span>
+                </span>
               </button>
             </div>
-            <div id="contactFormStatus" class="contact-form-status" aria-live="polite"></div>
           </form>
         </div>
       </div>
