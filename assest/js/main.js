@@ -671,9 +671,11 @@ function initThinMargin() {
       document.body.classList.remove('mobile-nav-lock');
     }
     switchDrawerTab(tabName || 'enquiry');
+    const drawerSelect = document.getElementById('enquiryServiceTopic');
+    if (drawerSelect) {
+      drawerSelect.value = enquiryTopic || '';
+    }
     if (enquiryTopic) {
-      const drawerSelect = document.getElementById('enquiryServiceTopic');
-      if (drawerSelect) drawerSelect.value = enquiryTopic;
       const contactSelect = document.getElementById('cEnquiry');
       if (contactSelect) contactSelect.value = enquiryTopic;
     }
@@ -698,7 +700,10 @@ function initThinMargin() {
     btn.addEventListener('click', (e) => {
       e.preventDefault();
       const targetTab = btn.getAttribute('data-drawer-tab') || (btn.classList.contains('btn-hero-secondary') ? 'consultation' : 'enquiry');
-      const enquiryTopic = btn.getAttribute('data-enquiry-topic') || '';
+      let enquiryTopic = btn.getAttribute('data-enquiry-topic') || '';
+      if (!enquiryTopic && /audit/i.test(btn.textContent || '')) {
+        enquiryTopic = 'Book Audit';
+      }
       openDrawer(targetTab, enquiryTopic);
     });
   });

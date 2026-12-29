@@ -6348,13 +6348,23 @@ div[id] {
   .side-drawer-form .form-row,
   .consult-modal-form .form-row {
     display: grid !important;
-    grid-template-columns: 1fr 1fr !important;
-    gap: 8px !important;
+    grid-template-columns: 1fr !important;
+    gap: 10px !important;
   }
 
   .side-drawer-form .form-group,
   .consult-modal-form .form-group {
-    margin-bottom: 6px !important;
+    margin-bottom: 8px !important;
+    min-width: 0 !important;
+  }
+
+  .side-drawer-form input,
+  .side-drawer-form select,
+  .side-drawer-form textarea,
+  .side-drawer-submit-btn {
+    width: 100% !important;
+    box-sizing: border-box !important;
+    font-size: 13.5px !important;
   }
 
   .side-drawer-form label,
