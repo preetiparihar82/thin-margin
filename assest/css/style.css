@@ -5222,7 +5222,8 @@ div[id] {
 
 .footer-legal {
   display: flex;
-  gap: 18px;
+  gap: 20px;
+  padding-right: 84px;
 }
 
 .footer-legal a {
