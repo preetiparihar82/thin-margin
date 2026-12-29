@@ -1,0 +1,631 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta http-equiv="X-UA-Compatible" content="ie=edge">
+  <title>Operational Insight | Thin Margin — Ground Operations &amp; Supply Chain</title>
+  <meta name="description" content="Read full operational playbooks from Thin Margin on port demurrage prevention, solar laydown geotagging, SAP S/4HANA MIGO sync, and compliant scrap recovery.">
+  <meta name="robots" content="index, follow">
+  <link rel="canonical" href="https://thinmargin.in/blog-detail.html">
+
+  <!-- Favicon -->
+  <link rel="icon" type="image/jpeg" href="assest/images/thin_margin_favicon.jpeg">
+  <link rel="shortcut icon" type="image/jpeg" href="assest/images/thin_margin_favicon.jpeg">
+  <link rel="apple-touch-icon" href="assest/images/thin_margin_favicon.jpeg">
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Alex+Brush&family=Allerta+Stencil&family=Big+Shoulders+Stencil+Display:wght@700;800;900&family=Caveat:wght@500;600;700&family=Inter:wght@400;500;600;700&family=Manrope:wght@500;600;700;800&family=Montserrat:wght@500;600;700;800;900&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Saira+Stencil+One&family=Sirin+Stencil&display=swap" rel="stylesheet">
+
+  <!-- Font Awesome 6 Icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" crossorigin="anonymous" referrerpolicy="no-referrer" />
+
+  <!-- Shared Stylesheets -->
+  <link rel="stylesheet" href="assest/css/style.css?v=231.0">
+  <link rel="stylesheet" href="assest/css/about.css?v=116.0">
+  <link rel="stylesheet" href="assest/css/services.css?v=49.0">
+  <link rel="stylesheet" href="assest/css/service-detail.css?v=47.0">
+</head>
+<body class="tm-body about-page-body">
+
+  <!-- 1. TOPBAR -->
+  <div class="tm-topbar">
+    <div class="tm-container topbar-flex">
+      <div class="topbar-left">
+        <div class="topbar-item">
+          <i class="fa-solid fa-location-dot"></i>
+          <span>131- Riddhi Siddhi Nagar 1, Revenue Village, Kunhari, Kota - 324001</span>
+        </div>
+        <div class="topbar-item">
+          <i class="fa-solid fa-shield-halved"></i>
+          <span>24/7 Warehouse Operations &amp; SAP-Integrated Management</span>
+        </div>
+      </div>
+      <div class="topbar-right">
+        <a href="mailto:info@thinmargin.in" class="topbar-link">
+          <i class="fa-solid fa-envelope"></i>
+          <span>info@thinmargin.in</span>
+        </a>
+        <a href="https://wa.me/919558035477?text=Hello%20Thin%20Margin%20Team" class="topbar-link" target="_blank" rel="noopener noreferrer">
+          <i class="fa-brands fa-whatsapp" style="color: #25D366;"></i>
+          <span>+91 95580 35477</span>
+        </a>
+      </div>
+    </div>
+  </div>
+
+  <!-- 2. STICKY HEADER & NAVIGATION -->
+  <header class="tm-header" id="siteHeader">
+    <div class="tm-container header-flex">
+      <a href="index.html" class="tm-logo" aria-label="Thin Margin Home">
+        <img src="assest/images/thin_margin_logo_tight.png" alt="Thin Margin Logo" class="brand-logo-img" onerror="this.src='assest/images/thin_margin_logo.png'" decoding="async">
+      </a>
+
+      <nav class="tm-nav" aria-label="Primary Navigation">
+        <ul class="tm-nav-list">
+          <li class="nav-item">
+            <a href="index.html" class="nav-link">HOME</a>
+          </li>
+          <li class="nav-item">
+            <a href="about.html" class="nav-link">ABOUT US</a>
+          </li>
+          <li class="nav-item has-dropdown">
+            <a href="services.html" class="nav-link">
+              <span>SERVICES</span>
+              <i class="fa-solid fa-chevron-down nav-arrow"></i>
+            </a>
+            <div class="tm-dropdown-panel">
+              <a href="warehouse-stores-management.html" class="dropdown-item">
+                <i class="fa-solid fa-warehouse"></i>
+                <div>
+                  <div class="dropdown-title">Warehouse &amp; Stores Management</div>
+                  <div class="dropdown-sub">Laydown yards &amp; RFID tracking</div>
+                </div>
+              </a>
+              <a href="material-inventory-management.html" class="dropdown-item">
+                <i class="fa-solid fa-boxes-stacked"></i>
+                <div>
+                  <div class="dropdown-title">Material &amp; Inventory Management</div>
+                  <div class="dropdown-sub">Zero-variance reconciliation</div>
+                </div>
+              </a>
+              <a href="logistics-supply-chain.html" class="dropdown-item">
+                <i class="fa-solid fa-truck-fast"></i>
+                <div>
+                  <div class="dropdown-title">Logistics &amp; Supply Chain</div>
+                  <div class="dropdown-sub">24-hr port decantation &amp; transit</div>
+                </div>
+              </a>
+              <a href="manpower-supply.html" class="dropdown-item">
+                <i class="fa-solid fa-users-gear"></i>
+                <div>
+                  <div class="dropdown-title">Manpower Supply</div>
+                  <div class="dropdown-sub">Skilled storekeepers, riggers &amp; site crews</div>
+                </div>
+              </a>
+              <a href="sap-erp-solutions.html" class="dropdown-item">
+                <i class="fa-solid fa-microchip"></i>
+                <div>
+                  <div class="dropdown-title">SAP / ERP Solutions</div>
+                  <div class="dropdown-sub">Live S/4HANA MIGO &amp; GRN sync</div>
+                </div>
+              </a>
+              <a href="ehs-compliance.html" class="dropdown-item">
+                <i class="fa-solid fa-shield-halved"></i>
+                <div>
+                  <div class="dropdown-title">EHS &amp; Compliance</div>
+                  <div class="dropdown-sub">ISO 45001 &amp; zero-LTI site safety</div>
+                </div>
+              </a>
+              <a href="asset-facility-management.html" class="dropdown-item">
+                <i class="fa-solid fa-building-shield"></i>
+                <div>
+                  <div class="dropdown-title">Asset &amp; Facility Management</div>
+                  <div class="dropdown-sub">5S yard &amp; OEM preservation</div>
+                </div>
+              </a>
+              <a href="exim-port-operations.html" class="dropdown-item">
+                <i class="fa-solid fa-ship"></i>
+                <div>
+                  <div class="dropdown-title">Exim &amp; Port Operations</div>
+                  <div class="dropdown-sub">Bonded clearance &amp; CFS ops</div>
+                </div>
+              </a>
+              <a href="scrap-management.html" class="dropdown-item">
+                <i class="fa-solid fa-recycle"></i>
+                <div>
+                  <div class="dropdown-title">Scrap Management</div>
+                  <div class="dropdown-sub">Salvage sorting, weighing &amp; compliant disposal</div>
+                </div>
+              </a>
+            </div>
+          </li>
+          <li class="nav-item">
+            <a href="blogs.html" class="nav-link active">BLOGS</a>
+          </li>
+          <li class="nav-item">
+            <a href="join-us.html" class="nav-link">JOIN US</a>
+          </li>
+          <li class="nav-item mobile-only-nav-item">
+            <a href="contact.html" class="mobile-menu-cta-btn">
+              <span>CONTACT US</span>
+              <i class="fa-solid fa-arrow-right"></i>
+            </a>
+          </li>
+        </ul>
+      </nav>
+
+      <div class="header-actions">
+        <a href="contact.html" class="btn-custom btn-nav-cta">
+          <span class="btn-text">CONTACT US</span>
+          <span class="btn-circle-badge"><i class="fa-solid fa-arrow-right"></i></span>
+        </a>
+        <button type="button" class="nav-user-login-btn js-open-mail-login" aria-label="Business Mail Login" title="Business Mail Login">
+          <i class="fa-solid fa-user"></i>
+        </button>
+        <button type="button" class="mobile-nav-toggle" id="mobileToggle" aria-label="Toggle navigation">
+          <span></span>
+          <span></span>
+          <span></span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- 3. ARTICLE DETAIL & RANDOM RECOMMENDATIONS -->
+  <section class="blog-detail-section">
+    <div class="tm-container">
+
+      <div class="blog-detail-topbar">
+        <nav class="blog-detail-breadcrumb" aria-label="Breadcrumb">
+          <a href="index.html">Home</a>
+          <span aria-hidden="true">/</span>
+          <a href="blogs.html">Blogs &amp; Insights</a>
+          <span aria-hidden="true">/</span>
+          <span id="detailBreadcrumbCat">Operational Insight</span>
+        </nav>
+        <a href="blogs.html" class="blogs-admin-link" style="padding:7px 14px;font-size:12.5px;">
+          <i class="fa-solid fa-arrow-left"></i> Back to All Insights
+        </a>
+      </div>
+
+      <article class="blog-detail-article">
+        <header class="blog-detail-header">
+          <span class="blog-cat" id="detailCat">Port Demurrage</span>
+          <h1 class="blog-detail-title" id="detailTitle">Loading Operational Insight...</h1>
+          <div class="blog-detail-meta" id="detailMeta"></div>
+        </header>
+
+        <img id="detailImg" src="assest/images/hero_indian_warehouse.webp" alt="Thin Margin Operational Insight" class="blog-detail-cover">
+
+        <p class="blog-detail-lead" id="detailLead"></p>
+
+        <div class="blog-detail-body" id="detailBody"></div>
+
+        <div class="blog-detail-footer-bar">
+          <a href="blogs.html" class="blog-read-more-btn" style="margin-top:0;text-decoration:none;">
+            <i class="fa-solid fa-arrow-left"></i> Explore All Playbooks
+          </a>
+          <a href="contact.html" class="btn-custom" style="padding:8px 10px 8px 18px;font-size:12px;gap:10px;">
+            <span class="btn-text">SCHEDULE SITE AUDIT</span>
+            <span class="btn-circle-badge" style="width:28px;height:28px;font-size:12px;"><i class="fa-solid fa-arrow-right"></i></span>
+          </a>
+        </div>
+      </article>
+
+      <!-- More 3 Random Recommendations -->
+      <div class="blog-detail-recs">
+        <div class="blog-detail-recs-head">
+          <div>
+            <span class="blog-cat">MORE PLAYBOOKS</span>
+            <h2>Recommended Operational Insights</h2>
+          </div>
+          <a href="blogs.html" class="blog-read-more-btn" style="margin-top:0;text-decoration:none;">
+            View All Insights <i class="fa-solid fa-arrow-right"></i>
+          </a>
+        </div>
+        <div class="blogs-page-grid" id="blogRecsGrid"></div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- 4. SHARED FOOTER -->
+  <footer class="tm-footer" id="siteFooter">
+    <div class="tm-container">
+      <div class="footer-grid-4">
+        <div class="footer-brand-col">
+          <a href="index.html" class="footer-brand-logo">
+            <img src="assest/images/thin_margin_logo_tight.png?v=4" alt="Thin Margin Logo" onerror="this.src='assest/images/thin_margin_logo.png?v=4'" decoding="async">
+          </a>
+          <p class="footer-desc-text">
+            The Thin Margin provides institutional-grade Material Management, Laydown Yard Stewardship, and Port Demurrage Shields for large-scale infrastructure projects across India and abroad.
+          </p>
+          <div class="footer-social-row">
+            <a href="https://linkedin.com" target="_blank" rel="noopener noreferrer" class="social-circle linkedin" aria-label="LinkedIn"><i class="fa-brands fa-linkedin-in"></i></a>
+            <a href="https://twitter.com" target="_blank" rel="noopener noreferrer" class="social-circle twitter" aria-label="X / Twitter"><i class="fa-brands fa-x-twitter"></i></a>
+            <a href="https://facebook.com" target="_blank" rel="noopener noreferrer" class="social-circle facebook" aria-label="Facebook"><i class="fa-brands fa-facebook-f"></i></a>
+            <a href="https://instagram.com" target="_blank" rel="noopener noreferrer" class="social-circle instagram" aria-label="Instagram"><i class="fa-brands fa-instagram"></i></a>
+            <a href="https://wa.me/919558035477" target="_blank" rel="noopener noreferrer" class="social-circle whatsapp" aria-label="WhatsApp"><i class="fa-brands fa-whatsapp"></i></a>
+          </div>
+        </div>
+
+        <div class="footer-col">
+          <h4 class="footer-title">Quick Links</h4>
+          <ul class="footer-links">
+            <li><a href="warehouse-stores-management.html">Warehouse &amp; Stores Management</a></li>
+            <li><a href="material-inventory-management.html">Material &amp; Inventory Management</a></li>
+            <li><a href="logistics-supply-chain.html">Logistics &amp; Supply Chain</a></li>
+            <li><a href="privacy-policy.html">Privacy Policy</a></li>
+            <li><a href="terms-and-conditions.html">Terms &amp; Conditions</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-col footer-contact-col">
+          <h4 class="footer-title">Contact</h4>
+          <div class="footer-contact-item">
+            <i class="fa-solid fa-location-dot"></i>
+            <span>131- Riddhi Siddhi Nagar 1, Revenue Village, Kunhari,<br>Kota - 324001</span>
+          </div>
+          <div class="footer-contact-item">
+            <i class="fa-solid fa-phone"></i>
+            <a href="tel:+919558035477">+91 95580 35477</a> / <a href="tel:+918094002542">+91 80940 02542</a>
+          </div>
+          <div class="footer-contact-item">
+            <i class="fa-solid fa-envelope"></i>
+            <a href="mailto:info@thinmargin.in">info@thinmargin.in</a>
+          </div>
+          <div class="footer-btn-wrap">
+            <a href="#contact" class="footer-cta-btn open-consult-modal">
+              <span class="btn-text">SCHEDULE SITE AUDIT</span>
+              <span class="btn-circle-badge"><i class="fa-solid fa-arrow-right"></i></span>
+            </a>
+          </div>
+        </div>
+      </div>
+
+      <div class="footer-bottom-row">
+        <div>&copy; 2026 <strong>Thin Margin</strong>. All Rights Reserved. Engineered for Capital Infrastructure.</div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- RIGHT-EDGE STICKY ACTION TABS -->
+  <div class="sticky-side-bar" id="stickySideBar">
+    <button type="button" class="side-tab-btn side-tab-enquiry open-consult-modal" data-drawer-tab="enquiry" aria-label="Service Enquiry">
+      <i class="fa-solid fa-clipboard-list"></i>
+      <span>Service Enquiry</span>
+    </button>
+    <button type="button" class="side-tab-btn side-tab-consult open-consult-modal" data-drawer-tab="consultation" aria-label="Free Consultation">
+      <i class="fa-solid fa-calendar-check"></i>
+      <span>Free Consultation</span>
+    </button>
+  </div>
+
+  <!-- CONSULTATION / ENQUIRY MODAL -->
+  <div class="consult-modal-backdrop" id="consultModal" aria-hidden="true">
+    <div class="consult-modal-container side-drawer-container" role="dialog" aria-modal="true" aria-label="Contact Thin Margin">
+      <div class="side-drawer-header">
+        <span class="section-kicker-pill" style="margin-bottom: 0;">GET IN TOUCH</span>
+        <button type="button" class="side-drawer-close" id="closeConsultModal" aria-label="Close dialog">
+          <i class="fa-solid fa-xmark"></i>
+        </button>
+      </div>
+
+      <div class="drawer-tabs-nav">
+        <button type="button" class="drawer-tab-btn active" data-tab="enquiry" id="tabBtnEnquiry">
+          <i class="fa-solid fa-clipboard-list"></i> Enquiry Form
+        </button>
+        <button type="button" class="drawer-tab-btn" data-tab="consultation" id="tabBtnConsultation">
+          <i class="fa-solid fa-calendar-check"></i> Free Consultation
+        </button>
+      </div>
+
+      <div class="drawer-tab-panes">
+        <div class="drawer-tab-pane active" id="paneEnquiry">
+          <h3 class="drawer-pane-title">Quick Service Enquiry</h3>
+          <p class="drawer-pane-sub">Share your requirement. Our team responds within 24 hours.</p>
+          <form class="side-drawer-form" id="enquiryForm">
+            <div class="form-row">
+              <div class="form-group">
+                <label for="enquiryName">Name *</label>
+                <input type="text" id="enquiryName" name="name" required placeholder="Enter your name">
+              </div>
+              <div class="form-group">
+                <label for="enquiryEmail">Email Id *</label>
+                <input type="email" id="enquiryEmail" name="email_id" required placeholder="Enter email id">
+              </div>
+            </div>
+            <div class="form-row">
+              <div class="form-group">
+                <label for="enquiryPhone">Phone Number *</label>
+                <input type="tel" id="enquiryPhone" name="phone_number" required placeholder="Enter your phone number">
+              </div>
+              <div class="form-group">
+                <label for="enquiryServiceTopic">Service Enquiry *</label>
+                <select id="enquiryServiceTopic" name="service_enquiry" required>
+                  <option value="" disabled selected>&mdash; Select Service Enquiry &mdash;</option>
+                  <option value="Warehouse & Stores Management">Warehouse &amp; Stores Management</option>
+                  <option value="Book Audit">Book Audit</option>
+                  <option value="Material & Inventory Management">Material &amp; Inventory Management</option>
+                  <option value="Logistics & Supply Chain">Logistics &amp; Supply Chain</option>
+                  <option value="Manpower Supply">Manpower Supply</option>
+                  <option value="SAP / ERP Solutions">SAP / ERP Solutions</option>
+                  <option value="EHS & Compliance">EHS &amp; Compliance</option>
+                  <option value="Asset & Facility Management">Asset &amp; Facility Management</option>
+                  <option value="EXIM & Port Operations">EXIM &amp; Port Operations</option>
+                  <option value="Scrap Management">Scrap Management</option>
+                </select>
+              </div>
+            </div>
+            <div class="form-group">
+              <label for="enquiryMessage">Message *</label>
+              <textarea id="enquiryMessage" name="message" rows="2" required placeholder="Enter your message"></textarea>
+            </div>
+            <button type="submit" class="side-drawer-submit-btn">
+              <span>SUBMIT ENQUIRY</span>
+              <i class="fa-solid fa-arrow-right"></i>
+            </button>
+          </form>
+        </div>
+
+        <div class="drawer-tab-pane" id="paneConsultation">
+          <h3 class="drawer-pane-title">Free Consultation</h3>
+          <p class="drawer-pane-sub">Book a 1-on-1 review with our operations experts.</p>
+          <form class="side-drawer-form" id="consultationForm">
+            <div class="form-row">
+              <div class="form-group">
+                <label for="consultName">Name *</label>
+                <input type="text" id="consultName" name="name" required placeholder="Enter your name">
+              </div>
+              <div class="form-group">
+                <label for="consultEmail">Email Id *</label>
+                <input type="email" id="consultEmail" name="email_id" required placeholder="Enter email id">
+              </div>
+            </div>
+            <div class="form-row">
+              <div class="form-group">
+                <label for="consultPhone">Phone Number *</label>
+                <input type="tel" id="consultPhone" name="phone_number" required placeholder="Enter your phone number">
+              </div>
+              <div class="form-group">
+                <label for="consultService">Select Service *</label>
+                <select id="consultService" name="service" required>
+                  <option value="" disabled selected>&mdash; Select Service &mdash;</option>
+                  <option value="Warehouse & Stores Management">Warehouse &amp; Stores Management</option>
+                  <option value="Book Audit">Book Audit</option>
+                  <option value="Material & Inventory Management">Material &amp; Inventory Management</option>
+                  <option value="Logistics & Supply Chain">Logistics &amp; Supply Chain</option>
+                  <option value="Manpower Supply">Manpower Supply</option>
+                  <option value="SAP / ERP Solutions">SAP / ERP Solutions</option>
+                  <option value="EHS & Compliance">EHS &amp; Compliance</option>
+                  <option value="Asset & Facility Management">Asset &amp; Facility Management</option>
+                  <option value="EXIM & Port Operations">EXIM &amp; Port Operations</option>
+                  <option value="Scrap Management">Scrap Management</option>
+                </select>
+              </div>
+            </div>
+            <div class="form-row">
+              <div class="form-group">
+                <label for="consultDate">Preferred Date *</label>
+                <input type="date" id="consultDate" name="meeting_date" required>
+              </div>
+              <div class="form-group">
+                <label for="consultTime">Time Slot *</label>
+                <select id="consultTime" name="meeting_time" required>
+                  <option value="">Select time slot...</option>
+                  <option value="10:00 AM - 12:00 PM">10:00 AM - 12:00 PM</option>
+                  <option value="12:00 PM - 02:00 PM">12:00 PM - 02:00 PM</option>
+                  <option value="02:00 PM - 04:00 PM">02:00 PM - 04:00 PM</option>
+                  <option value="04:00 PM - 06:00 PM">04:00 PM - 06:00 PM</option>
+                  <option value="06:00 PM - 08:00 PM">06:00 PM - 08:00 PM</option>
+                </select>
+              </div>
+            </div>
+            <div class="form-group">
+              <label for="consultBrief">Project Brief</label>
+              <textarea id="consultBrief" name="project_brief" rows="2" placeholder="Briefly describe your warehouse or store requirement..."></textarea>
+            </div>
+            <button type="submit" class="side-drawer-submit-btn">
+              <span>BOOK FREE CONSULTATION</span>
+              <i class="fa-solid fa-calendar-check"></i>
+            </button>
+          </form>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="floating-whatsapp-wrap" id="whatsappWrap">
+    <a href="https://wa.me/919558035477?text=Hello%20Thin%20Margin%20Team,%20I%20would%20like%20to%20discuss%20your%20services."
+       class="floating-whatsapp-btn"
+       id="floatingWhatsappBtn"
+       target="_blank"
+       rel="noopener noreferrer"
+       aria-label="Chat with Thin Margin on WhatsApp">
+      <i class="fa-brands fa-whatsapp"></i>
+      <span class="whatsapp-ping"></span>
+    </a>
+  </div>
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
+  <script src="assest/js/main.js?v=145.0"></script>
+  <script src="assest/js/cms-sync.js?v=1.0" defer></script>
+  <script>
+    (() => {
+      const defaultPosts = [
+        {
+          id: 'featured-port',
+          category: 'Port Demurrage',
+          dateBadge: 'NOV 2026',
+          readTime: '5 min read',
+          author: 'Thin Margin Port Ops Desk',
+          image: 'assest/images/hero_indian_warehouse.webp',
+          title: 'Eliminating Port Demurrage: The 24-Hour Decantation Mandate at Mundra & Kandla',
+          snippet: 'How proactive shipping line coordination, customs-bonded off-dock staging, and 24-hour container de-stuffing prevent compounding detention penalties.',
+          content: 'Across utility-scale solar and wind projects importing modules, inverters, and transformers through Mundra, Kandla, and JNPT, port demurrage and container detention silently consume 3% to 6% of logistics budgets.\n\nThin Margin enforces a strict 24-Hour Decantation Mandate:\n1. Pre-arrival customs & CFS slot synchronization 72 hours before vessel berthing.\n2. Dedicated off-dock bonded staging yards equipped with calibrated hydras and reach-stackers.\n3. Live barcode/RFID pallet scanning at de-stuffing so every serial number enters SAP MIGO before the trailer leaves port limits.\n4. Automated empty-container return tracking to close shipping-line free-time windows with zero slippage.'
+        },
+        {
+          id: 'laydown-geotag',
+          category: 'Laydown Architecture',
+          dateBadge: 'OCT 2026',
+          readTime: '4 min read',
+          author: 'Thin Margin Engineering',
+          image: 'assest/images/hero_indian_yard_team.webp',
+          title: 'Sub-Meter Laydown Geotagging: Managing 1,000+ Acre Solar & Power Corridors',
+          snippet: 'Using GPS spatial grid indexing and FIFO bin discipline to eradicate misplaced capital inventory and accelerate erection timelines.',
+          content: 'When capital equipment arrives across a 1,000-acre renewable park in Khavda or Bikaner, unmapped open yards quickly turn into bottlenecks for erection contractors.\n\nOur spatial laydown architecture divides open yards into numbered bays with sub-meter GPS coordinates, raised dunnage for moisture protection, and digital bin cards. Contractors receive kitted day-sets instead of searching through bulk stacks, cutting crane idle time by over 35%.'
+        },
+        {
+          id: 'sap-migo-sync',
+          category: 'SAP & Digital Twin',
+          dateBadge: 'SEP 2026',
+          readTime: '4 min read',
+          author: 'Thin Margin SAP Practice',
+          image: 'assest/images/hero_indian_erp_tablet.webp',
+          title: 'Zero-Variance Audits: Synchronizing On-Site MIGO Receipts Directly with S/4HANA',
+          snippet: 'Bridging the critical blindspot between physical gate passes, weighbridge slips, and corporate enterprise resource planning.',
+          content: 'Manual paper registers create a 7-to-14 day lag between physical receipt at site and corporate ERP visibility—leading to duplicate procurement and audit objections.\n\nBy embedding SAP S/4HANA MM floor executives directly at the warehouse gate, Thin Margin posts MIGO 101 inward receipts, 261 WBS issues, and contractor FIM reconciliations on the same shift, maintaining 99.98% book-to-bin accuracy.'
+        },
+        {
+          id: 'scrap-recovery',
+          category: 'Scrap & EHS',
+          dateBadge: 'AUG 2026',
+          readTime: '5 min read',
+          author: 'Thin Margin Salvage Team',
+          image: 'assest/images/career_team_pro.webp',
+          title: 'Weighbridge-Verified Scrap Recovery: Turning Project Salvage into Auditable Revenue',
+          snippet: 'How alloy-wise segregation, digital weighbridge integration, and PCB-compliant vendor disposal recover maximum value from EPC scrap.',
+          content: 'Mixed copper cables, structural steel offcuts, and damaged packaging often leak value when disposed of without grade-level segregation.\n\nOur Scrap Management protocol establishes fenced salvage zones, separates ferrous, copper, aluminum, and e-waste streams, captures tamper-proof weighbridge tickets, and executes transparent e-auction or authorized recycler handovers.'
+        },
+        {
+          id: 'fim-ledger',
+          category: 'SAP & Digital Twin',
+          dateBadge: 'JUL 2026',
+          readTime: '4 min read',
+          author: 'Thin Margin Audit Desk',
+          image: 'assest/images/port_container_decantation.webp',
+          title: 'Closing the Free-Issue Material (FIM) Loop with EPC Subcontractors',
+          snippet: 'Real-time contractor consumption tracking against Bill of Materials (BOM) norms to stop pilferage and excess drawdowns.',
+          content: 'Free-Issue Material issued to civil and electrical subcontractors frequently suffers from uncalibrated wastage and reconciliation disputes at project closeout.\n\nThin Margin maintains contractor-wise digital FIM ledgers linked to WBS work orders, enforcing return-of-surplus gates before progressive billing clearance.'
+        },
+        {
+          id: 'rigging-safety',
+          category: 'Scrap & EHS',
+          dateBadge: 'JUN 2026',
+          readTime: '4 min read',
+          author: 'Thin Margin EHS Council',
+          image: 'assest/images/mechanized_crane_rigging.webp',
+          title: 'Zero-LTI Laydown Yards: ISO 45001 Rigging & Heavy MHE Governance',
+          snippet: 'Daily load-chart verification, TPI sling color-coding, and pedestrian exclusion zones for safe crane operations in high-wind corridors.',
+          content: 'Heavy transformer, turbine blade, and BESS container handling demands disciplined rigging supervision.\n\nEvery Thin Margin yard enforces morning toolbox talks, third-party-inspected lifting gears, wind-speed cutoffs, and banksman signaling—delivering zero Lost Time Injuries across multi-gigawatt deployments.'
+        }
+      ];
+
+      const esc = (s) => String(s || '').replace(/[&<>"']/g, (m) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[m]));
+
+      const shuffle = (arr) => {
+        const copy = arr.slice();
+        for (let i = copy.length - 1; i > 0; i--) {
+          const j = Math.floor(Math.random() * (i + 1));
+          [copy[i], copy[j]] = [copy[j], copy[i]];
+        }
+        return copy;
+      };
+
+      const renderDetail = (posts) => {
+        const params = new URLSearchParams(window.location.search);
+        const requestedId = params.get('id') || '';
+        const post = posts.find((p) => String(p.id) === String(requestedId)) || posts[0];
+        if (!post) return;
+
+        document.title = `${post.seoTitle || post.title} | Thin Margin Insights`;
+        const metaDesc = document.querySelector('meta[name="description"]');
+        if (metaDesc && (post.seoDescription || post.snippet)) {
+          metaDesc.setAttribute('content', post.seoDescription || post.snippet);
+        }
+
+        document.getElementById('detailBreadcrumbCat').textContent = post.category || 'Operational Insight';
+        document.getElementById('detailCat').textContent = post.category || 'Supply Chain';
+        document.getElementById('detailTitle').textContent = post.title || '';
+        document.getElementById('detailMeta').innerHTML = `
+          <span>${esc(post.author || 'Thin Margin Operations Desk')}</span>
+          <span aria-hidden="true">|</span>
+          <span>${esc(post.readTime || '4 min read')}</span>
+          <span aria-hidden="true">|</span>
+          <span>${esc(post.dateBadge || 'NEW')}</span>
+        `;
+
+        const imgEl = document.getElementById('detailImg');
+        imgEl.src = post.image || 'assest/images/hero_indian_warehouse.webp';
+        imgEl.alt = post.title || 'Thin Margin Operational Insight';
+
+        const leadEl = document.getElementById('detailLead');
+        leadEl.textContent = post.snippet || '';
+        leadEl.style.display = post.snippet ? 'block' : 'none';
+
+        const bodyEl = document.getElementById('detailBody');
+        const paragraphs = String(post.content || post.snippet || '')
+          .split(/\n{2,}|\n/)
+          .map((line) => line.trim())
+          .filter(Boolean);
+        bodyEl.innerHTML = paragraphs.map((p) => `<p>${esc(p)}</p>`).join('');
+
+        // Render 3 random recommendations excluding current post
+        const others = posts.filter((p) => String(p.id) !== String(post.id));
+        const recs = shuffle(others).slice(0, 3);
+        const recsGrid = document.getElementById('blogRecsGrid');
+        recsGrid.innerHTML = recs.map((r) => `
+          <article class="blog-card img-flash-hover" data-blog-id="${esc(r.id)}" style="cursor:pointer;">
+            <div class="blog-media-wrap">
+              <img src="${esc(r.image || 'assest/images/hero_indian_warehouse.webp')}" alt="${esc(r.title)}" loading="lazy" decoding="async">
+            </div>
+            <div class="blog-body">
+              <div class="blog-meta-row">
+                <span class="blog-cat">${esc(r.category || 'Supply Chain')}</span>
+                <span class="blog-date-text">${esc(r.dateBadge || 'NEW')}</span>
+              </div>
+              <h3 class="blog-title"><a href="blog-detail.html?id=${encodeURIComponent(r.id)}">${esc(r.title)}</a></h3>
+              <p class="blog-snippet">${esc(r.snippet)}</p>
+              <a href="blog-detail.html?id=${encodeURIComponent(r.id)}" class="blog-read-more-btn" style="text-decoration:none;">
+                Read Article <i class="fa-solid fa-arrow-right"></i>
+              </a>
+            </div>
+          </article>
+        `).join('');
+
+        recsGrid.querySelectorAll('.blog-card').forEach((card) => {
+          card.addEventListener('click', (ev) => {
+            if (ev.target.closest('a')) return;
+            const id = card.getAttribute('data-blog-id');
+            if (id) window.location.href = `blog-detail.html?id=${encodeURIComponent(id)}`;
+          });
+        });
+      };
+
+      let initialPosts = defaultPosts.slice();
+      try {
+        const cached = JSON.parse(localStorage.getItem('tm_cms_blogs') || 'null');
+        if (Array.isArray(cached) && cached.length) {
+          const liveLocal = cached.filter((b) => (b.status || 'published') === 'published');
+          if (liveLocal.length) initialPosts = liveLocal;
+        }
+      } catch (_) {}
+
+      renderDetail(initialPosts);
+
+      fetch('api/admin-api.php?action=public_bundle')
+        .then((r) => (r.ok ? r.json() : null))
+        .then((data) => {
+          if (data && data.success && Array.isArray(data.blogs) && data.blogs.length) {
+            renderDetail(data.blogs);
+          }
+        })
+        .catch(() => {});
+    })();
+  </script>
+</body>
+</html>

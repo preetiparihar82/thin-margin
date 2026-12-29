@@ -46,7 +46,7 @@
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" crossorigin="anonymous" referrerpolicy="no-referrer" />
 
   <!-- Shared Stylesheets -->
-  <link rel="stylesheet" href="assest/css/style.css?v=230.0">
+  <link rel="stylesheet" href="assest/css/style.css?v=231.0">
   <link rel="stylesheet" href="assest/css/about.css?v=116.0">
   <link rel="stylesheet" href="assest/css/services.css?v=49.0">
   <link rel="stylesheet" href="assest/css/service-detail.css?v=47.0">
@@ -721,7 +721,7 @@
 
         grid.innerHTML = filtered.length
           ? filtered.map((p) => `
-              <article class="blog-card img-flash-hover" data-blog-id="${esc(p.id)}">
+              <article class="blog-card img-flash-hover" data-blog-id="${esc(p.id)}" style="cursor:pointer;">
                 <div class="blog-media-wrap">
                   <img src="${esc(p.image || 'assest/images/hero_indian_warehouse.webp')}" alt="${esc(p.title)}" loading="lazy" decoding="async">
                 </div>
@@ -730,23 +730,21 @@
                     <span class="blog-cat">${esc(p.category || 'Supply Chain')}</span>
                     <span class="blog-date-text">${esc(p.dateBadge || 'NEW')}</span>
                   </div>
-                  <h3 class="blog-title"><a href="#read" class="js-blog-open" data-blog-id="${esc(p.id)}">${esc(p.title)}</a></h3>
+                  <h3 class="blog-title"><a href="blog-detail.html?id=${encodeURIComponent(p.id)}" class="js-blog-open" data-blog-id="${esc(p.id)}">${esc(p.title)}</a></h3>
                   <p class="blog-snippet">${esc(p.snippet)}</p>
-                  <button type="button" class="blog-read-more-btn js-blog-open" data-blog-id="${esc(p.id)}">
+                  <a href="blog-detail.html?id=${encodeURIComponent(p.id)}" class="blog-read-more-btn js-blog-open" data-blog-id="${esc(p.id)}" style="text-decoration:none;">
                     Read Article <i class="fa-solid fa-arrow-right"></i>
-                  </button>
+                  </a>
                 </div>
               </article>
             `).join('')
           : '<div class="blogs-empty-state">No insights match your search. Try terms like <strong>port detention</strong>, <strong>solar yard</strong>, <strong>SAP MIGO</strong>, or <strong>scrap</strong>.</div>';
 
-        grid.querySelectorAll('.js-blog-open, .blog-card').forEach((el) => {
-          el.addEventListener('click', (ev) => {
-            ev.preventDefault();
-            ev.stopPropagation();
-            const id = el.getAttribute('data-blog-id') || el.closest('.blog-card')?.getAttribute('data-blog-id');
-            const found = activePosts.find((x) => String(x.id) === String(id));
-            openArticle(found);
+        grid.querySelectorAll('.blog-card').forEach((card) => {
+          card.addEventListener('click', (ev) => {
+            if (ev.target.closest('a')) return;
+            const id = card.getAttribute('data-blog-id');
+            if (id) window.location.href = `blog-detail.html?id=${encodeURIComponent(id)}`;
           });
         });
       };
@@ -766,7 +764,10 @@
       });
 
       document.querySelector('.js-read-featured')?.addEventListener('click', () => {
-        openArticle(activePosts[0] || defaultPosts[0]);
+        const featured = activePosts[0] || defaultPosts[0];
+        if (featured?.id) {
+          window.location.href = `blog-detail.html?id=${encodeURIComponent(featured.id)}`;
+        }
       });
 
       renderPosts();
