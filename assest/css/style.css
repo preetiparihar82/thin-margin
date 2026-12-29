@@ -4592,9 +4592,7 @@ div[id] {
 /* Integrated Map Frame (Increased Height for Maximum Geographic Clarity) */
 .talk-compact-map {
   width: 100%;
-  aspect-ratio: 16 / 9;
-  min-height: 170px;
-  height: auto;
+  height: 175px;
   border-radius: 10px;
   overflow: hidden;
   border: 1.5px solid rgba(255, 255, 255, 0.35);
@@ -6516,9 +6514,7 @@ div[id] {
   }
 
   .talk-compact-map {
-    aspect-ratio: 16 / 10;
-    min-height: 165px;
-    height: auto;
+    height: 190px;
   }
 
   .service-card {
