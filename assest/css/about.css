@@ -5,7 +5,10 @@
 /* 1. Architectural Breadcrumb Banner (Compact, Layered Depth + Three.js) */
 .about-hero-banner {
   position: relative;
-  padding: 54px 0 50px;
+  padding: 96px 0 92px;
+  min-height: 280px;
+  display: flex;
+  align-items: center;
   background-color: #0c0e12;
   overflow: hidden;
   color: #ffffff;
@@ -2538,7 +2541,8 @@
   }
 
   .about-hero-banner {
-    padding: 36px 0 34px;
+    padding: 64px 0 60px;
+    min-height: 210px;
   }
 
   .about-breadcrumb-pill {
