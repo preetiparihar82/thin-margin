@@ -8529,6 +8529,8 @@ div[id] {
 .legal-page-section {
   padding: 64px 0 72px;
   background: #f8fafc;
+  overflow-x: clip !important;
+  overflow-y: visible !important;
 }
 
 .legal-layout-grid {
