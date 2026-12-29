@@ -5011,8 +5011,9 @@ div[id] {
 
 .footer-desc-text {
   font-size: 14.5px;
+  font-weight: 500;
   line-height: 1.7;
-  color: #475569;
+  color: #1e293b;
   margin-bottom: 22px;
   max-width: 480px;
 }
@@ -5085,9 +5086,9 @@ div[id] {
 }
 
 .footer-links a {
-  font-size: 13.5px;
-  font-weight: 500;
-  color: #475569;
+  font-size: 14px;
+  font-weight: 600;
+  color: #1e293b;
   transition: color 0.2s ease, padding-left 0.2s ease;
 }
 
@@ -5211,11 +5212,13 @@ div[id] {
   padding: 22px 0 32px;
   display: flex;
   align-items: center;
-  justify-content: space-between;
+  justify-content: center;
+  text-align: center;
   flex-wrap: wrap;
   gap: 12px;
-  font-size: 13px;
-  color: #64748b;
+  font-size: 13.5px;
+  font-weight: 500;
+  color: #334155;
 }
 
 .footer-legal {
