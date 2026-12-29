@@ -23,7 +23,7 @@
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" crossorigin="anonymous" referrerpolicy="no-referrer" />
 
   <!-- Shared Stylesheets -->
-  <link rel="stylesheet" href="assest/css/style.css?v=238.0">
+  <link rel="stylesheet" href="assest/css/style.css?v=239.0">
   <link rel="stylesheet" href="assest/css/about.css?v=116.0">
   <link rel="stylesheet" href="assest/css/services.css?v=49.0">
   <link rel="stylesheet" href="assest/css/service-detail.css?v=48.0">
@@ -276,15 +276,17 @@
     </div>
   </section>
 
-  <!-- 6. OUR NUMBERS (MINIMAL ARCHITECTURAL GRID) -->
+  <!-- 6. OUR NUMBERS (MODERN EXECUTIVE KPI SHOWCASE) -->
   <section class="industry-numbers-section">
     <div class="tm-container">
-      <div class="industry-numbers-head">
-        <span class="industry-intro-kicker">OUR NUMBERS</span>
-        <h2>Commitment Measured in Every Milestone.</h2>
-        <p id="industryNumbersSub">Auditable SLA execution across heavy industrial plants, ports, and capital laydown yards.</p>
+      <div class="industry-numbers-layout">
+        <div class="industry-numbers-head">
+          <span class="industry-intro-kicker">OUR NUMBERS</span>
+          <h2>Commitment Measured in Every Milestone.</h2>
+          <p id="industryNumbersSub">Auditable SLA execution across heavy industrial plants, ports, and capital laydown yards.</p>
+        </div>
+        <div class="industry-numbers-grid" id="industryNumbersGrid"></div>
       </div>
-      <div class="industry-numbers-grid" id="industryNumbersGrid"></div>
     </div>
   </section>
 
@@ -587,44 +589,48 @@
         },
         'glass': {
           title: 'Glass',
-          tagline: 'Damage-Free Silica, Cullet & Float-Line Capital Spares Management',
+          tagline: 'Precision Batch-House, Furnace Rebuild & Float-Line Material Stewardship',
           heroBg: 'assest/images/why_choose_us_crystal.webp',
           introImg: 'assest/images/why_choose_us_crystal.webp',
-          introHeading: 'Contamination-Free Stores & Precision Handling for Float & Container Glass',
-          introP1: 'Continuous float glass furnaces and container lines cannot afford raw-batch contamination or critical spare shortages. Thin Margin engineers moisture-protected warehousing, covered dunnage, and real-time batch-house inventory control.',
-          introP2: 'From imported furnace refractories and tin-bath spares to precision MHE handling of fragile packaging and cullet recycling streams, our teams maintain clean-room 5S yard discipline.',
-          units: ['Float Glass Lines', 'Batch Houses', 'Annealing Lehrs', 'Tin Bath Units', 'Cullet Processing', 'Cold-End Packaging'],
+          introHeading: 'Contamination-Free Stores & Turnkey Rebuild Logistics for Glass Plants',
+          introP1: 'Continuous float, solar, and container glass lines require uninterrupted material readiness across batch houses, melting furnaces, tin baths, annealing lehrs, and cutting lines. Thin Margin delivers contamination-free warehousing, covered dunnage, and real-time SAP S/4HANA inventory control.',
+          introP2: 'From steel fabrication and refractory rebuild staging to double-skin chimney systems and live hot-repair logistics, our floor teams maintain clean-zone 5S discipline with zero production bottlenecks.',
+          units: ['Batch Houses', 'Melting Furnaces', 'Tin Bath & Lehr', 'Cutting Lines', 'Flue & Ducting', 'Steel Chimneys'],
           solutions: [
             {
-              title: 'Moisture-Controlled & Clean-Zone Warehousing',
-              desc: 'Elevated dunnage, climate-monitored racks, and strict batch segregation for soda ash, silica, and high-purity furnace consumables.',
-              bullets: ['Zero-Moisture Rack Preservation', 'Batch-Wise Lot Traceability', '5S Clean-Zone Yard Discipline', 'Dust-Free Material Staging']
+              icon: 'fa-solid fa-diagram-project',
+              title: 'Project Management & Execution Support',
+              desc: 'Coordinated staging and supply of mechanical fabrication, structural steel, ducting, piping, and complete refractory rebuild packages across batch houses, furnaces, tin baths, annealing lehrs, and cutting lines—supporting demolition, reconstruction, heat-up, and plant commissioning.',
+              bullets: ['Batch House & Furnace Staging', 'Refractory Rebuild Kitting', 'Ducting & Piping Custody', 'Heat-Up & Commissioning Support']
             },
             {
-              title: 'Furnace Rebuild & Cold-Repair Material Kitting',
-              desc: 'Sequential palletizing of refractory blocks, electrodes, and burner assemblies aligned to daily furnace rebuild milestones.',
-              bullets: ['Milestone-Linked Pallet Kitting', 'Zero-Breakage MHE Handling', 'Contractor Issue Ledgers', 'Surplus Return Reconciliation']
+              icon: 'fa-solid fa-industry',
+              title: 'Industrial Chimney Systems',
+              desc: 'Turnkey material coordination and site logistics for double-skin steel chimneys integrated with high-grade refractory linings and thermal insulation systems.',
+              bullets: ['Double-Skin Chimney Logistics', 'Refractory & Insulation Staging', 'Crane & Rigging Coordination', 'Zero-Damage Site Delivery']
             },
             {
-              title: 'SAP ERP & Automated Cycle Counting',
-              desc: 'Real-time GRN posting, slow-moving spare optimization, and audit-ready stock valuation integrated with corporate SAP.',
-              bullets: ['Same-Shift MIGO Posting', 'ABC/VED Spares Classification', 'Shelf-Life & Expiry Alerts', 'Zero-Variance Audit Trail']
+              icon: 'fa-solid fa-fire-flame-curved',
+              title: 'Specialised Maintenance & Hot Services',
+              desc: 'Rapid-response stores readiness and specialized hot-repair material mobilization to extend furnace campaign life without unscheduled line stoppages.',
+              bullets: ['24/7 Hot-Repair Readiness', 'Emergency Spare Dispatch', 'Outage Critical-Path Kitting', 'Zero-LTI Safety Supervision']
             },
             {
-              title: 'Cullet & Industrial Scrap Management',
-              desc: 'Color-sorted cullet staging, weighbridge-verified dispatch, and compliant packaging waste recovery.',
-              bullets: ['Color-Sorted Cullet Bays', 'Digital Weighbridge Integration', 'Trained MHE Operators', 'ISO 45001 Safety Compliance']
+              icon: 'fa-solid fa-microchip',
+              title: 'Specialised Engineering & Cullet Solutions',
+              desc: 'Moisture-controlled silica and soda ash storage, color-sorted cullet bay management, digital weighbridge integration, and same-shift SAP MIGO reconciliation.',
+              bullets: ['Moisture-Free Raw Batch Bays', 'Color-Sorted Cullet Recovery', 'Same-Shift SAP MIGO Sync', '100% Batch-Lot Traceability']
             }
           ],
           numbers: [
-            { val: '8+', label: 'Float & Container Glass Plants' },
-            { val: '99.95%', label: 'Zero-Damage Handling Rate' },
-            { val: '24/7', label: 'Shift-Based Store Coverage' },
-            { val: '100%', label: 'Batch-Lot Traceability' },
-            { val: '0 LTI', label: 'Safety Incident Track Record' },
-            { val: '35%', label: 'Faster Outage Material Issue' }
+            { icon: 'fa-solid fa-layer-group', val: '12', label: 'Float Glass (Projects & Rebuild)' },
+            { icon: 'fa-solid fa-solar-panel', val: '4', label: 'Solar Glass Projects' },
+            { icon: 'fa-solid fa-boxes-stacked', val: '6', label: 'Container / Fibre Glass (Projects & Shutdown)' },
+            { icon: 'fa-solid fa-fire-flame-curved', val: '15', label: 'Hot Repair Services' },
+            { icon: 'fa-solid fa-industry', val: '2', label: 'Steel Chimney Projects' },
+            { icon: 'fa-solid fa-shield-halved', val: '0 LTI', label: 'Zero-Harm Safety Track Record' }
           ],
-          closing: 'End-to-end Glass manufacturing support — Clean-Zone Warehousing, Furnace Rebuild Kitting, and Zero-Variance ERP Custody.'
+          closing: 'Driven by precision, operational reliability, and deep field expertise, we deliver safe, efficient, and enduring solutions that elevate plant performance across the glass industry.'
         },
         'iron-steel': {
           title: 'Iron & Steel',
@@ -863,9 +869,19 @@
         });
       });
 
+      const defaultNumIcons = [
+        'fa-solid fa-industry',
+        'fa-solid fa-check-double',
+        'fa-solid fa-clock',
+        'fa-solid fa-users-gear',
+        'fa-solid fa-shield-halved',
+        'fa-solid fa-location-dot'
+      ];
+
       // Our Numbers
-      document.getElementById('industryNumbersGrid').innerHTML = data.numbers.map((n) => `
+      document.getElementById('industryNumbersGrid').innerHTML = data.numbers.map((n, idx) => `
         <div class="industry-num-card">
+          <div class="industry-num-icon"><i class="${esc(n.icon || defaultNumIcons[idx % defaultNumIcons.length])}"></i></div>
           <strong>${esc(n.val)}</strong>
           <span>${esc(n.label)}</span>
         </div>
