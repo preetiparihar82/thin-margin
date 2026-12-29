@@ -1283,128 +1283,15 @@ function initThinMargin() {
     });
   }
 
-  // Hero Load (Slow Smooth Small -> Big) & Silky Scroll-Out Shrink Animation
+  // Keep Hero full-bleed & steady on scroll (no scroll shrink animation)
   const heroSectionEl = document.querySelector('.tm-hero');
   if (heroSectionEl && typeof gsap !== 'undefined') {
-    const resetHeroToFull = () => {
-      gsap.set(heroSectionEl, {
-        scale: 1,
-        borderRadius: '0px',
-        y: 0,
-        boxShadow: '0 0 0 rgba(15, 23, 42, 0)'
-      });
-    };
-
-    const setupHeroScrollShrink = () => {
-      if (typeof ScrollTrigger === 'undefined') return;
-      gsap.registerPlugin(ScrollTrigger);
-      gsap.fromTo(
-        heroSectionEl,
-        { scale: 1, borderRadius: '0px', y: 0, boxShadow: '0 0 0 rgba(15, 23, 42, 0)' },
-        {
-          scale: 0.9,
-          borderRadius: '34px',
-          y: 28,
-          boxShadow: '0 28px 70px rgba(15, 23, 42, 0.22)',
-          ease: 'none',
-          immediateRender: false,
-          scrollTrigger: {
-            trigger: document.documentElement,
-            start: 'top top',
-            end: '+=520',
-            scrub: 0.45,
-            invalidateOnRefresh: true,
-            onLeaveBack: resetHeroToFull
-          }
-        }
-      );
-
-      if (window.scrollY <= 4) resetHeroToFull();
-    };
-
-    if (window.scrollY < 40) {
-      gsap.fromTo(
-        heroSectionEl,
-        { scale: 0.84, borderRadius: '34px', y: 24, opacity: 0.72 },
-        {
-          scale: 1,
-          borderRadius: '0px',
-          y: 0,
-          opacity: 1,
-          duration: 1.4,
-          ease: 'power2.out',
-          onComplete: setupHeroScrollShrink
-        }
-      );
-    } else {
-      setupHeroScrollShrink();
-    }
-  }
-
-  // OH Architecture & Vooban Section Reveal Choreography (Home & Shared Sections)
-  if (typeof gsap !== 'undefined' && typeof ScrollTrigger !== 'undefined') {
-    gsap.registerPlugin(ScrollTrigger);
-
-    // Architectural curtain + scale settle on section visual frames
-    const archVisuals = document.querySelectorAll(
-      '.about-col-right, .methodology-visual-col, .why-visual-frame, .career-visual-wrap, .contact-form-panel'
-    );
-    archVisuals.forEach((vis) => {
-      gsap.fromTo(
-        vis,
-        {
-          clipPath: 'inset(10% 0% 0% 0% round 18px)',
-          y: 36,
-          scale: 0.96,
-          opacity: 0
-        },
-        {
-          clipPath: 'inset(0% 0% 0% 0% round 12px)',
-          y: 0,
-          scale: 1,
-          opacity: 1,
-          duration: 1.05,
-          ease: 'expo.out',
-          clearProps: 'clipPath,transform',
-          scrollTrigger: {
-            trigger: vis,
-            start: 'top 86%',
-            end: 'bottom top',
-            toggleActions: 'restart none restart reset'
-          }
-        }
-      );
-    });
-
-    // Vooban-style staggered editorial card & pillar choreography
-    const staggerGroups = [
-      '.methodology-step-card',
-      '.why-pillar-item',
-      '.achieve-stat-card',
-      '.blog-card-item'
-    ];
-    staggerGroups.forEach((selector) => {
-      const items = document.querySelectorAll(selector);
-      if (!items.length) return;
-      gsap.fromTo(
-        items,
-        { y: 34, scale: 0.96, opacity: 0 },
-        {
-          y: 0,
-          scale: 1,
-          opacity: 1,
-          duration: 0.85,
-          stagger: 0.11,
-          ease: 'expo.out',
-          clearProps: 'transform',
-          scrollTrigger: {
-            trigger: items[0].closest('section') || items[0],
-            start: 'top 84%',
-            end: 'bottom top',
-            toggleActions: 'restart none restart reset'
-          }
-        }
-      );
+    gsap.set(heroSectionEl, {
+      scale: 1,
+      borderRadius: '0px',
+      y: 0,
+      opacity: 1,
+      boxShadow: '0 0 0 rgba(15, 23, 42, 0)'
     });
   }
 

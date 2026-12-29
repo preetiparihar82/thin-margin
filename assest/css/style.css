@@ -158,9 +158,9 @@ button {
 
 .tm-container {
   width: 100%;
-  max-width: 1320px;
+  max-width: 1440px;
   margin: 0 auto;
-  padding: 0 26px;
+  padding: 0 32px;
   box-sizing: border-box;
 }
 
@@ -4979,15 +4979,14 @@ div[id] {
 }
 
 /* ==========================================================================
-   14. MODERN DARK FOOTER (Dedicated Maritime Logistics Backdrop)
+   14. MODERN LIGHT FOOTER
    ========================================================================== */
 .tm-footer {
   position: relative;
-  background: linear-gradient(rgba(10, 14, 22, 0.91), rgba(7, 10, 16, 0.95)),
-    url('../images/footer_maritime_logistics_bg.webp') center bottom / cover no-repeat;
-  color: #c4cdd8;
-  padding: 85px 0 0;
-  border-top: 1px solid rgba(255, 255, 255, 0.1);
+  background: linear-gradient(180deg, #f8fafc 0%, #f1f5f9 100%);
+  color: #475569;
+  padding: 78px 0 0;
+  border-top: 1px solid #e2e8f0;
   overflow: hidden;
 }
 
@@ -4995,7 +4994,7 @@ div[id] {
   display: grid;
   grid-template-columns: 1.35fr 1fr 0.9fr 1.25fr;
   gap: 36px;
-  padding-bottom: 60px;
+  padding-bottom: 56px;
   align-items: start;
 }
 
@@ -5005,18 +5004,17 @@ div[id] {
 }
 
 .footer-brand-logo img {
-  height: 60px;
+  height: 58px;
   width: auto;
-  max-width: 250px;
+  max-width: 240px;
   object-fit: contain;
   display: block;
-  filter: drop-shadow(0 2px 8px rgba(0, 0, 0, 0.25));
 }
 
 .footer-desc-text {
   font-size: 14.5px;
   line-height: 1.7;
-  color: #9ba6b5;
+  color: #475569;
   margin-bottom: 22px;
   max-width: 480px;
 }
@@ -5065,8 +5063,8 @@ div[id] {
 .footer-title {
   font-family: var(--font-heading);
   font-size: 16.5px;
-  font-weight: 700;
-  color: #ffffff;
+  font-weight: 800;
+  color: #0f172a;
   margin-bottom: 22px;
   position: relative;
   padding-bottom: 8px;
@@ -5090,7 +5088,9 @@ div[id] {
 
 .footer-links a {
   font-size: 13.5px;
-  color: #9ba6b5;
+  font-weight: 500;
+  color: #475569;
+  transition: color 0.2s ease, padding-left 0.2s ease;
 }
 
 .footer-links a:hover {
@@ -5103,11 +5103,12 @@ div[id] {
   gap: 12px;
   margin-bottom: 14px;
   font-size: 13.5px;
-  color: #c4cdd8;
+  color: #475569;
 }
 
 .footer-contact-item a {
-  color: #c4cdd8;
+  color: #334155;
+  font-weight: 600;
   text-decoration: none;
   transition: color 0.2s ease;
 }
@@ -5134,7 +5135,7 @@ div[id] {
   color: #ffffff !important;
   padding: 10px 14px 10px 20px;
   border-radius: 30px;
-  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
+  box-shadow: 0 8px 20px rgba(229, 25, 42, 0.2);
   border: 1.5px solid var(--color-accent) !important;
   cursor: pointer;
   position: relative;
@@ -5176,7 +5177,7 @@ div[id] {
   content: '';
   position: absolute;
   inset: 0;
-  background: #ffffff !important;
+  background: #0f172a !important;
   transform: translateX(-101%);
   transition: transform 0.35s cubic-bezier(0.16, 1, 0.3, 1);
   z-index: 1;
@@ -5185,9 +5186,9 @@ div[id] {
 
 .footer-cta-btn:hover {
   transform: translateY(-2px);
-  background: #ffffff !important;
-  border-color: #ffffff !important;
-  box-shadow: 0 6px 16px rgba(0, 0, 0, 0.28) !important;
+  background: #0f172a !important;
+  border-color: #0f172a !important;
+  box-shadow: 0 10px 24px rgba(15, 23, 42, 0.2) !important;
 }
 
 .footer-cta-btn:hover::before {
@@ -5195,7 +5196,7 @@ div[id] {
 }
 
 .footer-cta-btn:hover .btn-text {
-  color: var(--color-accent) !important;
+  color: #ffffff !important;
 }
 
 .footer-cta-btn:hover .btn-circle-badge {
@@ -5205,7 +5206,7 @@ div[id] {
 }
 
 .footer-bottom-row {
-  border-top: 1px solid rgba(255, 255, 255, 0.08);
+  border-top: 1px solid #e2e8f0;
   padding: 22px 0;
   display: flex;
   align-items: center;
