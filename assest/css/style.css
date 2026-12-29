@@ -5005,7 +5005,7 @@ div[id] {
    ========================================================================== */
 .tm-footer {
   position: relative;
-  background: linear-gradient(180deg, #f8fafc 0%, #f1f5f9 100%);
+  background: linear-gradient(180deg, #ffffff 0%, #f8fafc 100%);
   color: #475569;
   padding: 58px 0 0;
   border-top: 1px solid #e2e8f0;
