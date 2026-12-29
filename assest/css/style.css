@@ -3291,12 +3291,10 @@ div[id] {
    13. PARTNERS LOGO MARQUEE (CONTINUOUS SLIDER - ORIGINAL FULL COLOR)
    ========================================================================== */
 .tm-partners-section {
-  padding: 50px 0 55px;
+  padding: 40px 0 28px;
   background-color: #ffffff;
   border-top: none;
-  /* Removed section break line */
   border-bottom: none;
-  /* Removed section break line */
   overflow: hidden;
 }
 
@@ -3335,8 +3333,16 @@ div[id] {
 
 @media (max-width: 640px) {
   .partners-marquee-track {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 24px 20px;
+    grid-template-columns: 1fr;
+    gap: 20px;
+  }
+  .partner-marquee-item {
+    height: 64px;
+    padding: 0 12px;
+  }
+  .partner-marquee-item img {
+    height: 52px;
+    max-width: 210px;
   }
 }
 
@@ -6144,8 +6150,8 @@ div[id] {
   }
 
   .service-card {
-    height: 285px !important;
-    min-height: 285px !important;
+    height: 335px !important;
+    min-height: 335px !important;
     border-radius: 8px !important;
   }
 
@@ -6167,7 +6173,7 @@ div[id] {
   }
 
   .card-title {
-    font-size: 17.5px !important;
+    font-size: 18.5px !important;
     margin-bottom: 4px !important;
   }
 
@@ -6176,8 +6182,8 @@ div[id] {
   }
 
   .card-desc {
-    font-size: 14px !important;
-    line-height: 1.5 !important;
+    font-size: 15px !important;
+    line-height: 1.55 !important;
   }
 
   .card-spec-tags {
@@ -6185,14 +6191,14 @@ div[id] {
   }
 
   .card-spec-tags span {
-    font-size: 11.5px !important;
-    padding: 2px 7px !important;
+    font-size: 12.5px !important;
+    padding: 3px 8px !important;
   }
 
   .card-action-link {
-    padding: 6px 12px !important;
-    font-size: 12px !important;
-    margin-top: 6px !important;
+    padding: 7px 14px !important;
+    font-size: 13px !important;
+    margin-top: 8px !important;
   }
 
   /* Prevent Mobile Viewport Auto-Zoom on Input / Field Focus across all browsers */
@@ -6511,8 +6517,8 @@ div[id] {
   }
 
   .service-card {
-    height: 275px !important;
-    min-height: 275px !important;
+    height: 335px !important;
+    min-height: 335px !important;
   }
 
   .talk-action-row {
