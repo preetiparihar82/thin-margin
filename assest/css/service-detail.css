@@ -13,14 +13,14 @@ body.tm-body {
   font-family: var(--font-heading) !important;
   font-weight: 700 !important;
   letter-spacing: -0.01em !important;
-  font-size: clamp(36px, 5vw, 62px) !important;
+  font-size: clamp(32px, 3.8vw, 48px) !important;
   white-space: nowrap;
 }
 
 .sd-hero-subtitle {
-  max-width: 780px !important;
-  font-size: 19px !important;
-  line-height: 1.72 !important;
+  max-width: 760px !important;
+  font-size: 17.5px !important;
+  line-height: 1.68 !important;
 }
 
 @media (max-width: 900px) {
