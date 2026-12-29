@@ -8678,9 +8678,13 @@ div[id] {
 
 .industry-numbers-head p {
   font-size: 16px;
-  line-height: 1.72;
+  line-height: 1.75;
   color: #475569;
-  margin: 0;
+  margin: 0 0 14px;
+}
+
+.industry-numbers-head p:last-child {
+  margin-bottom: 0;
 }
 
 .industry-numbers-grid {
@@ -8706,15 +8710,21 @@ div[id] {
 }
 
 .industry-num-icon {
-  width: 42px;
-  height: 42px;
-  border-radius: 12px;
+  width: 50px;
+  height: 50px;
+  border-radius: 14px;
   background: #fef2f2;
+  border: 1px solid rgba(229, 25, 42, 0.14);
   color: #e5192a;
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  font-size: 17px;
+}
+
+.industry-num-icon svg {
+  width: 28px;
+  height: 28px;
+  display: block;
 }
 
 .industry-num-card strong {

@@ -23,7 +23,7 @@
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" crossorigin="anonymous" referrerpolicy="no-referrer" />
 
   <!-- Shared Stylesheets -->
-  <link rel="stylesheet" href="assest/css/style.css?v=239.0">
+  <link rel="stylesheet" href="assest/css/style.css?v=240.0">
   <link rel="stylesheet" href="assest/css/about.css?v=118.0">
   <link rel="stylesheet" href="assest/css/services.css?v=49.0">
   <link rel="stylesheet" href="assest/css/service-detail.css?v=49.0">
@@ -284,6 +284,7 @@
           <span class="industry-intro-kicker">OUR NUMBERS</span>
           <h2>Commitment Measured in Every Milestone.</h2>
           <p id="industryNumbersSub">Auditable SLA execution across heavy industrial plants, ports, and capital laydown yards.</p>
+          <p id="industryNumbersSub2" style="font-size: 15px; color: #64748b;">Every project site is backed by dedicated floor controllers, digital weighbridge &amp; SAP MIGO verification, and strict ISO 45001 safety governance.</p>
         </div>
         <div class="industry-numbers-grid" id="industryNumbersGrid"></div>
       </div>
@@ -549,8 +550,9 @@
         'aluminium-non-ferrous': {
           title: 'Aluminium & Non-Ferrous',
           tagline: 'Precision Potline Stores, Anode Yard Custody & SAP S/4HANA Reconciliation',
-          heroBg: 'assest/images/industries/aluminium_smelter.jpg',
+          heroBg: 'assest/images/hero_indian_warehouse.webp',
           introImg: 'assest/images/industries/aluminium_smelter.jpg',
+          numbersDesc: 'Across primary smelters and alumina refineries in Odisha, Chhattisgarh, and Gujarat, our floor teams maintain real-time SAP MIGO custody, zero-delay potline turnaround kitting, and strict FIFO preservation.',
           introHeading: 'Zero-Variance Material Stewardship for Smelters & Refineries',
           introP1: 'Supporting primary aluminium smelters, alumina refineries, and copper/zinc complexes across India, Thin Margin delivers high-discipline warehouse operations, critical MRO spares kitting, and real-time SAP MM/S4HANA inventory synchronization.',
           introP2: 'Our floor teams manage high-value potline consumables, carbon anodes, alumina handling spares, and imported smelter equipment with strict FIFO preservation, barcode serialization, and zero-slippage shutdown staging.',
@@ -590,8 +592,9 @@
         'glass': {
           title: 'Glass',
           tagline: 'Precision Batch-House, Furnace Rebuild & Float-Line Material Stewardship',
-          heroBg: 'assest/images/why_choose_us_crystal.webp',
-          introImg: 'assest/images/why_choose_us_crystal.webp',
+          heroBg: 'assest/images/hero_indian_erp_tablet.webp',
+          introImg: 'assest/images/career_team_pro.webp',
+          numbersDesc: 'Across float, solar, and container glass plants across India, Thin Margin delivers contamination-free batch warehousing, turnkey furnace rebuild kitting, and zero-damage heavy MHE handling.',
           introHeading: 'Contamination-Free Stores & Turnkey Rebuild Logistics for Glass Plants',
           introP1: 'Continuous float, solar, and container glass lines require uninterrupted material readiness across batch houses, melting furnaces, tin baths, annealing lehrs, and cutting lines. Thin Margin delivers contamination-free warehousing, covered dunnage, and real-time SAP S/4HANA inventory control.',
           introP2: 'From steel fabrication and refractory rebuild staging to double-skin chimney systems and live hot-repair logistics, our floor teams maintain clean-zone 5S discipline with zero production bottlenecks.',
@@ -623,20 +626,21 @@
             }
           ],
           numbers: [
-            { icon: 'fa-solid fa-layer-group', val: '12', label: 'Float Glass (Projects & Rebuild)' },
-            { icon: 'fa-solid fa-solar-panel', val: '4', label: 'Solar Glass Projects' },
-            { icon: 'fa-solid fa-boxes-stacked', val: '6', label: 'Container / Fibre Glass (Projects & Shutdown)' },
-            { icon: 'fa-solid fa-fire-flame-curved', val: '15', label: 'Hot Repair Services' },
-            { icon: 'fa-solid fa-industry', val: '2', label: 'Steel Chimney Projects' },
-            { icon: 'fa-solid fa-shield-halved', val: '0 LTI', label: 'Zero-Harm Safety Track Record' }
+            { svgKey: 'float_glass', val: '12', label: 'Float Glass (Projects & Rebuild)' },
+            { svgKey: 'solar_glass', val: '4', label: 'Solar Glass Projects' },
+            { svgKey: 'container_glass', val: '6', label: 'Container / Fibre Glass (Projects & Shutdown)' },
+            { svgKey: 'hot_repair', val: '15', label: 'Hot Repair Services' },
+            { svgKey: 'chimney', val: '2', label: 'Steel Chimney Projects' },
+            { svgKey: 'safety', val: '0 LTI', label: 'Zero-Harm Safety Track Record' }
           ],
           closing: 'Driven by precision, operational reliability, and deep field expertise, we deliver safe, efficient, and enduring solutions that elevate plant performance across the glass industry.'
         },
         'iron-steel': {
           title: 'Iron & Steel',
           tagline: 'Forging Our Operational Legacy With Unyielding Custody',
-          heroBg: 'assest/images/industries/iron_steel.jpg',
+          heroBg: 'assest/images/sector_infra_new.webp',
           introImg: 'assest/images/industries/iron_steel.jpg',
+          numbersDesc: 'From Blast Furnaces and CDQ revamps to rolling mill MRO stores, our teams enforce 99.98% SAP book-to-bin accuracy, 24-hour port decantation, and zero-LTI rigging.',
           introHeading: 'End-to-End Material & Laydown Stewardship for Integrated Steel Plants',
           introP1: 'Serving major integrated steel manufacturers across India, Thin Margin combines deep ground-operations expertise, SAP S/4HANA integration, heavy MHE rigging supervision, and disciplined safety governance to eliminate inventory leakage across massive plant footprints.',
           introP2: 'Our operational scope spans Blast Furnaces & Stoves, Reheating Furnaces, Coke Ovens & CDQ Units, Pellet & Sintering Plants, Lime Calcination Plants, Submerged Arc Furnaces, Electric Arc Furnaces, and rolling mill yards.',
@@ -676,8 +680,9 @@
         'oil-gas-hydrocarbon': {
           title: 'Oil & Gas / Hydrocarbon',
           tagline: 'ATEX-Compliant HAZMAT Stores, Refinery Turnarounds & Port Custody',
-          heroBg: 'assest/images/industries/oil_gas.jpg',
+          heroBg: 'assest/images/sector_oilgas_new.webp',
           introImg: 'assest/images/industries/oil_gas.jpg',
+          numbersDesc: 'Across coastal refineries and petrochemical complexes, Thin Margin enforces 100% heat-number and MTC traceability, PESO-compliant HAZMAT storage, and rapid turnaround kitting.',
           introHeading: 'High-Compliance Material & Pipeyard Governance for Refineries & Petrochemicals',
           introP1: 'Refineries, LNG terminals, and petrochemical complexes demand zero-compromise traceability for high-alloy piping, pressure vessels, catalysts, and hazardous chemicals under strict PESO and ISO 45001 norms.',
           introP2: 'Thin Margin manages bonded port clearance, heat-number/MTC traceability in SAP, climate-controlled catalyst storage, and rapid turnaround kitting across western and eastern hydrocarbon corridors.',
@@ -717,8 +722,9 @@
         'cement': {
           title: 'Cement',
           tagline: 'Kiln Spares Custody, AFR Yard Management & Multi-Plant Logistics',
-          heroBg: 'assest/images/sector_infra_new.webp',
-          introImg: 'assest/images/mechanized_crane_rigging.webp',
+          heroBg: 'assest/images/mechanized_crane_rigging.webp',
+          introImg: 'assest/images/hero_indian_yard_team.webp',
+          numbersDesc: 'Supporting integrated clinker plants and grinding units pan-India with moisture-free refractory sheds, digital AFR weighbridge control, and 24/7 kiln shutdown stores.',
           introHeading: 'Continuous Kiln Availability Through Disciplined Stores & Yard Operations',
           introP1: 'Integrated cement plants and grinding units operate 24/7 in high-dust, remote quarry corridors. Thin Margin ensures uninterrupted availability of kiln refractories, mill liners, conveyor belts, and WHRS spares.',
           introP2: 'We combine weather-proof stores preservation, Alternative Fuel & Raw Material (AFR) yard management, weighbridge-integrated dispatch, and skilled MRO manpower.',
@@ -759,7 +765,8 @@
           title: 'Engineered Composites',
           tagline: 'Climate-Controlled Resin, Carbon/Glass Fiber & Blade Laydown Custody',
           heroBg: 'assest/images/sector_wind_new.webp',
-          introImg: 'assest/images/sector_wind_new.webp',
+          introImg: 'assest/images/port_container_decantation.webp',
+          numbersDesc: 'Delivering 100% FEFO cold-room resin governance, roll-level barcode traceability, and cradle-indexed 70m+ turbine blade laydown yards with zero expiry write-offs.',
           introHeading: 'Cold-Chain & Clean-Room Material Custody for Wind Blades & Advanced Composites',
           introP1: 'Engineered composites—from wind turbine blades and nacelles to aerospace/industrial FRP structures—require strict temperature-controlled storage, FEFO resin shelf-life enforcement, and zero-distortion heavy laydown.',
           introP2: 'Thin Margin delivers cold-room inventory governance, barcode batch traceability, specialized blade cradle yard logistics, and ISO-compliant composite waste handling.',
@@ -869,23 +876,36 @@
         });
       });
 
-      const defaultNumIcons = [
-        'fa-solid fa-industry',
-        'fa-solid fa-check-double',
-        'fa-solid fa-clock',
-        'fa-solid fa-users-gear',
-        'fa-solid fa-shield-halved',
-        'fa-solid fa-location-dot'
-      ];
+      const svgIcons = {
+        float_glass: '<svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="6" width="16" height="20" rx="2" stroke="#0f172a"/><rect x="12" y="4" width="16" height="20" rx="2" fill="#fff" stroke="#e5192a"/><path d="M16 10l4-2m-4 6l6-3" stroke="#e5192a"/></svg>',
+        solar_glass: '<svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 20l4-12h14l4 12H5z" stroke="#0f172a"/><path d="M7.5 14h17M13 8l-1.5 12M19 8l1.5 12" stroke="#e5192a"/><path d="M16 20v6M11 26h10" stroke="#0f172a"/></svg>',
+        container_glass: '<svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M10 4h4v4l2 3v15a2 2 0 01-2 2h-4a2 2 0 01-2-2V11l2-3V4z" stroke="#0f172a"/><path d="M19 9h4v3l2 2.5V26a2 2 0 01-2 2h-4" stroke="#e5192a"/><path d="M8 15h8" stroke="#e5192a"/></svg>',
+        hot_repair: '<svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M13 27c-4.5 0-7-3-7-7 0-4.5 4-7.5 5-12 2.5 2 3.5 4.5 3.5 4.5S17 9.5 17 5c4 3 6.5 7 6.5 11.5" stroke="#e5192a"/><path d="M21 17l5 5-2 2-5-5a3.5 3.5 0 01-4-4l2.5 2.5 2-2L17 13a3.5 3.5 0 014 4z" stroke="#0f172a"/></svg>',
+        chimney: '<svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M7 28L9 10h4l2 18M17 28l1.5-15h4L24 28" stroke="#0f172a"/><path d="M4 28h24" stroke="#0f172a"/><path d="M11 7c0-2 2-3 4-3s3 1.5 5 1M19 9c1.5-1.5 3-1.5 4.5-1" stroke="#e5192a"/></svg>',
+        safety: '<svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M16 3l10 4v8c0 6.5-4.3 11.8-10 14-5.7-2.2-10-7.5-10-14V7l10-4z" stroke="#0f172a"/><path d="M11.5 16l3 3 6-6" stroke="#e5192a"/></svg>',
+        plant: '<svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 27V13l7 4v-4l7 4V9l10 5v13H4z" stroke="#0f172a"/><path d="M9 27v-4h3v4M17 27v-4h3v4" stroke="#e5192a"/></svg>',
+        accuracy: '<svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="16" cy="16" r="11" stroke="#0f172a"/><circle cx="16" cy="16" r="6" stroke="#e5192a"/><path d="M13.5 16l2 2 4-4" stroke="#e5192a"/></svg>',
+        clock: '<svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="16" cy="16" r="11" stroke="#0f172a"/><path d="M16 9v7l5 3" stroke="#e5192a"/></svg>',
+        crew: '<svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="4" stroke="#0f172a"/><path d="M4 26c0-4 3-7 7-7s7 3 7 7" stroke="#0f172a"/><circle cx="22" cy="12" r="3" stroke="#e5192a"/><path d="M20 26c0-3.2 2-5.5 5-6" stroke="#e5192a"/></svg>',
+        location: '<svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M16 28s8-7.5 8-14a8 8 0 10-16 0c0 6.5 8 14 8 14z" stroke="#0f172a"/><circle cx="16" cy="14" r="3" stroke="#e5192a"/></svg>'
+      };
+      const defaultSvgKeys = ['plant', 'accuracy', 'clock', 'crew', 'safety', 'location'];
+
+      if (data.numbersDesc) {
+        document.getElementById('industryNumbersSub').textContent = data.numbersDesc;
+      }
 
       // Our Numbers
-      document.getElementById('industryNumbersGrid').innerHTML = data.numbers.map((n, idx) => `
-        <div class="industry-num-card">
-          <div class="industry-num-icon"><i class="${esc(n.icon || defaultNumIcons[idx % defaultNumIcons.length])}"></i></div>
-          <strong>${esc(n.val)}</strong>
-          <span>${esc(n.label)}</span>
-        </div>
-      `).join('');
+      document.getElementById('industryNumbersGrid').innerHTML = data.numbers.map((n, idx) => {
+        const iconHtml = svgIcons[n.svgKey || defaultSvgKeys[idx % defaultSvgKeys.length]] || svgIcons.plant;
+        return `
+          <div class="industry-num-card">
+            <div class="industry-num-icon">${iconHtml}</div>
+            <strong>${esc(n.val)}</strong>
+            <span>${esc(n.label)}</span>
+          </div>
+        `;
+      }).join('');
 
       // Closing Text
       document.getElementById('industryClosingText').textContent = data.closing;
