@@ -70,7 +70,7 @@
         }
         document.getElementById('tmBlogCat').textContent = post.category || 'Supply Chain';
         document.getElementById('tmBlogTitle').textContent = post.title || '';
-        document.getElementById('tmBlogMeta').textContent = `${post.author || 'Thin Margin'} • ${post.readTime || '4 min read'} • ${post.dateBadge || ''}`;
+        document.getElementById('tmBlogMeta').textContent = `${post.author || 'Thin Margin'}  |  ${post.readTime || '4 min read'}  |  ${post.dateBadge || ''}`;
         document.getElementById('tmBlogImg').src = post.image || 'assest/images/hero_indian_warehouse.webp';
         document.getElementById('tmBlogBody').textContent = post.content || post.snippet || '';
         modal.style.display = 'flex';
@@ -86,7 +86,6 @@
             <div class="blog-body">
               <div class="blog-meta-row">
                 <span class="blog-cat">${esc(b.category || 'Supply Chain')}</span>
-                <span class="blog-meta-dot" aria-hidden="true">&bull;</span>
                 <span class="blog-date-text">${esc(b.dateBadge || 'NEW')}</span>
               </div>
               <h3 class="blog-title"><a href="#blogs" class="tm-blog-read-link" data-blog-id="${esc(b.id)}">${esc(b.title)}</a></h3>

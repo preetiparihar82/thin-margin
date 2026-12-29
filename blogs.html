@@ -46,7 +46,7 @@
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" crossorigin="anonymous" referrerpolicy="no-referrer" />
 
   <!-- Shared Stylesheets -->
-  <link rel="stylesheet" href="assest/css/style.css?v=228.0">
+  <link rel="stylesheet" href="assest/css/style.css?v=229.0">
   <link rel="stylesheet" href="assest/css/about.css?v=116.0">
   <link rel="stylesheet" href="assest/css/services.css?v=49.0">
   <link rel="stylesheet" href="assest/css/service-detail.css?v=47.0">
@@ -249,7 +249,10 @@
         <div class="blog-featured-body">
           <div class="blog-featured-meta">
             <span class="blog-cat">Port Demurrage</span>
-            <span>&bull; 5 min read &bull; NOV 2026</span>
+            <span class="blog-meta-sep" aria-hidden="true">|</span>
+            <span>5 min read</span>
+            <span class="blog-meta-sep" aria-hidden="true">|</span>
+            <span>NOV 2026</span>
           </div>
           <h2>Eliminating Port Demurrage: The 24-Hour Decantation Mandate at Mundra &amp; Kandla</h2>
           <p>
@@ -600,7 +603,7 @@
         if (!post) return;
         document.getElementById('blogModalCat').textContent = post.category || 'Supply Chain';
         document.getElementById('blogModalTitle').textContent = post.title || '';
-        document.getElementById('blogModalMeta').textContent = `${post.author || 'Thin Margin'} • ${post.readTime || '4 min read'} • ${post.dateBadge || ''}`;
+        document.getElementById('blogModalMeta').textContent = `${post.author || 'Thin Margin'}  |  ${post.readTime || '4 min read'}  |  ${post.dateBadge || ''}`;
         document.getElementById('blogModalImg').src = post.image || 'assest/images/hero_indian_warehouse.webp';
         document.getElementById('blogModalContent').textContent = post.content || post.snippet || '';
         modal.classList.add('is-open');
@@ -638,7 +641,6 @@
                 <div class="blog-body">
                   <div class="blog-meta-row">
                     <span class="blog-cat">${esc(p.category || 'Supply Chain')}</span>
-                    <span class="blog-meta-dot" aria-hidden="true">&bull;</span>
                     <span class="blog-date-text">${esc(p.dateBadge || 'NEW')}</span>
                   </div>
                   <h3 class="blog-title"><a href="#read" class="js-blog-open" data-blog-id="${esc(p.id)}">${esc(p.title)}</a></h3>

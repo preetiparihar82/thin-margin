@@ -4129,9 +4129,10 @@ div[id] {
 .blog-meta-row {
   display: flex;
   align-items: center;
-  gap: 8px;
+  justify-content: space-between;
+  gap: 12px;
   flex-wrap: wrap;
-  margin-bottom: 8px;
+  margin-bottom: 10px;
 }
 
 .blog-cat {
@@ -4145,10 +4146,9 @@ div[id] {
   display: inline-block;
 }
 
-.blog-meta-dot {
-  color: #94a3b8;
-  font-size: 12px;
-  line-height: 1;
+.blog-meta-sep {
+  color: rgba(203, 213, 225, 0.45);
+  font-weight: 400;
 }
 
 .blog-date-text {
