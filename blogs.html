@@ -221,23 +221,9 @@
   <section class="blogs-page-section">
     <div class="tm-container">
 
-      <!-- Toolbar: Search + Category Filter + Admin Link -->
-      <div class="blogs-toolbar">
-        <div class="blogs-filter-pills" id="blogsFilterPills" role="tablist" aria-label="Filter blog categories">
-          <button type="button" class="blogs-filter-pill is-active" data-bcat="all">All Insights</button>
-          <button type="button" class="blogs-filter-pill" data-bcat="Port Demurrage">Port Demurrage</button>
-          <button type="button" class="blogs-filter-pill" data-bcat="Laydown Architecture">Laydown Architecture</button>
-          <button type="button" class="blogs-filter-pill" data-bcat="SAP & Digital Twin">SAP &amp; Digital Twin</button>
-          <button type="button" class="blogs-filter-pill" data-bcat="Scrap & EHS">Scrap &amp; EHS</button>
-        </div>
-
-        <div class="blogs-toolbar-right">
-          <div class="blogs-search-box">
-            <i class="fa-solid fa-magnifying-glass"></i>
-            <input type="search" id="blogSearchInput" placeholder="Search articles, ports, SAP..." aria-label="Search blog articles">
-          </div>
-          <a href="admin.html" class="blogs-admin-link"><i class="fa-solid fa-sliders"></i> Admin CMS</a>
-        </div>
+      <!-- Toolbar: Compact Admin CMS Action -->
+      <div class="blogs-toolbar" style="justify-content:flex-end;margin-bottom:20px;">
+        <a href="admin.html" class="blogs-admin-link" style="padding:7px 14px;font-size:12.5px;"><i class="fa-solid fa-sliders"></i> Admin CMS</a>
       </div>
 
       <!-- Featured Lead Insight -->
@@ -666,19 +652,6 @@
 
       document.querySelector('.js-read-featured')?.addEventListener('click', () => {
         openArticle(activePosts[0] || defaultPosts[0]);
-      });
-
-      document.querySelectorAll('.blogs-filter-pill').forEach((btn) => {
-        btn.addEventListener('click', () => {
-          activeCat = btn.dataset.bcat;
-          document.querySelectorAll('.blogs-filter-pill').forEach((b) => b.classList.toggle('is-active', b === btn));
-          renderPosts();
-        });
-      });
-
-      document.getElementById('blogSearchInput').addEventListener('input', (e) => {
-        searchTerm = e.target.value;
-        renderPosts();
       });
 
       renderPosts();
