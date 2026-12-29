@@ -1459,7 +1459,7 @@ document.addEventListener('DOMContentLoaded', () => {
               <select id="tmBizPortal">
                 <option value="https://mail.hostinger.com/">Hostinger Webmail (thinmargin.in)</option>
                 <option value="https://webmail.thinmargin.in/">Thin Margin Webmail</option>
-                <option value="https://thethinmargin.com:2096/">cPanel Webmail (:2096)</option>
+                <option value="https://thinmargin.in:2096/">cPanel Webmail (:2096)</option>
               </select>
             </div>
           </div>
