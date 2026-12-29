@@ -791,7 +791,7 @@ h3 .text-accent {
   justify-content: space-between;
   padding-top: 0;
   padding-bottom: 0;
-  min-height: 72px;
+  min-height: 80px;
   gap: 20px;
   flex-wrap: nowrap !important;
 }
@@ -6114,7 +6114,7 @@ div[id] {
   }
 
   body.tm-body {
-    padding-top: 66px !important;
+    padding-top: 78px !important;
   }
 
   .tm-header {
@@ -6124,18 +6124,18 @@ div[id] {
     right: 0 !important;
     width: 100% !important;
     z-index: 10001 !important;
-    height: 66px;
+    height: 78px;
   }
 
   .header-flex {
-    min-height: 66px;
-    height: 66px;
+    min-height: 78px;
+    height: 78px;
   }
 
   .tm-nav {
     top: 100%;
-    height: calc(100vh - 66px);
-    height: calc(100dvh - 66px);
+    height: calc(100vh - 78px);
+    height: calc(100dvh - 78px);
   }
 
   .services-cards-grid {
