@@ -25,9 +25,7 @@
   // 2. Sync Public Site Config, SEO & Published Blogs from Admin CMS
   const pageKey = pageName.includes('services') ? 'services' : (pageName.includes('about') ? 'about' : 'index');
 
-  fetch('api/admin-api.php?action=public_bundle')
-    .then((r) => (r.ok ? r.json() : null))
-    .then((data) => {
+  const applyBundle = (data) => {
       if (!data || !data.success) return;
       const cfg = data.config || {};
 
@@ -84,10 +82,13 @@
           <article class="blog-card img-flash-hover" data-blog-id="${esc(b.id)}">
             <div class="blog-media-wrap">
               <img src="${esc(b.image || 'assest/images/hero_indian_warehouse.webp')}" alt="${esc(b.title)}" loading="lazy">
-              <div class="blog-date-badge">${esc(b.dateBadge || 'NEW')}</div>
             </div>
             <div class="blog-body">
-              <span class="blog-cat">${esc(b.category || 'Supply Chain')}</span>
+              <div class="blog-meta-row">
+                <span class="blog-cat">${esc(b.category || 'Supply Chain')}</span>
+                <span class="blog-meta-dot" aria-hidden="true">&bull;</span>
+                <span class="blog-date-text">${esc(b.dateBadge || 'NEW')}</span>
+              </div>
               <h3 class="blog-title"><a href="#blogs" class="tm-blog-read-link" data-blog-id="${esc(b.id)}">${esc(b.title)}</a></h3>
               <p class="blog-snippet">${esc(b.snippet)}</p>
             </div>
@@ -110,13 +111,26 @@
             openBlogModal({
               category: card.querySelector('.blog-cat')?.textContent || 'Operations',
               title: card.querySelector('.blog-title')?.textContent || '',
-              dateBadge: card.querySelector('.blog-date-badge')?.textContent || '',
+              dateBadge: card.querySelector('.blog-date-text, .blog-date-badge')?.textContent || '',
               image: card.querySelector('img')?.getAttribute('src') || '',
               snippet: card.querySelector('.blog-snippet')?.textContent || ''
             });
           });
         });
       }
-    })
+  };
+
+  try {
+    const localBlogs = JSON.parse(localStorage.getItem('tm_cms_blogs') || 'null');
+    const localCfg = JSON.parse(localStorage.getItem('tm_cms_config') || 'null');
+    if (Array.isArray(localBlogs) || (localCfg && typeof localCfg === 'object')) {
+      const pubBlogs = Array.isArray(localBlogs) ? localBlogs.filter((b) => (b.status || 'published') === 'published') : [];
+      applyBundle({ success: true, config: localCfg || {}, blogs: pubBlogs });
+    }
+  } catch (_) {}
+
+  fetch('api/admin-api.php?action=public_bundle')
+    .then((r) => (r.ok ? r.json() : null))
+    .then(applyBundle)
     .catch(() => {});
 })();

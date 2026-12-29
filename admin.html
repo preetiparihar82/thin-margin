@@ -52,10 +52,18 @@
 
     <main class="admin-main">
       <div class="admin-topbar">
-        <h2 id="adminPageHeading">Reach &amp; Analytics Overview</h2>
-        <button type="button" class="admin-btn admin-btn-outline" id="refreshDashboardBtn">
-          <i class="fa-solid fa-rotate"></i> Refresh Data
-        </button>
+        <div style="display:flex;align-items:center;gap:12px;flex-wrap:wrap;">
+          <h2 id="adminPageHeading" style="margin:0;">Reach &amp; Analytics Overview</h2>
+          <span id="cmsModeBadge" class="admin-badge" style="background:#e2e8f0;color:#334155;">Checking backend...</span>
+        </div>
+        <div style="display:flex;gap:10px;align-items:center;flex-wrap:wrap;">
+          <a href="blogs.html" target="_blank" class="admin-btn admin-btn-outline" style="text-decoration:none;">
+            <i class="fa-solid fa-newspaper"></i> Preview Blogs
+          </a>
+          <button type="button" class="admin-btn admin-btn-outline" id="refreshDashboardBtn">
+            <i class="fa-solid fa-rotate"></i> Refresh Data
+          </button>
+        </div>
       </div>
 
       <!-- TAB 1: REACH & ANALYTICS -->
@@ -137,22 +145,46 @@
                   <input type="text" id="blogCategory" value="Supply Chain" placeholder="Port Demurrage Strategy">
                 </div>
                 <div class="admin-field">
-                  <label for="blogDateBadge">Date Badge</label>
+                  <label for="blogDateBadge">Published Date</label>
                   <input type="text" id="blogDateBadge" value="DEC 2026" placeholder="DEC 2026">
                 </div>
               </div>
               <div class="admin-grid-2">
                 <div class="admin-field">
-                  <label for="blogImage">Cover Image Path / URL</label>
-                  <input type="text" id="blogImage" value="assest/images/hero_supply_chain.jpg">
+                  <label for="blogAuthor">Author / Desk</label>
+                  <input type="text" id="blogAuthor" value="Thin Margin Operations Desk" placeholder="Thin Margin Port Ops Desk">
                 </div>
                 <div class="admin-field">
-                  <label for="blogStatus">Visibility</label>
-                  <select id="blogStatus">
-                    <option value="published">Published (Live on Website)</option>
-                    <option value="draft">Draft (Hidden)</option>
-                  </select>
+                  <label for="blogReadTime">Read Time</label>
+                  <input type="text" id="blogReadTime" value="4 min read" placeholder="4 min read">
                 </div>
+              </div>
+              <div class="admin-field">
+                <label>Cover Image (Upload, Pick Library, or Paste Path) *</label>
+                <div style="border:1px solid #cbd5e1;border-radius:12px;padding:12px;background:#f8fafc;">
+                  <div style="display:flex;gap:14px;align-items:center;flex-wrap:wrap;margin-bottom:10px;">
+                    <img id="blogImagePreview" src="assest/images/hero_indian_warehouse.webp" alt="Blog cover preview" style="width:144px;height:86px;object-fit:cover;border-radius:8px;border:1px solid #e2e8f0;background:#fff;flex-shrink:0;">
+                    <div style="flex:1;min-width:180px;display:flex;flex-direction:column;gap:8px;">
+                      <input type="file" id="blogImageFile" accept="image/jpeg,image/png,image/webp,image/gif" style="display:none;">
+                      <div style="display:flex;gap:8px;flex-wrap:wrap;">
+                        <button type="button" class="admin-btn admin-btn-primary" id="blogImageUploadBtn" style="padding:8px 12px;font-size:12.5px;">
+                          <i class="fa-solid fa-cloud-arrow-up"></i> Upload Image
+                        </button>
+                        <span id="blogImageUploadStatus" style="font-size:12px;color:#64748b;align-self:center;">JPG, PNG, WEBP up to 6 MB</span>
+                      </div>
+                      <input type="text" id="blogImage" value="assest/images/hero_indian_warehouse.webp" placeholder="assest/images/..." style="font-size:12.5px;padding:8px 10px;">
+                    </div>
+                  </div>
+                  <div style="font-size:11.5px;font-weight:700;color:#475569;margin-bottom:6px;text-transform:uppercase;letter-spacing:0.04em;">Quick Select Project Media:</div>
+                  <div id="blogMediaPresets" style="display:grid;grid-template-columns:repeat(auto-fill,minmax(58px,1fr));gap:6px;"></div>
+                </div>
+              </div>
+              <div class="admin-field">
+                <label for="blogStatus">Visibility</label>
+                <select id="blogStatus">
+                  <option value="published">Published (Live on Website)</option>
+                  <option value="draft">Draft (Hidden)</option>
+                </select>
               </div>
               <div class="admin-field">
                 <label for="blogSnippet">Short Summary (Card Excerpt) *</label>
@@ -178,7 +210,17 @@
           </div>
 
           <div class="admin-panel-card">
-            <h3>Published &amp; Draft Articles</h3>
+            <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:14px;">
+              <h3 style="margin:0;">Published &amp; Draft Articles (<span id="blogCountLabel">0</span>)</h3>
+              <div style="display:flex;gap:8px;flex-wrap:wrap;">
+                <input type="search" id="adminBlogSearch" placeholder="Search articles..." style="padding:7px 11px;border:1px solid #cbd5e1;border-radius:8px;font-size:12.5px;width:170px;">
+                <select id="adminBlogFilter" style="padding:7px 10px;border:1px solid #cbd5e1;border-radius:8px;font-size:12.5px;">
+                  <option value="all">All Status</option>
+                  <option value="published">Published</option>
+                  <option value="draft">Drafts</option>
+                </select>
+              </div>
+            </div>
             <div id="blogsListWrap" style="display:flex;flex-direction:column;gap:12px;"></div>
           </div>
         </div>
@@ -264,12 +306,230 @@
 
   <script>
     (() => {
+      let useLocalMode = false;
+      const LS_KEYS = {
+        blogs: 'tm_cms_blogs',
+        config: 'tm_cms_config',
+        leads: 'tm_cms_leads',
+        analytics: 'tm_cms_analytics',
+        auth: 'tm_cms_auth',
+        pass: 'tm_cms_pass'
+      };
+
+      const defaultSeedBlogs = [
+        {
+          id: 'featured-port',
+          category: 'Port Demurrage',
+          dateBadge: 'NOV 2026',
+          readTime: '5 min read',
+          author: 'Thin Margin Port Ops Desk',
+          image: 'assest/images/hero_indian_warehouse.webp',
+          status: 'published',
+          title: 'Eliminating Port Demurrage: The 24-Hour Decantation Mandate at Mundra & Kandla',
+          snippet: 'How proactive shipping line coordination, customs-bonded off-dock staging, and 24-hour container de-stuffing prevent compounding detention penalties.',
+          content: 'Across utility-scale solar and wind projects importing modules, inverters, and transformers through Mundra, Kandla, and JNPT, port demurrage and container detention silently consume 3% to 6% of logistics budgets.\n\nThin Margin enforces a strict 24-Hour Decantation Mandate:\n1. Pre-arrival customs & CFS slot synchronization 72 hours before vessel berthing.\n2. Dedicated off-dock bonded staging yards equipped with calibrated hydras and reach-stackers.\n3. Live barcode/RFID pallet scanning at de-stuffing so every serial number enters SAP MIGO before the trailer leaves port limits.\n4. Automated empty-container return tracking to close shipping-line free-time windows with zero slippage.'
+        },
+        {
+          id: 'laydown-geotag',
+          category: 'Laydown Architecture',
+          dateBadge: 'OCT 2026',
+          readTime: '4 min read',
+          author: 'Thin Margin Engineering',
+          image: 'assest/images/hero_indian_yard_team.webp',
+          status: 'published',
+          title: 'Sub-Meter Laydown Geotagging: Managing 1,000+ Acre Solar & Power Corridors',
+          snippet: 'Using GPS spatial grid indexing and FIFO bin discipline to eradicate misplaced capital inventory and accelerate erection timelines.',
+          content: 'When capital equipment arrives across a 1,000-acre renewable park in Khavda or Bikaner, unmapped open yards quickly turn into bottlenecks for erection contractors.\n\nOur spatial laydown architecture divides open yards into numbered bays with sub-meter GPS coordinates, raised dunnage for moisture protection, and digital bin cards. Contractors receive kitted day-sets instead of searching through bulk stacks, cutting crane idle time by over 35%.'
+        },
+        {
+          id: 'sap-migo-sync',
+          category: 'SAP & Digital Twin',
+          dateBadge: 'SEP 2026',
+          readTime: '4 min read',
+          author: 'Thin Margin SAP Practice',
+          image: 'assest/images/hero_indian_erp_tablet.webp',
+          status: 'published',
+          title: 'Zero-Variance Audits: Synchronizing On-Site MIGO Receipts Directly with S/4HANA',
+          snippet: 'Bridging the critical blindspot between physical gate passes, weighbridge slips, and corporate enterprise resource planning.',
+          content: 'Manual paper registers create a 7-to-14 day lag between physical receipt at site and corporate ERP visibility—leading to duplicate procurement and audit objections.\n\nBy embedding SAP S/4HANA MM floor executives directly at the warehouse gate, Thin Margin posts MIGO 101 inward receipts, 261 WBS issues, and contractor FIM reconciliations on the same shift, maintaining 99.98% book-to-bin accuracy.'
+        },
+        {
+          id: 'scrap-recovery',
+          category: 'Scrap & EHS',
+          dateBadge: 'AUG 2026',
+          readTime: '5 min read',
+          author: 'Thin Margin Salvage Team',
+          image: 'assest/images/career_team_pro.webp',
+          status: 'published',
+          title: 'Weighbridge-Verified Scrap Recovery: Turning Project Salvage into Auditable Revenue',
+          snippet: 'How alloy-wise segregation, digital weighbridge integration, and PCB-compliant vendor disposal recover maximum value from EPC scrap.',
+          content: 'Mixed copper cables, structural steel offcuts, and damaged packaging often leak value when disposed of without grade-level segregation.\n\nOur Scrap Management protocol establishes fenced salvage zones, separates ferrous, copper, aluminum, and e-waste streams, captures tamper-proof weighbridge tickets, and executes transparent e-auction or authorized recycler handovers.'
+        },
+        {
+          id: 'fim-ledger',
+          category: 'SAP & Digital Twin',
+          dateBadge: 'JUL 2026',
+          readTime: '4 min read',
+          author: 'Thin Margin Audit Desk',
+          image: 'assest/images/port_container_decantation.webp',
+          status: 'published',
+          title: 'Closing the Free-Issue Material (FIM) Loop with EPC Subcontractors',
+          snippet: 'Real-time contractor consumption tracking against Bill of Materials (BOM) norms to stop pilferage and excess drawdowns.',
+          content: 'Free-Issue Material issued to civil and electrical subcontractors frequently suffers from uncalibrated wastage and reconciliation disputes at project closeout.\n\nThin Margin maintains contractor-wise digital FIM ledgers linked to WBS work orders, enforcing return-of-surplus gates before progressive billing clearance.'
+        },
+        {
+          id: 'rigging-safety',
+          category: 'Scrap & EHS',
+          dateBadge: 'JUN 2026',
+          readTime: '4 min read',
+          author: 'Thin Margin EHS Council',
+          image: 'assest/images/mechanized_crane_rigging.webp',
+          status: 'published',
+          title: 'Zero-LTI Laydown Yards: ISO 45001 Rigging & Heavy MHE Governance',
+          snippet: 'Daily load-chart verification, TPI sling color-coding, and pedestrian exclusion zones for safe crane operations in high-wind corridors.',
+          content: 'Heavy transformer, turbine blade, and BESS container handling demands disciplined rigging supervision.\n\nEvery Thin Margin yard enforces morning toolbox talks, third-party-inspected lifting gears, wind-speed cutoffs, and banksman signaling—delivering zero Lost Time Injuries across multi-gigawatt deployments.'
+        }
+      ];
+
+      const defaultSeedConfig = {
+        leadRecipientEmail: 'info@thinmargin.in',
+        contactPhone: '+91 95580 35477',
+        whatsappNumber: '919558035477',
+        portsSummary: 'Mundra, Kandla, Hazira, Pipavav, JNPT, Chennai, Krishnapatnam & Tuticorin',
+        hqAddress: '131- Riddhi Siddhi Nagar 1, Revenue Village, Kunhari, Kota - 324001',
+        heroTitle: '',
+        heroSubtitle: '',
+        seo: { index: {}, services: {}, about: {} }
+      };
+
+      const readLS = (key, fallback) => {
+        try {
+          const val = JSON.parse(localStorage.getItem(key) || 'null');
+          return val !== null ? val : fallback;
+        } catch (_) {
+          return fallback;
+        }
+      };
+      const writeLS = (key, val) => {
+        try { localStorage.setItem(key, JSON.stringify(val)); } catch (_) {}
+      };
+
+      const setModeBadge = (local) => {
+        const badge = document.getElementById('cmsModeBadge');
+        if (!badge) return;
+        if (local) {
+          badge.textContent = 'Local Browser CMS';
+          badge.style.background = '#fef3c7';
+          badge.style.color = '#92400e';
+        } else {
+          badge.textContent = 'PHP Live Sync';
+          badge.style.background = '#dcfce7';
+          badge.style.color = '#166534';
+        }
+      };
+
+      const localApi = async (action, payload = null) => {
+        const getBlogs = () => {
+          const cur = readLS(LS_KEYS.blogs, null);
+          if (Array.isArray(cur) && cur.length) return cur;
+          writeLS(LS_KEYS.blogs, defaultSeedBlogs);
+          return defaultSeedBlogs.slice();
+        };
+        const getConfig = () => readLS(LS_KEYS.config, defaultSeedConfig);
+        const getLeads = () => readLS(LS_KEYS.leads, []);
+        const getAnalytics = () => readLS(LS_KEYS.analytics, { totalPageViews: 124, totalCtaClicks: 38, pages: { 'index.html': 74, 'blogs.html': 32, 'services.html': 18 }, ctaClicks: { 'Schedule Site Audit': 19, 'Book Consultation': 11, 'Contact Us': 8 } });
+
+        switch (action) {
+          case 'me':
+            return { authenticated: localStorage.getItem(LS_KEYS.auth) === '1' };
+          case 'login': {
+            const expected = localStorage.getItem(LS_KEYS.pass) || 'ThinMargin@2026';
+            if ((payload?.password || '') === expected) {
+              localStorage.setItem(LS_KEYS.auth, '1');
+              return { success: true };
+            }
+            return { success: false, message: 'Invalid admin password (default: ThinMargin@2026)' };
+          }
+          case 'logout':
+            localStorage.removeItem(LS_KEYS.auth);
+            return { success: true };
+          case 'dashboard':
+            return { success: true, analytics: getAnalytics(), leads: getLeads(), blogs: getBlogs(), config: getConfig() };
+          case 'save_blog': {
+            const blogs = getBlogs();
+            const id = payload?.id ? String(payload.id) : 'blog-' + Date.now();
+            const entry = {
+              id,
+              title: (payload?.title || '').trim(),
+              category: (payload?.category || 'Supply Chain').trim(),
+              dateBadge: (payload?.dateBadge || 'NEW').trim().toUpperCase(),
+              image: (payload?.image || 'assest/images/hero_indian_warehouse.webp').trim(),
+              author: (payload?.author || 'Thin Margin Operations Desk').trim(),
+              readTime: (payload?.readTime || '4 min read').trim(),
+              status: payload?.status === 'draft' ? 'draft' : 'published',
+              snippet: (payload?.snippet || '').trim(),
+              content: (payload?.content || '').trim(),
+              seoTitle: (payload?.seoTitle || payload?.title || '').trim(),
+              seoDescription: (payload?.seoDescription || payload?.snippet || '').trim(),
+              updatedAt: new Date().toISOString()
+            };
+            const idx = blogs.findIndex((b) => b.id === id);
+            if (idx >= 0) blogs[idx] = entry;
+            else blogs.unshift(entry);
+            writeLS(LS_KEYS.blogs, blogs);
+            return { success: true, blog: entry, blogs };
+          }
+          case 'delete_blog': {
+            const blogs = getBlogs().filter((b) => b.id !== payload?.id);
+            writeLS(LS_KEYS.blogs, blogs);
+            return { success: true, blogs };
+          }
+          case 'update_lead_status': {
+            const leads = getLeads().map((l) => (l.id === payload?.id ? { ...l, status: payload.status } : l));
+            writeLS(LS_KEYS.leads, leads);
+            return { success: true, leads };
+          }
+          case 'delete_lead': {
+            const leads = getLeads().filter((l) => l.id !== payload?.id);
+            writeLS(LS_KEYS.leads, leads);
+            return { success: true, leads };
+          }
+          case 'save_config': {
+            const cfg = { ...getConfig(), ...payload };
+            if (payload?.newPassword && payload.newPassword.length >= 6) {
+              localStorage.setItem(LS_KEYS.pass, payload.newPassword);
+            }
+            delete cfg.newPassword;
+            writeLS(LS_KEYS.config, cfg);
+            return { success: true, config: cfg };
+          }
+          default:
+            return { success: false, message: 'Unknown action' };
+        }
+      };
+
       const api = async (action, payload = null) => {
-        const opts = payload
-          ? { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(payload) }
-          : { method: 'GET' };
-        const res = await fetch(`api/admin-api.php?action=${encodeURIComponent(action)}`, opts);
-        return res.json();
+        if (useLocalMode) {
+          setModeBadge(true);
+          return localApi(action, payload);
+        }
+        try {
+          const opts = payload
+            ? { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(payload) }
+            : { method: 'GET' };
+          const res = await fetch(`api/admin-api.php?action=${encodeURIComponent(action)}`, opts);
+          const text = await res.text();
+          if (!text.trim().startsWith('{')) throw new Error('Non-JSON response');
+          const parsed = JSON.parse(text);
+          setModeBadge(false);
+          if (parsed.blogs) writeLS(LS_KEYS.blogs, parsed.blogs);
+          if (parsed.config) writeLS(LS_KEYS.config, parsed.config);
+          return parsed;
+        } catch (_) {
+          useLocalMode = true;
+          setModeBadge(true);
+          return localApi(action, payload);
+        }
       };
 
       const toast = (msg) => {
@@ -335,21 +595,40 @@
               </tr>`).join('')
           : '<tr><td colspan="8" style="text-align:center;color:#64748b;padding:24px;">No enquiries or consultations yet.</td></tr>';
 
-        // Blogs List
+        // Blogs List with Thumbnails, Search & Status Filter
         const blogsWrap = document.getElementById('blogsListWrap');
-        blogsWrap.innerHTML = state.blogs.map(b => `
-          <div style="border:1px solid #e2e8f0;border-radius:12px;padding:14px;display:flex;justify-content:space-between;gap:12px;align-items:flex-start;">
-            <div>
-              <span class="admin-badge ${b.status === 'published' ? 'is-published' : 'is-draft'}">${b.status || 'published'}</span>
-              <span class="admin-badge">${b.category || ''}</span>
-              <h4 style="margin:8px 0 4px;font-size:14.5px;">${b.title}</h4>
-              <p style="margin:0;font-size:12.5px;color:#64748b;">${b.snippet || ''}</p>
+        const q = (document.getElementById('adminBlogSearch')?.value || '').toLowerCase().trim();
+        const fStatus = document.getElementById('adminBlogFilter')?.value || 'all';
+        const filteredBlogs = (state.blogs || []).filter((b) => {
+          const sOk = fStatus === 'all' || (b.status || 'published') === fStatus;
+          const qOk = !q || ((b.title || '') + ' ' + (b.category || '') + ' ' + (b.snippet || '')).toLowerCase().includes(q);
+          return sOk && qOk;
+        });
+        const countEl = document.getElementById('blogCountLabel');
+        if (countEl) countEl.textContent = filteredBlogs.length;
+
+        blogsWrap.innerHTML = filteredBlogs.length
+          ? filteredBlogs.map(b => `
+          <div style="border:1px solid #e2e8f0;border-radius:12px;padding:12px;display:flex;justify-content:space-between;gap:12px;align-items:flex-start;background:#fff;">
+            <img src="${b.image || 'assest/images/hero_indian_warehouse.webp'}" alt="" style="width:74px;height:56px;object-fit:cover;border-radius:8px;flex-shrink:0;border:1px solid #e2e8f0;">
+            <div style="flex:1;min-width:0;">
+              <div style="display:flex;gap:6px;flex-wrap:wrap;align-items:center;">
+                <span class="admin-badge ${b.status === 'published' ? 'is-published' : 'is-draft'}">${b.status || 'published'}</span>
+                <span class="admin-badge">${b.category || 'Supply Chain'}</span>
+                <span style="font-size:11px;font-weight:700;color:#64748b;">${b.dateBadge || ''}</span>
+              </div>
+              <h4 style="margin:6px 0 4px;font-size:14.5px;line-height:1.35;">${b.title}</h4>
+              <p style="margin:0;font-size:12.5px;color:#64748b;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;">${b.snippet || ''}</p>
             </div>
-            <div style="display:flex;gap:6px;flex-shrink:0;">
-              <button class="admin-btn admin-btn-outline" style="padding:6px 10px;" onclick="window.__editBlog('${b.id}')"><i class="fa-solid fa-pen"></i></button>
-              <button class="admin-btn admin-btn-danger" style="padding:6px 10px;" onclick="window.__deleteBlog('${b.id}')"><i class="fa-solid fa-trash"></i></button>
+            <div style="display:flex;flex-direction:column;gap:6px;flex-shrink:0;">
+              <div style="display:flex;gap:6px;">
+                <button type="button" class="admin-btn admin-btn-outline" title="Edit Article" style="padding:6px 10px;" onclick="window.__editBlog('${b.id}')"><i class="fa-solid fa-pen"></i></button>
+                <button type="button" class="admin-btn admin-btn-outline" title="Toggle Published / Draft" style="padding:6px 10px;" onclick="window.__toggleBlogStatus('${b.id}')"><i class="fa-solid ${b.status === 'draft' ? 'fa-eye' : 'fa-eye-slash'}"></i></button>
+                <button type="button" class="admin-btn admin-btn-danger" title="Delete Article" style="padding:6px 10px;" onclick="window.__deleteBlog('${b.id}')"><i class="fa-solid fa-trash"></i></button>
+              </div>
             </div>
-          </div>`).join('');
+          </div>`).join('')
+          : '<p style="color:#64748b;font-size:13px;text-align:center;padding:18px;">No articles match your search or filter.</p>';
 
         // Config Form
         const c = state.config || {};
@@ -395,6 +674,106 @@
         }
       };
 
+      const presetMedia = [
+        'assest/images/hero_indian_warehouse.webp',
+        'assest/images/hero_indian_yard_team.webp',
+        'assest/images/hero_indian_erp_tablet.webp',
+        'assest/images/career_team_pro.webp',
+        'assest/images/port_container_decantation.webp',
+        'assest/images/mechanized_crane_rigging.webp',
+        'assest/images/sap_erp_solutions.webp',
+        'assest/images/inventory_management.webp'
+      ];
+
+      const syncPreview = (src) => {
+        const preview = document.getElementById('blogImagePreview');
+        if (preview) preview.src = src || 'assest/images/hero_indian_warehouse.webp';
+        document.querySelectorAll('#blogMediaPresets button').forEach((btn) => {
+          btn.style.borderColor = btn.dataset.img === src ? '#e5192a' : '#cbd5e1';
+          btn.style.boxShadow = btn.dataset.img === src ? '0 0 0 2px rgba(229,25,42,0.22)' : 'none';
+        });
+      };
+
+      const presetWrap = document.getElementById('blogMediaPresets');
+      if (presetWrap) {
+        presetWrap.innerHTML = presetMedia.map((src) => `
+          <button type="button" data-img="${src}" title="${src.split('/').pop()}" style="padding:0;border:2px solid #cbd5e1;border-radius:7px;overflow:hidden;height:42px;cursor:pointer;background:#fff;">
+            <img src="${src}" alt="" style="width:100%;height:100%;object-fit:cover;display:block;">
+          </button>
+        `).join('');
+        presetWrap.addEventListener('click', (ev) => {
+          const btn = ev.target.closest('button[data-img]');
+          if (!btn) return;
+          document.getElementById('blogImage').value = btn.dataset.img;
+          syncPreview(btn.dataset.img);
+        });
+      }
+
+      document.getElementById('blogImage').addEventListener('input', (e) => {
+        syncPreview(e.target.value.trim());
+      });
+
+      document.getElementById('blogImageUploadBtn').addEventListener('click', () => {
+        document.getElementById('blogImageFile').click();
+      });
+
+      const compressImageToDataUrl = (file) => new Promise((resolve, reject) => {
+        const reader = new FileReader();
+        reader.onload = () => {
+          const img = new Image();
+          img.onload = () => {
+            const maxW = 1200;
+            const scale = img.width > maxW ? maxW / img.width : 1;
+            const canvas = document.createElement('canvas');
+            canvas.width = Math.round(img.width * scale);
+            canvas.height = Math.round(img.height * scale);
+            const ctx = canvas.getContext('2d');
+            ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
+            resolve(canvas.toDataURL('image/webp', 0.82));
+          };
+          img.onerror = reject;
+          img.src = reader.result;
+        };
+        reader.onerror = reject;
+        reader.readAsDataURL(file);
+      });
+
+      document.getElementById('blogImageFile').addEventListener('change', async (e) => {
+        const file = e.target.files?.[0];
+        if (!file) return;
+        const statusEl = document.getElementById('blogImageUploadStatus');
+        statusEl.textContent = 'Uploading...';
+        try {
+          if (!useLocalMode) {
+            const fd = new FormData();
+            fd.append('image', file);
+            const res = await fetch('api/admin-api.php?action=upload_blog_image', { method: 'POST', body: fd });
+            const text = await res.text();
+            if (text.trim().startsWith('{')) {
+              const data = JSON.parse(text);
+              if (data.success && data.path) {
+                document.getElementById('blogImage').value = data.path;
+                syncPreview(data.path);
+                statusEl.textContent = 'Uploaded to server';
+                toast('Blog cover image uploaded!');
+                return;
+              }
+            }
+          }
+          const dataUrl = await compressImageToDataUrl(file);
+          document.getElementById('blogImage').value = dataUrl;
+          syncPreview(dataUrl);
+          statusEl.textContent = 'Ready (local preview)';
+          toast('Image optimized & attached!');
+        } catch (_) {
+          statusEl.textContent = 'Upload failed';
+          toast('Could not process image file');
+        }
+      });
+
+      document.getElementById('adminBlogSearch')?.addEventListener('input', renderDashboard);
+      document.getElementById('adminBlogFilter')?.addEventListener('change', renderDashboard);
+
       window.__editBlog = (id) => {
         const b = state.blogs.find(x => x.id === id);
         if (!b) return;
@@ -402,13 +781,28 @@
         document.getElementById('blogTitle').value = b.title || '';
         document.getElementById('blogCategory').value = b.category || '';
         document.getElementById('blogDateBadge').value = b.dateBadge || '';
-        document.getElementById('blogImage').value = b.image || '';
+        document.getElementById('blogAuthor').value = b.author || 'Thin Margin Operations Desk';
+        document.getElementById('blogReadTime').value = b.readTime || '4 min read';
+        document.getElementById('blogImage').value = b.image || 'assest/images/hero_indian_warehouse.webp';
+        syncPreview(document.getElementById('blogImage').value);
         document.getElementById('blogStatus').value = b.status || 'published';
         document.getElementById('blogSnippet').value = b.snippet || '';
         document.getElementById('blogContent').value = b.content || '';
         document.getElementById('blogSeoTitle').value = b.seoTitle || '';
         document.getElementById('blogSeoDesc').value = b.seoDescription || '';
         document.getElementById('blogFormHeading').textContent = 'Edit Blog Post';
+      };
+
+      window.__toggleBlogStatus = async (id) => {
+        const b = state.blogs.find(x => x.id === id);
+        if (!b) return;
+        const nextStatus = b.status === 'draft' ? 'published' : 'draft';
+        const res = await api('save_blog', { ...b, status: nextStatus });
+        if (res.success) {
+          state.blogs = res.blogs;
+          renderDashboard();
+          toast(`Post marked as ${nextStatus}`);
+        }
       };
 
       window.__deleteBlog = async (id) => {
@@ -424,6 +818,9 @@
       document.getElementById('resetBlogFormBtn').addEventListener('click', () => {
         document.getElementById('blogEditorForm').reset();
         document.getElementById('blogId').value = '';
+        document.getElementById('blogImage').value = 'assest/images/hero_indian_warehouse.webp';
+        syncPreview('assest/images/hero_indian_warehouse.webp');
+        document.getElementById('blogImageUploadStatus').textContent = 'JPG, PNG, WEBP up to 6 MB';
         document.getElementById('blogFormHeading').textContent = 'Publish / Edit Blog Post';
       });
 
@@ -434,6 +831,8 @@
           title: document.getElementById('blogTitle').value,
           category: document.getElementById('blogCategory').value,
           dateBadge: document.getElementById('blogDateBadge').value,
+          author: document.getElementById('blogAuthor').value,
+          readTime: document.getElementById('blogReadTime').value,
           image: document.getElementById('blogImage').value,
           status: document.getElementById('blogStatus').value,
           snippet: document.getElementById('blogSnippet').value,

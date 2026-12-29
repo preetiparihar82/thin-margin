@@ -46,7 +46,7 @@
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" crossorigin="anonymous" referrerpolicy="no-referrer" />
 
   <!-- Shared Stylesheets -->
-  <link rel="stylesheet" href="assest/css/style.css?v=227.0">
+  <link rel="stylesheet" href="assest/css/style.css?v=228.0">
   <link rel="stylesheet" href="assest/css/about.css?v=116.0">
   <link rel="stylesheet" href="assest/css/services.css?v=49.0">
   <link rel="stylesheet" href="assest/css/service-detail.css?v=47.0">
@@ -634,10 +634,13 @@
               <article class="blog-card img-flash-hover" data-blog-id="${esc(p.id)}">
                 <div class="blog-media-wrap">
                   <img src="${esc(p.image || 'assest/images/hero_indian_warehouse.webp')}" alt="${esc(p.title)}" loading="lazy" decoding="async">
-                  <div class="blog-date-badge">${esc(p.dateBadge || 'NEW')}</div>
                 </div>
                 <div class="blog-body">
-                  <span class="blog-cat">${esc(p.category || 'Supply Chain')}</span>
+                  <div class="blog-meta-row">
+                    <span class="blog-cat">${esc(p.category || 'Supply Chain')}</span>
+                    <span class="blog-meta-dot" aria-hidden="true">&bull;</span>
+                    <span class="blog-date-text">${esc(p.dateBadge || 'NEW')}</span>
+                  </div>
                   <h3 class="blog-title"><a href="#read" class="js-blog-open" data-blog-id="${esc(p.id)}">${esc(p.title)}</a></h3>
                   <p class="blog-snippet">${esc(p.snippet)}</p>
                   <button type="button" class="blog-read-more-btn js-blog-open" data-blog-id="${esc(p.id)}">
@@ -677,6 +680,18 @@
       });
 
       renderPosts();
+
+      // Check localStorage CMS cache first for instant static preview updates
+      try {
+        const cached = JSON.parse(localStorage.getItem('tm_cms_blogs') || 'null');
+        if (Array.isArray(cached) && cached.length) {
+          const liveLocal = cached.filter((b) => (b.status || 'published') === 'published');
+          if (liveLocal.length) {
+            activePosts = liveLocal;
+            renderPosts();
+          }
+        }
+      } catch (_) {}
 
       // Sync live published blogs from Admin CMS if running on PHP
       fetch('api/admin-api.php?action=public_bundle')

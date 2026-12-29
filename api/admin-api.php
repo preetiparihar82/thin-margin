@@ -128,6 +128,42 @@ switch ($action) {
         echo json_encode(['success' => true, 'blog' => $entry, 'blogs' => $blogs]);
         break;
 
+    case 'upload_blog_image':
+        if (empty($_FILES['image']) || $_FILES['image']['error'] !== UPLOAD_ERR_OK) {
+            http_response_code(400);
+            echo json_encode(['success' => false, 'message' => 'No valid image uploaded']);
+            exit;
+        }
+        $file = $_FILES['image'];
+        $maxBytes = 6 * 1024 * 1024;
+        if ($file['size'] > $maxBytes) {
+            http_response_code(422);
+            echo json_encode(['success' => false, 'message' => 'Image exceeds 6 MB limit']);
+            exit;
+        }
+        $ext = strtolower(pathinfo($file['name'], PATHINFO_EXTENSION));
+        $allowed = ['jpg', 'jpeg', 'png', 'webp', 'gif'];
+        if (!in_array($ext, $allowed, true)) {
+            http_response_code(422);
+            echo json_encode(['success' => false, 'message' => 'Unsupported format. Use JPG, PNG, WEBP, or GIF.']);
+            exit;
+        }
+        $uploadDir = dirname(__DIR__) . DIRECTORY_SEPARATOR . 'assest' . DIRECTORY_SEPARATOR . 'images' . DIRECTORY_SEPARATOR . 'blogs';
+        if (!is_dir($uploadDir)) {
+            mkdir($uploadDir, 0755, true);
+        }
+        $safeBase = preg_replace('/[^a-z0-9-_]+/', '-', strtolower(pathinfo($file['name'], PATHINFO_FILENAME)));
+        $safeBase = trim($safeBase, '-') ?: 'blog-cover';
+        $filename = $safeBase . '-' . time() . '-' . mt_rand(100, 999) . '.' . $ext;
+        $targetPath = $uploadDir . DIRECTORY_SEPARATOR . $filename;
+        if (!move_uploaded_file($file['tmp_name'], $targetPath)) {
+            http_response_code(500);
+            echo json_encode(['success' => false, 'message' => 'Failed to save uploaded image']);
+            exit;
+        }
+        echo json_encode(['success' => true, 'path' => 'assest/images/blogs/' . $filename]);
+        break;
+
     case 'delete_blog':
         $id = (string)($body['id'] ?? '');
         $blogs = array_values(array_filter($readJson($blogsFile, []), function ($b) use ($id) {
