@@ -226,7 +226,7 @@
         <div style="display:flex;align-items:center;gap:12px;flex:1;min-width:260px;flex-wrap:wrap;">
           <div class="blogs-search-box">
             <i class="fa-solid fa-magnifying-glass"></i>
-            <input type="search" id="blogSearchInput" placeholder="Search insights (e.g. port detention, SAP MIGO, solar yard, scrap)..." aria-label="Semantic search blog articles">
+            <input type="search" id="blogSearchInput" placeholder="Search port detention, SAP MIGO, solar yard..." aria-label="Semantic search blog articles">
             <button type="button" id="blogSearchClear" class="blogs-search-clear" aria-label="Clear search">
               <i class="fa-solid fa-xmark"></i>
             </button>
@@ -240,7 +240,6 @@
       <article class="blog-featured-card" id="featuredBlogCard">
         <div class="blog-featured-media">
           <img src="assest/images/hero_indian_warehouse.webp" alt="Indian Port &amp; Warehouse Decantation Operations" loading="lazy" decoding="async">
-          <span class="blog-featured-badge">FEATURED PLAYBOOK</span>
         </div>
         <div class="blog-featured-body">
           <div class="blog-featured-meta">
@@ -274,7 +273,7 @@
         <div class="process-cta-glow" aria-hidden="true"></div>
         <div class="process-cta-content">
           <span class="process-cta-pill">OPERATIONAL CONSULTATION</span>
-          <h4>Want these playbooks deployed at your project site?</h4>
+          <h4>Ready to deploy zero-variance operations at your project site?</h4>
           <p style="max-width: 580px; text-wrap: balance;">Connect with our operations leadership to audit your current warehouse, port corridor, or SAP reconciliation workflow.</p>
           <div class="process-cta-perks">
             <span><i class="fa-solid fa-bolt"></i> Rapid Site Audit</span>
@@ -715,8 +714,8 @@
         }
         if (searchStatusEl) {
           searchStatusEl.textContent = q
-            ? `${filtered.length} semantic ${filtered.length === 1 ? 'match' : 'matches'}`
-            : `${filtered.length} insights`;
+            ? `${filtered.length} ${filtered.length === 1 ? 'match' : 'matches'}`
+            : '';
         }
 
         grid.innerHTML = filtered.length
