@@ -9,7 +9,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
-  <link rel="stylesheet" href="assest/css/admin.css?v=1.0">
+  <link rel="stylesheet" href="assest/css/admin.css?v=2.0">
 </head>
 <body>
 
@@ -36,7 +36,7 @@
   <div class="admin-shell" id="adminApp" style="display: none;">
     <aside class="admin-sidebar">
       <div class="admin-brand">
-        <img src="assest/images/thin_margin_logo_white_tight.png?v=4" alt="Thin Margin">
+        <img src="assest/images/thin_margin_logo_tight.png?v=4" onerror="this.src='assest/images/thin_margin_logo.png?v=4'" alt="Thin Margin">
       </div>
       <nav class="admin-nav">
         <button type="button" class="admin-nav-btn is-active" data-tab="reach"><i class="fa-solid fa-chart-line"></i> Reach &amp; Analytics</button>
@@ -145,8 +145,8 @@
                   <input type="text" id="blogCategory" value="Supply Chain" placeholder="Port Demurrage Strategy">
                 </div>
                 <div class="admin-field">
-                  <label for="blogDateBadge">Published Date</label>
-                  <input type="text" id="blogDateBadge" value="DEC 2026" placeholder="DEC 2026">
+                  <label for="blogDateBadge">Published Date (Auto-Fetched)</label>
+                  <input type="text" id="blogDateBadge" readonly placeholder="Auto-fetched on post">
                 </div>
               </div>
               <div class="admin-grid-2">
@@ -508,6 +508,14 @@
         }
       };
 
+      const getAutoDateBadge = () => {
+        const months = ['JAN', 'FEB', 'MAR', 'APR', 'MAY', 'JUN', 'JUL', 'AUG', 'SEP', 'OCT', 'NOV', 'DEC'];
+        const d = new Date();
+        return `${months[d.getMonth()]} ${d.getFullYear()}`;
+      };
+      const dateInputEl = document.getElementById('blogDateBadge');
+      if (dateInputEl) dateInputEl.value = getAutoDateBadge();
+
       const api = async (action, payload = null) => {
         if (useLocalMode) {
           setModeBadge(true);
@@ -515,8 +523,8 @@
         }
         try {
           const opts = payload
-            ? { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(payload) }
-            : { method: 'GET' };
+            ? { method: 'POST', credentials: 'same-origin', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(payload) }
+            : { method: 'GET', credentials: 'same-origin' };
           const res = await fetch(`api/admin-api.php?action=${encodeURIComponent(action)}`, opts);
           const text = await res.text();
           if (!text.trim().startsWith('{')) throw new Error('Non-JSON response');
@@ -747,7 +755,7 @@
           if (!useLocalMode) {
             const fd = new FormData();
             fd.append('image', file);
-            const res = await fetch('api/admin-api.php?action=upload_blog_image', { method: 'POST', body: fd });
+            const res = await fetch('api/admin-api.php?action=upload_blog_image', { method: 'POST', credentials: 'same-origin', body: fd });
             const text = await res.text();
             if (text.trim().startsWith('{')) {
               const data = JSON.parse(text);
@@ -758,6 +766,9 @@
                 toast('Blog cover image uploaded!');
                 return;
               }
+              statusEl.textContent = data.message || 'Upload rejected';
+              toast(data.message || 'Upload failed');
+              return;
             }
           }
           const dataUrl = await compressImageToDataUrl(file);
@@ -818,6 +829,7 @@
       document.getElementById('resetBlogFormBtn').addEventListener('click', () => {
         document.getElementById('blogEditorForm').reset();
         document.getElementById('blogId').value = '';
+        document.getElementById('blogDateBadge').value = getAutoDateBadge();
         document.getElementById('blogImage').value = 'assest/images/hero_indian_warehouse.webp';
         syncPreview('assest/images/hero_indian_warehouse.webp');
         document.getElementById('blogImageUploadStatus').textContent = 'JPG, PNG, WEBP up to 6 MB';
@@ -826,11 +838,13 @@
 
       document.getElementById('blogEditorForm').addEventListener('submit', async (e) => {
         e.preventDefault();
+        const existingId = document.getElementById('blogId').value;
+        const autoDate = existingId ? (document.getElementById('blogDateBadge').value || getAutoDateBadge()) : getAutoDateBadge();
         const res = await api('save_blog', {
-          id: document.getElementById('blogId').value,
+          id: existingId,
           title: document.getElementById('blogTitle').value,
           category: document.getElementById('blogCategory').value,
-          dateBadge: document.getElementById('blogDateBadge').value,
+          dateBadge: autoDate,
           author: document.getElementById('blogAuthor').value,
           readTime: document.getElementById('blogReadTime').value,
           image: document.getElementById('blogImage').value,

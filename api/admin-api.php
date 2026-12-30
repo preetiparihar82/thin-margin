@@ -15,6 +15,10 @@ $readJson = function ($file, $fallback = []) {
 };
 
 $writeJson = function ($file, $data) {
+    $dir = dirname($file);
+    if (!is_dir($dir)) {
+        mkdir($dir, 0755, true);
+    }
     file_put_contents($file, json_encode($data, JSON_PRETTY_PRINT | JSON_UNESCAPED_SLASHES), LOCK_EX);
 };
 
@@ -94,12 +98,13 @@ switch ($action) {
             : preg_replace('/[^a-z0-9-]+/', '-', strtolower($title));
         $slug = trim($slug, '-');
 
+        $rawDateBadge = trim((string)($body['dateBadge'] ?? ''));
         $entry = [
             'id' => $id,
             'title' => $title,
             'slug' => $slug,
             'category' => trim((string)($body['category'] ?? 'Supply Chain')),
-            'dateBadge' => strtoupper(trim((string)($body['dateBadge'] ?? date('M Y')))),
+            'dateBadge' => $rawDateBadge !== '' ? strtoupper($rawDateBadge) : strtoupper(date('M Y')),
             'image' => trim((string)($body['image'] ?? 'assest/images/hero_supply_chain.jpg')),
             'snippet' => trim((string)($body['snippet'] ?? '')),
             'content' => trim((string)($body['content'] ?? '')),
@@ -129,12 +134,17 @@ switch ($action) {
         break;
 
     case 'upload_blog_image':
-        if (empty($_FILES['image']) || $_FILES['image']['error'] !== UPLOAD_ERR_OK) {
+        if (empty($_FILES['image']) || $_FILES['image']['error'] !== UPLOAD_ERR_OK || !is_uploaded_file($_FILES['image']['tmp_name'])) {
             http_response_code(400);
             echo json_encode(['success' => false, 'message' => 'No valid image uploaded']);
             exit;
         }
         $file = $_FILES['image'];
+        if (@getimagesize($file['tmp_name']) === false) {
+            http_response_code(422);
+            echo json_encode(['success' => false, 'message' => 'Uploaded file is not a valid image']);
+            exit;
+        }
         $maxBytes = 6 * 1024 * 1024;
         if ($file['size'] > $maxBytes) {
             http_response_code(422);
