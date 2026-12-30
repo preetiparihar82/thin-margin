@@ -615,14 +615,24 @@
             {
               icon: 'fa-solid fa-fire-flame-curved',
               title: 'Specialised Maintenance & Hot Services',
-              desc: 'Rapid-response stores readiness and specialized hot-repair material mobilization to extend furnace campaign life without unscheduled line stoppages.',
-              bullets: ['24/7 Hot-Repair Readiness', 'Emergency Spare Dispatch', 'Outage Critical-Path Kitting', 'Zero-LTI Safety Supervision']
+              desc: 'Live furnace inspection, AI-assisted auditing, and smart hot-repair material mobilization to protect campaign life without unplanned line stoppages.',
+              points: [
+                { label: 'Advanced Endoscopy:', text: 'High-resolution internal furnace inspection and refractory wear evaluation during live production.' },
+                { label: 'Furnace Auditing:', text: 'Structured thermal and operational diagnostics backed by AI-assisted reporting.' },
+                { label: 'Smart Hot Repair Solutions:', text: 'Rapid refractory supply and staging for hot bottom repairs, regenerator thermal cleaning, over-coating, hot sealing, and glass draining.' }
+              ],
+              bullets: ['Internal Furnace Endoscopy', 'AI-Assisted Furnace Audits', 'Smart Hot Repair Refractories', 'Zero-Stoppage Continuity']
             },
             {
               icon: 'fa-solid fa-microchip',
-              title: 'Specialised Engineering & Cullet Solutions',
-              desc: 'Moisture-controlled silica and soda ash storage, color-sorted cullet bay management, digital weighbridge integration, and same-shift SAP MIGO reconciliation.',
-              bullets: ['Moisture-Free Raw Batch Bays', 'Color-Sorted Cullet Recovery', 'Same-Shift SAP MIGO Sync', '100% Batch-Lot Traceability']
+              title: 'Specialised Engineering Solutions',
+              desc: 'Comprehensive engineering, energy optimization, and full lifecycle technical support for high-output glass melting furnaces and forehearths.',
+              points: [
+                { label: 'Advanced Glass Furnace Engineering & EPC Support:', text: 'End-to-end engineering, construction, demolition, reconstruction, modernization, and commissioning support for glass melting furnaces, forehearths, and complete production lines.' },
+                { label: 'Process & Energy Optimization:', text: 'Customized combustion, hybrid furnace technologies, boosting systems, automation, thermal diagnostics, CFD modeling, technical audits, and low-emission designs.' },
+                { label: 'Lifecycle Engineering & Technical Services:', text: 'Complete plant lifecycle coverage across hot repairs, rebuilds, start-up and shutdowns, thermography, endoscopy, thermal balance studies, and predictive diagnostics to extend furnace life and optimize total cost of ownership.' }
+              ],
+              bullets: ['Furnace EPC & Modernization', 'Combustion & CFD Optimization', 'Thermal Balance & Thermography', 'Full Lifecycle Asset Support']
             }
           ],
           numbers: [
@@ -836,11 +846,15 @@
       const stageWrap = document.getElementById('industryAccordionList');
       const renderStagePanel = (idx) => {
         const sol = data.solutions[idx] || data.solutions[0];
+        const pointsHtml = Array.isArray(sol.points) && sol.points.length
+          ? `<div style="display:flex;flex-direction:column;gap:10px;margin-top:12px;">${sol.points.map((pt) => `<p style="margin:0;font-size:14.5px;line-height:1.68;color:#334155;"><strong style="color:#0f172a;">${esc(pt.label)}</strong> ${esc(pt.text)}</p>`).join('')}</div>`
+          : '';
         return `
           <div>
             <span class="industry-stage-kicker">CAPABILITY 0${idx + 1} OF 0${data.solutions.length}</span>
             <h3>${esc(sol.title)}</h3>
             <p>${esc(sol.desc)}</p>
+            ${pointsHtml}
           </div>
           <ul class="industry-acc-bullets">
             ${sol.bullets.map((b) => `<li><i class="fa-solid fa-circle-check"></i> ${esc(b)}</li>`).join('')}
