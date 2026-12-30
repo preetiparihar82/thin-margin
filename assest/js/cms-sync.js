@@ -58,7 +58,7 @@
 
       if (blogGrid && Array.isArray(data.blogs) && data.blogs.length) {
         const esc = (s) => String(s || '').replace(/[&<>"']/g, (m) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[m]));
-        blogGrid.innerHTML = data.blogs.slice(0, 6).map((b) => `
+        blogGrid.innerHTML = data.blogs.slice(0, 3).map((b) => `
           <article class="blog-card img-flash-hover" data-blog-id="${esc(b.id)}" style="cursor:pointer;">
             <div class="blog-media-wrap">
               <img src="${esc(b.image || 'assest/images/hero_indian_warehouse.webp')}" alt="${esc(b.title)}" loading="lazy">

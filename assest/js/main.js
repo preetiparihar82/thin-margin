@@ -525,7 +525,7 @@ function initThinMargin() {
 
       const visible = getVisibleCount();
       const cardWidth = card.getBoundingClientRect().width;
-      const gap = 36; // matching CSS gap
+      const gap = parseFloat(getComputedStyle(refCarouselTrack).gap || getComputedStyle(refCarouselTrack).columnGap) || 28;
       const offset = (cardWidth + gap) * (currentPage * visible);
 
       refCarouselTrack.style.transition = smooth ? 'transform 0.6s cubic-bezier(0.16, 1, 0.3, 1)' : 'none';
