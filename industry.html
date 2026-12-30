@@ -23,7 +23,7 @@
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" crossorigin="anonymous" referrerpolicy="no-referrer" />
 
   <!-- Shared Stylesheets -->
-  <link rel="stylesheet" href="assest/css/style.css?v=245.0">
+  <link rel="stylesheet" href="assest/css/style.css?v=246.0">
   <link rel="stylesheet" href="assest/css/about.css?v=119.0">
   <link rel="stylesheet" href="assest/css/services.css?v=49.0">
   <link rel="stylesheet" href="assest/css/service-detail.css?v=49.0">
@@ -278,23 +278,8 @@
     </div>
   </section>
 
-  <!-- 6. OUR NUMBERS (MODERN EXECUTIVE KPI SHOWCASE) -->
-  <section class="industry-numbers-section">
-    <div class="tm-container">
-      <div class="industry-numbers-layout">
-        <div class="industry-numbers-head">
-          <span class="industry-intro-kicker">OUR NUMBERS</span>
-          <h2>Commitment Measured in Every Milestone.</h2>
-          <p id="industryNumbersSub">Auditable SLA execution across heavy industrial plants, ports, and capital laydown yards.</p>
-          <p id="industryNumbersSub2" style="font-size: 15px; color: #64748b;">Every project site is backed by dedicated floor controllers, digital weighbridge &amp; SAP MIGO verification, and strict ISO 45001 safety governance.</p>
-        </div>
-        <div class="industry-numbers-grid" id="industryNumbersGrid"></div>
-      </div>
-    </div>
-  </section>
-
-  <!-- 7. COMPANIES WHO TRUST US -->
-  <section class="industry-trust-section">
+  <!-- 6. COMPANIES WHO TRUST US -->
+  <section class="industry-trust-section" style="border-bottom: 1px solid #e2e8f0;">
     <div class="tm-container">
       <div class="industry-trust-head">
         <span class="industry-intro-kicker">ENTERPRISE PARTNERSHIPS</span>
@@ -307,6 +292,21 @@
         <div class="industry-trust-logo-card"><img src="assest/images/IRCCLASS_clean.png" alt="IRC Class" loading="lazy"></div>
         <div class="industry-trust-logo-card"><img src="assest/images/vishakharenewables_clean.png" alt="Vishakha Renewables" loading="lazy"></div>
         <div class="industry-trust-logo-card"><img src="assest/images/Ecomexpress_clean.png" alt="Ecom Express" loading="lazy"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 7. OUR NUMBERS (MODERN EXECUTIVE KPI SHOWCASE) -->
+  <section class="industry-numbers-section" style="border-bottom: none;">
+    <div class="tm-container">
+      <div class="industry-numbers-layout">
+        <div class="industry-numbers-head">
+          <span class="industry-intro-kicker">OUR NUMBERS</span>
+          <h2>Commitment Measured in Every Milestone.</h2>
+          <p id="industryNumbersSub">Auditable SLA execution across heavy industrial plants, ports, and capital laydown yards.</p>
+          <p id="industryNumbersSub2" style="font-size: 15px; color: #64748b;">Every project site is backed by dedicated floor controllers, digital weighbridge &amp; SAP MIGO verification, and strict ISO 45001 safety governance.</p>
+        </div>
+        <div class="industry-numbers-grid" id="industryNumbersGrid"></div>
       </div>
     </div>
   </section>
@@ -908,29 +908,42 @@
         <span class="industry-unit-row"><i class="fa-solid fa-check"></i> ${esc(u)}</span>
       `).join('');
 
-      // Tailored Service Solutions Editorial Capability Grid
+      // Tailored Service Solutions Collapsible Editorial Grid (first 3 open, 4th+ toggleable)
       const capWrap = document.getElementById('industryAccordionList');
       capWrap.innerHTML = data.solutions.map((sol, idx) => {
         const num = String(idx + 1).padStart(2, '0');
+        const isOpen = idx < 3;
         const pointsHtml = Array.isArray(sol.points) && sol.points.length
           ? `<div class="industry-cap-points">${sol.points.map((pt) => `<p><strong>${esc(pt.label)}</strong> ${esc(pt.text)}</p>`).join('')}</div>`
           : '';
         return `
-          <article class="industry-cap-card">
-            <div>
-              <div class="industry-cap-head">
-                <h3>${esc(sol.title)}</h3>
+          <article class="industry-cap-card ${isOpen ? 'is-open' : ''}">
+            <button type="button" class="industry-cap-trigger" aria-expanded="${isOpen ? 'true' : 'false'}">
+              <h3>${esc(sol.title)}</h3>
+              <span class="industry-cap-right">
                 <span class="industry-cap-index">${num}</span>
-              </div>
-              <p class="industry-cap-desc" style="margin-top:10px;">${esc(sol.desc)}</p>
+                <span class="industry-cap-arrow"><i class="fa-solid fa-chevron-down"></i></span>
+              </span>
+            </button>
+            <div class="industry-cap-body">
+              <p class="industry-cap-desc">${esc(sol.desc)}</p>
               ${pointsHtml}
+              <ul class="industry-acc-bullets" style="margin-top:14px;">
+                ${sol.bullets.map((b) => `<li><i class="fa-solid fa-circle-check"></i> ${esc(b)}</li>`).join('')}
+              </ul>
             </div>
-            <ul class="industry-acc-bullets">
-              ${sol.bullets.map((b) => `<li><i class="fa-solid fa-circle-check"></i> ${esc(b)}</li>`).join('')}
-            </ul>
           </article>
         `;
       }).join('');
+
+      capWrap.querySelectorAll('.industry-cap-trigger').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const card = btn.closest('.industry-cap-card');
+          const next = !card.classList.contains('is-open');
+          card.classList.toggle('is-open', next);
+          btn.setAttribute('aria-expanded', next ? 'true' : 'false');
+        });
+      });
 
       const svgIcons = {
         float_glass: '<svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="6" width="16" height="20" rx="2"/><rect x="12" y="4" width="16" height="20" rx="2" fill="#f8fafc"/><path d="M16 10l4-2m-4 6l6-3"/></svg>',
