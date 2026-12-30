@@ -23,7 +23,7 @@
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" crossorigin="anonymous" referrerpolicy="no-referrer" />
 
   <!-- Shared Stylesheets -->
-  <link rel="stylesheet" href="assest/css/style.css?v=246.0">
+  <link rel="stylesheet" href="assest/css/style.css?v=247.0">
   <link rel="stylesheet" href="assest/css/about.css?v=119.0">
   <link rel="stylesheet" href="assest/css/services.css?v=49.0">
   <link rel="stylesheet" href="assest/css/service-detail.css?v=49.0">
@@ -908,22 +908,17 @@
         <span class="industry-unit-row"><i class="fa-solid fa-check"></i> ${esc(u)}</span>
       `).join('');
 
-      // Tailored Service Solutions Collapsible Editorial Grid (first 3 open, 4th+ toggleable)
+      // Tailored Service Solutions Collapsible Editorial Columns (all closed by default, no numbers, no row gaps)
       const capWrap = document.getElementById('industryAccordionList');
-      capWrap.innerHTML = data.solutions.map((sol, idx) => {
-        const num = String(idx + 1).padStart(2, '0');
-        const isOpen = idx < 3;
+      const renderCapCard = (sol) => {
         const pointsHtml = Array.isArray(sol.points) && sol.points.length
           ? `<div class="industry-cap-points">${sol.points.map((pt) => `<p><strong>${esc(pt.label)}</strong> ${esc(pt.text)}</p>`).join('')}</div>`
           : '';
         return `
-          <article class="industry-cap-card ${isOpen ? 'is-open' : ''}">
-            <button type="button" class="industry-cap-trigger" aria-expanded="${isOpen ? 'true' : 'false'}">
+          <article class="industry-cap-card">
+            <button type="button" class="industry-cap-trigger" aria-expanded="false">
               <h3>${esc(sol.title)}</h3>
-              <span class="industry-cap-right">
-                <span class="industry-cap-index">${num}</span>
-                <span class="industry-cap-arrow"><i class="fa-solid fa-chevron-down"></i></span>
-              </span>
+              <span class="industry-cap-arrow"><i class="fa-solid fa-chevron-down"></i></span>
             </button>
             <div class="industry-cap-body">
               <p class="industry-cap-desc">${esc(sol.desc)}</p>
@@ -934,7 +929,11 @@
             </div>
           </article>
         `;
-      }).join('');
+      };
+
+      const leftCol = data.solutions.filter((_, idx) => idx % 2 === 0).map(renderCapCard).join('');
+      const rightCol = data.solutions.filter((_, idx) => idx % 2 === 1).map(renderCapCard).join('');
+      capWrap.innerHTML = `<div class="industry-cap-col">${leftCol}</div><div class="industry-cap-col">${rightCol}</div>`;
 
       capWrap.querySelectorAll('.industry-cap-trigger').forEach((btn) => {
         btn.addEventListener('click', () => {
