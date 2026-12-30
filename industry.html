@@ -23,7 +23,7 @@
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" crossorigin="anonymous" referrerpolicy="no-referrer" />
 
   <!-- Shared Stylesheets -->
-  <link rel="stylesheet" href="assest/css/style.css?v=243.0">
+  <link rel="stylesheet" href="assest/css/style.css?v=245.0">
   <link rel="stylesheet" href="assest/css/about.css?v=119.0">
   <link rel="stylesheet" href="assest/css/services.css?v=49.0">
   <link rel="stylesheet" href="assest/css/service-detail.css?v=49.0">
@@ -264,15 +264,17 @@
     </div>
   </section>
 
-  <!-- 5. TAILORED SERVICE SOLUTIONS (INTERACTIVE SPLIT-STAGE) -->
+  <!-- 5. TAILORED SERVICE SOLUTIONS (EDITORIAL CAPABILITY MATRIX) -->
   <section class="industry-solutions-section">
     <div class="tm-container">
       <div class="industry-section-head">
-        <span class="industry-intro-kicker">OPERATIONAL SCOPE</span>
-        <h2>Tailored Service Solutions</h2>
+        <div>
+          <span class="industry-intro-kicker">OPERATIONAL SCOPE</span>
+          <h2>Tailored Service Solutions</h2>
+        </div>
         <p id="industrySolutionsSub">End-to-end stores stewardship, SAP S/4HANA integration, port decantation, and compliant salvage built for industrial continuity.</p>
       </div>
-      <div class="industry-stage-grid" id="industryAccordionList"></div>
+      <div class="industry-cap-grid" id="industryAccordionList"></div>
     </div>
   </section>
 
@@ -906,53 +908,29 @@
         <span class="industry-unit-row"><i class="fa-solid fa-check"></i> ${esc(u)}</span>
       `).join('');
 
-      // Tailored Service Solutions Interactive Split-Stage
-      const stageWrap = document.getElementById('industryAccordionList');
-      const renderStagePanel = (idx) => {
-        const sol = data.solutions[idx] || data.solutions[0];
+      // Tailored Service Solutions Editorial Capability Grid
+      const capWrap = document.getElementById('industryAccordionList');
+      capWrap.innerHTML = data.solutions.map((sol, idx) => {
+        const num = String(idx + 1).padStart(2, '0');
         const pointsHtml = Array.isArray(sol.points) && sol.points.length
-          ? `<div style="display:flex;flex-direction:column;gap:10px;margin-top:12px;">${sol.points.map((pt) => `<p style="margin:0;font-size:14.5px;line-height:1.68;color:#334155;"><strong style="color:#0f172a;">${esc(pt.label)}</strong> ${esc(pt.text)}</p>`).join('')}</div>`
+          ? `<div class="industry-cap-points">${sol.points.map((pt) => `<p><strong>${esc(pt.label)}</strong> ${esc(pt.text)}</p>`).join('')}</div>`
           : '';
         return `
-          <div>
-            <span class="industry-stage-kicker">CAPABILITY 0${idx + 1} OF 0${data.solutions.length}</span>
-            <h3>${esc(sol.title)}</h3>
-            <p>${esc(sol.desc)}</p>
-            ${pointsHtml}
-          </div>
-          <ul class="industry-acc-bullets">
-            ${sol.bullets.map((b) => `<li><i class="fa-solid fa-circle-check"></i> ${esc(b)}</li>`).join('')}
-          </ul>
-        `;
-      };
-
-      stageWrap.innerHTML = `
-        <div class="industry-stage-tabs" role="tablist">
-          ${data.solutions.map((sol, idx) => `
-            <button type="button" class="industry-stage-tab ${idx === 0 ? 'is-active' : ''}" data-sol-idx="${idx}" role="tab" aria-selected="${idx === 0 ? 'true' : 'false'}">
-              <div class="industry-stage-tab-left">
-                <span class="industry-stage-num">0${idx + 1}</span>
-                <h4>${esc(sol.title)}</h4>
+          <article class="industry-cap-card">
+            <div>
+              <div class="industry-cap-head">
+                <h3>${esc(sol.title)}</h3>
+                <span class="industry-cap-index">${num}</span>
               </div>
-              <i class="fa-solid fa-arrow-right"></i>
-            </button>
-          `).join('')}
-        </div>
-        <div class="industry-stage-panel" id="industryStagePanel">
-          ${renderStagePanel(0)}
-        </div>
-      `;
-
-      stageWrap.querySelectorAll('.industry-stage-tab').forEach((tab) => {
-        tab.addEventListener('click', () => {
-          const idx = Number(tab.dataset.solIdx || 0);
-          stageWrap.querySelectorAll('.industry-stage-tab').forEach((t) => {
-            t.classList.toggle('is-active', t === tab);
-            t.setAttribute('aria-selected', t === tab ? 'true' : 'false');
-          });
-          document.getElementById('industryStagePanel').innerHTML = renderStagePanel(idx);
-        });
-      });
+              <p class="industry-cap-desc" style="margin-top:10px;">${esc(sol.desc)}</p>
+              ${pointsHtml}
+            </div>
+            <ul class="industry-acc-bullets">
+              ${sol.bullets.map((b) => `<li><i class="fa-solid fa-circle-check"></i> ${esc(b)}</li>`).join('')}
+            </ul>
+          </article>
+        `;
+      }).join('');
 
       const svgIcons = {
         float_glass: '<svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="6" width="16" height="20" rx="2"/><rect x="12" y="4" width="16" height="20" rx="2" fill="#f8fafc"/><path d="M16 10l4-2m-4 6l6-3"/></svg>',
