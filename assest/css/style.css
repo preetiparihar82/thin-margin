@@ -6743,16 +6743,25 @@ div[id] {
   transition: opacity 0.6s cubic-bezier(0.16, 1, 0.3, 1), transform 0.6s cubic-bezier(0.16, 1, 0.3, 1);
 }
 
-.genesis-narrative-card.revealed .genesis-para:nth-child(1) {
+.genesis-narrative-card.revealed .genesis-para {
   opacity: 1;
   transform: translateY(0);
+}
+
+.genesis-narrative-card.revealed .genesis-para:nth-child(1) {
   transition-delay: 0.10s;
 }
 
 .genesis-narrative-card.revealed .genesis-para:nth-child(2) {
-  opacity: 1;
-  transform: translateY(0);
-  transition-delay: 0.22s;
+  transition-delay: 0.20s;
+}
+
+.genesis-narrative-card.revealed .genesis-para:nth-child(3) {
+  transition-delay: 0.30s;
+}
+
+.genesis-narrative-card.revealed .genesis-para:nth-child(4) {
+  transition-delay: 0.40s;
 }
 
 .upfronts-counters-row .counter-box {
