@@ -116,16 +116,93 @@ $htmlBody = "<!DOCTYPE html><html><body style=\"font-family:Arial,sans-serif;bac
 
 $headers = [
     'MIME-Version: 1.0',
-    'Content-type: text/html; charset=UTF-8',
-    "From: $brandName Website <info@thinmargin.in>",
-    "Reply-To: $name <$email>"
+    'Content-Type: text/html; charset=UTF-8',
+    "From: $brandName Website <$recipient>",
+    "Reply-To: $name <$email>",
+    'X-Mailer: PHP/' . phpversion()
 ];
 
-$mailSent = @mail($recipient, $subject, $htmlBody, implode("\r\n", $headers));
+/**
+ * Send HTML email via authenticated SMTP (STARTTLS on 587 or SSL on 465) if configured in data/mail-config.json.
+ */
+$sendSmtpMail = function ($cfg, $to, $fromEmail, $fromName, $replyTo, $subj, $html) {
+    $host = trim((string)($cfg['host'] ?? ''));
+    $port = (int)($cfg['port'] ?? 587);
+    $user = trim((string)($cfg['username'] ?? ''));
+    $pass = (string)($cfg['password'] ?? '');
+    $enc  = strtolower(trim((string)($cfg['encryption'] ?? 'tls')));
+    if ($host === '' || $user === '' || $pass === '') return false;
+
+    $remote = ($enc === 'ssl' ? 'ssl://' : 'tcp://') . $host . ':' . $port;
+    $fp = @stream_socket_client($remote, $errno, $errstr, 10);
+    if (!$fp) return false;
+    stream_set_timeout($fp, 10);
+
+    $read = function () use ($fp) {
+        $out = '';
+        while (($line = fgets($fp, 515)) !== false) {
+            $out .= $line;
+            if (isset($line[3]) && $line[3] === ' ') break;
+        }
+        return $out;
+    };
+    $cmd = function ($c, $expect) use ($fp, $read) {
+        fwrite($fp, $c . "\r\n");
+        $resp = $read();
+        return strpos($resp, (string)$expect) === 0;
+    };
+
+    $read();
+    $serverName = $_SERVER['SERVER_NAME'] ?? 'thinmargin.in';
+    if (!$cmd("EHLO $serverName", 250)) { fclose($fp); return false; }
+    if ($enc === 'tls') {
+        if (!$cmd("STARTTLS", 220)) { fclose($fp); return false; }
+        if (!@stream_socket_enable_crypto($fp, true, STREAM_CRYPTO_METHOD_TLS_CLIENT)) { fclose($fp); return false; }
+        if (!$cmd("EHLO $serverName", 250)) { fclose($fp); return false; }
+    }
+    if (!$cmd("AUTH LOGIN", 334)) { fclose($fp); return false; }
+    if (!$cmd(base64_encode($user), 334)) { fclose($fp); return false; }
+    if (!$cmd(base64_encode($pass), 235)) { fclose($fp); return false; }
+    if (!$cmd("MAIL FROM:<$user>", 250)) { fclose($fp); return false; }
+    if (!$cmd("RCPT TO:<$to>", 250)) { fclose($fp); return false; }
+    if (!$cmd("DATA", 354)) { fclose($fp); return false; }
+
+    $msgHeaders = [
+        "Date: " . date('r'),
+        "From: $fromName <$user>",
+        "Reply-To: $replyTo",
+        "To: <$to>",
+        "Subject: =?UTF-8?B?" . base64_encode($subj) . "?=",
+        "MIME-Version: 1.0",
+        "Content-Type: text/html; charset=UTF-8"
+    ];
+    fwrite($fp, implode("\r\n", $msgHeaders) . "\r\n\r\n" . $html . "\r\n.\r\n");
+    $ok = strpos($read(), '250') === 0;
+    fwrite($fp, "QUIT\r\n");
+    fclose($fp);
+    return $ok;
+};
+
+$mailConfigFile = $dataDir . DIRECTORY_SEPARATOR . 'mail-config.json';
+$mailConfig = file_exists($mailConfigFile) ? json_decode(file_get_contents($mailConfigFile), true) : [];
+$mailSent = false;
+$mailMethod = 'none';
+
+if (is_array($mailConfig) && !empty($mailConfig['enabled'])) {
+    $mailSent = $sendSmtpMail($mailConfig, $recipient, $recipient, "$brandName Website", "$name <$email>", $subject, $htmlBody);
+    if ($mailSent) $mailMethod = 'smtp';
+}
+
+if (!$mailSent) {
+    $mailSent = @mail($recipient, $subject, $htmlBody, implode("\r\n", $headers), "-f$recipient");
+    if ($mailSent) $mailMethod = 'php_mail';
+}
 
 echo json_encode([
     'success' => true,
     'leadId' => $lead['id'],
     'mailSent' => (bool)$mailSent,
+    'mailMethod' => $mailMethod,
+    'recipient' => $recipient,
     'message' => 'Thank you! Your details have been received and forwarded to our operations team.'
 ]);

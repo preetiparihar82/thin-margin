@@ -721,16 +721,55 @@ function initThinMargin() {
     const fd = new FormData(formEl);
     const payload = { form_type: formType, page_url: window.location.href };
     fd.forEach((val, key) => { payload[key] = val; });
+
+    let serverResult = { success: false, mailSent: false, recipient: 'info@thinmargin.in' };
     try {
       const res = await fetch('api/submit-lead.php', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify(payload)
       });
-      return res.ok ? await res.json() : { success: false };
-    } catch (_) {
-      return { success: false };
+      if (res.ok) {
+        serverResult = await res.json();
+      }
+    } catch (_) {}
+
+    // Reliable inbox fallback when PHP mail() / SMTP is unavailable or unconfigured
+    if (!serverResult.mailSent) {
+      const targetEmail = serverResult.recipient || 'info@thinmargin.in';
+      const senderName = payload.name || payload.full_name || 'Website Visitor';
+      const senderEmail = payload.email || payload.email_id || '';
+      const senderPhone = payload.phone || payload.phone_number || payload.mobile_number || '';
+      const mailPayload = {
+        _subject: `[Thin Margin Lead] ${formType} - ${senderName}`,
+        _template: 'table',
+        _captcha: 'false',
+        _replyto: senderEmail,
+        form_type: formType,
+        name: senderName,
+        email: senderEmail,
+        phone: senderPhone,
+        company: payload.company_name || payload.company || '—',
+        service_enquiry: payload.service_enquiry || payload.service || payload.enquiry || '—',
+        preferred_date: payload.meeting_date || payload.preferred_date || '—',
+        preferred_time: payload.meeting_time || payload.preferred_time || '—',
+        message: payload.message || payload.query_points || '—',
+        page_url: payload.page_url
+      };
+      try {
+        const fsRes = await fetch(`https://formsubmit.co/ajax/${encodeURIComponent(targetEmail)}`, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
+          body: JSON.stringify(mailPayload)
+        });
+        if (fsRes.ok) {
+          serverResult.mailSent = true;
+          serverResult.mailMethod = 'formsubmit';
+        }
+      } catch (_) {}
     }
+
+    return serverResult;
   };
 
   // Handle Enquiry Form Submit

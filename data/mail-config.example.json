@@ -1,0 +1,8 @@
+{
+  "enabled": false,
+  "host": "smtp.zoho.in",
+  "port": 587,
+  "encryption": "tls",
+  "username": "info@thinmargin.in",
+  "password": "REPLACE_WITH_APP_PASSWORD"
+}
