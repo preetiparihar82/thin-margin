@@ -16,10 +16,11 @@ $readJson = function ($file, $fallback = []) {
 
 $writeJson = function ($file, $data) {
     $dir = dirname($file);
-    if (!is_dir($dir)) {
-        mkdir($dir, 0755, true);
+    if (!is_dir($dir) && !@mkdir($dir, 0755, true)) {
+        return false;
     }
-    file_put_contents($file, json_encode($data, JSON_PRETTY_PRINT | JSON_UNESCAPED_SLASHES), LOCK_EX);
+    $bytes = @file_put_contents($file, json_encode($data, JSON_PRETTY_PRINT | JSON_UNESCAPED_SLASHES), LOCK_EX);
+    return $bytes !== false;
 };
 
 $action = isset($_GET['action']) ? (string)$_GET['action'] : '';
@@ -113,7 +114,7 @@ switch ($action) {
             'slug' => $slug,
             'category' => trim((string)($body['category'] ?? 'Supply Chain')),
             'dateBadge' => $rawDateBadge !== '' ? strtoupper($rawDateBadge) : strtoupper(date('M Y')),
-            'image' => trim((string)($body['image'] ?? 'assest/images/hero_supply_chain.jpg')),
+            'image' => trim((string)($body['image'] ?? 'assest/images/hero_indian_warehouse.webp')),
             'snippet' => $snippetText,
             'content' => $contentText,
             'author' => trim((string)($body['author'] ?? 'Thin Margin Operations Desk')),
@@ -137,7 +138,11 @@ switch ($action) {
         if (!$found) {
             array_unshift($blogs, $entry);
         }
-        $writeJson($blogsFile, $blogs);
+        if (!$writeJson($blogsFile, $blogs)) {
+            http_response_code(500);
+            echo json_encode(['success' => false, 'message' => 'Unable to write blogs.json on server']);
+            exit;
+        }
         echo json_encode(['success' => true, 'blog' => $entry, 'blogs' => $blogs]);
         break;
 

@@ -41,7 +41,8 @@ body {
 }
 
 .admin-login-card img {
-  height: 44px;
+  height: 58px;
+  width: auto;
   margin-bottom: 18px;
 }
 
@@ -63,7 +64,7 @@ body {
 
 .admin-field label {
   display: block;
-  font-size: 12px;
+  font-size: 13px;
   font-weight: 700;
   color: #334155;
   margin-bottom: 6px;
@@ -73,10 +74,10 @@ body {
 .admin-field select,
 .admin-field textarea {
   width: 100%;
-  padding: 10px 12px;
+  padding: 11px 13px;
   border: 1px solid #cbd5e1;
   border-radius: 10px;
-  font-size: 13.5px;
+  font-size: 14.5px;
   font-family: inherit;
   color: var(--navy);
   background: #ffffff;
@@ -132,7 +133,7 @@ body {
 
 .admin-shell {
   display: grid;
-  grid-template-columns: 260px minmax(0, 1fr);
+  grid-template-columns: 280px minmax(0, 1fr);
   min-height: 100vh;
 }
 
@@ -140,44 +141,51 @@ body {
   background: #ffffff;
   color: var(--navy);
   border-right: 1px solid var(--border);
-  padding: 24px 18px;
+  padding: 26px 20px;
   display: flex;
   flex-direction: column;
-  gap: 24px;
+  gap: 26px;
 }
 
 .admin-brand {
   display: flex;
   align-items: center;
   gap: 10px;
-  padding: 0 8px;
+  padding: 4px 8px;
 }
 
 .admin-brand img {
-  height: 36px;
+  height: 52px;
+  width: auto;
+  max-width: 100%;
+  object-fit: contain;
 }
 
 .admin-nav {
   display: flex;
   flex-direction: column;
-  gap: 6px;
+  gap: 8px;
 }
 
 .admin-nav-btn {
   width: 100%;
   display: flex;
   align-items: center;
-  gap: 11px;
-  padding: 11px 14px;
+  gap: 12px;
+  padding: 13px 16px;
   border-radius: 10px;
   border: none;
   background: transparent;
   color: #475569;
-  font-size: 13.5px;
+  font-size: 15.5px;
   font-weight: 600;
   cursor: pointer;
   text-align: left;
   transition: background 0.2s ease, color 0.2s ease;
+}
+
+.admin-nav-btn i {
+  font-size: 16px;
 }
 
 .admin-nav-btn:hover,
@@ -194,7 +202,12 @@ body {
   margin-top: auto;
   display: flex;
   flex-direction: column;
-  gap: 8px;
+  gap: 10px;
+}
+
+.admin-sidebar-footer .admin-btn {
+  font-size: 14.5px;
+  padding: 11px 16px;
 }
 
 .admin-main {
@@ -212,7 +225,7 @@ body {
 }
 
 .admin-topbar h2 {
-  font-size: 24px;
+  font-size: 26px;
   font-weight: 800;
   margin: 0;
 }
@@ -256,7 +269,7 @@ body {
 }
 
 .admin-panel-card h3 {
-  font-size: 16.5px;
+  font-size: 18px;
   font-weight: 800;
   margin: 0 0 16px;
 }
