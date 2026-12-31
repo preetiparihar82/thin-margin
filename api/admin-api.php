@@ -99,6 +99,14 @@ switch ($action) {
         $slug = trim($slug, '-');
 
         $rawDateBadge = trim((string)($body['dateBadge'] ?? ''));
+        $snippetText = trim((string)($body['snippet'] ?? ''));
+        $contentText = trim((string)($body['content'] ?? ''));
+        $rawReadTime = trim((string)($body['readTime'] ?? ''));
+        $wordCount = str_word_count(strip_tags($snippetText . ' ' . $contentText));
+        $autoReadTime = max(1, (int)ceil($wordCount / 180)) . ' min read';
+        $rawSeoTitle = trim((string)($body['seoTitle'] ?? ''));
+        $rawSeoDesc = trim((string)($body['seoDescription'] ?? ''));
+
         $entry = [
             'id' => $id,
             'title' => $title,
@@ -106,14 +114,14 @@ switch ($action) {
             'category' => trim((string)($body['category'] ?? 'Supply Chain')),
             'dateBadge' => $rawDateBadge !== '' ? strtoupper($rawDateBadge) : strtoupper(date('M Y')),
             'image' => trim((string)($body['image'] ?? 'assest/images/hero_supply_chain.jpg')),
-            'snippet' => trim((string)($body['snippet'] ?? '')),
-            'content' => trim((string)($body['content'] ?? '')),
+            'snippet' => $snippetText,
+            'content' => $contentText,
             'author' => trim((string)($body['author'] ?? 'Thin Margin Operations Desk')),
-            'readTime' => trim((string)($body['readTime'] ?? '4 min read')),
+            'readTime' => $rawReadTime !== '' ? $rawReadTime : $autoReadTime,
             'status' => ($body['status'] ?? 'published') === 'draft' ? 'draft' : 'published',
             'featured' => !empty($body['featured']),
-            'seoTitle' => trim((string)($body['seoTitle'] ?? $title)),
-            'seoDescription' => trim((string)($body['seoDescription'] ?? ($body['snippet'] ?? ''))),
+            'seoTitle' => $rawSeoTitle !== '' ? $rawSeoTitle : ($title . ' | Thin Margin'),
+            'seoDescription' => $rawSeoDesc !== '' ? $rawSeoDesc : substr($snippetText, 0, 155),
             'createdAt' => !empty($body['createdAt']) ? (string)$body['createdAt'] : date('c'),
             'updatedAt' => date('c')
         ];

@@ -9,7 +9,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
-  <link rel="stylesheet" href="assest/css/admin.css?v=2.0">
+  <link rel="stylesheet" href="assest/css/admin.css?v=3.0">
 </head>
 <body>
 
@@ -39,10 +39,8 @@
         <img src="assest/images/thin_margin_logo.png?v=5" onerror="this.src='assest/images/thin_margin_logo.png?v=4'" alt="Thin Margin">
       </div>
       <nav class="admin-nav">
-        <button type="button" class="admin-nav-btn is-active" data-tab="reach"><i class="fa-solid fa-chart-line"></i> Reach &amp; Analytics</button>
+        <button type="button" class="admin-nav-btn is-active" data-tab="blogs"><i class="fa-solid fa-newspaper"></i> Blog Manager</button>
         <button type="button" class="admin-nav-btn" data-tab="leads"><i class="fa-solid fa-envelope-open-text"></i> Leads &amp; Consultations</button>
-        <button type="button" class="admin-nav-btn" data-tab="blogs"><i class="fa-solid fa-newspaper"></i> Blog Manager</button>
-        <button type="button" class="admin-nav-btn" data-tab="site"><i class="fa-solid fa-sliders"></i> Site &amp; SEO Controls</button>
       </nav>
       <div class="admin-sidebar-footer">
         <a href="index.html" target="_blank" class="admin-btn admin-btn-outline" style="text-decoration:none;"><i class="fa-solid fa-arrow-up-right-from-square"></i> View Website</a>
@@ -53,7 +51,7 @@
     <main class="admin-main">
       <div class="admin-topbar">
         <div style="display:flex;align-items:center;gap:12px;flex-wrap:wrap;">
-          <h2 id="adminPageHeading" style="margin:0;">Reach &amp; Analytics Overview</h2>
+          <h2 id="adminPageHeading" style="margin:0;">Blog Manager</h2>
           <span id="cmsModeBadge" class="admin-badge" style="background:#e2e8f0;color:#334155;">Checking backend...</span>
         </div>
         <div style="display:flex;gap:10px;align-items:center;flex-wrap:wrap;">
@@ -66,35 +64,101 @@
         </div>
       </div>
 
-      <!-- TAB 1: REACH & ANALYTICS -->
-      <section class="admin-tab-pane is-active" id="tab-reach">
-        <div class="admin-kpi-grid">
-          <div class="admin-kpi-card">
-            <span>Total Page Views</span>
-            <strong id="kpiViews">0</strong>
+      <!-- TAB 1: BLOG MANAGER (Editor Top + Published Articles Bottom) -->
+      <section class="admin-tab-pane is-active" id="tab-blogs">
+        <div style="display:flex;flex-direction:column;gap:24px;">
+          <div class="admin-panel-card" style="margin-bottom:0;">
+            <h3 id="blogFormHeading">Publish / Edit Blog Post</h3>
+            <form id="blogEditorForm">
+              <input type="hidden" id="blogId">
+              <div class="admin-grid-2">
+                <div class="admin-field">
+                  <label for="blogTitle">Article Title *</label>
+                  <input type="text" id="blogTitle" required placeholder="e.g., 24-Hour Port Decantation Checklist">
+                </div>
+                <div class="admin-field">
+                  <label for="blogCategory">Category</label>
+                  <input type="text" id="blogCategory" value="Supply Chain" placeholder="Port Demurrage Strategy">
+                </div>
+              </div>
+              <div class="admin-grid-2">
+                <div class="admin-field">
+                  <label for="blogAuthor">Author / Desk</label>
+                  <input type="text" id="blogAuthor" value="Thin Margin Operations Desk" placeholder="Thin Margin Port Ops Desk">
+                </div>
+                <div class="admin-field">
+                  <label for="blogDateBadge">Published Date (Auto-Fetched)</label>
+                  <input type="text" id="blogDateBadge" readonly placeholder="Auto-fetched on post">
+                </div>
+              </div>
+              <div class="admin-field">
+                <label>Cover Image (Upload, Pick Library, or Paste Path) *</label>
+                <div style="border:1px solid #cbd5e1;border-radius:12px;padding:12px;background:#f8fafc;">
+                  <div style="display:flex;gap:14px;align-items:center;flex-wrap:wrap;margin-bottom:10px;">
+                    <img id="blogImagePreview" src="assest/images/hero_indian_warehouse.webp" alt="Blog cover preview" style="width:144px;height:86px;object-fit:cover;border-radius:8px;border:1px solid #e2e8f0;background:#fff;flex-shrink:0;">
+                    <div style="flex:1;min-width:180px;display:flex;flex-direction:column;gap:8px;">
+                      <input type="file" id="blogImageFile" accept="image/jpeg,image/png,image/webp,image/gif" style="display:none;">
+                      <div style="display:flex;gap:8px;flex-wrap:wrap;">
+                        <button type="button" class="admin-btn admin-btn-primary" id="blogImageUploadBtn" style="padding:8px 12px;font-size:12.5px;">
+                          <i class="fa-solid fa-cloud-arrow-up"></i> Upload Image
+                        </button>
+                        <span id="blogImageUploadStatus" style="font-size:12px;color:#64748b;align-self:center;">JPG, PNG, WEBP up to 6 MB</span>
+                      </div>
+                      <input type="text" id="blogImage" value="assest/images/hero_indian_warehouse.webp" placeholder="assest/images/..." style="font-size:12.5px;padding:8px 10px;">
+                    </div>
+                  </div>
+                  <div style="font-size:11.5px;font-weight:700;color:#475569;margin-bottom:6px;text-transform:uppercase;letter-spacing:0.04em;">Quick Select Project Media:</div>
+                  <div id="blogMediaPresets" style="display:grid;grid-template-columns:repeat(auto-fill,minmax(58px,1fr));gap:6px;"></div>
+                </div>
+              </div>
+              <div class="admin-field">
+                <div class="admin-toggle-wrap">
+                  <div class="admin-toggle-info">
+                    <strong>Save as Draft</strong>
+                    <span id="blogDraftStateLabel">Off — Post will be Published live on the website</span>
+                  </div>
+                  <label class="admin-switch" aria-label="Save as Draft toggle">
+                    <input type="checkbox" id="blogDraftToggle">
+                    <span class="admin-switch-slider"></span>
+                  </label>
+                </div>
+              </div>
+              <div class="admin-field">
+                <label for="blogSnippet">Short Summary (Card Description) *</label>
+                <textarea id="blogSnippet" class="admin-snippet-textarea" rows="4" required placeholder="Write a clear summary displayed on the blog card and search meta description..."></textarea>
+              </div>
+              <div class="admin-field">
+                <label for="blogContent">Full Article Content (Supports Headings, Bold, Italic, Bullet &amp; Numbered Points)</label>
+                <div class="admin-rte-toolbar" id="blogRteToolbar">
+                  <button type="button" class="admin-rte-btn" data-fmt="heading"><i class="fa-solid fa-heading"></i> Heading</button>
+                  <button type="button" class="admin-rte-btn" data-fmt="bold"><i class="fa-solid fa-bold"></i> Bold</button>
+                  <button type="button" class="admin-rte-btn" data-fmt="italic"><i class="fa-solid fa-italic"></i> Italic</button>
+                  <button type="button" class="admin-rte-btn" data-fmt="bullet"><i class="fa-solid fa-list-ul"></i> Bullet Point</button>
+                  <button type="button" class="admin-rte-btn" data-fmt="number"><i class="fa-solid fa-list-ol"></i> Numbered Point</button>
+                </div>
+                <textarea id="blogContent" class="admin-rte-textarea" rows="12" placeholder="Write the full article here. Use ## for subheadings, **bold**, *italic*, - for bullet points, or 1. 2. 3. for numbered steps..."></textarea>
+              </div>
+              <div style="display:flex;gap:10px;flex-wrap:wrap;align-items:center;">
+                <button type="submit" class="admin-btn admin-btn-primary"><i class="fa-solid fa-floppy-disk"></i> Save &amp; Publish Blog</button>
+                <button type="button" class="admin-btn admin-btn-outline" id="resetBlogFormBtn">New Post</button>
+                <span style="font-size:12px;color:#64748b;">Read time &amp; SEO meta tags are generated automatically.</span>
+              </div>
+            </form>
           </div>
-          <div class="admin-kpi-card">
-            <span>CTA Interactions</span>
-            <strong id="kpiClicks">0</strong>
-          </div>
-          <div class="admin-kpi-card">
-            <span>Leads &amp; Consultations</span>
-            <strong id="kpiLeads">0</strong>
-          </div>
-          <div class="admin-kpi-card">
-            <span>Conversion Rate</span>
-            <strong id="kpiConv">0%</strong>
-          </div>
-        </div>
 
-        <div class="admin-grid-2">
-          <div class="admin-panel-card">
-            <h3>Page Reach Breakdown</h3>
-            <div class="reach-bar-list" id="pageReachList"></div>
-          </div>
-          <div class="admin-panel-card">
-            <h3>Top CTA Clicks</h3>
-            <div class="reach-bar-list" id="ctaClickList"></div>
+          <div class="admin-panel-card" style="margin-bottom:0;">
+            <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:14px;">
+              <h3 style="margin:0;">All Published &amp; Draft Blogs (<span id="blogCountLabel">0</span>)</h3>
+              <div style="display:flex;gap:8px;flex-wrap:wrap;">
+                <input type="search" id="adminBlogSearch" placeholder="Search articles..." style="padding:7px 11px;border:1px solid #cbd5e1;border-radius:8px;font-size:12.5px;width:200px;">
+                <select id="adminBlogFilter" style="padding:7px 10px;border:1px solid #cbd5e1;border-radius:8px;font-size:12.5px;">
+                  <option value="all">All Status</option>
+                  <option value="published">Published</option>
+                  <option value="draft">Drafts</option>
+                </select>
+              </div>
+            </div>
+            <div id="blogsListWrap" class="admin-blogs-grid"></div>
           </div>
         </div>
       </section>
@@ -126,178 +190,6 @@
             </table>
           </div>
         </div>
-      </section>
-
-      <!-- TAB 3: BLOG MANAGER -->
-      <section class="admin-tab-pane" id="tab-blogs">
-        <div class="admin-grid-2" style="align-items:start;">
-          <div class="admin-panel-card">
-            <h3 id="blogFormHeading">Publish / Edit Blog Post</h3>
-            <form id="blogEditorForm">
-              <input type="hidden" id="blogId">
-              <div class="admin-field">
-                <label for="blogTitle">Article Title *</label>
-                <input type="text" id="blogTitle" required placeholder="e.g., 24-Hour Port Decantation Checklist">
-              </div>
-              <div class="admin-grid-2">
-                <div class="admin-field">
-                  <label for="blogCategory">Category</label>
-                  <input type="text" id="blogCategory" value="Supply Chain" placeholder="Port Demurrage Strategy">
-                </div>
-                <div class="admin-field">
-                  <label for="blogDateBadge">Published Date (Auto-Fetched)</label>
-                  <input type="text" id="blogDateBadge" readonly placeholder="Auto-fetched on post">
-                </div>
-              </div>
-              <div class="admin-grid-2">
-                <div class="admin-field">
-                  <label for="blogAuthor">Author / Desk</label>
-                  <input type="text" id="blogAuthor" value="Thin Margin Operations Desk" placeholder="Thin Margin Port Ops Desk">
-                </div>
-                <div class="admin-field">
-                  <label for="blogReadTime">Read Time</label>
-                  <input type="text" id="blogReadTime" value="4 min read" placeholder="4 min read">
-                </div>
-              </div>
-              <div class="admin-field">
-                <label>Cover Image (Upload, Pick Library, or Paste Path) *</label>
-                <div style="border:1px solid #cbd5e1;border-radius:12px;padding:12px;background:#f8fafc;">
-                  <div style="display:flex;gap:14px;align-items:center;flex-wrap:wrap;margin-bottom:10px;">
-                    <img id="blogImagePreview" src="assest/images/hero_indian_warehouse.webp" alt="Blog cover preview" style="width:144px;height:86px;object-fit:cover;border-radius:8px;border:1px solid #e2e8f0;background:#fff;flex-shrink:0;">
-                    <div style="flex:1;min-width:180px;display:flex;flex-direction:column;gap:8px;">
-                      <input type="file" id="blogImageFile" accept="image/jpeg,image/png,image/webp,image/gif" style="display:none;">
-                      <div style="display:flex;gap:8px;flex-wrap:wrap;">
-                        <button type="button" class="admin-btn admin-btn-primary" id="blogImageUploadBtn" style="padding:8px 12px;font-size:12.5px;">
-                          <i class="fa-solid fa-cloud-arrow-up"></i> Upload Image
-                        </button>
-                        <span id="blogImageUploadStatus" style="font-size:12px;color:#64748b;align-self:center;">JPG, PNG, WEBP up to 6 MB</span>
-                      </div>
-                      <input type="text" id="blogImage" value="assest/images/hero_indian_warehouse.webp" placeholder="assest/images/..." style="font-size:12.5px;padding:8px 10px;">
-                    </div>
-                  </div>
-                  <div style="font-size:11.5px;font-weight:700;color:#475569;margin-bottom:6px;text-transform:uppercase;letter-spacing:0.04em;">Quick Select Project Media:</div>
-                  <div id="blogMediaPresets" style="display:grid;grid-template-columns:repeat(auto-fill,minmax(58px,1fr));gap:6px;"></div>
-                </div>
-              </div>
-              <div class="admin-field">
-                <label for="blogStatus">Visibility</label>
-                <select id="blogStatus">
-                  <option value="published">Published (Live on Website)</option>
-                  <option value="draft">Draft (Hidden)</option>
-                </select>
-              </div>
-              <div class="admin-field">
-                <label for="blogSnippet">Short Summary (Card Excerpt) *</label>
-                <textarea id="blogSnippet" rows="2" required placeholder="Concise summary displayed on the blog card..."></textarea>
-              </div>
-              <div class="admin-field">
-                <label for="blogContent">Full Article Content</label>
-                <textarea id="blogContent" rows="5" placeholder="Full article text shown when opened..."></textarea>
-              </div>
-              <div class="admin-field">
-                <label for="blogSeoTitle">SEO Meta Title</label>
-                <input type="text" id="blogSeoTitle" placeholder="Custom SEO title for search engines">
-              </div>
-              <div class="admin-field">
-                <label for="blogSeoDesc">SEO Meta Description</label>
-                <textarea id="blogSeoDesc" rows="2" placeholder="Search snippet description (150-160 chars)"></textarea>
-              </div>
-              <div style="display:flex;gap:10px;flex-wrap:wrap;">
-                <button type="submit" class="admin-btn admin-btn-primary"><i class="fa-solid fa-floppy-disk"></i> Save Blog Post</button>
-                <button type="button" class="admin-btn admin-btn-outline" id="resetBlogFormBtn">New Post</button>
-              </div>
-            </form>
-          </div>
-
-          <div class="admin-panel-card">
-            <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:14px;">
-              <h3 style="margin:0;">Published &amp; Draft Articles (<span id="blogCountLabel">0</span>)</h3>
-              <div style="display:flex;gap:8px;flex-wrap:wrap;">
-                <input type="search" id="adminBlogSearch" placeholder="Search articles..." style="padding:7px 11px;border:1px solid #cbd5e1;border-radius:8px;font-size:12.5px;width:170px;">
-                <select id="adminBlogFilter" style="padding:7px 10px;border:1px solid #cbd5e1;border-radius:8px;font-size:12.5px;">
-                  <option value="all">All Status</option>
-                  <option value="published">Published</option>
-                  <option value="draft">Drafts</option>
-                </select>
-              </div>
-            </div>
-            <div id="blogsListWrap" style="display:flex;flex-direction:column;gap:12px;"></div>
-          </div>
-        </div>
-      </section>
-
-      <!-- TAB 4: WEBSITE & SEO CONTROLS -->
-      <section class="admin-tab-pane" id="tab-site">
-        <form id="siteConfigForm">
-          <div class="admin-panel-card">
-            <h3>Global Website &amp; Mail Routing Controls</h3>
-            <div class="admin-grid-2">
-              <div class="admin-field">
-                <label for="cfgLeadEmail">Lead &amp; Consultation Mail Recipient *</label>
-                <input type="email" id="cfgLeadEmail" required>
-              </div>
-              <div class="admin-field">
-                <label for="cfgPhone">Contact Phone</label>
-                <input type="text" id="cfgPhone">
-              </div>
-              <div class="admin-field">
-                <label for="cfgWhatsapp">WhatsApp Number (digits only)</label>
-                <input type="text" id="cfgWhatsapp">
-              </div>
-              <div class="admin-field">
-                <label for="cfgPorts">Port Corridors Summary</label>
-                <input type="text" id="cfgPorts">
-              </div>
-            </div>
-            <div class="admin-field">
-              <label for="cfgAddress">Registered HQ Address</label>
-              <input type="text" id="cfgAddress">
-            </div>
-            <div class="admin-field">
-              <label for="cfgHeroTitle">Home Hero Title Override</label>
-              <input type="text" id="cfgHeroTitle">
-            </div>
-            <div class="admin-field">
-              <label for="cfgHeroSub">Home Hero Subtitle Override</label>
-              <textarea id="cfgHeroSub" rows="2"></textarea>
-            </div>
-          </div>
-
-          <div class="admin-panel-card">
-            <h3>SEO Meta Tag Controls (Home, Services, About)</h3>
-            <div class="admin-grid-2">
-              <div class="admin-field">
-                <label for="seoIndexTitle">Home Page SEO Title</label>
-                <input type="text" id="seoIndexTitle">
-              </div>
-              <div class="admin-field">
-                <label for="seoIndexDesc">Home Page Meta Description</label>
-                <input type="text" id="seoIndexDesc">
-              </div>
-              <div class="admin-field">
-                <label for="seoServicesTitle">Services Page SEO Title</label>
-                <input type="text" id="seoServicesTitle">
-              </div>
-              <div class="admin-field">
-                <label for="seoServicesDesc">Services Page Meta Description</label>
-                <input type="text" id="seoServicesDesc">
-              </div>
-              <div class="admin-field">
-                <label for="seoAboutTitle">About Page SEO Title</label>
-                <input type="text" id="seoAboutTitle">
-              </div>
-              <div class="admin-field">
-                <label for="seoAboutDesc">About Page Meta Description</label>
-                <input type="text" id="seoAboutDesc">
-              </div>
-            </div>
-            <div class="admin-field">
-              <label for="cfgNewPassword">Change Admin Password (optional, min 6 chars)</label>
-              <input type="password" id="cfgNewPassword" placeholder="Leave blank to keep current password">
-            </div>
-            <button type="submit" class="admin-btn admin-btn-primary"><i class="fa-solid fa-check"></i> Save All Site &amp; SEO Settings</button>
-          </div>
-        </form>
       </section>
     </main>
   </div>
@@ -550,39 +442,6 @@
       let state = { analytics: {}, leads: [], blogs: [], config: {} };
 
       const renderDashboard = () => {
-        const a = state.analytics || {};
-        const views = Number(a.totalPageViews || 0);
-        const clicks = Number(a.totalCtaClicks || 0);
-        const leadsCount = Number(state.leads?.length || a.totalFormSubmissions || 0);
-        const conv = views > 0 ? ((leadsCount / views) * 100).toFixed(1) + '%' : '0%';
-
-        document.getElementById('kpiViews').textContent = views;
-        document.getElementById('kpiClicks').textContent = clicks;
-        document.getElementById('kpiLeads').textContent = leadsCount;
-        document.getElementById('kpiConv').textContent = conv;
-
-        const pages = a.pages || {};
-        const maxP = Math.max(1, ...Object.values(pages).map(Number));
-        document.getElementById('pageReachList').innerHTML = Object.keys(pages).length
-          ? Object.entries(pages).map(([k, v]) => `
-              <div class="reach-bar-row">
-                <span>${k}</span>
-                <div class="reach-bar-track"><div class="reach-bar-fill" style="width:${(Number(v)/maxP)*100}%"></div></div>
-                <strong>${v}</strong>
-              </div>`).join('')
-          : '<p style="color:#64748b;font-size:13px;">No page views recorded yet.</p>';
-
-        const ctas = a.ctaClicks || {};
-        const maxC = Math.max(1, ...Object.values(ctas).map(Number));
-        document.getElementById('ctaClickList').innerHTML = Object.keys(ctas).length
-          ? Object.entries(ctas).sort((x, y) => y[1] - x[1]).slice(0, 6).map(([k, v]) => `
-              <div class="reach-bar-row">
-                <span>${k}</span>
-                <div class="reach-bar-track"><div class="reach-bar-fill" style="width:${(Number(v)/maxC)*100}%"></div></div>
-                <strong>${v}</strong>
-              </div>`).join('')
-          : '<p style="color:#64748b;font-size:13px;">No CTA clicks recorded yet.</p>';
-
         // Leads Table
         const tbody = document.getElementById('leadsTableBody');
         tbody.innerHTML = state.leads.length
@@ -637,23 +496,6 @@
             </div>
           </div>`).join('')
           : '<p style="color:#64748b;font-size:13px;text-align:center;padding:18px;">No articles match your search or filter.</p>';
-
-        // Config Form
-        const c = state.config || {};
-        document.getElementById('cfgLeadEmail').value = c.leadRecipientEmail || '';
-        document.getElementById('cfgPhone').value = c.contactPhone || '';
-        document.getElementById('cfgWhatsapp').value = c.whatsappNumber || '';
-        document.getElementById('cfgPorts').value = c.portsSummary || '';
-        document.getElementById('cfgAddress').value = c.hqAddress || '';
-        document.getElementById('cfgHeroTitle').value = c.heroTitle || '';
-        document.getElementById('cfgHeroSub').value = c.heroSubtitle || '';
-        const seo = c.seo || {};
-        document.getElementById('seoIndexTitle').value = seo.index?.title || '';
-        document.getElementById('seoIndexDesc').value = seo.index?.description || '';
-        document.getElementById('seoServicesTitle').value = seo.services?.title || '';
-        document.getElementById('seoServicesDesc').value = seo.services?.description || '';
-        document.getElementById('seoAboutTitle').value = seo.about?.title || '';
-        document.getElementById('seoAboutDesc').value = seo.about?.description || '';
       };
 
       const loadDashboard = async () => {
@@ -785,23 +627,60 @@
       document.getElementById('adminBlogSearch')?.addEventListener('input', renderDashboard);
       document.getElementById('adminBlogFilter')?.addEventListener('change', renderDashboard);
 
+      const draftToggleEl = document.getElementById('blogDraftToggle');
+      const draftLabelEl = document.getElementById('blogDraftStateLabel');
+      const updateDraftLabel = () => {
+        if (!draftLabelEl || !draftToggleEl) return;
+        draftLabelEl.textContent = draftToggleEl.checked
+          ? 'On — Saved as Draft (hidden from live website)'
+          : 'Off — Post will be Published live on the website';
+      };
+      draftToggleEl?.addEventListener('change', updateDraftLabel);
+
+      // Formatting toolbar helpers for Full Article Content
+      document.getElementById('blogRteToolbar')?.addEventListener('click', (ev) => {
+        const btn = ev.target.closest('button[data-fmt]');
+        if (!btn) return;
+        const ta = document.getElementById('blogContent');
+        if (!ta) return;
+        const start = ta.selectionStart || 0;
+        const end = ta.selectionEnd || 0;
+        const val = ta.value;
+        const sel = val.slice(start, end);
+        const fmt = btn.dataset.fmt;
+        let insert = '';
+        if (fmt === 'bold') insert = `**${sel || 'Bold text'}**`;
+        else if (fmt === 'italic') insert = `*${sel || 'Italic text'}*`;
+        else if (fmt === 'heading') insert = `\n## ${sel || 'Section Heading'}\n`;
+        else if (fmt === 'bullet') insert = `\n- ${sel || 'Key operational point'}`;
+        else if (fmt === 'number') insert = `\n1. ${sel || 'First step'}`;
+        ta.value = val.slice(0, start) + insert + val.slice(end);
+        ta.focus();
+      });
+
+      const computeReadTime = (text) => {
+        const words = String(text || '').trim().split(/\s+/).filter(Boolean).length;
+        return `${Math.max(1, Math.ceil(words / 180))} min read`;
+      };
+
       window.__editBlog = (id) => {
         const b = state.blogs.find(x => x.id === id);
         if (!b) return;
         document.getElementById('blogId').value = b.id;
         document.getElementById('blogTitle').value = b.title || '';
         document.getElementById('blogCategory').value = b.category || '';
-        document.getElementById('blogDateBadge').value = b.dateBadge || '';
+        document.getElementById('blogDateBadge').value = b.dateBadge || getAutoDateBadge();
         document.getElementById('blogAuthor').value = b.author || 'Thin Margin Operations Desk';
-        document.getElementById('blogReadTime').value = b.readTime || '4 min read';
         document.getElementById('blogImage').value = b.image || 'assest/images/hero_indian_warehouse.webp';
         syncPreview(document.getElementById('blogImage').value);
-        document.getElementById('blogStatus').value = b.status || 'published';
+        if (draftToggleEl) {
+          draftToggleEl.checked = (b.status || 'published') === 'draft';
+          updateDraftLabel();
+        }
         document.getElementById('blogSnippet').value = b.snippet || '';
         document.getElementById('blogContent').value = b.content || '';
-        document.getElementById('blogSeoTitle').value = b.seoTitle || '';
-        document.getElementById('blogSeoDesc').value = b.seoDescription || '';
         document.getElementById('blogFormHeading').textContent = 'Edit Blog Post';
+        window.scrollTo({ top: 0, behavior: 'smooth' });
       };
 
       window.__toggleBlogStatus = async (id) => {
@@ -832,6 +711,10 @@
         document.getElementById('blogDateBadge').value = getAutoDateBadge();
         document.getElementById('blogImage').value = 'assest/images/hero_indian_warehouse.webp';
         syncPreview('assest/images/hero_indian_warehouse.webp');
+        if (draftToggleEl) {
+          draftToggleEl.checked = false;
+          updateDraftLabel();
+        }
         document.getElementById('blogImageUploadStatus').textContent = 'JPG, PNG, WEBP up to 6 MB';
         document.getElementById('blogFormHeading').textContent = 'Publish / Edit Blog Post';
       });
@@ -839,60 +722,34 @@
       document.getElementById('blogEditorForm').addEventListener('submit', async (e) => {
         e.preventDefault();
         const existingId = document.getElementById('blogId').value;
+        const title = document.getElementById('blogTitle').value.trim();
+        const snippet = document.getElementById('blogSnippet').value.trim();
+        const content = document.getElementById('blogContent').value.trim();
         const autoDate = existingId ? (document.getElementById('blogDateBadge').value || getAutoDateBadge()) : getAutoDateBadge();
+        const autoReadTime = computeReadTime(`${snippet} ${content}`);
+        const autoSeoTitle = `${title} | Thin Margin`;
+        const autoSeoDesc = snippet.slice(0, 155);
+        const status = draftToggleEl && draftToggleEl.checked ? 'draft' : 'published';
+
         const res = await api('save_blog', {
           id: existingId,
-          title: document.getElementById('blogTitle').value,
+          title,
           category: document.getElementById('blogCategory').value,
           dateBadge: autoDate,
           author: document.getElementById('blogAuthor').value,
-          readTime: document.getElementById('blogReadTime').value,
+          readTime: autoReadTime,
           image: document.getElementById('blogImage').value,
-          status: document.getElementById('blogStatus').value,
-          snippet: document.getElementById('blogSnippet').value,
-          content: document.getElementById('blogContent').value,
-          seoTitle: document.getElementById('blogSeoTitle').value,
-          seoDescription: document.getElementById('blogSeoDesc').value
+          status,
+          snippet,
+          content,
+          seoTitle: autoSeoTitle,
+          seoDescription: autoSeoDesc
         });
         if (res.success) {
           state.blogs = res.blogs;
           document.getElementById('resetBlogFormBtn').click();
           renderDashboard();
           toast('Blog post saved and synced!');
-        }
-      });
-
-      document.getElementById('siteConfigForm').addEventListener('submit', async (e) => {
-        e.preventDefault();
-        const payload = {
-          leadRecipientEmail: document.getElementById('cfgLeadEmail').value,
-          contactPhone: document.getElementById('cfgPhone').value,
-          whatsappNumber: document.getElementById('cfgWhatsapp').value,
-          portsSummary: document.getElementById('cfgPorts').value,
-          hqAddress: document.getElementById('cfgAddress').value,
-          heroTitle: document.getElementById('cfgHeroTitle').value,
-          heroSubtitle: document.getElementById('cfgHeroSub').value,
-          newPassword: document.getElementById('cfgNewPassword').value,
-          seo: {
-            index: {
-              title: document.getElementById('seoIndexTitle').value,
-              description: document.getElementById('seoIndexDesc').value
-            },
-            services: {
-              title: document.getElementById('seoServicesTitle').value,
-              description: document.getElementById('seoServicesDesc').value
-            },
-            about: {
-              title: document.getElementById('seoAboutTitle').value,
-              description: document.getElementById('seoAboutDesc').value
-            }
-          }
-        };
-        const res = await api('save_config', payload);
-        if (res.success) {
-          state.config = res.config;
-          document.getElementById('cfgNewPassword').value = '';
-          toast('Website & SEO settings saved!');
         }
       });
 
