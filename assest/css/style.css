@@ -70,7 +70,7 @@
 
 html {
   scroll-behavior: smooth;
-  font-size: 16px;
+  font-size: 17px;
   -webkit-font-smoothing: antialiased;
   -webkit-text-size-adjust: 100%;
   text-size-adjust: 100%;
@@ -102,7 +102,7 @@ body::-webkit-scrollbar {
 
 body.tm-body {
   font-family: var(--font-body);
-  font-size: 15.5px;
+  font-size: 16.5px;
   line-height: 1.7;
   color: var(--color-text);
   background-color: #ffffff;
@@ -1471,7 +1471,7 @@ div[id] {
 }
 
 .genesis-para {
-  font-size: 17.5px;
+  font-size: 18.5px;
   line-height: 1.72;
   color: var(--color-text);
   margin-bottom: 12px;
@@ -1983,7 +1983,7 @@ div[id] {
 
 .card-title {
   font-family: var(--font-heading);
-  font-size: 19px;
+  font-size: 20px;
   font-weight: 700;
   color: #ffffff;
   line-height: 1.35;
@@ -2043,7 +2043,7 @@ div[id] {
 }
 
 .card-desc {
-  font-size: 14px;
+  font-size: 15px;
   line-height: 1.6;
   color: rgba(255, 255, 255, 0.88);
   margin-bottom: 12px;
@@ -5129,7 +5129,7 @@ div[id] {
 }
 
 .footer-links a {
-  font-size: 14px;
+  font-size: 15px;
   font-weight: 600;
   color: #1e293b;
   transition: color 0.2s ease, padding-left 0.2s ease;
@@ -9828,4 +9828,83 @@ div[id] {
 
 .tm-mail-status.is-error {
   color: #b91c1c;
+}
+
+/* ==========================================================================
+   GLOBAL +1PX TYPOGRAPHY SCALE & SMALL-SCREEN RESPONSIVE HARDENING
+   ========================================================================== */
+@media (min-width: 1200px) {
+  .nav-link {
+    font-size: 14.5px;
+  }
+}
+
+.about-hero-subtitle,
+.sd-overview-copy p,
+.inv-pillar-copy p,
+.inv-row-text-card p,
+.srv-card-desc,
+.blog-snippet,
+.footer-desc-text {
+  font-size: 16px;
+}
+
+.srv-card-points li,
+.inv-stage-points li,
+.footer-contact-item,
+.sd-cap-text small {
+  font-size: 14.5px;
+}
+
+@media (max-width: 992px) {
+  .services-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 18px;
+  }
+  .sd-overview-grid,
+  .inv-split-row,
+  .inv-stage-card {
+    grid-template-columns: 1fr;
+  }
+  .inv-split-row.is-reverse .inv-row-media-card {
+    order: -1;
+  }
+}
+
+@media (max-width: 640px) {
+  body.tm-body {
+    font-size: 16px;
+  }
+  .tm-container {
+    padding-left: 16px;
+    padding-right: 16px;
+  }
+  .services-grid {
+    grid-template-columns: 1fr;
+    gap: 16px;
+  }
+  .hero-main-title {
+    font-size: clamp(28px, 7.5vw, 40px);
+    line-height: 1.18;
+  }
+  .about-hero-title {
+    font-size: clamp(30px, 8vw, 42px);
+    line-height: 1.15;
+  }
+  .about-hero-subtitle,
+  .hero-subtext,
+  .genesis-para {
+    font-size: 15.5px;
+    line-height: 1.62;
+  }
+  .card-title {
+    font-size: 19px !important;
+  }
+  .card-desc {
+    font-size: 15px !important;
+  }
+  .footer-grid-4 {
+    grid-template-columns: 1fr;
+    gap: 28px;
+  }
 }
