@@ -52,7 +52,6 @@
       <div class="admin-topbar">
         <div style="display:flex;align-items:center;gap:12px;flex-wrap:wrap;">
           <h2 id="adminPageHeading" style="margin:0;">Blog Manager</h2>
-          <span id="cmsModeBadge" class="admin-badge" style="background:#e2e8f0;color:#334155;">Checking backend...</span>
         </div>
         <div style="display:flex;gap:10px;align-items:center;flex-wrap:wrap;">
           <a href="blogs.html" target="_blank" class="admin-btn admin-btn-outline" style="text-decoration:none;">
@@ -92,9 +91,9 @@
                 </div>
               </div>
               <div class="admin-field">
-                <label>Cover Image (Upload, Pick Library, or Paste Path) *</label>
+                <label>Cover Image (Upload or Paste Path) *</label>
                 <div style="border:1px solid #cbd5e1;border-radius:12px;padding:12px;background:#f8fafc;">
-                  <div style="display:flex;gap:14px;align-items:center;flex-wrap:wrap;margin-bottom:10px;">
+                  <div style="display:flex;gap:14px;align-items:center;flex-wrap:wrap;">
                     <img id="blogImagePreview" src="assest/images/hero_indian_warehouse.webp" alt="Blog cover preview" style="width:144px;height:86px;object-fit:cover;border-radius:8px;border:1px solid #e2e8f0;background:#fff;flex-shrink:0;">
                     <div style="flex:1;min-width:180px;display:flex;flex-direction:column;gap:8px;">
                       <input type="file" id="blogImageFile" accept="image/jpeg,image/png,image/webp,image/gif" style="display:none;">
@@ -107,8 +106,6 @@
                       <input type="text" id="blogImage" value="assest/images/hero_indian_warehouse.webp" placeholder="assest/images/..." style="font-size:12.5px;padding:8px 10px;">
                     </div>
                   </div>
-                  <div style="font-size:11.5px;font-weight:700;color:#475569;margin-bottom:6px;text-transform:uppercase;letter-spacing:0.04em;">Quick Select Project Media:</div>
-                  <div id="blogMediaPresets" style="display:grid;grid-template-columns:repeat(auto-fill,minmax(58px,1fr));gap:6px;"></div>
                 </div>
               </div>
               <div class="admin-field">
@@ -141,7 +138,6 @@
               <div style="display:flex;gap:10px;flex-wrap:wrap;align-items:center;">
                 <button type="submit" class="admin-btn admin-btn-primary"><i class="fa-solid fa-floppy-disk"></i> Save &amp; Publish Blog</button>
                 <button type="button" class="admin-btn admin-btn-outline" id="resetBlogFormBtn">New Post</button>
-                <span style="font-size:12px;color:#64748b;">Read time &amp; SEO meta tags are generated automatically.</span>
               </div>
             </form>
           </div>
@@ -524,40 +520,10 @@
         }
       };
 
-      const presetMedia = [
-        'assest/images/hero_indian_warehouse.webp',
-        'assest/images/hero_indian_yard_team.webp',
-        'assest/images/hero_indian_erp_tablet.webp',
-        'assest/images/career_team_pro.webp',
-        'assest/images/port_container_decantation.webp',
-        'assest/images/mechanized_crane_rigging.webp',
-        'assest/images/sap_erp_solutions.webp',
-        'assest/images/services/scrap_salvage_yard.jpg'
-      ];
-
       const syncPreview = (src) => {
         const preview = document.getElementById('blogImagePreview');
         if (preview) preview.src = src || 'assest/images/hero_indian_warehouse.webp';
-        document.querySelectorAll('#blogMediaPresets button').forEach((btn) => {
-          btn.style.borderColor = btn.dataset.img === src ? '#e5192a' : '#cbd5e1';
-          btn.style.boxShadow = btn.dataset.img === src ? '0 0 0 2px rgba(229,25,42,0.22)' : 'none';
-        });
       };
-
-      const presetWrap = document.getElementById('blogMediaPresets');
-      if (presetWrap) {
-        presetWrap.innerHTML = presetMedia.map((src) => `
-          <button type="button" data-img="${src}" title="${src.split('/').pop()}" style="padding:0;border:2px solid #cbd5e1;border-radius:7px;overflow:hidden;height:42px;cursor:pointer;background:#fff;">
-            <img src="${src}" alt="" style="width:100%;height:100%;object-fit:cover;display:block;">
-          </button>
-        `).join('');
-        presetWrap.addEventListener('click', (ev) => {
-          const btn = ev.target.closest('button[data-img]');
-          if (!btn) return;
-          document.getElementById('blogImage').value = btn.dataset.img;
-          syncPreview(btn.dataset.img);
-        });
-      }
 
       document.getElementById('blogImage').addEventListener('input', (e) => {
         syncPreview(e.target.value.trim());

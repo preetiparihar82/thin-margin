@@ -1247,10 +1247,10 @@ function initThinMargin() {
       submitBtn.disabled = true;
       submitBtn.classList.remove('takeoff-success');
       submitBtn.classList.add('is-taking-off');
-      if (btnText) btnText.innerText = 'Taking off...';
+      if (btnText) btnText.innerText = 'Sending...';
 
       if (contactStatus) {
-        contactStatus.innerHTML = '<span style="color: #ee2130; display: inline-flex; align-items: center; gap: 6px; font-weight: 600;"><i class="fa-solid fa-plane-departure fa-beat"></i> Launching inquiry dispatch...</span>';
+        contactStatus.innerHTML = '<span style="color: #ee2130; display: inline-flex; align-items: center; gap: 6px; font-weight: 600;"><i class="fa-solid fa-paper-plane fa-beat"></i> Sending your enquiry...</span>';
       }
 
       postLeadToMail(contactSectionForm, 'Contact Form');
@@ -1259,10 +1259,10 @@ function initThinMargin() {
       setTimeout(() => {
         submitBtn.classList.remove('is-taking-off');
         submitBtn.classList.add('takeoff-success');
-        if (btnText) btnText.innerHTML = '<i class="fa-solid fa-circle-check"></i> Dispatched!';
+        if (btnText) btnText.innerHTML = '<i class="fa-solid fa-circle-check"></i> Submitted';
 
         if (contactStatus) {
-          contactStatus.innerHTML = '<span style="color: #16a34a; display: inline-flex; align-items: center; gap: 6px; font-weight: 600;"><i class="fa-solid fa-plane-circle-check"></i> Dispatched Successfully! Our corridor director will reach out within 24 hours.</span>';
+          contactStatus.innerHTML = '<span style="color: #16a34a; display: inline-flex; align-items: flex-start; gap: 8px; font-weight: 600;"><i class="fa-solid fa-circle-check" style="margin-top: 3px;"></i> <span>Thank you! Your enquiry has been submitted. Our team will reach out within 24 hours.</span></span>';
         }
 
         contactSectionForm.reset();

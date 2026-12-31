@@ -4819,14 +4819,18 @@ div[id] {
   display: flex;
   align-items: center;
   justify-content: flex-end;
+  flex-wrap: wrap;
   gap: 14px;
-  margin-top: 4px;
+  margin-top: 6px;
   position: relative;
 }
 
 .talk-form-status {
+  flex: 1 1 220px;
+  min-width: 0;
   margin-right: auto;
-  font-size: 12.5px;
+  font-size: 13px;
+  line-height: 1.45;
   font-weight: 600;
 }
 
@@ -4838,6 +4842,9 @@ div[id] {
   display: inline-flex;
   align-items: center;
   justify-content: center;
+  flex-shrink: 0;
+  white-space: nowrap;
+  min-width: 185px;
   gap: 10px;
   background: linear-gradient(135deg, #b82232 0%, #991b28 100%);
   color: #ffffff;
