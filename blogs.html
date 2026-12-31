@@ -271,9 +271,9 @@
   <section class="blogs-page-section">
     <div class="tm-container">
 
-      <!-- Toolbar: Semantic Search Bar + Compact Admin CMS Button -->
-      <div class="blogs-toolbar" style="justify-content:space-between;align-items:center;gap:14px;flex-wrap:wrap;margin-bottom:22px;">
-        <div style="display:flex;align-items:center;gap:12px;flex:1;min-width:260px;flex-wrap:wrap;">
+      <!-- Toolbar: Semantic Search Bar + Admin CMS Button -->
+      <div class="blogs-toolbar">
+        <div class="blogs-toolbar-search-wrap">
           <div class="blogs-search-box">
             <i class="fa-solid fa-magnifying-glass"></i>
             <input type="search" id="blogSearchInput" placeholder="Search port detention, SAP MIGO, solar yard..." aria-label="Semantic search blog articles">
@@ -283,30 +283,36 @@
           </div>
           <span id="blogSearchStatus" class="blogs-search-status"></span>
         </div>
-        <a href="admin.html" class="blogs-admin-link" style="padding:7px 14px;font-size:12.5px;"><i class="fa-solid fa-sliders"></i> Admin CMS</a>
+        <a href="admin.html" class="blogs-admin-link"><i class="fa-solid fa-sliders"></i> Admin CMS</a>
       </div>
 
-      <!-- Featured Lead Insight -->
+      <!-- Dynamic Category Filter Pills -->
+      <div class="blogs-filter-pills" id="blogsFilterPills" role="tablist" aria-label="Filter articles by category"></div>
+
+      <!-- Featured Lead Insight (Dynamically synced with latest published article) -->
       <article class="blog-featured-card" id="featuredBlogCard">
         <div class="blog-featured-media">
-          <img src="assest/images/hero_indian_warehouse.webp" alt="Indian Port &amp; Warehouse Decantation Operations" loading="lazy" decoding="async">
+          <img id="featuredBlogImg" src="assest/images/hero_indian_warehouse.webp" alt="Indian Port &amp; Warehouse Decantation Operations" loading="lazy" decoding="async">
         </div>
         <div class="blog-featured-body">
           <div class="blog-featured-meta">
-            <span class="blog-cat">Port Demurrage</span>
+            <span class="blog-cat" id="featuredBlogCat">Port Demurrage</span>
             <span class="blog-meta-sep" aria-hidden="true">|</span>
-            <span>5 min read</span>
+            <span id="featuredBlogReadTime">5 min read</span>
             <span class="blog-meta-sep" aria-hidden="true">|</span>
-            <span>NOV 2026</span>
+            <span id="featuredBlogDate">NOV 2026</span>
           </div>
-          <h2>Eliminating Port Demurrage: The 24-Hour Decantation Mandate at Mundra &amp; Kandla</h2>
-          <p>
+          <h2 id="featuredBlogTitle">Eliminating Port Demurrage: The 24-Hour Decantation Mandate at Mundra &amp; Kandla</h2>
+          <p id="featuredBlogSnippet">
             Every delayed container at Mundra or Kandla silently erodes EPC project margins through compounding shipping-line detention and CFS ground rent. Discover how our on-dock rapid de-stuffing teams, pre-cleared gate passes, and bonded off-dock staging eliminate demurrage slippage to zero.
           </p>
-          <button type="button" class="btn-custom js-read-featured" data-blog-id="featured-port">
-            <span class="btn-text">READ FULL ARTICLE</span>
-            <span class="btn-circle-badge"><i class="fa-solid fa-arrow-right"></i></span>
-          </button>
+          <div class="blog-featured-footer">
+            <span class="blog-featured-author" id="featuredBlogAuthor"><i class="fa-regular fa-user"></i> Thin Margin Port Ops Desk</span>
+            <button type="button" class="btn-custom js-read-featured" data-blog-id="featured-port">
+              <span class="btn-text">READ FULL ARTICLE</span>
+              <span class="btn-circle-badge"><i class="fa-solid fa-arrow-right"></i></span>
+            </button>
+          </div>
         </div>
       </article>
 
@@ -740,11 +746,60 @@
       const searchClearBtn = document.getElementById('blogSearchClear');
       const searchStatusEl = document.getElementById('blogSearchStatus');
       const featuredCardEl = document.getElementById('featuredBlogCard');
+      const filterPillsEl = document.getElementById('blogsFilterPills');
+
+      const renderFilterPills = () => {
+        if (!filterPillsEl) return;
+        const counts = new Map();
+        activePosts.forEach((p) => {
+          const cat = (p.category || 'Supply Chain').trim();
+          counts.set(cat, (counts.get(cat) || 0) + 1);
+        });
+        const pills = [{ key: 'all', label: 'All Insights', count: activePosts.length }];
+        counts.forEach((count, cat) => pills.push({ key: cat, label: cat, count }));
+        filterPillsEl.innerHTML = pills.map((pill) => `
+          <button type="button" class="blogs-filter-pill ${activeCat === pill.key ? 'is-active' : ''}" data-cat="${esc(pill.key)}">
+            <span>${esc(pill.label)}</span>
+            <span class="pill-count">${pill.count}</span>
+          </button>
+        `).join('');
+        filterPillsEl.querySelectorAll('button[data-cat]').forEach((btn) => {
+          btn.addEventListener('click', () => {
+            activeCat = btn.getAttribute('data-cat') || 'all';
+            renderFilterPills();
+            renderPosts();
+          });
+        });
+      };
+
+      const syncFeaturedCard = (featured) => {
+        if (!featuredCardEl || !featured) return;
+        const imgEl = document.getElementById('featuredBlogImg');
+        const catEl = document.getElementById('featuredBlogCat');
+        const readEl = document.getElementById('featuredBlogReadTime');
+        const dateEl = document.getElementById('featuredBlogDate');
+        const titleEl = document.getElementById('featuredBlogTitle');
+        const snippetEl = document.getElementById('featuredBlogSnippet');
+        const authorEl = document.getElementById('featuredBlogAuthor');
+        const btnEl = featuredCardEl.querySelector('.js-read-featured');
+
+        if (imgEl) {
+          imgEl.src = featured.image || 'assest/images/hero_indian_warehouse.webp';
+          imgEl.alt = featured.title || 'Thin Margin Operational Insight';
+        }
+        if (catEl) catEl.textContent = featured.category || 'Supply Chain';
+        if (readEl) readEl.textContent = featured.readTime || '4 min read';
+        if (dateEl) dateEl.textContent = featured.dateBadge || 'NEW';
+        if (titleEl) titleEl.textContent = featured.title || '';
+        if (snippetEl) snippetEl.textContent = featured.snippet || '';
+        if (authorEl) authorEl.innerHTML = `<i class="fa-regular fa-user"></i> ${esc(featured.author || 'Thin Margin Operations Desk')}`;
+        if (btnEl) btnEl.setAttribute('data-blog-id', featured.id || '');
+      };
 
       const renderPosts = () => {
         const q = searchTerm.trim();
         let filtered = activePosts.filter((p) =>
-          activeCat === 'all' || (p.category || '').toLowerCase().includes(activeCat.toLowerCase())
+          activeCat === 'all' || (p.category || '').toLowerCase() === activeCat.toLowerCase()
         );
 
         if (q) {
@@ -756,21 +811,26 @@
             .map((item) => item.post);
         }
 
+        const showFeatured = !q && activeCat === 'all' && filtered.length > 0;
         if (featuredCardEl) {
-          featuredCardEl.style.display = q ? 'none' : '';
+          featuredCardEl.style.display = showFeatured ? '' : 'none';
+          if (showFeatured) syncFeaturedCard(filtered[0]);
         }
+
+        const gridPosts = showFeatured ? filtered.slice(1) : filtered;
+
         if (searchClearBtn) {
           searchClearBtn.classList.toggle('is-visible', q.length > 0);
         }
         if (searchStatusEl) {
           searchStatusEl.textContent = q
             ? `${filtered.length} ${filtered.length === 1 ? 'match' : 'matches'}`
-            : '';
+            : `${filtered.length} ${filtered.length === 1 ? 'article' : 'articles'}`;
         }
 
-        grid.innerHTML = filtered.length
-          ? filtered.map((p) => `
-              <article class="blog-card img-flash-hover" data-blog-id="${esc(p.id)}" style="cursor:pointer;">
+        grid.innerHTML = gridPosts.length
+          ? gridPosts.map((p) => `
+              <article class="blog-card" data-blog-id="${esc(p.id)}" style="cursor:pointer;">
                 <div class="blog-media-wrap">
                   <img src="${esc(p.image || 'assest/images/hero_indian_warehouse.webp')}" alt="${esc(p.title)}" loading="lazy" decoding="async">
                 </div>
@@ -781,13 +841,16 @@
                   </div>
                   <h3 class="blog-title"><a href="blog-detail.html?id=${encodeURIComponent(p.id)}" class="js-blog-open" data-blog-id="${esc(p.id)}">${esc(p.title)}</a></h3>
                   <p class="blog-snippet">${esc(p.snippet)}</p>
-                  <a href="blog-detail.html?id=${encodeURIComponent(p.id)}" class="blog-read-more-btn js-blog-open" data-blog-id="${esc(p.id)}" style="text-decoration:none;">
-                    Read Article <i class="fa-solid fa-arrow-right"></i>
-                  </a>
+                  <div class="blog-card-footer">
+                    <span class="blog-read-time"><i class="fa-regular fa-clock"></i> ${esc(p.readTime || '4 min read')}</span>
+                    <a href="blog-detail.html?id=${encodeURIComponent(p.id)}" class="blog-read-more-btn js-blog-open" data-blog-id="${esc(p.id)}" style="text-decoration:none;">
+                      Read Article <i class="fa-solid fa-arrow-right"></i>
+                    </a>
+                  </div>
                 </div>
               </article>
             `).join('')
-          : '<div class="blogs-empty-state">No insights match your search. Try terms like <strong>port detention</strong>, <strong>solar yard</strong>, <strong>SAP MIGO</strong>, or <strong>scrap</strong>.</div>';
+          : (showFeatured ? '' : '<div class="blogs-empty-state">No insights match your search. Try terms like <strong>port detention</strong>, <strong>solar yard</strong>, <strong>SAP MIGO</strong>, or <strong>scrap</strong>.</div>');
 
         grid.querySelectorAll('.blog-card').forEach((card) => {
           card.addEventListener('click', (ev) => {
@@ -797,6 +860,12 @@
           });
         });
       };
+
+      featuredCardEl?.addEventListener('click', (ev) => {
+        if (ev.target.closest('button, a')) return;
+        const id = featuredCardEl.querySelector('.js-read-featured')?.getAttribute('data-blog-id');
+        if (id) window.location.href = `blog-detail.html?id=${encodeURIComponent(id)}`;
+      });
 
       searchInput?.addEventListener('input', (e) => {
         searchTerm = e.target.value;
@@ -812,13 +881,14 @@
         renderPosts();
       });
 
-      document.querySelector('.js-read-featured')?.addEventListener('click', () => {
-        const featured = activePosts[0] || defaultPosts[0];
-        if (featured?.id) {
-          window.location.href = `blog-detail.html?id=${encodeURIComponent(featured.id)}`;
+      document.querySelector('.js-read-featured')?.addEventListener('click', (e) => {
+        const id = e.currentTarget.getAttribute('data-blog-id') || (activePosts[0] && activePosts[0].id);
+        if (id) {
+          window.location.href = `blog-detail.html?id=${encodeURIComponent(id)}`;
         }
       });
 
+      renderFilterPills();
       renderPosts();
 
       // Check localStorage CMS cache first for instant static preview updates
@@ -828,17 +898,19 @@
           const liveLocal = cached.filter((b) => (b.status || 'published') === 'published');
           if (liveLocal.length) {
             activePosts = liveLocal;
+            renderFilterPills();
             renderPosts();
           }
         }
       } catch (_) {}
 
       // Sync live published blogs from Admin CMS if running on PHP
-      fetch('api/admin-api.php?action=public_bundle')
+      fetch(`api/admin-api.php?action=public_bundle&t=${Date.now()}`, { cache: 'no-store' })
         .then((r) => (r.ok ? r.json() : null))
         .then((data) => {
           if (data && data.success && Array.isArray(data.blogs) && data.blogs.length) {
             activePosts = data.blogs;
+            renderFilterPills();
             renderPosts();
           }
         })
