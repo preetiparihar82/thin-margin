@@ -1305,9 +1305,9 @@ div[id] {
   position: absolute;
   inset: 0;
   background: linear-gradient(135deg,
-      rgba(10, 12, 16, 0.78) 0%,
-      rgba(14, 18, 24, 0.65) 50%,
-      rgba(10, 12, 16, 0.82) 100%);
+      rgba(10, 14, 22, 0.56) 0%,
+      rgba(14, 18, 26, 0.44) 50%,
+      rgba(10, 14, 22, 0.58) 100%);
   z-index: 3;
 }
 
