@@ -789,9 +789,9 @@ h3 .text-accent {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  padding-top: 2px;
-  padding-bottom: 2px;
-  min-height: 70px;
+  padding-top: 4px;
+  padding-bottom: 4px;
+  min-height: 78px;
   gap: 20px;
   flex-wrap: nowrap !important;
 }
@@ -5021,8 +5021,8 @@ div[id] {
   top: 0;
   left: 6%;
   right: 6%;
-  height: 1.5px;
-  background: linear-gradient(90deg, transparent 0%, rgba(15, 23, 42, 0.12) 24%, rgba(15, 23, 42, 0.22) 50%, rgba(15, 23, 42, 0.12) 76%, transparent 100%);
+  height: 2px;
+  background: linear-gradient(90deg, transparent 0%, rgba(238, 33, 48, 0.35) 22%, #ee2130 50%, rgba(238, 33, 48, 0.35) 78%, transparent 100%);
   pointer-events: none;
 }
 
@@ -6185,7 +6185,7 @@ div[id] {
   }
 
   body.tm-body {
-    padding-top: 70px !important;
+    padding-top: 78px !important;
   }
 
   .tm-header {
@@ -6195,22 +6195,22 @@ div[id] {
     right: 0 !important;
     width: 100% !important;
     z-index: 10001 !important;
-    height: 70px;
+    height: 78px;
   }
 
   .header-flex {
-    min-height: 70px;
-    height: 70px;
+    min-height: 78px;
+    height: 78px;
   }
 
   .brand-logo-img {
-    height: 56px;
+    height: 60px;
   }
 
   .tm-nav {
     top: 100%;
-    height: calc(100vh - 70px);
-    height: calc(100dvh - 70px);
+    height: calc(100vh - 78px);
+    height: calc(100dvh - 78px);
   }
 
   .services-cards-grid {
