@@ -119,101 +119,73 @@ foreach ($rows as [$label, $val]) {
 
 $htmlBody = "<!DOCTYPE html><html><body style=\"font-family:Arial,sans-serif;background:#f8fafc;padding:24px;\"><div style=\"max-width:640px;margin:0 auto;background:#ffffff;border-radius:14px;overflow:hidden;border:1px solid #e2e8f0;\"><div style=\"background:#0f172a;padding:20px 24px;color:#ffffff;\"><h2 style=\"margin:0;font-size:18px;\">$brandName — New $formType</h2></div><table style=\"width:100%;border-collapse:collapse;font-size:14px;\">$rowsHtml</table></div></body></html>";
 
-$headers = [
-    'MIME-Version: 1.0',
-    'Content-Type: text/html; charset=UTF-8',
-    "From: $brandName Website <$recipient>",
-    "Reply-To: $name <$email>",
-    'X-Mailer: PHP/' . phpversion()
-];
+require_once __DIR__ . '/phpmailer/Exception.php';
+require_once __DIR__ . '/phpmailer/PHPMailer.php';
+require_once __DIR__ . '/phpmailer/SMTP.php';
 
-/**
- * Send HTML email via authenticated SMTP (STARTTLS on 587 or SSL on 465) if configured in data/mail-config.json.
- */
-$sendSmtpMail = function ($cfg, $to, $fromEmail, $fromName, $replyTo, $subj, $html) {
-    $host = trim((string)($cfg['host'] ?? ''));
-    $port = (int)($cfg['port'] ?? 587);
-    $user = trim((string)($cfg['username'] ?? ''));
-    $pass = (string)($cfg['password'] ?? '');
-    $enc  = strtolower(trim((string)($cfg['encryption'] ?? 'tls')));
-    if ($host === '' || $user === '' || $pass === '') return false;
-
-    $remote = ($enc === 'ssl' ? 'ssl://' : 'tcp://') . $host . ':' . $port;
-    $fp = @stream_socket_client($remote, $errno, $errstr, 10);
-    if (!$fp) return false;
-    stream_set_timeout($fp, 10);
-
-    $read = function () use ($fp) {
-        $out = '';
-        while (($line = fgets($fp, 515)) !== false) {
-            $out .= $line;
-            if (isset($line[3]) && $line[3] === ' ') break;
-        }
-        return $out;
-    };
-    $cmd = function ($c, $expect) use ($fp, $read) {
-        fwrite($fp, $c . "\r\n");
-        $resp = $read();
-        return strpos($resp, (string)$expect) === 0;
-    };
-
-    $read();
-    $serverName = $_SERVER['SERVER_NAME'] ?? 'thinmargin.in';
-    if (!$cmd("EHLO $serverName", 250)) { fclose($fp); return false; }
-    if ($enc === 'tls') {
-        if (!$cmd("STARTTLS", 220)) { fclose($fp); return false; }
-        if (!@stream_socket_enable_crypto($fp, true, STREAM_CRYPTO_METHOD_TLS_CLIENT)) { fclose($fp); return false; }
-        if (!$cmd("EHLO $serverName", 250)) { fclose($fp); return false; }
-    }
-    if (!$cmd("AUTH LOGIN", 334)) { fclose($fp); return false; }
-    if (!$cmd(base64_encode($user), 334)) { fclose($fp); return false; }
-    if (!$cmd(base64_encode($pass), 235)) { fclose($fp); return false; }
-    if (!$cmd("MAIL FROM:<$user>", 250)) { fclose($fp); return false; }
-    if (!$cmd("RCPT TO:<$to>", 250)) { fclose($fp); return false; }
-    if (!$cmd("DATA", 354)) { fclose($fp); return false; }
-
-    $msgHeaders = [
-        "Date: " . date('r'),
-        "From: $fromName <$user>",
-        "Reply-To: $replyTo",
-        "To: <$to>",
-        "Subject: =?UTF-8?B?" . base64_encode($subj) . "?=",
-        "MIME-Version: 1.0",
-        "Content-Type: text/html; charset=UTF-8"
-    ];
-    fwrite($fp, implode("\r\n", $msgHeaders) . "\r\n\r\n" . $html . "\r\n.\r\n");
-    $ok = strpos($read(), '250') === 0;
-    fwrite($fp, "QUIT\r\n");
-    fclose($fp);
-    return $ok;
-};
+use PHPMailer\PHPMailer\PHPMailer;
+use PHPMailer\PHPMailer\Exception as MailerException;
 
 $mailConfigFile = $dataDir . DIRECTORY_SEPARATOR . 'mail-config.json';
 $mailConfig = file_exists($mailConfigFile) ? json_decode(file_get_contents($mailConfigFile), true) : [];
-$mailSent = false;
-$mailMethod = 'none';
 
-if (is_array($mailConfig) && !empty($mailConfig['enabled'])) {
-    $mailSent = $sendSmtpMail($mailConfig, $recipient, $recipient, "$brandName Website", "$name <$email>", $subject, $htmlBody);
-    if ($mailSent) $mailMethod = 'smtp';
-}
+/**
+ * Send HTML email using PHPMailer (authenticated SMTP when configured in data/mail-config.json, else PHP mail()).
+ */
+$sendViaPhpMailer = function ($to, $toName, $replyToEmail, $replyToName, $subj, $html) use ($mailConfig, $recipient, $brandName) {
+    $mail = new PHPMailer(true);
+    try {
+        $mail->CharSet = 'UTF-8';
+        $mail->isHTML(true);
+        $useSmtp = is_array($mailConfig)
+            && !empty($mailConfig['enabled'])
+            && !empty($mailConfig['host'])
+            && !empty($mailConfig['username'])
+            && !empty($mailConfig['password']);
 
-if (!$mailSent) {
-    $mailSent = @mail($recipient, $subject, $htmlBody, implode("\r\n", $headers), "-f$recipient");
-    if ($mailSent) $mailMethod = 'php_mail';
-}
+        if ($useSmtp) {
+            $mail->isSMTP();
+            $mail->Host       = trim((string)$mailConfig['host']);
+            $mail->SMTPAuth   = true;
+            $mail->Username   = trim((string)$mailConfig['username']);
+            $mail->Password   = (string)$mailConfig['password'];
+            $enc = strtolower(trim((string)($mailConfig['encryption'] ?? 'ssl')));
+            $mail->SMTPSecure = $enc === 'tls' ? PHPMailer::ENCRYPTION_STARTTLS : PHPMailer::ENCRYPTION_SMTPS;
+            $mail->Port       = (int)($mailConfig['port'] ?? ($enc === 'tls' ? 587 : 465));
+            $mail->Timeout    = 12;
+            $fromAddr = $mail->Username;
+        } else {
+            $mail->isMail();
+            $fromAddr = $recipient;
+        }
 
-// Customer acknowledgement email (delivered when SMTP or PHP mail() is active)
+        $mail->setFrom($fromAddr, "$brandName Website");
+        $mail->Sender = $fromAddr;
+        $mail->addAddress($to, $toName);
+        if ($replyToEmail && filter_var($replyToEmail, FILTER_VALIDATE_EMAIL)) {
+            $mail->addReplyTo($replyToEmail, $replyToName ?: $replyToEmail);
+        }
+        $mail->Subject = $subj;
+        $mail->Body    = $html;
+        $mail->AltBody = trim(strip_tags(str_replace(['<br>', '<br/>', '</tr>'], ["\n", "\n", "\n"], $html)));
+        $mail->send();
+        return ['sent' => true, 'method' => $useSmtp ? 'phpmailer_smtp' : 'phpmailer_mail', 'error' => ''];
+    } catch (MailerException $e) {
+        return ['sent' => false, 'method' => 'none', 'error' => $mail->ErrorInfo ?: $e->getMessage()];
+    }
+};
+
+$primaryResult = $sendViaPhpMailer($recipient, $brandName, $email, $name, $subject, $htmlBody);
+$mailSent = $primaryResult['sent'];
+$mailMethod = $primaryResult['method'];
+
+// Customer acknowledgement email via PHPMailer
 $ackSent = false;
 if ($mailSent && filter_var($email, FILTER_VALIDATE_EMAIL)) {
     $ackSubject = "We received your $formType — $brandName";
     $ackBody = "<!DOCTYPE html><html><body style=\"font-family:Arial,sans-serif;background:#f8fafc;padding:24px;\"><div style=\"max-width:600px;margin:0 auto;background:#ffffff;border-radius:14px;padding:24px;border:1px solid #e2e8f0;\"><h2 style=\"margin:0 0 12px;color:#0f172a;font-size:18px;\">Thank you for contacting $brandName</h2><p style=\"color:#334155;font-size:14px;line-height:1.6;\">Dear " . $esc($name) . ",</p><p style=\"color:#334155;font-size:14px;line-height:1.6;\">We have received your <strong>" . $esc($formType) . "</strong> and our operations team will reach out within 24 hours.</p><p style=\"color:#64748b;font-size:13px;margin-top:18px;\">Thin Margin Operations Desk &bull; <a href=\"mailto:info@thinmargin.in\">info@thinmargin.in</a> &bull; +91 95580 35477</p></div></body></html>";
-    if ($mailMethod === 'smtp' && is_array($mailConfig)) {
-        $ackSent = $sendSmtpMail($mailConfig, $email, $recipient, $brandName, $recipient, $ackSubject, $ackBody);
-    } else {
-        $ackHeaders = ['MIME-Version: 1.0', 'Content-Type: text/html; charset=UTF-8', "From: $brandName <$recipient>", "Reply-To: $recipient"];
-        $ackSent = @mail($email, $ackSubject, $ackBody, implode("\r\n", $ackHeaders), "-f$recipient");
-    }
+    $ackResult = $sendViaPhpMailer($email, $name, $recipient, $brandName, $ackSubject, $ackBody);
+    $ackSent = $ackResult['sent'];
 }
 
 echo json_encode([

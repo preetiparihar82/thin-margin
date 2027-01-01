@@ -1,8 +1,8 @@
 {
   "enabled": false,
-  "host": "smtp.zoho.in",
-  "port": 587,
-  "encryption": "tls",
+  "host": "smtp.hostinger.com",
+  "port": 465,
+  "encryption": "ssl",
   "username": "info@thinmargin.in",
-  "password": "REPLACE_WITH_APP_PASSWORD"
+  "password": "REPLACE_WITH_HOSTINGER_EMAIL_PASSWORD"
 }
