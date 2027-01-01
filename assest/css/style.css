@@ -1108,11 +1108,11 @@ div[id] {
 .tm-hero {
   position: relative;
   width: 100%;
-  min-height: 88vh;
+  min-height: calc(100vh - 70px);
   display: flex;
   align-items: center;
   justify-content: center;
-  padding: 92px 0;
+  padding: 96px 0;
   background-color: var(--color-dark);
   overflow: hidden;
   transform-origin: center center;
