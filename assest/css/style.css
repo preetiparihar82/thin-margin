@@ -8507,7 +8507,7 @@ div[id] {
   justify-content: flex-start;
   gap: 14px;
   flex-wrap: wrap;
-  max-width: 960px;
+  max-width: 1080px;
   margin: 0 auto 22px;
 }
 
@@ -8517,7 +8517,7 @@ div[id] {
   border-radius: 0;
   padding: 0;
   box-shadow: none;
-  max-width: 960px;
+  max-width: 1080px;
   margin: 0 auto 54px;
 }
 
