@@ -6488,8 +6488,8 @@ div[id] {
   }
 
   .tm-hero {
-    min-height: calc(100svh - 66px);
-    padding: 60px 0 54px;
+    min-height: 520px;
+    padding: 52px 0 58px;
   }
 
   .hero-bars-reveal {
@@ -10059,6 +10059,13 @@ div[id] {
 
   .hero-bg-slide:nth-child(2) {
     background-position: 78% center;
+  }
+}
+
+@media (max-width: 480px) {
+  .tm-hero {
+    min-height: 470px;
+    padding: 44px 0 52px;
   }
 }
 
