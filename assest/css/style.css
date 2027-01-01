@@ -8969,14 +8969,38 @@ div[id] {
   margin: 6px 0 0;
 }
 
+.industry-trust-marquee {
+  overflow: hidden;
+  width: 100%;
+  -webkit-mask-image: linear-gradient(to right, transparent, #000 5%, #000 95%, transparent);
+  mask-image: linear-gradient(to right, transparent, #000 5%, #000 95%, transparent);
+}
+
 .industry-trust-logos {
-  display: grid;
-  grid-template-columns: repeat(6, minmax(0, 1fr));
-  gap: 20px;
+  display: flex;
+  width: max-content;
   align-items: center;
+  gap: 20px;
+  padding-right: 20px;
+  animation: industryLogosMarquee 22s linear infinite;
+  will-change: transform;
+}
+
+.industry-trust-marquee:hover .industry-trust-logos {
+  animation-play-state: paused;
+}
+
+@keyframes industryLogosMarquee {
+  0% {
+    transform: translateX(0);
+  }
+  100% {
+    transform: translateX(-50%);
+  }
 }
 
 .industry-trust-logo-card {
+  flex: 0 0 210px;
   background: #f8fafc;
   border: 1px solid #e2e8f0;
   border-radius: 14px;
@@ -9027,9 +9051,6 @@ div[id] {
   .industry-numbers-grid {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
-  .industry-trust-logos {
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-  }
 }
 
 @media (max-width: 640px) {
@@ -9037,11 +9058,13 @@ div[id] {
     grid-template-columns: 1fr;
   }
   .industry-trust-logos {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
     gap: 14px;
+    padding-right: 14px;
+    animation-duration: 18s;
   }
   .industry-trust-logo-card {
-    height: 98px;
+    flex: 0 0 170px;
+    height: 96px;
     padding: 16px 14px;
   }
   .industry-trust-logo-card img {
