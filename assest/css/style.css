@@ -1481,17 +1481,17 @@ div[id] {
   margin-bottom: 0;
 }
 
-.genesis-narrative-card .highlight-term {
-  font-weight: 700;
-  color: #0f172a;
+.genesis-narrative-card .highlight-term,
+.genesis-narrative-card strong {
+  font-weight: inherit;
+  color: inherit;
   position: relative;
   display: inline;
-  transition: color 0.3s ease;
 }
 
 .genesis-narrative-card:hover .highlight-term,
 .genesis-narrative-card .highlight-term:hover {
-  color: var(--color-accent);
+  color: inherit;
 }
 
 /* 4 Upfronts Counters Row: Clean Segmented Grid with Still Glow */
