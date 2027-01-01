@@ -745,6 +745,7 @@ function initThinMargin() {
         _template: 'table',
         _captcha: 'false',
         _replyto: senderEmail,
+        _autoresponse: `Thank you for contacting Thin Margin, ${senderName}. We have received your ${formType} and our operations desk will respond within 24 hours. For urgent matters, reach us at info@thinmargin.in or +91 95580 35477.`,
         form_type: formType,
         name: senderName,
         email: senderEmail,

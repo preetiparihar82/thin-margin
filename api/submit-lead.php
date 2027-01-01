@@ -29,6 +29,11 @@ $meetingTime = $clean('meeting_time') ?: $clean('preferred_time');
 $message = $clean('message') ?: $clean('query_points');
 $pageUrl = $clean('page_url', '');
 
+if (!empty($data['_gotcha']) || !empty($data['website_hp'])) {
+    echo json_encode(['success' => true, 'mailSent' => true, 'message' => 'Thank you!']);
+    exit;
+}
+
 if ($name === '' || !filter_var($email, FILTER_VALIDATE_EMAIL) || $phone === '') {
     http_response_code(422);
     echo json_encode(['success' => false, 'message' => 'Please provide valid name, email, and phone number.']);
@@ -198,10 +203,24 @@ if (!$mailSent) {
     if ($mailSent) $mailMethod = 'php_mail';
 }
 
+// Customer acknowledgement email (delivered when SMTP or PHP mail() is active)
+$ackSent = false;
+if ($mailSent && filter_var($email, FILTER_VALIDATE_EMAIL)) {
+    $ackSubject = "We received your $formType — $brandName";
+    $ackBody = "<!DOCTYPE html><html><body style=\"font-family:Arial,sans-serif;background:#f8fafc;padding:24px;\"><div style=\"max-width:600px;margin:0 auto;background:#ffffff;border-radius:14px;padding:24px;border:1px solid #e2e8f0;\"><h2 style=\"margin:0 0 12px;color:#0f172a;font-size:18px;\">Thank you for contacting $brandName</h2><p style=\"color:#334155;font-size:14px;line-height:1.6;\">Dear " . $esc($name) . ",</p><p style=\"color:#334155;font-size:14px;line-height:1.6;\">We have received your <strong>" . $esc($formType) . "</strong> and our operations team will reach out within 24 hours.</p><p style=\"color:#64748b;font-size:13px;margin-top:18px;\">Thin Margin Operations Desk &bull; <a href=\"mailto:info@thinmargin.in\">info@thinmargin.in</a> &bull; +91 95580 35477</p></div></body></html>";
+    if ($mailMethod === 'smtp' && is_array($mailConfig)) {
+        $ackSent = $sendSmtpMail($mailConfig, $email, $recipient, $brandName, $recipient, $ackSubject, $ackBody);
+    } else {
+        $ackHeaders = ['MIME-Version: 1.0', 'Content-Type: text/html; charset=UTF-8', "From: $brandName <$recipient>", "Reply-To: $recipient"];
+        $ackSent = @mail($email, $ackSubject, $ackBody, implode("\r\n", $ackHeaders), "-f$recipient");
+    }
+}
+
 echo json_encode([
     'success' => true,
     'leadId' => $lead['id'],
     'mailSent' => (bool)$mailSent,
+    'ackSent' => (bool)$ackSent,
     'mailMethod' => $mailMethod,
     'recipient' => $recipient,
     'message' => 'Thank you! Your details have been received and forwarded to our operations team.'
