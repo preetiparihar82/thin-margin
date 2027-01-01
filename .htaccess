@@ -1,18 +1,25 @@
-ErrorDocument 404 /404.html
+ErrorDocument 404 /404
 
 <IfModule mod_rewrite.c>
   RewriteEngine On
 
-  # Common shortcut & legacy path redirects
+  # Redirect external .html requests to extensionless clean URLs
+  RewriteCond %{THE_REQUEST} \s/+(.+?)\.html[\s?] [NC]
+  RewriteRule ^ /%1 [R=301,NE,L]
+
+  # Legacy & shortcut redirects
   RewriteRule ^home/?$ / [R=301,L]
   RewriteRule ^index/?$ / [R=301,L]
-  RewriteRule ^about(-us)?/?$ /about.html [R=301,L]
-  RewriteRule ^services/?$ /services.html [R=301,L]
-  RewriteRule ^industr(y|ies)/?$ /industry.html [R=301,L]
-  RewriteRule ^blogs?/?$ /blogs.html [R=301,L]
-  RewriteRule ^(careers|join|join-us)/?$ /join-us.html [R=301,L]
-  RewriteRule ^contact(-us)?/?$ /contact.html [R=301,L]
-  RewriteRule ^privacy(-policy)?/?$ /privacy-policy.html [R=301,L]
-  RewriteRule ^terms(-and-conditions)?/?$ /terms-and-conditions.html [R=301,L]
-  RewriteRule ^admin/?$ /admin.html [R=302,L]
+  RewriteRule ^about-us/?$ /about [R=301,L]
+  RewriteRule ^industries/?$ /industry [R=301,L]
+  RewriteRule ^blog/?$ /blogs [R=301,L]
+  RewriteRule ^(careers|join)/?$ /join-us [R=301,L]
+  RewriteRule ^contact-us/?$ /contact [R=301,L]
+  RewriteRule ^privacy/?$ /privacy-policy [R=301,L]
+  RewriteRule ^terms/?$ /terms-and-conditions [R=301,L]
+
+  # Internally serve .html files for clean extensionless URLs
+  RewriteCond %{REQUEST_FILENAME} !-d
+  RewriteCond %{REQUEST_FILENAME}.html -f
+  RewriteRule ^(.+?)/?$ $1.html [L]
 </IfModule>

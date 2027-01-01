@@ -1,26 +1,17 @@
 {
-  "cleanUrls": false,
+  "cleanUrls": true,
   "trailingSlash": false,
   "redirects": [
     { "source": "/home", "destination": "/", "permanent": true },
     { "source": "/index", "destination": "/", "permanent": true },
-    { "source": "/about", "destination": "/about.html", "permanent": true },
-    { "source": "/about-us", "destination": "/about.html", "permanent": true },
-    { "source": "/services", "destination": "/services.html", "permanent": true },
-    { "source": "/industries", "destination": "/industry.html", "permanent": true },
-    { "source": "/industry", "destination": "/industry.html", "permanent": true },
-    { "source": "/blog", "destination": "/blogs.html", "permanent": true },
-    { "source": "/blogs", "destination": "/blogs.html", "permanent": true },
-    { "source": "/careers", "destination": "/join-us.html", "permanent": true },
-    { "source": "/join", "destination": "/join-us.html", "permanent": true },
-    { "source": "/join-us", "destination": "/join-us.html", "permanent": true },
-    { "source": "/contact", "destination": "/contact.html", "permanent": true },
-    { "source": "/contact-us", "destination": "/contact.html", "permanent": true },
-    { "source": "/privacy", "destination": "/privacy-policy.html", "permanent": true },
-    { "source": "/privacy-policy", "destination": "/privacy-policy.html", "permanent": true },
-    { "source": "/terms", "destination": "/terms-and-conditions.html", "permanent": true },
-    { "source": "/terms-and-conditions", "destination": "/terms-and-conditions.html", "permanent": true },
-    { "source": "/admin", "destination": "/admin.html", "permanent": false }
+    { "source": "/about-us", "destination": "/about", "permanent": true },
+    { "source": "/industries", "destination": "/industry", "permanent": true },
+    { "source": "/blog", "destination": "/blogs", "permanent": true },
+    { "source": "/careers", "destination": "/join-us", "permanent": true },
+    { "source": "/join", "destination": "/join-us", "permanent": true },
+    { "source": "/contact-us", "destination": "/contact", "permanent": true },
+    { "source": "/privacy", "destination": "/privacy-policy", "permanent": true },
+    { "source": "/terms", "destination": "/terms-and-conditions", "permanent": true }
   ],
   "headers": [
     {
@@ -44,9 +35,8 @@
       ]
     },
     {
-      "source": "/(.*\\.html)",
+      "source": "/(.*)",
       "headers": [
-        { "key": "Cache-Control", "value": "public, max-age=0, must-revalidate" },
         { "key": "X-Content-Type-Options", "value": "nosniff" }
       ]
     }
