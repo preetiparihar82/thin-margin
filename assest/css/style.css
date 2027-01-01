@@ -2175,29 +2175,9 @@ div[id] {
   will-change: transform, opacity;
 }
 
-.methodology-ambient-orb.orb-left {
-  top: 15%;
-  left: -100px;
-  width: 650px;
-  height: 650px;
-  background: radial-gradient(circle,
-      rgba(17, 24, 39, 0.08) 0%,
-      rgba(30, 41, 59, 0.045) 45%,
-      rgba(238, 33, 48, 0.012) 70%,
-      transparent 85%);
-  animation: orbFloatLeft 15s ease-in-out infinite alternate;
-}
-
+.methodology-ambient-orb.orb-left,
 .methodology-ambient-orb.orb-right {
-  top: 5%;
-  right: -80px;
-  width: 550px;
-  height: 550px;
-  background: radial-gradient(circle,
-      rgba(17, 24, 39, 0.06) 0%,
-      rgba(30, 41, 59, 0.035) 50%,
-      transparent 80%);
-  animation: orbFloatRight 18s ease-in-out infinite alternate;
+  display: none;
 }
 
 @keyframes orbFloatLeft {
@@ -3854,15 +3834,7 @@ div[id] {
 
 /* Soft Luminous Ambient Highlights */
 .achieve-bg-ambient-light {
-  position: absolute;
-  top: 10%;
-  left: 5%;
-  width: 550px;
-  height: 550px;
-  background: radial-gradient(circle, rgba(238, 33, 48, 0.065) 0%, rgba(238, 33, 48, 0.01) 50%, transparent 70%);
-  filter: blur(80px);
-  pointer-events: none;
-  z-index: 0;
+  display: none;
 }
 
 .achievements-content-grid {
