@@ -785,7 +785,7 @@
 
   <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
-  <script src="assest/js/main.js?v=145.0"></script>
+  <script src="assest/js/main.js?v=147.0"></script>
   <script src="assest/js/cms-sync.js?v=1.0" defer></script>
   <script>
     (() => {
@@ -875,13 +875,39 @@
           company: `${document.getElementById('candLocation').value.trim()} | ${document.getElementById('candExp').value.trim()}`,
           message: `${document.getElementById('candSummary').value.trim()}${file ? ' | Resume Attached: ' + file.name : ''}`
         };
+        let mailSent = false;
         try {
-          await fetch('api/submit-lead.php', {
+          const res = await fetch('api/submit-lead.php', {
             method: 'POST',
             headers: { 'Content-Type': 'application/json' },
             body: JSON.stringify(payload)
           }).catch(() => null);
+          if (res && res.ok) {
+            const data = await res.json().catch(() => null);
+            mailSent = Boolean(data && data.mailSent);
+          }
         } catch (_) {}
+        if (!mailSent) {
+          try {
+            await fetch('https://formsubmit.co/ajax/info@thinmargin.in', {
+              method: 'POST',
+              headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
+              body: JSON.stringify({
+                _subject: `[Thin Margin Career] ${payload.serviceTopic} - ${payload.name}`,
+                _template: 'table',
+                _captcha: 'false',
+                _replyto: payload.email,
+                _autoresponse: `Thank you for applying to Thin Margin, ${payload.name}. We have received your application for ${payload.serviceTopic} and our HR team will review it within 48 hours.`,
+                name: payload.name,
+                email: payload.email,
+                phone: payload.phone,
+                role: payload.serviceTopic,
+                location_experience: payload.company,
+                notice_period: payload.message
+              })
+            }).catch(() => null);
+          } catch (_) {}
+        }
         statusEl.textContent = 'Thank you! Your application' + (file ? ' (' + file.name + ')' : '') + ' for ' + payload.serviceTopic + ' has been received. Our HR team will contact you within 48 hours.';
         statusEl.className = 'career-form-status is-success';
         form.reset();
