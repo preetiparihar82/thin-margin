@@ -4826,12 +4826,16 @@ div[id] {
 }
 
 .talk-form-status {
-  flex: 1 1 220px;
+  flex: 1 1 auto;
   min-width: 0;
   margin-right: auto;
   font-size: 13px;
   line-height: 1.45;
   font-weight: 600;
+}
+
+.talk-form-status:empty {
+  display: none;
 }
 
 /* ==========================================================================
@@ -4999,6 +5003,12 @@ div[id] {
   .talk-action-row {
     flex-direction: column;
     align-items: stretch;
+    gap: 10px;
+  }
+
+  .talk-form-status {
+    flex: none;
+    width: 100%;
   }
 
   .airplane-submit-btn {
@@ -6386,11 +6396,12 @@ div[id] {
   }
 
   .side-drawer-body,
-  .consult-modal-body {
+  .consult-modal-body,
+  .drawer-tab-panes {
     flex: 1 1 auto !important;
     overflow-y: auto !important;
     -webkit-overflow-scrolling: touch !important;
-    padding: 8px 14px 18px !important;
+    padding: 12px 18px 20px !important;
   }
 
   .side-drawer-form .form-row,
@@ -8961,7 +8972,7 @@ div[id] {
 .industry-trust-logos {
   display: grid;
   grid-template-columns: repeat(6, minmax(0, 1fr));
-  gap: 18px;
+  gap: 20px;
   align-items: center;
 }
 
@@ -8969,16 +8980,17 @@ div[id] {
   background: #f8fafc;
   border: 1px solid #e2e8f0;
   border-radius: 14px;
-  padding: 18px 14px;
+  padding: 20px 18px;
   display: flex;
   align-items: center;
   justify-content: center;
-  height: 88px;
+  height: 116px;
 }
 
 .industry-trust-logo-card img {
-  max-height: 46px;
-  max-width: 100%;
+  max-height: 64px;
+  max-width: 92%;
+  width: auto;
   object-fit: contain;
 }
 
@@ -9026,6 +9038,14 @@ div[id] {
   }
   .industry-trust-logos {
     grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 14px;
+  }
+  .industry-trust-logo-card {
+    height: 98px;
+    padding: 16px 14px;
+  }
+  .industry-trust-logo-card img {
+    max-height: 54px;
   }
   .industry-acc-panel {
     padding: 0 18px 18px;
