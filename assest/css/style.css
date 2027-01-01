@@ -10056,18 +10056,20 @@ div[id] {
   display: flex;
   flex-direction: column;
   height: auto;
-  overflow: hidden;
-  border-radius: 8px;
-  background: #ffffff;
-  border: 1px solid #e2e8f0;
-  box-shadow: 0 14px 34px rgba(15, 23, 42, 0.08);
+  overflow: visible;
+  border-radius: 0;
+  background: transparent;
+  border: none;
+  box-shadow: none;
 }
 
 .supply-protocol-media {
   position: relative;
   width: 100%;
   height: 220px;
-  background: #e2e8f0;
+  background: transparent;
+  border-radius: 8px;
+  overflow: hidden;
   flex-shrink: 0;
 }
 
