@@ -1108,11 +1108,11 @@ div[id] {
 .tm-hero {
   position: relative;
   width: 100%;
-  min-height: 84vh;
+  min-height: 88vh;
   display: flex;
   align-items: center;
   justify-content: center;
-  padding: 85px 0;
+  padding: 92px 0;
   background-color: var(--color-dark);
   overflow: hidden;
   transform-origin: center center;
@@ -6488,8 +6488,8 @@ div[id] {
   }
 
   .tm-hero {
-    min-height: 520px;
-    padding: 52px 0 58px;
+    min-height: 580px;
+    padding: 62px 0 68px;
   }
 
   .hero-bars-reveal {
@@ -10064,8 +10064,8 @@ div[id] {
 
 @media (max-width: 480px) {
   .tm-hero {
-    min-height: 470px;
-    padding: 44px 0 52px;
+    min-height: 530px;
+    padding: 54px 0 60px;
   }
 }
 
