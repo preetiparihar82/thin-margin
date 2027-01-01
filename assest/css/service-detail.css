@@ -2105,8 +2105,8 @@ body.rz-dig-body .services-sla-section {
 }
 
 .rz-exp-content p {
-  font-size: 16.5px;
-  line-height: 1.65;
+  font-size: 19px;
+  line-height: 1.6;
   color: #e2e8f0;
   margin: 0;
   max-height: 0;
@@ -2117,8 +2117,8 @@ body.rz-dig-body .services-sla-section {
 
 .rz-exp-card.is-active .rz-exp-content p,
 #rzExpGrid .rz-exp-card:hover .rz-exp-content p {
-  margin: 10px 0 16px;
-  max-height: 150px;
+  margin: 12px 0 16px;
+  max-height: 180px;
   opacity: 1;
   transition: max-height 0.4s ease 0.12s, opacity 0.32s ease 0.16s, margin 0.35s ease 0.12s;
 }
@@ -2201,6 +2201,6 @@ body.rz-dig-body .services-sla-section {
   }
 
   .rz-exp-card.is-active {
-    min-height: 300px;
+    min-height: 330px;
   }
 }
