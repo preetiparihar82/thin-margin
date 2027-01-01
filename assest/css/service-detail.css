@@ -2086,18 +2086,18 @@ body.rz-dig-body .services-sla-section {
 .rz-exp-num {
   display: inline-block;
   align-self: flex-start;
-  font-size: 11px;
+  font-size: 12px;
   font-weight: 800;
   letter-spacing: 0.08em;
   color: #ffffff;
   background: #e31c25;
-  padding: 5px 12px;
+  padding: 6px 13px;
   border-radius: 999px;
   margin-bottom: 10px;
 }
 
 .rz-exp-content h3 {
-  font-size: 20px;
+  font-size: 22px;
   font-weight: 800;
   color: #ffffff;
   margin: 0;
@@ -2105,8 +2105,8 @@ body.rz-dig-body .services-sla-section {
 }
 
 .rz-exp-content p {
-  font-size: 14.5px;
-  line-height: 1.6;
+  font-size: 16px;
+  line-height: 1.62;
   color: #e2e8f0;
   margin: 0;
   max-height: 0;
@@ -2118,7 +2118,7 @@ body.rz-dig-body .services-sla-section {
 .rz-exp-card.is-active .rz-exp-content p,
 #rzExpGrid .rz-exp-card:hover .rz-exp-content p {
   margin: 10px 0 16px;
-  max-height: 110px;
+  max-height: 150px;
   opacity: 1;
   transition: max-height 0.4s ease 0.12s, opacity 0.32s ease 0.16s, margin 0.35s ease 0.12s;
 }
@@ -2178,12 +2178,12 @@ body.rz-dig-body .services-sla-section {
 
   .rz-exp-card {
     flex: none;
-    min-height: 120px;
+    min-height: 165px;
   }
 
   .rz-exp-card.is-active {
     flex: none;
-    min-height: 290px;
+    min-height: 320px;
   }
 }
 
@@ -2196,7 +2196,11 @@ body.rz-dig-body .services-sla-section {
     height: 40px;
   }
 
+  .rz-exp-card {
+    min-height: 155px;
+  }
+
   .rz-exp-card.is-active {
-    min-height: 270px;
+    min-height: 300px;
   }
 }
