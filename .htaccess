@@ -1,0 +1,18 @@
+ErrorDocument 404 /404.html
+
+<IfModule mod_rewrite.c>
+  RewriteEngine On
+
+  # Common shortcut & legacy path redirects
+  RewriteRule ^home/?$ / [R=301,L]
+  RewriteRule ^index/?$ / [R=301,L]
+  RewriteRule ^about(-us)?/?$ /about.html [R=301,L]
+  RewriteRule ^services/?$ /services.html [R=301,L]
+  RewriteRule ^industr(y|ies)/?$ /industry.html [R=301,L]
+  RewriteRule ^blogs?/?$ /blogs.html [R=301,L]
+  RewriteRule ^(careers|join|join-us)/?$ /join-us.html [R=301,L]
+  RewriteRule ^contact(-us)?/?$ /contact.html [R=301,L]
+  RewriteRule ^privacy(-policy)?/?$ /privacy-policy.html [R=301,L]
+  RewriteRule ^terms(-and-conditions)?/?$ /terms-and-conditions.html [R=301,L]
+  RewriteRule ^admin/?$ /admin.html [R=302,L]
+</IfModule>
