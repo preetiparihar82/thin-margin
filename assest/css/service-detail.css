@@ -2086,18 +2086,18 @@ body.rz-dig-body .services-sla-section {
 .rz-exp-num {
   display: inline-block;
   align-self: flex-start;
-  font-size: 12px;
+  font-size: 13px;
   font-weight: 800;
   letter-spacing: 0.08em;
   color: #ffffff;
   background: #e31c25;
-  padding: 6px 13px;
+  padding: 6px 14px;
   border-radius: 999px;
   margin-bottom: 10px;
 }
 
 .rz-exp-content h3 {
-  font-size: 22px;
+  font-size: 24px;
   font-weight: 800;
   color: #ffffff;
   margin: 0;
@@ -2105,8 +2105,8 @@ body.rz-dig-body .services-sla-section {
 }
 
 .rz-exp-content p {
-  font-size: 16px;
-  line-height: 1.62;
+  font-size: 16.5px;
+  line-height: 1.65;
   color: #e2e8f0;
   margin: 0;
   max-height: 0;
