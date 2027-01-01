@@ -281,13 +281,9 @@
               <i class="fa-solid fa-xmark"></i>
             </button>
           </div>
-          <span id="blogSearchStatus" class="blogs-search-status"></span>
         </div>
         <a href="admin.html" class="blogs-admin-link"><i class="fa-solid fa-sliders"></i> Admin CMS</a>
       </div>
-
-      <!-- Dynamic Category Filter Pills -->
-      <div class="blogs-filter-pills" id="blogsFilterPills" role="tablist" aria-label="Filter articles by category"></div>
 
       <!-- Featured Lead Insight (Dynamically synced with latest published article) -->
       <article class="blog-featured-card" id="featuredBlogCard">
@@ -744,33 +740,7 @@
 
       const searchInput = document.getElementById('blogSearchInput');
       const searchClearBtn = document.getElementById('blogSearchClear');
-      const searchStatusEl = document.getElementById('blogSearchStatus');
       const featuredCardEl = document.getElementById('featuredBlogCard');
-      const filterPillsEl = document.getElementById('blogsFilterPills');
-
-      const renderFilterPills = () => {
-        if (!filterPillsEl) return;
-        const counts = new Map();
-        activePosts.forEach((p) => {
-          const cat = (p.category || 'Supply Chain').trim();
-          counts.set(cat, (counts.get(cat) || 0) + 1);
-        });
-        const pills = [{ key: 'all', label: 'All Insights', count: activePosts.length }];
-        counts.forEach((count, cat) => pills.push({ key: cat, label: cat, count }));
-        filterPillsEl.innerHTML = pills.map((pill) => `
-          <button type="button" class="blogs-filter-pill ${activeCat === pill.key ? 'is-active' : ''}" data-cat="${esc(pill.key)}">
-            <span>${esc(pill.label)}</span>
-            <span class="pill-count">${pill.count}</span>
-          </button>
-        `).join('');
-        filterPillsEl.querySelectorAll('button[data-cat]').forEach((btn) => {
-          btn.addEventListener('click', () => {
-            activeCat = btn.getAttribute('data-cat') || 'all';
-            renderFilterPills();
-            renderPosts();
-          });
-        });
-      };
 
       const syncFeaturedCard = (featured) => {
         if (!featuredCardEl || !featured) return;
@@ -803,15 +773,21 @@
         );
 
         if (q) {
+          const qLower = q.toLowerCase();
           const tokenGroups = expandSemanticTokens(q);
           filtered = filtered
-            .map((p) => ({ post: p, score: scorePost(p, tokenGroups) }))
+            .map((p) => {
+              const directText = `${p.title || ''} ${p.category || ''} ${p.snippet || ''} ${p.content || ''} ${p.author || ''}`.toLowerCase();
+              const directHit = directText.includes(qLower) ? 12 : 0;
+              const semScore = tokenGroups.length ? scorePost(p, tokenGroups) : 0;
+              return { post: p, score: directHit + semScore };
+            })
             .filter((item) => item.score > 0)
             .sort((a, b) => b.score - a.score)
             .map((item) => item.post);
         }
 
-        const showFeatured = !q && activeCat === 'all' && filtered.length > 0;
+        const showFeatured = !q && filtered.length > 0;
         if (featuredCardEl) {
           featuredCardEl.style.display = showFeatured ? '' : 'none';
           if (showFeatured) syncFeaturedCard(filtered[0]);
@@ -821,11 +797,6 @@
 
         if (searchClearBtn) {
           searchClearBtn.classList.toggle('is-visible', q.length > 0);
-        }
-        if (searchStatusEl) {
-          searchStatusEl.textContent = q
-            ? `${filtered.length} ${filtered.length === 1 ? 'match' : 'matches'}`
-            : `${filtered.length} ${filtered.length === 1 ? 'article' : 'articles'}`;
         }
 
         grid.innerHTML = gridPosts.length
@@ -867,10 +838,12 @@
         if (id) window.location.href = `blog-detail.html?id=${encodeURIComponent(id)}`;
       });
 
-      searchInput?.addEventListener('input', (e) => {
-        searchTerm = e.target.value;
+      const handleSearchChange = (e) => {
+        searchTerm = e.target.value || '';
         renderPosts();
-      });
+      };
+      searchInput?.addEventListener('input', handleSearchChange);
+      searchInput?.addEventListener('search', handleSearchChange);
 
       searchClearBtn?.addEventListener('click', () => {
         searchTerm = '';
@@ -888,7 +861,6 @@
         }
       });
 
-      renderFilterPills();
       renderPosts();
 
       // Check localStorage CMS cache first for instant static preview updates
@@ -898,7 +870,6 @@
           const liveLocal = cached.filter((b) => (b.status || 'published') === 'published');
           if (liveLocal.length) {
             activePosts = liveLocal;
-            renderFilterPills();
             renderPosts();
           }
         }
@@ -910,7 +881,6 @@
         .then((data) => {
           if (data && data.success && Array.isArray(data.blogs) && data.blogs.length) {
             activePosts = data.blogs;
-            renderFilterPills();
             renderPosts();
           }
         })
