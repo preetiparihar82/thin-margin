@@ -10041,26 +10041,30 @@ div[id] {
   }
 }
 
-/* Securing Your Supply Chain — 4-Card Photo + Crimson Overlay Grid */
+/* Securing Your Supply Chain — 4-Card Photo + Expand-on-Hover Crimson Box */
 .supply-protocol-grid {
   display: grid;
   grid-template-columns: repeat(4, minmax(0, 1fr));
-  gap: 24px;
+  gap: 22px;
   position: relative;
   z-index: 2;
 }
 
 .supply-protocol-card {
-  display: flex;
-  flex-direction: column;
   position: relative;
+  height: 360px;
+  overflow: hidden;
+  border-radius: 6px;
+  background: #0f172a;
+  box-shadow: 0 14px 34px rgba(15, 23, 42, 0.12);
+  cursor: pointer;
 }
 
 .supply-protocol-media {
+  position: absolute;
+  inset: 0;
   width: 100%;
-  height: 220px;
-  overflow: hidden;
-  border-radius: 6px 6px 0 0;
+  height: 100%;
   background: #e2e8f0;
 }
 
@@ -10072,49 +10076,74 @@ div[id] {
 }
 
 .supply-protocol-box {
-  position: relative;
-  margin: -48px 14px 0;
-  padding: 20px 18px 22px;
+  position: absolute;
+  left: 16px;
+  right: 16px;
+  bottom: 16px;
+  padding: 20px 20px;
   background: #d9261c;
   border-left: 4px solid #d4bfa0;
   color: #ffffff;
-  flex: 1;
-  display: flex;
-  flex-direction: column;
-  justify-content: flex-start;
-  box-shadow: 0 12px 28px rgba(15, 23, 42, 0.14);
+  transition: padding 0.35s cubic-bezier(0.22, 1, 0.36, 1), background-color 0.25s ease;
+  box-shadow: 0 14px 30px rgba(15, 23, 42, 0.22);
 }
 
 .supply-protocol-box h4 {
   font-family: var(--font-heading);
-  font-size: 18px;
+  font-size: 19px;
   font-weight: 800;
   color: #ffffff;
-  margin: 0 0 8px;
+  margin: 0;
   line-height: 1.3;
 }
 
 .supply-protocol-box p {
-  font-size: 14px;
-  line-height: 1.55;
-  color: rgba(255, 255, 255, 0.94);
+  font-size: 14.5px;
+  line-height: 1.58;
+  color: rgba(255, 255, 255, 0.96);
   margin: 0;
+  max-height: 0;
+  opacity: 0;
+  overflow: hidden;
+  transition: max-height 0.35s ease, opacity 0.28s ease, margin-top 0.3s ease;
+}
+
+.supply-protocol-card:hover .supply-protocol-box,
+.supply-protocol-card:focus-within .supply-protocol-box,
+.supply-protocol-card.is-open .supply-protocol-box {
+  padding: 24px 20px 26px;
+}
+
+.supply-protocol-card:hover .supply-protocol-box p,
+.supply-protocol-card:focus-within .supply-protocol-box p,
+.supply-protocol-card.is-open .supply-protocol-box p {
+  max-height: 180px;
+  opacity: 1;
+  margin-top: 12px;
 }
 
 @media (max-width: 1024px) {
   .supply-protocol-grid {
     grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 22px;
+    gap: 20px;
+  }
+  .supply-protocol-card {
+    height: 340px;
   }
 }
 
 @media (max-width: 576px) {
   .supply-protocol-grid {
     grid-template-columns: 1fr;
-    gap: 22px;
+    gap: 18px;
   }
-  .supply-protocol-media {
-    height: 200px;
+  .supply-protocol-card {
+    height: 320px;
+  }
+  .supply-protocol-box p {
+    max-height: 180px;
+    opacity: 1;
+    margin-top: 10px;
   }
 }
 
