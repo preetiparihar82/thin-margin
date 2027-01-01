@@ -128,6 +128,16 @@ use PHPMailer\PHPMailer\Exception as MailerException;
 
 $mailConfigFile = $dataDir . DIRECTORY_SEPARATOR . 'mail-config.json';
 $mailConfig = file_exists($mailConfigFile) ? json_decode(file_get_contents($mailConfigFile), true) : [];
+if ((!is_array($mailConfig) || empty($mailConfig['enabled'])) && getenv('TM_SMTP_PASS')) {
+    $mailConfig = [
+        'enabled'    => true,
+        'host'       => getenv('TM_SMTP_HOST') ?: 'smtp.hostinger.com',
+        'port'       => (int)(getenv('TM_SMTP_PORT') ?: 465),
+        'encryption' => getenv('TM_SMTP_ENCRYPTION') ?: 'ssl',
+        'username'   => getenv('TM_SMTP_USER') ?: $recipient,
+        'password'   => getenv('TM_SMTP_PASS')
+    ];
+}
 
 /**
  * Send HTML email using PHPMailer (authenticated SMTP when configured in data/mail-config.json, else PHP mail()).

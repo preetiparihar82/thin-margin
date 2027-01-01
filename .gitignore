@@ -3,3 +3,4 @@ Thumbs.db
 *.log
 scratch/
 test_view_*.html
+data/mail-config.json

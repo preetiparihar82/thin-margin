@@ -3,6 +3,9 @@ ErrorDocument 404 /404
 <IfModule mod_rewrite.c>
   RewriteEngine On
 
+  # Block direct web access to sensitive config/data JSON files
+  RewriteRule ^data/mail-config\.json$ - [F,L]
+
   # Redirect external .html requests to extensionless clean URLs
   RewriteCond %{THE_REQUEST} \s/+(.+?)\.html[\s?] [NC]
   RewriteRule ^ /%1 [R=301,NE,L]
