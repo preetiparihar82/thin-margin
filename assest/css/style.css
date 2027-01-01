@@ -3780,7 +3780,7 @@ div[id] {
 .tm-achievements-section {
   position: relative;
   background: linear-gradient(135deg, #e4ebf3 0%, #d5e0ec 50%, #dbe5f0 100%);
-  padding: 68px 0 72px;
+  padding: 56px 0 42px;
   overflow: hidden;
   /* Strictly contained - NO bleed into adjacent sections */
   border-top: 1px solid rgba(148, 163, 184, 0.4);
@@ -3951,7 +3951,7 @@ div[id] {
   position: relative;
   width: 100%;
   max-width: 660px;
-  height: 590px;
+  height: 650px;
   overflow: hidden;
   border-radius: 20px;
   mask-image: linear-gradient(to bottom, transparent 0%, black 2%, black 98%, transparent 100%);
