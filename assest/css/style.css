@@ -10072,10 +10072,20 @@ div[id] {
 }
 
 /* Securing Your Supply Chain — 4-Card Photo + Always-Open Overlapping Crimson Box */
+@media (min-width: 1200px) {
+  .tm-methodology-section .tm-container {
+    max-width: 1520px;
+    padding: 0 24px;
+  }
+  .supply-protocol-grid {
+    gap: 24px;
+  }
+}
+
 .supply-protocol-grid {
   display: grid;
   grid-template-columns: repeat(4, minmax(0, 1fr));
-  gap: 32px;
+  gap: 24px;
   position: relative;
   z-index: 2;
   align-items: stretch;
