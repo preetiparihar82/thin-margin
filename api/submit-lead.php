@@ -231,7 +231,7 @@ if ($mailSent && filter_var($email, FILTER_VALIDATE_EMAIL)) {
         . "<div style=\"padding:16px 18px;background:#f8fafc;border-left:4px solid #e5192a;border-radius:6px;font-size:13.5px;line-height:1.75;color:#334155;\">"
         . "<div style=\"font-weight:700;color:#0f172a;\">Thin Margin Operations Desk</div>"
         . "<div><a href=\"mailto:info@thinmargin.in\" style=\"color:#e5192a;text-decoration:none;font-weight:600;\">info@thinmargin.in</a></div>"
-        . "<div style=\"color:#0f172a;font-weight:600;\">+91 99188 94477 / +91 8094002666</div>"
+        . "<div style=\"color:#0f172a;font-weight:600;\">+91 9918894477 / +91 8094002666</div>"
         . "</div>"
         . "</div>"
         . "</div>"

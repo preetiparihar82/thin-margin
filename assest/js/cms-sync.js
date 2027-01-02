@@ -45,9 +45,10 @@
         if (heroSub && cfg.heroSubtitle) heroSub.textContent = cfg.heroSubtitle;
       }
 
-      // Sync Phone, Address & Ports in Footer/Topbar if updated in Admin
+      // Sync Primary Phone & WhatsApp if updated in Admin (preserve secondary +91 8094002666 links)
       if (cfg.contactPhone) {
         document.querySelectorAll('a[href^="tel:"]').forEach((a) => {
+          if ((a.getAttribute('href') || '').includes('8094002666')) return;
           a.setAttribute('href', `tel:${cfg.contactPhone.replace(/\s+/g, '')}`);
           if (a.textContent.includes('+91')) a.textContent = cfg.contactPhone;
         });

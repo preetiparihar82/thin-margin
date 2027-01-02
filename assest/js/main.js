@@ -748,7 +748,7 @@ function initThinMargin() {
         _template: 'table',
         _captcha: 'false',
         _replyto: senderEmail,
-        _autoresponse: `Thank you for contacting Thin Margin, ${senderName}.\n\nWe have received your ${formType} and our operations desk will respond within 24 hours.\n\nThin Margin Operations Desk\ninfo@thinmargin.in\n+91 99188 94477 / +91 8094002666`,
+        _autoresponse: `Thank you for contacting Thin Margin, ${senderName}.\n\nWe have received your ${formType} and our operations desk will respond within 24 hours.\n\nThin Margin Operations Desk\ninfo@thinmargin.in\n+91 9918894477 / +91 8094002666`,
         form_type: formType,
         name: senderName,
         email: senderEmail,
