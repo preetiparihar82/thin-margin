@@ -197,6 +197,7 @@
       let useLocalMode = false;
       const LS_KEYS = {
         blogs: 'tm_cms_blogs',
+        blogsDirty: 'tm_cms_dirty',
         config: 'tm_cms_config',
         leads: 'tm_cms_leads',
         analytics: 'tm_cms_analytics',
@@ -317,8 +318,20 @@
       };
 
       const localApi = async (action, payload = null) => {
-        const getBlogs = () => {
+        const getBlogs = async () => {
+          const isDirty = localStorage.getItem(LS_KEYS.blogsDirty) === '1';
           const cur = readLS(LS_KEYS.blogs, null);
+          if (isDirty && Array.isArray(cur)) return cur;
+          try {
+            const r = await fetch(`data/blogs.json?t=${Date.now()}`, { cache: 'no-store' });
+            if (r.ok) {
+              const jsonBlogs = await r.json();
+              if (Array.isArray(jsonBlogs) && jsonBlogs.length) {
+                writeLS(LS_KEYS.blogs, jsonBlogs);
+                return jsonBlogs;
+              }
+            }
+          } catch (_) {}
           if (Array.isArray(cur) && cur.length) return cur;
           writeLS(LS_KEYS.blogs, defaultSeedBlogs);
           return defaultSeedBlogs.slice();
@@ -342,9 +355,9 @@
             localStorage.removeItem(LS_KEYS.auth);
             return { success: true };
           case 'dashboard':
-            return { success: true, analytics: getAnalytics(), leads: getLeads(), blogs: getBlogs(), config: getConfig() };
+            return { success: true, analytics: getAnalytics(), leads: getLeads(), blogs: await getBlogs(), config: getConfig() };
           case 'save_blog': {
-            const blogs = getBlogs();
+            const blogs = await getBlogs();
             const id = payload?.id ? String(payload.id) : 'blog-' + Date.now();
             const entry = {
               id,
@@ -365,11 +378,13 @@
             if (idx >= 0) blogs[idx] = entry;
             else blogs.unshift(entry);
             writeLS(LS_KEYS.blogs, blogs);
+            try { localStorage.setItem(LS_KEYS.blogsDirty, '1'); } catch (_) {}
             return { success: true, blog: entry, blogs };
           }
           case 'delete_blog': {
-            const blogs = getBlogs().filter((b) => b.id !== payload?.id);
+            const blogs = (await getBlogs()).filter((b) => b.id !== payload?.id);
             writeLS(LS_KEYS.blogs, blogs);
+            try { localStorage.setItem(LS_KEYS.blogsDirty, '1'); } catch (_) {}
             return { success: true, blogs };
           }
           case 'update_lead_status': {
@@ -418,7 +433,10 @@
           if (!text.trim().startsWith('{')) throw new Error('Non-JSON response');
           const parsed = JSON.parse(text);
           setModeBadge(false);
-          if (parsed.blogs) writeLS(LS_KEYS.blogs, parsed.blogs);
+          if (parsed.blogs) {
+            writeLS(LS_KEYS.blogs, parsed.blogs);
+            try { localStorage.removeItem(LS_KEYS.blogsDirty); } catch (_) {}
+          }
           if (parsed.config) writeLS(LS_KEYS.config, parsed.config);
           return parsed;
         } catch (_) {
@@ -473,7 +491,7 @@
         blogsWrap.innerHTML = filteredBlogs.length
           ? filteredBlogs.map(b => `
           <div style="border:1px solid #e2e8f0;border-radius:12px;padding:12px;display:flex;justify-content:space-between;gap:12px;align-items:flex-start;background:#fff;">
-            <img src="${b.image || 'assest/images/hero_indian_warehouse.webp'}" alt="" style="width:74px;height:56px;object-fit:cover;border-radius:8px;flex-shrink:0;border:1px solid #e2e8f0;">
+            <img src="${b.image || 'assest/images/hero_indian_warehouse.webp'}" onerror="this.onerror=null;this.src='assest/images/hero_indian_warehouse.webp';" alt="" style="width:74px;height:56px;object-fit:cover;border-radius:8px;flex-shrink:0;border:1px solid #e2e8f0;">
             <div style="flex:1;min-width:0;">
               <div style="display:flex;gap:6px;flex-wrap:wrap;align-items:center;">
                 <span class="admin-badge ${b.status === 'published' ? 'is-published' : 'is-draft'}">${b.status || 'published'}</span>
@@ -716,6 +734,8 @@
           document.getElementById('resetBlogFormBtn').click();
           renderDashboard();
           toast('Blog post saved and synced!');
+        } else {
+          toast(res.message || 'Could not save blog post');
         }
       });
 

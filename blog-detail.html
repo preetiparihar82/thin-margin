@@ -603,6 +603,10 @@
         `;
 
         const imgEl = document.getElementById('detailImg');
+        imgEl.onerror = () => {
+          imgEl.onerror = null;
+          imgEl.src = 'assest/images/hero_indian_warehouse.webp';
+        };
         imgEl.src = post.image || 'assest/images/hero_indian_warehouse.webp';
         imgEl.alt = post.title || 'Thin Margin Operational Insight';
 
@@ -693,10 +697,12 @@
 
       let initialPosts = defaultPosts.slice();
       try {
-        const cached = JSON.parse(localStorage.getItem('tm_cms_blogs') || 'null');
-        if (Array.isArray(cached) && cached.length) {
-          const liveLocal = cached.filter((b) => (b.status || 'published') === 'published');
-          if (liveLocal.length) initialPosts = liveLocal;
+        if (localStorage.getItem('tm_cms_dirty') === '1') {
+          const cached = JSON.parse(localStorage.getItem('tm_cms_blogs') || 'null');
+          if (Array.isArray(cached) && cached.length) {
+            const liveLocal = cached.filter((b) => (b.status || 'published') === 'published');
+            if (liveLocal.length) initialPosts = liveLocal;
+          }
         }
       } catch (_) {}
 
@@ -707,6 +713,10 @@
       fetchJson(`api/admin-api.php?action=public_bundle&t=${Date.now()}`)
         .then((data) => {
           if (data && data.success && Array.isArray(data.blogs) && data.blogs.length) {
+            try {
+              localStorage.setItem('tm_cms_blogs', JSON.stringify(data.blogs));
+              localStorage.removeItem('tm_cms_dirty');
+            } catch (_) {}
             renderDetail(data.blogs);
             return true;
           }
@@ -715,6 +725,7 @@
         .catch(() => false)
         .then((loadedFromApi) => {
           if (loadedFromApi) return;
+          if (localStorage.getItem('tm_cms_dirty') === '1') return;
           return fetchJson(`data/blogs.json?t=${Date.now()}`)
             .then((jsonBlogs) => {
               if (Array.isArray(jsonBlogs) && jsonBlogs.length) {

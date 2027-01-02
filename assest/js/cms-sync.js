@@ -61,7 +61,7 @@
         blogGrid.innerHTML = data.blogs.slice(0, 3).map((b) => `
           <article class="blog-card img-flash-hover" data-blog-id="${esc(b.id)}" style="cursor:pointer;">
             <div class="blog-media-wrap">
-              <img src="${esc(b.image || 'assest/images/hero_indian_warehouse.webp')}" alt="${esc(b.title)}" loading="lazy">
+              <img src="${esc(b.image || 'assest/images/hero_indian_warehouse.webp')}" onerror="this.onerror=null;this.src='assest/images/hero_indian_warehouse.webp';" alt="${esc(b.title)}" loading="lazy">
             </div>
             <div class="blog-body">
               <div class="blog-meta-row">
@@ -94,7 +94,8 @@
   };
 
   try {
-    const localBlogs = JSON.parse(localStorage.getItem('tm_cms_blogs') || 'null');
+    const isDirty = localStorage.getItem('tm_cms_dirty') === '1';
+    const localBlogs = isDirty ? JSON.parse(localStorage.getItem('tm_cms_blogs') || 'null') : null;
     const localCfg = JSON.parse(localStorage.getItem('tm_cms_config') || 'null');
     if (Array.isArray(localBlogs) || (localCfg && typeof localCfg === 'object')) {
       const pubBlogs = Array.isArray(localBlogs) ? localBlogs.filter((b) => (b.status || 'published') === 'published') : [];
@@ -106,6 +107,10 @@
     .then((r) => (r.ok ? r.json() : null))
     .then((data) => {
       if (data && data.success) {
+        try {
+          if (Array.isArray(data.blogs)) localStorage.setItem('tm_cms_blogs', JSON.stringify(data.blogs));
+          localStorage.removeItem('tm_cms_dirty');
+        } catch (_) {}
         applyBundle(data);
         return true;
       }
@@ -114,6 +119,7 @@
     .catch(() => false)
     .then((loaded) => {
       if (loaded) return;
+      if (localStorage.getItem('tm_cms_dirty') === '1') return;
       return fetch(`data/blogs.json?t=${Date.now()}`, { cache: 'no-store' })
         .then((r) => (r.ok ? r.json() : null))
         .then((jsonBlogs) => {

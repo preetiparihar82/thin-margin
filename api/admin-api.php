@@ -1,6 +1,8 @@
 <?php
 session_start();
 header('Content-Type: application/json; charset=UTF-8');
+header('Cache-Control: no-store, no-cache, must-revalidate, max-age=0');
+header('Pragma: no-cache');
 
 $dataDir = dirname(__DIR__) . DIRECTORY_SEPARATOR . 'data';
 $configFile = $dataDir . DIRECTORY_SEPARATOR . 'site-config.json';
@@ -108,13 +110,28 @@ switch ($action) {
         $rawSeoTitle = trim((string)($body['seoTitle'] ?? ''));
         $rawSeoDesc = trim((string)($body['seoDescription'] ?? ''));
 
+        $imagePath = trim((string)($body['image'] ?? 'assest/images/hero_indian_warehouse.webp'));
+        if (preg_match('/^data:image\/(png|jpe?g|webp|gif);base64,(.+)$/i', $imagePath, $imgMatch)) {
+            $imgExt = strtolower($imgMatch[1]) === 'jpeg' ? 'jpg' : strtolower($imgMatch[1]);
+            $imgBin = base64_decode(str_replace(' ', '+', $imgMatch[2]), true);
+            if ($imgBin !== false && strlen($imgBin) <= 6 * 1024 * 1024) {
+                $uploadDir = dirname(__DIR__) . DIRECTORY_SEPARATOR . 'assest' . DIRECTORY_SEPARATOR . 'images' . DIRECTORY_SEPARATOR . 'blogs';
+                if (!is_dir($uploadDir)) @mkdir($uploadDir, 0755, true);
+                $fname = ($slug ?: 'blog-cover') . '-' . time() . '.' . $imgExt;
+                if (@file_put_contents($uploadDir . DIRECTORY_SEPARATOR . $fname, $imgBin) !== false) {
+                    $imagePath = 'assest/images/blogs/' . $fname;
+                }
+            }
+        }
+        if ($imagePath === '') $imagePath = 'assest/images/hero_indian_warehouse.webp';
+
         $entry = [
             'id' => $id,
             'title' => $title,
             'slug' => $slug,
             'category' => trim((string)($body['category'] ?? 'Supply Chain')),
             'dateBadge' => $rawDateBadge !== '' ? strtoupper($rawDateBadge) : strtoupper(date('M Y')),
-            'image' => trim((string)($body['image'] ?? 'assest/images/hero_indian_warehouse.webp')),
+            'image' => $imagePath,
             'snippet' => $snippetText,
             'content' => $contentText,
             'author' => trim((string)($body['author'] ?? 'Thin Margin Operations Desk')),

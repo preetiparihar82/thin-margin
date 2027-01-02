@@ -754,6 +754,10 @@
         const btnEl = featuredCardEl.querySelector('.js-read-featured');
 
         if (imgEl) {
+          imgEl.onerror = () => {
+            imgEl.onerror = null;
+            imgEl.src = 'assest/images/hero_indian_warehouse.webp';
+          };
           imgEl.src = featured.image || 'assest/images/hero_indian_warehouse.webp';
           imgEl.alt = featured.title || 'Thin Margin Operational Insight';
         }
@@ -803,7 +807,7 @@
           ? gridPosts.map((p) => `
               <article class="blog-card" data-blog-id="${esc(p.id)}" style="cursor:pointer;">
                 <div class="blog-media-wrap">
-                  <img src="${esc(p.image || 'assest/images/hero_indian_warehouse.webp')}" alt="${esc(p.title)}" loading="lazy" decoding="async">
+                  <img src="${esc(p.image || 'assest/images/hero_indian_warehouse.webp')}" onerror="this.onerror=null;this.src='assest/images/hero_indian_warehouse.webp';" alt="${esc(p.title)}" loading="lazy" decoding="async">
                 </div>
                 <div class="blog-body">
                   <div class="blog-meta-row">
@@ -863,14 +867,16 @@
 
       renderPosts();
 
-      // Check localStorage CMS cache first for instant static preview updates
+      // Check localStorage CMS cache only if user edited locally without PHP
       try {
-        const cached = JSON.parse(localStorage.getItem('tm_cms_blogs') || 'null');
-        if (Array.isArray(cached) && cached.length) {
-          const liveLocal = cached.filter((b) => (b.status || 'published') === 'published');
-          if (liveLocal.length) {
-            activePosts = liveLocal;
-            renderPosts();
+        if (localStorage.getItem('tm_cms_dirty') === '1') {
+          const cached = JSON.parse(localStorage.getItem('tm_cms_blogs') || 'null');
+          if (Array.isArray(cached) && cached.length) {
+            const liveLocal = cached.filter((b) => (b.status || 'published') === 'published');
+            if (liveLocal.length) {
+              activePosts = liveLocal;
+              renderPosts();
+            }
           }
         }
       } catch (_) {}
@@ -881,6 +887,10 @@
       fetchJson(`api/admin-api.php?action=public_bundle&t=${Date.now()}`)
         .then((data) => {
           if (data && data.success && Array.isArray(data.blogs) && data.blogs.length) {
+            try {
+              localStorage.setItem('tm_cms_blogs', JSON.stringify(data.blogs));
+              localStorage.removeItem('tm_cms_dirty');
+            } catch (_) {}
             activePosts = data.blogs;
             renderPosts();
             return true;
@@ -890,6 +900,7 @@
         .catch(() => false)
         .then((loadedFromApi) => {
           if (loadedFromApi) return;
+          if (localStorage.getItem('tm_cms_dirty') === '1') return;
           return fetchJson(`data/blogs.json?t=${Date.now()}`)
             .then((jsonBlogs) => {
               if (Array.isArray(jsonBlogs) && jsonBlogs.length) {
