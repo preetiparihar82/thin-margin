@@ -1567,3 +1567,57 @@ document.addEventListener('DOMContentLoaded', () => {
     setTimeout(closeMailModal, 900);
   });
 });
+
+// WebMCP Tool Registration for In-Browser AI Agents
+(() => {
+  try {
+    if (typeof navigator === 'undefined' || !navigator.modelContext || typeof navigator.modelContext.registerTool !== 'function') {
+      return;
+    }
+    navigator.modelContext.registerTool({
+      name: 'get_thinmargin_services',
+      description: 'Get Thin Margin supply chain, warehousing, SAP S/4HANA, and port decantation services and contact details.',
+      inputSchema: { type: 'object', properties: {} },
+      execute: async () => ({
+        company: 'Thin Margin',
+        website: 'https://thinmargin.in/',
+        email: 'info@thinmargin.in',
+        phones: ['+91 9918894477', '+91 8094002666'],
+        services: [
+          { name: 'Warehouse & Stores Management', url: 'https://thinmargin.in/warehouse-stores-management' },
+          { name: 'Material & Inventory Management', url: 'https://thinmargin.in/material-inventory-management' },
+          { name: 'Logistics & Supply Chain', url: 'https://thinmargin.in/logistics-supply-chain' },
+          { name: 'Manpower Supply', url: 'https://thinmargin.in/manpower-supply' },
+          { name: 'SAP / ERP Solutions', url: 'https://thinmargin.in/sap-erp-solutions' },
+          { name: 'EHS & Compliance', url: 'https://thinmargin.in/ehs-compliance' },
+          { name: 'Asset & Facility Management', url: 'https://thinmargin.in/asset-facility-management' },
+          { name: 'EXIM & Port Operations', url: 'https://thinmargin.in/exim-port-operations' },
+          { name: 'Scrap Management', url: 'https://thinmargin.in/scrap-management' }
+        ]
+      })
+    });
+    navigator.modelContext.registerTool({
+      name: 'submit_service_enquiry',
+      description: 'Submit a Thin Margin service enquiry or site audit request to info@thinmargin.in.',
+      inputSchema: {
+        type: 'object',
+        properties: {
+          name: { type: 'string', description: 'Full name of the requester' },
+          email: { type: 'string', description: 'Work email address' },
+          phone: { type: 'string', description: 'Contact phone number' },
+          service_enquiry: { type: 'string', description: 'Requested service topic' },
+          message: { type: 'string', description: 'Project or enquiry details' }
+        },
+        required: ['name', 'email', 'phone']
+      },
+      execute: async (input) => {
+        const res = await fetch('/api/submit-lead.php', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ form_type: 'WebMCP Enquiry', page_url: window.location.href, ...(input || {}) })
+        });
+        return res.ok ? await res.json() : { success: false, message: 'Submission failed' };
+      }
+    });
+  } catch (_) {}
+})();

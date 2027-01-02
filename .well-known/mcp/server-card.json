@@ -1,0 +1,31 @@
+{
+  "name": "thin-margin-mcp",
+  "version": "1.0.0",
+  "description": "Thin Margin enterprise material management, warehouse & laydown yard stewardship, 24-hour port decantation, and SAP S/4HANA integration server.",
+  "endpoint": "https://thinmargin.in/api/mcp.php",
+  "transport": "streamable-http",
+  "capabilities": {
+    "tools": {
+      "listChanged": false
+    },
+    "resources": {
+      "subscribe": false,
+      "listChanged": false
+    }
+  },
+  "tools": [
+    {
+      "name": "get_services",
+      "description": "List Thin Margin's 9 institutional supply chain, warehousing, SAP/ERP, and port operations services."
+    },
+    {
+      "name": "get_company_info",
+      "description": "Get Thin Margin's headquarters, contact email, phone numbers, and port corridors."
+    }
+  ],
+  "links": {
+    "website": "https://thinmargin.in/",
+    "llms": "https://thinmargin.in/llms.txt",
+    "sitemap": "https://thinmargin.in/sitemap.xml"
+  }
+}

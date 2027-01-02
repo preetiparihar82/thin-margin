@@ -29,11 +29,17 @@ ErrorDocument 404 /404
   <FilesMatch "\.(json)$">
     Header set Cache-Control "no-store, max-age=0"
   </FilesMatch>
+  # RFC 8288 Link headers & Content Negotiation Vary header on pages
+  <FilesMatch "^(index\.html)?$|\.html$">
+    Header add Link "<https://thinmargin.in/llms.txt>; rel=\"alternate\"; type=\"text/plain\""
+    Header add Link "<https://thinmargin.in/.well-known/mcp/server-card.json>; rel=\"service-desc\"; type=\"application/json\""
+    Header append Vary "Accept"
+  </FilesMatch>
 </IfModule>
 
 # Gzip Compression for Fast Text & Asset Delivery
 <IfModule mod_deflate.c>
-  AddOutputFilterByType DEFLATE text/html text/plain text/xml text/css text/javascript application/javascript application/json image/svg+xml
+  AddOutputFilterByType DEFLATE text/html text/plain text/markdown text/xml text/css text/javascript application/javascript application/json image/svg+xml
 </IfModule>
 
 <IfModule mod_rewrite.c>
@@ -41,6 +47,12 @@ ErrorDocument 404 /404
 
   # Block direct web access to sensitive config/data JSON files
   RewriteRule ^data/(mail-config|admin-otp)\.json$ - [F,L]
+
+  # Serve Markdown when AI agents request Accept: text/markdown
+  RewriteCond %{HTTP:Accept} text/markdown [NC]
+  RewriteCond %{REQUEST_URI} !^/api/
+  RewriteCond %{REQUEST_URI} !\.(css|js|png|jpg|jpeg|webp|gif|svg|ico|woff2|ttf|json|xml|txt)$ [NC]
+  RewriteRule ^(.*?)/?$ /api/markdown.php?page=$1 [L,QSA]
 
   # Redirect external .html requests to extensionless clean URLs
   RewriteCond %{THE_REQUEST} \s/+(.+?)\.html[\s?] [NC]
