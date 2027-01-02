@@ -1428,9 +1428,9 @@ function initThinMargin() {
     banner.className = 'tm-consent-banner';
     banner.setAttribute('aria-label', 'Cookie and analytics consent');
     banner.innerHTML = `
-      <p>We use privacy-safe analytics to improve site performance and service enquiries. Essential functionality works without tracking.</p>
+      <p>We use privacy-safe analytics to improve site performance.</p>
       <div class="tm-consent-actions">
-        <button type="button" class="tm-consent-btn tm-consent-accept" data-consent="granted">Accept Analytics</button>
+        <button type="button" class="tm-consent-btn tm-consent-accept" data-consent="granted">Accept</button>
         <button type="button" class="tm-consent-btn tm-consent-decline" data-consent="denied">Essential Only</button>
       </div>
     `;
