@@ -10075,7 +10075,7 @@ div[id] {
 .supply-protocol-grid {
   display: grid;
   grid-template-columns: repeat(4, minmax(0, 1fr));
-  gap: 22px;
+  gap: 26px;
   position: relative;
   z-index: 2;
   align-items: stretch;
@@ -10166,7 +10166,7 @@ div[id] {
 @media (max-width: 1100px) {
   .supply-protocol-grid {
     grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 20px;
+    gap: 32px;
   }
   .supply-protocol-media {
     height: 210px;
@@ -10176,8 +10176,8 @@ div[id] {
 @media (max-width: 576px) {
   .supply-protocol-grid {
     grid-template-columns: 1fr;
-    gap: 30px;
-    margin-top: 22px;
+    gap: 46px;
+    margin-top: 26px;
   }
   .supply-protocol-media {
     height: 175px;
