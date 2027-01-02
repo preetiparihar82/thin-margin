@@ -10123,10 +10123,23 @@ div[id] {
   margin-bottom: 0;
 }
 
+@media (max-width: 1240px) {
+  .supply-protocol-grid {
+    gap: 16px;
+  }
+  .supply-protocol-box {
+    margin: -52px 10px 10px;
+    padding: 18px 14px 20px;
+  }
+}
+
 @media (max-width: 1100px) {
   .supply-protocol-grid {
     grid-template-columns: repeat(2, minmax(0, 1fr));
     gap: 20px;
+  }
+  .supply-protocol-media {
+    height: 210px;
   }
 }
 
@@ -10136,7 +10149,14 @@ div[id] {
     gap: 18px;
   }
   .supply-protocol-media {
-    height: 200px;
+    height: 195px;
+  }
+  .supply-protocol-box {
+    margin: -44px 10px 10px;
+    padding: 18px 16px 20px;
+  }
+  .supply-protocol-box h4 {
+    font-size: 18px;
   }
 }
 
