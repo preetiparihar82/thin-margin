@@ -213,7 +213,29 @@ $mailMethod = $primaryResult['method'];
 $ackSent = false;
 if ($mailSent && filter_var($email, FILTER_VALIDATE_EMAIL)) {
     $ackSubject = "We received your $formType — $brandName";
-    $ackBody = "<!DOCTYPE html><html><body style=\"font-family:Arial,sans-serif;background:#f8fafc;padding:24px;\"><div style=\"max-width:600px;margin:0 auto;background:#ffffff;border-radius:14px;padding:24px;border:1px solid #e2e8f0;\"><h2 style=\"margin:0 0 12px;color:#0f172a;font-size:18px;\">Thank you for contacting $brandName</h2><p style=\"color:#334155;font-size:14px;line-height:1.6;\">Dear " . $esc($name) . ",</p><p style=\"color:#334155;font-size:14px;line-height:1.6;\">We have received your <strong>" . $esc($formType) . "</strong> and our operations team will reach out within 24 hours.</p><p style=\"color:#64748b;font-size:13px;margin-top:18px;\">Thin Margin Operations Desk &bull; <a href=\"mailto:info@thinmargin.in\">info@thinmargin.in</a> &bull; +91 95580 35477</p></div></body></html>";
+    $submittedAtIst = date('d M Y, h:i A') . ' IST';
+    $ackBody = "<!DOCTYPE html><html><body style=\"margin:0;padding:24px;background:#f1f5f9;font-family:Arial,Helvetica,sans-serif;\">"
+        . "<div style=\"max-width:600px;margin:0 auto;background:#ffffff;border-radius:14px;overflow:hidden;border:1px solid #e2e8f0;box-shadow:0 8px 24px rgba(15,23,42,0.06);\">"
+        . "<div style=\"background:#0f172a;padding:22px 26px;border-bottom:4px solid #e5192a;\">"
+        . "<div style=\"font-size:11px;font-weight:700;letter-spacing:1.2px;text-transform:uppercase;color:#f87171;margin-bottom:4px;\">$brandName</div>"
+        . "<h2 style=\"margin:0;color:#ffffff;font-size:20px;line-height:1.3;\">Thank you for contacting $brandName</h2>"
+        . "</div>"
+        . "<div style=\"padding:26px;\">"
+        . "<p style=\"margin:0 0 14px;color:#0f172a;font-size:15px;line-height:1.6;\">Dear <strong>" . $esc($name) . "</strong>,</p>"
+        . "<p style=\"margin:0 0 18px;color:#334155;font-size:14.5px;line-height:1.65;\">We have received your <strong>" . $esc($formType) . "</strong> and our operations team will review your requirements and reach out within 24 hours.</p>"
+        . "<table style=\"width:100%;border-collapse:collapse;margin:0 0 22px;background:#f8fafc;border:1px solid #e2e8f0;border-radius:10px;font-size:13.5px;\">"
+        . "<tr><td style=\"padding:10px 14px;border-bottom:1px solid #e2e8f0;color:#475569;font-weight:700;width:155px;\">Submission Type</td><td style=\"padding:10px 14px;border-bottom:1px solid #e2e8f0;color:#0f172a;\">" . $esc($formType) . "</td></tr>"
+        . "<tr><td style=\"padding:10px 14px;border-bottom:1px solid #e2e8f0;color:#475569;font-weight:700;\">Service / Topic</td><td style=\"padding:10px 14px;border-bottom:1px solid #e2e8f0;color:#0f172a;\">" . $esc($serviceTopic ?: 'General Enquiry') . "</td></tr>"
+        . "<tr><td style=\"padding:10px 14px;color:#475569;font-weight:700;\">Submitted At</td><td style=\"padding:10px 14px;color:#0f172a;\">" . $esc($submittedAtIst) . "</td></tr>"
+        . "</table>"
+        . "<div style=\"padding:16px 18px;background:#f8fafc;border-left:4px solid #e5192a;border-radius:6px;font-size:13.5px;line-height:1.75;color:#334155;\">"
+        . "<div style=\"font-weight:700;color:#0f172a;\">Thin Margin Operations Desk</div>"
+        . "<div><a href=\"mailto:info@thinmargin.in\" style=\"color:#e5192a;text-decoration:none;font-weight:600;\">info@thinmargin.in</a></div>"
+        . "<div style=\"color:#0f172a;font-weight:600;\">+91 99188 94477 / +91 8094002666</div>"
+        . "</div>"
+        . "</div>"
+        . "</div>"
+        . "</body></html>";
     $ackResult = $sendViaPhpMailer($email, $name, $recipient, $brandName, $ackSubject, $ackBody);
     $ackSent = $ackResult['sent'];
 }
