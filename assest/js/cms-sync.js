@@ -68,7 +68,7 @@
                 <span class="blog-cat">${esc(b.category || 'Supply Chain')}</span>
                 <span class="blog-date-text">${esc(b.dateBadge || 'NEW')}</span>
               </div>
-              <h3 class="blog-title"><a href="blog-detail.html?id=${encodeURIComponent(b.id)}" class="tm-blog-read-link" data-blog-id="${esc(b.id)}">${esc(b.title)}</a></h3>
+              <h3 class="blog-title"><a href="/blog-detail?id=${encodeURIComponent(b.id)}" class="tm-blog-read-link" data-blog-id="${esc(b.id)}">${esc(b.title)}</a></h3>
               <p class="blog-snippet">${esc(b.snippet)}</p>
             </div>
           </article>
@@ -78,7 +78,7 @@
           card.addEventListener('click', (ev) => {
             if (ev.target.closest('a')) return;
             const id = card.getAttribute('data-blog-id');
-            if (id) window.location.href = `blog-detail.html?id=${encodeURIComponent(id)}`;
+            if (id) window.location.href = `/blog-detail?id=${encodeURIComponent(id)}`;
           });
         });
       } else if (blogGrid) {
@@ -87,7 +87,7 @@
           card.addEventListener('click', (ev) => {
             if (ev.target.closest('a')) return;
             const id = card.getAttribute('data-blog-id') || 'featured-port';
-            window.location.href = `blog-detail.html?id=${encodeURIComponent(id)}`;
+            window.location.href = `/blog-detail?id=${encodeURIComponent(id)}`;
           });
         });
       }
@@ -103,7 +103,7 @@
     }
   } catch (_) {}
 
-  fetch(`api/admin-api.php?action=public_bundle&t=${Date.now()}`, { cache: 'no-store' })
+  fetch(`/api/admin-api.php?action=public_bundle&t=${Date.now()}`, { cache: 'no-store' })
     .then((r) => (r.ok ? r.json() : null))
     .then((data) => {
       if (data && data.success) {
@@ -120,7 +120,7 @@
     .then((loaded) => {
       if (loaded) return;
       if (localStorage.getItem('tm_cms_dirty') === '1') return;
-      return fetch(`data/blogs.json?t=${Date.now()}`, { cache: 'no-store' })
+      return fetch(`/data/blogs.json?t=${Date.now()}`, { cache: 'no-store' })
         .then((r) => (r.ok ? r.json() : null))
         .then((jsonBlogs) => {
           if (Array.isArray(jsonBlogs) && jsonBlogs.length) {

@@ -724,13 +724,16 @@ function initThinMargin() {
 
     let serverResult = { success: false, mailSent: false, recipient: 'info@thinmargin.in' };
     try {
-      const res = await fetch('api/submit-lead.php', {
+      const res = await fetch('/api/submit-lead.php', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify(payload)
       });
       if (res.ok) {
-        serverResult = await res.json();
+        const rawText = await res.text();
+        if (rawText.trim().startsWith('{')) {
+          serverResult = JSON.parse(rawText);
+        }
       }
     } catch (_) {}
 
@@ -1359,10 +1362,11 @@ function initThinMargin() {
 
   document.querySelectorAll('.btn-nav-cta .btn-text, .btn-custom .btn-text').forEach(applyTextRoll);
 
-  // Active Page Highlight in Navbar & Services Dropdown
-  const currentPageFile = (window.location.pathname.split('/').pop() || 'index.html').toLowerCase();
+  // Active Page Highlight in Navbar & Services Dropdown (supports clean extensionless URLs)
+  const normPageName = (val) => (val || '').split('#')[0].split('?')[0].split('/').pop().toLowerCase().replace(/\.html$/, '') || 'index';
+  const currentPageFile = normPageName(window.location.pathname);
   document.querySelectorAll('.tm-dropdown-panel .dropdown-item').forEach((item) => {
-    const hrefFile = (item.getAttribute('href') || '').split('#')[0].split('/').pop().toLowerCase();
+    const hrefFile = normPageName(item.getAttribute('href'));
     if (hrefFile && hrefFile === currentPageFile) {
       item.classList.add('is-active');
       item.setAttribute('aria-current', 'page');
@@ -1371,7 +1375,7 @@ function initThinMargin() {
     }
   });
   document.querySelectorAll('.tm-nav > .nav-list > .nav-item > .nav-link').forEach((link) => {
-    const hrefFile = (link.getAttribute('href') || '').split('#')[0].split('/').pop().toLowerCase();
+    const hrefFile = normPageName(link.getAttribute('href'));
     if (hrefFile && hrefFile === currentPageFile) {
       link.classList.add('active');
       link.setAttribute('aria-current', 'page');

@@ -1,9 +1,11 @@
 User-agent: *
 Allow: /
+Disallow: /admin
 Disallow: /admin.html
 Disallow: /api/
 Disallow: /data/
 Disallow: /scratch/
 Disallow: /test_
+Disallow: /404
 
 Sitemap: https://thinmargin.in/sitemap.xml

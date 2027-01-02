@@ -2,114 +2,115 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url>
     <loc>https://thinmargin.in/</loc>
-    <lastmod>2026-12-27</lastmod>
+    <lastmod>2027-01-02</lastmod>
     <changefreq>weekly</changefreq>
     <priority>1.0</priority>
   </url>
   <url>
-    <loc>https://thinmargin.in/about.html</loc>
-    <lastmod>2026-12-27</lastmod>
+    <loc>https://thinmargin.in/about</loc>
+    <lastmod>2027-01-02</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://thinmargin.in/services.html</loc>
-    <lastmod>2026-12-27</lastmod>
+    <loc>https://thinmargin.in/services</loc>
+    <lastmod>2027-01-02</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
   </url>
   <url>
-    <loc>https://thinmargin.in/warehouse-stores-management.html</loc>
-    <lastmod>2026-12-27</lastmod>
+    <loc>https://thinmargin.in/warehouse-stores-management</loc>
+    <lastmod>2027-01-02</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
   </url>
   <url>
-    <loc>https://thinmargin.in/material-inventory-management.html</loc>
-    <lastmod>2026-12-27</lastmod>
+    <loc>https://thinmargin.in/material-inventory-management</loc>
+    <lastmod>2027-01-02</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
   </url>
   <url>
-    <loc>https://thinmargin.in/logistics-supply-chain.html</loc>
-    <lastmod>2026-12-27</lastmod>
+    <loc>https://thinmargin.in/logistics-supply-chain</loc>
+    <lastmod>2027-01-02</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
   </url>
   <url>
-    <loc>https://thinmargin.in/manpower-supply.html</loc>
-    <lastmod>2026-12-27</lastmod>
+    <loc>https://thinmargin.in/manpower-supply</loc>
+    <lastmod>2027-01-02</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
   </url>
   <url>
-    <loc>https://thinmargin.in/sap-erp-solutions.html</loc>
-    <lastmod>2026-12-27</lastmod>
+    <loc>https://thinmargin.in/sap-erp-solutions</loc>
+    <lastmod>2027-01-02</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
   </url>
   <url>
-    <loc>https://thinmargin.in/ehs-compliance.html</loc>
-    <lastmod>2026-12-27</lastmod>
+    <loc>https://thinmargin.in/ehs-compliance</loc>
+    <lastmod>2027-01-02</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
   </url>
   <url>
-    <loc>https://thinmargin.in/asset-facility-management.html</loc>
-    <lastmod>2026-12-27</lastmod>
+    <loc>https://thinmargin.in/asset-facility-management</loc>
+    <lastmod>2027-01-02</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
   </url>
   <url>
-    <loc>https://thinmargin.in/exim-port-operations.html</loc>
-    <lastmod>2026-12-27</lastmod>
+    <loc>https://thinmargin.in/exim-port-operations</loc>
+    <lastmod>2027-01-02</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
   </url>
   <url>
-    <loc>https://thinmargin.in/scrap-management.html</loc>
-    <lastmod>2026-12-27</lastmod>
+    <loc>https://thinmargin.in/scrap-management</loc>
+    <lastmod>2027-01-02</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
   </url>
   <url>
-    <loc>https://thinmargin.in/clients.html</loc>
+    <loc>https://thinmargin.in/clients</loc>
+    <lastmod>2027-01-02</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://thinmargin.in/industry.html</loc>
-    <lastmod>2027-01-01</lastmod>
+    <loc>https://thinmargin.in/industry</loc>
+    <lastmod>2027-01-02</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
   </url>
   <url>
-    <loc>https://thinmargin.in/blogs.html</loc>
-    <lastmod>2026-12-28</lastmod>
+    <loc>https://thinmargin.in/blogs</loc>
+    <lastmod>2027-01-02</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://thinmargin.in/join-us.html</loc>
-    <lastmod>2026-12-28</lastmod>
+    <loc>https://thinmargin.in/join-us</loc>
+    <lastmod>2027-01-02</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://thinmargin.in/contact.html</loc>
-    <lastmod>2026-12-29</lastmod>
+    <loc>https://thinmargin.in/contact</loc>
+    <lastmod>2027-01-02</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://thinmargin.in/privacy-policy.html</loc>
-    <lastmod>2026-12-29</lastmod>
+    <loc>https://thinmargin.in/privacy-policy</loc>
+    <lastmod>2027-01-02</lastmod>
     <changefreq>yearly</changefreq>
     <priority>0.5</priority>
   </url>
   <url>
-    <loc>https://thinmargin.in/terms-and-conditions.html</loc>
-    <lastmod>2026-12-29</lastmod>
+    <loc>https://thinmargin.in/terms-and-conditions</loc>
+    <lastmod>2027-01-02</lastmod>
     <changefreq>yearly</changefreq>
     <priority>0.5</priority>
   </url>

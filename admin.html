@@ -43,7 +43,7 @@
         <button type="button" class="admin-nav-btn" data-tab="leads"><i class="fa-solid fa-envelope-open-text"></i> Leads &amp; Consultations</button>
       </nav>
       <div class="admin-sidebar-footer">
-        <a href="index.html" target="_blank" class="admin-btn admin-btn-outline" style="text-decoration:none;"><i class="fa-solid fa-arrow-up-right-from-square"></i> View Website</a>
+        <a href="/" target="_blank" class="admin-btn admin-btn-outline" style="text-decoration:none;"><i class="fa-solid fa-arrow-up-right-from-square"></i> View Website</a>
         <button type="button" class="admin-btn admin-btn-danger" id="adminLogoutBtn"><i class="fa-solid fa-right-from-bracket"></i> Sign Out</button>
       </div>
     </aside>
@@ -54,7 +54,7 @@
           <h2 id="adminPageHeading" style="margin:0;">Blog Manager</h2>
         </div>
         <div style="display:flex;gap:10px;align-items:center;flex-wrap:wrap;">
-          <a href="blogs.html" target="_blank" class="admin-btn admin-btn-outline" style="text-decoration:none;">
+          <a href="/blogs" target="_blank" class="admin-btn admin-btn-outline" style="text-decoration:none;">
             <i class="fa-solid fa-newspaper"></i> Preview Blogs
           </a>
           <button type="button" class="admin-btn admin-btn-outline" id="refreshDashboardBtn">
@@ -323,7 +323,7 @@
           const cur = readLS(LS_KEYS.blogs, null);
           if (isDirty && Array.isArray(cur)) return cur;
           try {
-            const r = await fetch(`data/blogs.json?t=${Date.now()}`, { cache: 'no-store' });
+            const r = await fetch(`/data/blogs.json?t=${Date.now()}`, { cache: 'no-store' });
             if (r.ok) {
               const jsonBlogs = await r.json();
               if (Array.isArray(jsonBlogs) && jsonBlogs.length) {
@@ -428,7 +428,7 @@
           const opts = payload
             ? { method: 'POST', credentials: 'same-origin', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(payload) }
             : { method: 'GET', credentials: 'same-origin' };
-          const res = await fetch(`api/admin-api.php?action=${encodeURIComponent(action)}`, opts);
+          const res = await fetch(`/api/admin-api.php?action=${encodeURIComponent(action)}`, opts);
           const text = await res.text();
           if (!text.trim().startsWith('{')) throw new Error('Non-JSON response');
           const parsed = JSON.parse(text);
@@ -581,7 +581,7 @@
           if (!useLocalMode) {
             const fd = new FormData();
             fd.append('image', file);
-            const res = await fetch('api/admin-api.php?action=upload_blog_image', { method: 'POST', credentials: 'same-origin', body: fd });
+            const res = await fetch('/api/admin-api.php?action=upload_blog_image', { method: 'POST', credentials: 'same-origin', body: fd });
             const text = await res.text();
             if (text.trim().startsWith('{')) {
               const data = JSON.parse(text);

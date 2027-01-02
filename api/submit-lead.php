@@ -162,7 +162,7 @@ $sendViaPhpMailer = function ($to, $toName, $replyToEmail, $replyToName, $subj, 
             $enc = strtolower(trim((string)($mailConfig['encryption'] ?? 'ssl')));
             $mail->SMTPSecure = $enc === 'tls' ? PHPMailer::ENCRYPTION_STARTTLS : PHPMailer::ENCRYPTION_SMTPS;
             $mail->Port       = (int)($mailConfig['port'] ?? ($enc === 'tls' ? 587 : 465));
-            $mail->Timeout    = 12;
+            $mail->Timeout    = 8;
             $fromAddr = $mail->Username;
         } else {
             $mail->isMail();
@@ -181,6 +181,25 @@ $sendViaPhpMailer = function ($to, $toName, $replyToEmail, $replyToName, $subj, 
         $mail->send();
         return ['sent' => true, 'method' => $useSmtp ? 'phpmailer_smtp' : 'phpmailer_mail', 'error' => ''];
     } catch (MailerException $e) {
+        if (!empty($useSmtp)) {
+            try {
+                $fallback = new PHPMailer(true);
+                $fallback->CharSet = 'UTF-8';
+                $fallback->isHTML(true);
+                $fallback->isMail();
+                $fallback->setFrom($recipient, "$brandName Website");
+                $fallback->Sender = $recipient;
+                $fallback->addAddress($to, $toName);
+                if ($replyToEmail && filter_var($replyToEmail, FILTER_VALIDATE_EMAIL)) {
+                    $fallback->addReplyTo($replyToEmail, $replyToName ?: $replyToEmail);
+                }
+                $fallback->Subject = $subj;
+                $fallback->Body    = $html;
+                $fallback->AltBody = trim(strip_tags(str_replace(['<br>', '<br/>', '</tr>'], ["\n", "\n", "\n"], $html)));
+                $fallback->send();
+                return ['sent' => true, 'method' => 'phpmailer_mail_fallback', 'error' => ''];
+            } catch (MailerException $e2) {}
+        }
         return ['sent' => false, 'method' => 'none', 'error' => $mail->ErrorInfo ?: $e->getMessage()];
     }
 };
