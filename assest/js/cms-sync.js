@@ -102,8 +102,26 @@
     }
   } catch (_) {}
 
-  fetch('api/admin-api.php?action=public_bundle')
+  fetch(`api/admin-api.php?action=public_bundle&t=${Date.now()}`, { cache: 'no-store' })
     .then((r) => (r.ok ? r.json() : null))
-    .then(applyBundle)
-    .catch(() => {});
+    .then((data) => {
+      if (data && data.success) {
+        applyBundle(data);
+        return true;
+      }
+      return false;
+    })
+    .catch(() => false)
+    .then((loaded) => {
+      if (loaded) return;
+      return fetch(`data/blogs.json?t=${Date.now()}`, { cache: 'no-store' })
+        .then((r) => (r.ok ? r.json() : null))
+        .then((jsonBlogs) => {
+          if (Array.isArray(jsonBlogs) && jsonBlogs.length) {
+            const published = jsonBlogs.filter((b) => (b.status || 'published') === 'published');
+            if (published.length) applyBundle({ success: true, config: {}, blogs: published });
+          }
+        })
+        .catch(() => {});
+    });
 })();

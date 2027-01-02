@@ -875,16 +875,33 @@
         }
       } catch (_) {}
 
-      // Sync live published blogs from Admin CMS if running on PHP
-      fetch(`api/admin-api.php?action=public_bundle&t=${Date.now()}`, { cache: 'no-store' })
-        .then((r) => (r.ok ? r.json() : null))
+      // Sync live published blogs from Admin CMS if running on PHP, else fall back to data/blogs.json
+      const fetchJson = (url) => fetch(url, { cache: 'no-store' }).then((r) => (r.ok ? r.json() : null));
+
+      fetchJson(`api/admin-api.php?action=public_bundle&t=${Date.now()}`)
         .then((data) => {
           if (data && data.success && Array.isArray(data.blogs) && data.blogs.length) {
             activePosts = data.blogs;
             renderPosts();
+            return true;
           }
+          return false;
         })
-        .catch(() => {});
+        .catch(() => false)
+        .then((loadedFromApi) => {
+          if (loadedFromApi) return;
+          return fetchJson(`data/blogs.json?t=${Date.now()}`)
+            .then((jsonBlogs) => {
+              if (Array.isArray(jsonBlogs) && jsonBlogs.length) {
+                const published = jsonBlogs.filter((b) => (b.status || 'published') === 'published');
+                if (published.length) {
+                  activePosts = published;
+                  renderPosts();
+                }
+              }
+            })
+            .catch(() => {});
+        });
     })();
   </script>
 </body>

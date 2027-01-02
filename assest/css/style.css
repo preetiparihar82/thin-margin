@@ -8547,6 +8547,23 @@ div[id] {
   margin: 0 0 20px;
 }
 
+.blog-detail-body ul {
+  list-style: disc;
+  margin: 0 0 22px 24px;
+  padding: 0;
+}
+
+.blog-detail-body ol {
+  list-style: decimal;
+  margin: 0 0 22px 24px;
+  padding: 0;
+}
+
+.blog-detail-body li {
+  margin-bottom: 8px;
+  padding-left: 4px;
+}
+
 .blog-detail-footer-bar {
   margin-top: 32px;
   padding-top: 24px;

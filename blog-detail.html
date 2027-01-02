@@ -579,10 +579,21 @@
         return copy;
       };
 
+      const mergePosts = (incoming) => {
+        const list = Array.isArray(incoming) ? incoming.slice() : [];
+        const seen = new Set(list.map((p) => String(p.id)));
+        defaultPosts.forEach((dp) => {
+          if (!seen.has(String(dp.id))) list.push(dp);
+        });
+        return list;
+      };
+
       const renderDetail = (posts) => {
+        const allPosts = mergePosts(posts);
         const params = new URLSearchParams(window.location.search);
         const requestedId = params.get('id') || '';
-        const post = posts.find((p) => String(p.id) === String(requestedId)) || posts[0];
+        const findMatch = (arr) => arr.find((p) => String(p.id) === String(requestedId) || (p.slug && String(p.slug) === String(requestedId)));
+        const post = findMatch(allPosts) || allPosts[0];
         if (!post) return;
 
         document.title = `${post.seoTitle || post.title} | Thin Margin Insights`;
@@ -701,14 +712,28 @@
 
       renderDetail(initialPosts);
 
-      fetch('api/admin-api.php?action=public_bundle')
-        .then((r) => (r.ok ? r.json() : null))
+      const fetchJson = (url) => fetch(url, { cache: 'no-store' }).then((r) => (r.ok ? r.json() : null));
+
+      fetchJson(`api/admin-api.php?action=public_bundle&t=${Date.now()}`)
         .then((data) => {
           if (data && data.success && Array.isArray(data.blogs) && data.blogs.length) {
             renderDetail(data.blogs);
+            return true;
           }
+          return false;
         })
-        .catch(() => {});
+        .catch(() => false)
+        .then((loadedFromApi) => {
+          if (loadedFromApi) return;
+          return fetchJson(`data/blogs.json?t=${Date.now()}`)
+            .then((jsonBlogs) => {
+              if (Array.isArray(jsonBlogs) && jsonBlogs.length) {
+                const published = jsonBlogs.filter((b) => (b.status || 'published') === 'published');
+                if (published.length) renderDetail(published);
+              }
+            })
+            .catch(() => {});
+        });
     })();
   </script>
 </body>
