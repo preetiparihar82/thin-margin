@@ -579,21 +579,11 @@
         return copy;
       };
 
-      const mergePosts = (incoming) => {
-        const list = Array.isArray(incoming) ? incoming.slice() : [];
-        const seen = new Set(list.map((p) => String(p.id)));
-        defaultPosts.forEach((dp) => {
-          if (!seen.has(String(dp.id))) list.push(dp);
-        });
-        return list;
-      };
-
       const renderDetail = (posts) => {
-        const allPosts = mergePosts(posts);
+        const list = Array.isArray(posts) && posts.length ? posts : defaultPosts;
         const params = new URLSearchParams(window.location.search);
         const requestedId = params.get('id') || '';
-        const findMatch = (arr) => arr.find((p) => String(p.id) === String(requestedId) || (p.slug && String(p.slug) === String(requestedId)));
-        const post = findMatch(allPosts) || allPosts[0];
+        const post = list.find((p) => String(p.id) === String(requestedId) || (p.slug && String(p.slug) === String(requestedId))) || list[0];
         if (!post) return;
 
         document.title = `${post.seoTitle || post.title} | Thin Margin Insights`;
