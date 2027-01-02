@@ -10176,17 +10176,18 @@ div[id] {
 @media (max-width: 576px) {
   .supply-protocol-grid {
     grid-template-columns: 1fr;
-    gap: 18px;
+    gap: 30px;
+    margin-top: 22px;
   }
   .supply-protocol-media {
-    height: 195px;
+    height: 175px;
   }
   .supply-protocol-box {
-    margin: -44px 10px 10px;
-    padding: 18px 16px 20px;
+    margin: -38px 12px 4px;
+    padding: 16px 16px 18px;
   }
   .supply-protocol-box h4 {
-    font-size: 18px;
+    font-size: 17.5px;
   }
 }
 
