@@ -1,4 +1,5 @@
 <?php
+date_default_timezone_set('Asia/Kolkata');
 header('Content-Type: application/json; charset=UTF-8');
 
 if ($_SERVER['REQUEST_METHOD'] !== 'POST') {
@@ -108,7 +109,7 @@ $rows = [
     ['Preferred Time Slot', $meetingTime ?: '—'],
     ['Message / Query Points', nl2br($esc($message ?: '—'))],
     ['Source Page', $pageUrl ?: 'Website'],
-    ['Submitted At', date('d M Y, h:i A')]
+    ['Submitted At', date('d M Y, h:i A') . ' IST']
 ];
 
 $rowsHtml = '';

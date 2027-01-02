@@ -29,8 +29,42 @@
         <button type="submit" class="admin-btn admin-btn-primary" style="width: 100%;">
           <i class="fa-solid fa-lock-open"></i> Sign In to Dashboard
         </button>
+        <div style="text-align:right;margin-top:12px;">
+          <button type="button" id="openForgotPassBtn" style="background:none;border:none;color:#e5192a;font-size:13px;font-weight:700;cursor:pointer;padding:0;">Forgot Password? Reset via Email OTP</button>
+        </div>
         <p id="loginErrorMsg" style="color: #e5192a; margin-top: 12px; display: none; font-weight: 600;"></p>
       </form>
+
+      <div id="adminForgotWrap" style="display: none;">
+        <div id="forgotStep1">
+          <p style="font-size:13.5px;color:#475569;margin-bottom:16px;">We will send a 6-digit OTP to your registered company email (<strong>info@thinmargin.in</strong>).</p>
+          <button type="button" id="sendOtpBtn" class="admin-btn admin-btn-primary" style="width:100%;">
+            <i class="fa-solid fa-paper-plane"></i> Send OTP to Admin Email
+          </button>
+        </div>
+        <form id="forgotResetForm" style="display:none;">
+          <p id="otpSentInfo" style="font-size:13px;color:#166534;background:#dcfce7;padding:8px 12px;border-radius:8px;margin-bottom:14px;font-weight:600;"></p>
+          <div class="admin-field">
+            <label for="otpCodeInput">6-Digit Email OTP</label>
+            <input type="text" id="otpCodeInput" inputmode="numeric" maxlength="6" required placeholder="Enter 6-digit OTP">
+          </div>
+          <div class="admin-field">
+            <label for="newAdminPassInput">New Password (min 6 characters)</label>
+            <input type="password" id="newAdminPassInput" minlength="6" required placeholder="Enter new password">
+          </div>
+          <div class="admin-field">
+            <label for="confirmAdminPassInput">Confirm New Password</label>
+            <input type="password" id="confirmAdminPassInput" minlength="6" required placeholder="Confirm new password">
+          </div>
+          <button type="submit" id="verifyOtpResetBtn" class="admin-btn admin-btn-primary" style="width:100%;">
+            <i class="fa-solid fa-key"></i> Verify OTP &amp; Set Password
+          </button>
+        </form>
+        <p id="forgotMsg" style="margin-top:12px;font-size:13px;font-weight:600;display:none;"></p>
+        <div style="text-align:center;margin-top:14px;">
+          <button type="button" id="backToLoginBtn" style="background:none;border:none;color:#475569;font-size:13px;font-weight:700;cursor:pointer;">&larr; Back to Sign In</button>
+        </div>
+      </div>
     </div>
   </section>
 
@@ -457,13 +491,32 @@
 
       let state = { analytics: {}, leads: [], blogs: [], config: {} };
 
+      const formatLeadDateTime = (iso) => {
+        if (!iso) return '—';
+        try {
+          const d = new Date(iso);
+          if (isNaN(d.getTime())) return String(iso).slice(0, 16).replace('T', ' ');
+          return d.toLocaleString('en-IN', {
+            timeZone: 'Asia/Kolkata',
+            day: '2-digit',
+            month: 'short',
+            year: 'numeric',
+            hour: '2-digit',
+            minute: '2-digit',
+            hour12: true
+          }) + ' IST';
+        } catch (_) {
+          return String(iso).slice(0, 16).replace('T', ' ');
+        }
+      };
+
       const renderDashboard = () => {
         // Leads Table
         const tbody = document.getElementById('leadsTableBody');
         tbody.innerHTML = state.leads.length
           ? state.leads.map(l => `
               <tr>
-                <td>${(l.createdAt || '').slice(0, 10)}</td>
+                <td>${formatLeadDateTime(l.createdAt)}</td>
                 <td><span class="admin-badge">${l.formType || 'Enquiry'}</span></td>
                 <td><strong>${l.name || ''}</strong><br><small>${l.email || ''}</small><br><small>${l.phone || ''}</small></td>
                 <td>${l.serviceTopic || '—'}${l.company ? `<br><small>${l.company}</small>` : ''}</td>
@@ -787,6 +840,102 @@
       document.getElementById('adminLogoutBtn').addEventListener('click', async () => {
         await api('logout');
         location.reload();
+      });
+
+      // Forgot Password via Email OTP
+      const loginFormEl = document.getElementById('adminLoginForm');
+      const forgotWrapEl = document.getElementById('adminForgotWrap');
+      const forgotStep1El = document.getElementById('forgotStep1');
+      const forgotResetFormEl = document.getElementById('forgotResetForm');
+      const forgotMsgEl = document.getElementById('forgotMsg');
+
+      document.getElementById('openForgotPassBtn')?.addEventListener('click', () => {
+        loginFormEl.style.display = 'none';
+        forgotWrapEl.style.display = 'block';
+        forgotStep1El.style.display = 'block';
+        forgotResetFormEl.style.display = 'none';
+        forgotMsgEl.style.display = 'none';
+      });
+
+      document.getElementById('backToLoginBtn')?.addEventListener('click', () => {
+        forgotWrapEl.style.display = 'none';
+        loginFormEl.style.display = 'block';
+        forgotMsgEl.style.display = 'none';
+      });
+
+      document.getElementById('sendOtpBtn')?.addEventListener('click', async (ev) => {
+        const btn = ev.currentTarget;
+        btn.disabled = true;
+        btn.innerHTML = '<i class="fa-solid fa-spinner fa-spin"></i> Sending OTP...';
+        forgotMsgEl.style.display = 'none';
+        try {
+          const res = await fetch('/api/admin-api.php?action=request_password_otp', {
+            method: 'POST',
+            credentials: 'same-origin',
+            headers: { 'Content-Type': 'application/json' },
+            body: '{}'
+          });
+          const data = await res.json();
+          if (data.success) {
+            forgotStep1El.style.display = 'none';
+            forgotResetFormEl.style.display = 'block';
+            document.getElementById('otpSentInfo').textContent = data.message || 'OTP sent to your registered email.';
+          } else {
+            forgotMsgEl.style.color = '#e5192a';
+            forgotMsgEl.textContent = data.message || 'Unable to send OTP.';
+            forgotMsgEl.style.display = 'block';
+          }
+        } catch (_) {
+          forgotMsgEl.style.color = '#e5192a';
+          forgotMsgEl.textContent = 'OTP email requires live PHP hosting (thinmargin.in).';
+          forgotMsgEl.style.display = 'block';
+        } finally {
+          btn.disabled = false;
+          btn.innerHTML = '<i class="fa-solid fa-paper-plane"></i> Send OTP to Admin Email';
+        }
+      });
+
+      forgotResetFormEl?.addEventListener('submit', async (e) => {
+        e.preventDefault();
+        const otp = document.getElementById('otpCodeInput').value.trim();
+        const newPassword = document.getElementById('newAdminPassInput').value;
+        const confirmPassword = document.getElementById('confirmAdminPassInput').value;
+        if (newPassword !== confirmPassword) {
+          forgotMsgEl.style.color = '#e5192a';
+          forgotMsgEl.textContent = 'Passwords do not match.';
+          forgotMsgEl.style.display = 'block';
+          return;
+        }
+        const btn = document.getElementById('verifyOtpResetBtn');
+        btn.disabled = true;
+        btn.innerHTML = '<i class="fa-solid fa-spinner fa-spin"></i> Verifying...';
+        forgotMsgEl.style.display = 'none';
+        try {
+          const res = await fetch('/api/admin-api.php?action=reset_password_otp', {
+            method: 'POST',
+            credentials: 'same-origin',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ otp, newPassword })
+          });
+          const data = await res.json();
+          if (data.success) {
+            document.getElementById('adminLoginScreen').style.display = 'none';
+            document.getElementById('adminApp').style.display = 'grid';
+            loadDashboard();
+            toast('Password updated and signed in!');
+          } else {
+            forgotMsgEl.style.color = '#e5192a';
+            forgotMsgEl.textContent = data.message || 'Invalid OTP or password.';
+            forgotMsgEl.style.display = 'block';
+          }
+        } catch (_) {
+          forgotMsgEl.style.color = '#e5192a';
+          forgotMsgEl.textContent = 'Network error verifying OTP.';
+          forgotMsgEl.style.display = 'block';
+        } finally {
+          btn.disabled = false;
+          btn.innerHTML = '<i class="fa-solid fa-key"></i> Verify OTP & Set Password';
+        }
       });
 
       api('me').then(res => {

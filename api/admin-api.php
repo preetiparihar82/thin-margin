@@ -1,4 +1,5 @@
 <?php
+date_default_timezone_set('Asia/Kolkata');
 session_start();
 header('Content-Type: application/json; charset=UTF-8');
 header('Cache-Control: no-store, no-cache, must-revalidate, max-age=0');
@@ -65,6 +66,138 @@ if ($action === 'logout') {
 
 if ($action === 'me') {
     echo json_encode(['authenticated' => !empty($_SESSION['tm_admin_auth'])]);
+    exit;
+}
+
+if ($action === 'request_password_otp') {
+    $config = $readJson($configFile, []);
+    $mailConfigFile = $dataDir . DIRECTORY_SEPARATOR . 'mail-config.json';
+    $mailConfig = $readJson($mailConfigFile, []);
+    $adminEmail = !empty($config['leadRecipientEmail'])
+        ? trim((string)$config['leadRecipientEmail'])
+        : (!empty($mailConfig['username']) ? trim((string)$mailConfig['username']) : 'info@thinmargin.in');
+
+    if (!filter_var($adminEmail, FILTER_VALIDATE_EMAIL)) {
+        http_response_code(500);
+        echo json_encode(['success' => false, 'message' => 'Admin email is not configured.']);
+        exit;
+    }
+
+    $otp = str_pad((string)random_int(0, 999999), 6, '0', STR_PAD_LEFT);
+    $otpFile = $dataDir . DIRECTORY_SEPARATOR . 'admin-otp.json';
+    $writeJson($otpFile, [
+        'hash' => hash('sha256', $otp),
+        'expiresAt' => time() + 600,
+        'attempts' => 0,
+        'email' => $adminEmail,
+        'requestedAt' => date('c')
+    ]);
+
+    require_once __DIR__ . '/phpmailer/Exception.php';
+    require_once __DIR__ . '/phpmailer/PHPMailer.php';
+    require_once __DIR__ . '/phpmailer/SMTP.php';
+
+    $sent = false;
+    $sendErr = '';
+    $subj = 'Thin Margin Admin — Password Reset OTP';
+    $html = '<!DOCTYPE html><html><body style="font-family:Arial,sans-serif;background:#f8fafc;padding:24px;">'
+          . '<div style="max-width:520px;margin:0 auto;background:#ffffff;border-radius:14px;padding:28px;border:1px solid #e2e8f0;">'
+          . '<h2 style="margin:0 0 12px;color:#0f172a;font-size:18px;">Thin Margin Admin Password Reset</h2>'
+          . '<p style="color:#334155;font-size:14px;line-height:1.6;">Use the following 6-digit One-Time Password (OTP) to reset your Admin Control Center password. It expires in <strong>10 minutes</strong>.</p>'
+          . '<div style="margin:20px 0;padding:16px;background:#f1f5f9;border-radius:10px;text-align:center;font-size:28px;font-weight:800;letter-spacing:6px;color:#e5192a;">' . $otp . '</div>'
+          . '<p style="color:#64748b;font-size:12.5px;">Requested at: ' . date('d M Y, h:i A') . ' IST. If you did not request this, ignore this email.</p>'
+          . '</div></body></html>';
+
+    $trySend = function ($useSmtp) use ($mailConfig, $adminEmail, $subj, $html, $otp) {
+        $mail = new \PHPMailer\PHPMailer\PHPMailer(true);
+        $mail->CharSet = 'UTF-8';
+        $mail->isHTML(true);
+        if ($useSmtp && !empty($mailConfig['enabled']) && !empty($mailConfig['host']) && !empty($mailConfig['username']) && !empty($mailConfig['password'])) {
+            $mail->isSMTP();
+            $mail->Host = trim((string)$mailConfig['host']);
+            $mail->SMTPAuth = true;
+            $mail->Username = trim((string)$mailConfig['username']);
+            $mail->Password = (string)$mailConfig['password'];
+            $enc = strtolower(trim((string)($mailConfig['encryption'] ?? 'ssl')));
+            $mail->SMTPSecure = $enc === 'tls' ? \PHPMailer\PHPMailer\PHPMailer::ENCRYPTION_STARTTLS : \PHPMailer\PHPMailer\PHPMailer::ENCRYPTION_SMTPS;
+            $mail->Port = (int)($mailConfig['port'] ?? ($enc === 'tls' ? 587 : 465));
+            $mail->Timeout = 8;
+            $fromAddr = $mail->Username;
+        } else {
+            $mail->isMail();
+            $fromAddr = $adminEmail;
+        }
+        $mail->setFrom($fromAddr, 'Thin Margin Admin');
+        $mail->Sender = $fromAddr;
+        $mail->addAddress($adminEmail, 'Thin Margin Admin');
+        $mail->Subject = $subj;
+        $mail->Body = $html;
+        $mail->AltBody = "Your Thin Margin Admin password reset OTP is: $otp (valid for 10 minutes).";
+        $mail->send();
+    };
+
+    try {
+        $trySend(true);
+        $sent = true;
+    } catch (\Throwable $e) {
+        try {
+            $trySend(false);
+            $sent = true;
+        } catch (\Throwable $e2) {
+            $sendErr = $e->getMessage();
+        }
+    }
+
+    if (!$sent) {
+        http_response_code(500);
+        echo json_encode(['success' => false, 'message' => 'Could not send OTP email. ' . $sendErr]);
+        exit;
+    }
+
+    $parts = explode('@', $adminEmail);
+    $local = $parts[0] ?? 'a';
+    $masked = substr($local, 0, 1) . str_repeat('*', max(2, strlen($local) - 1)) . '@' . ($parts[1] ?? '');
+    echo json_encode(['success' => true, 'maskedEmail' => $masked, 'message' => "OTP sent to $masked"]);
+    exit;
+}
+
+if ($action === 'reset_password_otp') {
+    $otp = trim((string)($body['otp'] ?? ''));
+    $newPass = (string)($body['newPassword'] ?? '');
+    $otpFile = $dataDir . DIRECTORY_SEPARATOR . 'admin-otp.json';
+    $otpData = $readJson($otpFile, []);
+
+    if (empty($otpData['hash']) || empty($otpData['expiresAt']) || time() > (int)$otpData['expiresAt']) {
+        @unlink($otpFile);
+        http_response_code(400);
+        echo json_encode(['success' => false, 'message' => 'OTP expired or not requested. Please request a new OTP.']);
+        exit;
+    }
+    if ((int)($otpData['attempts'] ?? 0) >= 5) {
+        @unlink($otpFile);
+        http_response_code(429);
+        echo json_encode(['success' => false, 'message' => 'Too many invalid attempts. Please request a new OTP.']);
+        exit;
+    }
+    if (!hash_equals((string)$otpData['hash'], hash('sha256', $otp))) {
+        $otpData['attempts'] = (int)($otpData['attempts'] ?? 0) + 1;
+        $writeJson($otpFile, $otpData);
+        http_response_code(401);
+        echo json_encode(['success' => false, 'message' => 'Invalid OTP. Please check your email and try again.']);
+        exit;
+    }
+    if (strlen($newPass) < 6) {
+        http_response_code(422);
+        echo json_encode(['success' => false, 'message' => 'New password must be at least 6 characters.']);
+        exit;
+    }
+
+    $config = $readJson($configFile, []);
+    $config['adminPasswordHash'] = hash('sha256', $newPass);
+    $writeJson($configFile, $config);
+    @unlink($otpFile);
+    $_SESSION['tm_admin_auth'] = true;
+    echo json_encode(['success' => true, 'message' => 'Password updated successfully!']);
     exit;
 }
 
