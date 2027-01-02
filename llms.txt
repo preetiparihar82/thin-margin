@@ -1,0 +1,36 @@
+# Thin Margin
+
+> Institutional-grade Material Management, Warehouse & Laydown Yard Stewardship, Port Demurrage Shields, SAP S/4HANA MIGO Integration, and Turnkey EPC Supply Chain Operations across India and abroad.
+
+- Website: https://thinmargin.in/
+- Email: info@thinmargin.in
+- Phone: +91 99188 94477 / +91 8094002666
+- Headquarters: 131- Riddhi Siddhi Nagar 1, Revenue Village, Kunhari, Kota - 324001, Rajasthan, India
+
+## Core Services
+- [All Services Overview](https://thinmargin.in/services): End-to-end material custody, warehousing, logistics, ERP integration, EHS governance, and scrap recovery.
+- [Warehouse & Stores Management](https://thinmargin.in/warehouse-stores-management): Multi-tier laydown yard design, heavy racking, segregated open/covered bays, and RFID/barcoded inventory control.
+- [Material & Inventory Management](https://thinmargin.in/material-inventory-management): Break-ground to steady-state custody with ABC/XYZ & FSN classification, cycle-count audits, and zero-variance reconciliation.
+- [Logistics & Supply Chain](https://thinmargin.in/logistics-supply-chain): Multimodal freight coordination, ODC route surveys, fleet staging, and 24-hour container decantation.
+- [Manpower Supply](https://thinmargin.in/manpower-supply): Skilled storekeepers, SAP S/4HANA operators, certified crane riggers, and shift-ready yard crews with full PF & ESIC compliance.
+- [SAP / ERP Solutions](https://thinmargin.in/sap-erp-solutions): Real-time SAP MM & S/4HANA synchronization, MIGO 101 inward receipts, 261 WBS issues, and live stock ledgers.
+- [EHS & Compliance](https://thinmargin.in/ehs-compliance): ISO 45001 & ISO 9001 aligned site governance, zero-LTI rigging supervision, and HAZMAT segregation.
+- [Asset & Facility Management](https://thinmargin.in/asset-facility-management): OEM preservation, nitrogen-purging checks, weatherproofing, and 24/7 perimeter gate control.
+- [EXIM & Port Operations](https://thinmargin.in/exim-port-operations): Customs bonded warehousing, MOOWR advisory, and zero-demurrage import clearance at Mundra, Kandla, Hazira, and JNPT.
+- [Scrap Management](https://thinmargin.in/scrap-management): Alloy-wise segregation, digital weighbridge verification, and PCB-compliant salvage recovery.
+
+## Industries Served
+- [Industries Overview](https://thinmargin.in/industry): Specialized MRO stores, shutdown kitting, and port logistics across heavy industry.
+- [Aluminium & Non-Ferrous](https://thinmargin.in/industry?sector=aluminium-non-ferrous)
+- [Glass](https://thinmargin.in/industry?sector=glass)
+- [Iron & Steel](https://thinmargin.in/industry?sector=iron-steel)
+- [Oil & Gas / Hydrocarbon](https://thinmargin.in/industry?sector=oil-gas-hydrocarbon)
+- [Cement](https://thinmargin.in/industry?sector=cement)
+- [Engineered Composites](https://thinmargin.in/industry?sector=engineered-composites)
+
+## Company & Insights
+- [About Thin Margin](https://thinmargin.in/about)
+- [Clients & Recognition](https://thinmargin.in/clients)
+- [Operational Insights & Blogs](https://thinmargin.in/blogs)
+- [Careers / Join Us](https://thinmargin.in/join-us)
+- [Contact & Schedule Site Audit](https://thinmargin.in/contact)
